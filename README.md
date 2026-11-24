@@ -51,10 +51,12 @@ baseline, together under one strongly typed Python API.
 | [Key derivation](docs/content/docs/kdf/index.mdx) | HKDF, KBKDF (counter, feedback, double-pipeline), ANSI X9.63 KDF, NIST SP 800-56C one-step KDF, bake-kdf, belt-keyrep |
 | [Random generation](docs/content/docs/random/index.mdx) | Operating system CSPRNG, seeded ChaCha8/12/20 generators |
 | [Encodings](docs/content/docs/encoding/index.mdx) | Base16, Base32 and Base64 (`base16ct`, `base32ct`, `base64ct`), RFC 7468 PEM |
-| [Permutations](docs/content/docs/hazmat/index.mdx) (hazmat) | Keccak-f and Keccak-p, Ascon, bash-f |
+| [Signatures](docs/content/docs/signature/index.mdx) | ECDSA over P-224, P-256, P-384, P-521, secp256k1, brainpoolP256r1 and brainpoolP384r1; BIP 340 Schnorr |
+| [Key exchange](docs/content/docs/exchange/index.mdx) | ECDH over the same curves |
+| [Permutations](docs/content/docs/hazmat/index.mdx) (hazmat) | Keccak-f and Keccak-p, Ascon, bash-f; RFC 9380 hash-to-curve for P-256, P-384, P-521 and secp256k1 |
 
 The table lists only what is on `main`. MACs, KDFs, block ciphers, AEADs,
-signatures, key exchange, post-quantum KEMs and higher-level protocols are in
+Edwards and RSA signatures, post-quantum KEMs and higher-level protocols are in
 progress; see [Project status](#project-status).
 
 ## Installation

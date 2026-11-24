@@ -1,0 +1,37 @@
+---
+title: Key exchange
+description: Agree on a shared secret with elliptic-curve Diffie-Hellman.
+---
+
+Choose a curve, generate or load a private key, and call
+`exchange(peer_public_key)` to get the shared secret. Feed the shared secret
+into a key derivation function before using it as a key; it is not uniformly
+random.
+
+Invalid keys, encodings and option values, and a peer key on a different
+curve, raise `ValueError`. Inputs of the wrong type raise `TypeError`.
+
+## Algorithms
+
+- [ECDH](./ecdh.mdx) P-224, P-256, P-384, P-521, secp256k1, brainpoolP256r1 and brainpoolP384r1.
+
+## Zeroization
+
+An `ECDHPrivateKey` owns an `elliptic_curve::SecretKey`, which the upstream
+crate is written to wipe when it is dropped. During `exchange`, oxcrypto wipes
+its copy of the scalar and the shared-secret buffer before freeing them.
+oxcrypto has not verified the upstream behavior independently.
+
+Zeroization does not cover:
+
+- Keys and shared secrets returned as Python `bytes`. Python owns these
+  objects. oxcrypto does not wipe them, and Python may copy them or leave them
+  in freed memory.
+- Short-lived copies `elliptic-curve` makes on the stack during
+  `diffie_hellman`: the projective and affine shared point. An upstream patch
+  is prepared for RustCrypto/traits.
+- Copies left behind when Rust moves a key into the object.
+
+Treat zeroization as defense in depth. It does not guarantee that secrets are
+gone from process memory.
+
