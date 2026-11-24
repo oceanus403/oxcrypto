@@ -67,7 +67,8 @@ def linked_licenses(target):
         license = packages[node]["license"]
         if not license:
             sys.exit(f"{packages[node]['name']} has no SPDX license")
-        yield license
+        # Cargo's deprecated `MIT/Apache-2.0` form means OR and is not valid SPDX.
+        yield " OR ".join(part.strip() for part in license.split("/"))
 
 
 def expression():
