@@ -1,4 +1,4 @@
-"""Constant-time Base16 (hex) encodings."""
+"""Base16 (hex) encodings backed by the constant-time ``base16ct`` crate."""
 
 from .._native import encoding as _encoding
 

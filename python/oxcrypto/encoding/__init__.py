@@ -1,1 +1,1 @@
-"""Constant-time binary-to-text encodings."""
+"""Binary-to-text encodings backed by constant-time RustCrypto crates."""

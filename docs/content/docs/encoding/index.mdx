@@ -1,11 +1,13 @@
 ---
 title: Encodings
-description: Encode bytes as text and decode text in constant time.
+description: Encode bytes as text and decode text with constant-time crates.
 ---
 
 Choose an alphabet and call `encode` or `decode`. Both take and return `bytes`.
-Decoding runs in constant time with respect to the encoded data, so it is safe for
-keys and other secrets. Invalid input raises `ValueError`.
+The upstream `base16ct`, `base32ct` and `base64ct` crates are written to run in
+constant time with respect to the encoded data, for use with keys and other
+secrets. oxcrypto has not verified this independently. Invalid input raises
+`ValueError`.
 
 ## Encodings
 

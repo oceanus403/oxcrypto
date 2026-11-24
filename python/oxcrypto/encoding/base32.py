@@ -1,4 +1,4 @@
-"""Constant-time Base32 encodings."""
+"""Base32 encodings backed by the constant-time ``base32ct`` crate."""
 
 from .._native import encoding as _encoding
 
