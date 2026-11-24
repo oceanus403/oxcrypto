@@ -1,3 +1,4 @@
+use cipher::zeroize::ZeroizeOnDrop;
 use cipher::{KeyInit, KeyIvInit, StreamCipher, StreamCipherError, StreamCipherSeek};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -59,7 +60,9 @@ fn length_error<C: KeyIvInit>() -> PyErr {
 }
 
 /// Build a seekable cipher from a key and nonce.
-pub(super) fn seekable<C: KeyIvInit + StreamCipher + StreamCipherSeek + Send + 'static>(
+pub(super) fn seekable<
+    C: KeyIvInit + StreamCipher + StreamCipherSeek + ZeroizeOnDrop + Send + 'static,
+>(
     key: &[u8],
     nonce: &[u8],
 ) -> PyResult<BoxedKeystream> {
@@ -68,7 +71,7 @@ pub(super) fn seekable<C: KeyIvInit + StreamCipher + StreamCipherSeek + Send + '
 }
 
 /// Build a forward-only cipher from a key and nonce.
-pub(super) fn forward<C: KeyIvInit + StreamCipher + Send + 'static>(
+pub(super) fn forward<C: KeyIvInit + StreamCipher + ZeroizeOnDrop + Send + 'static>(
     key: &[u8],
     nonce: &[u8],
 ) -> PyResult<BoxedKeystream> {
@@ -80,7 +83,7 @@ pub(super) fn forward<C: KeyIvInit + StreamCipher + Send + 'static>(
 }
 
 /// Build a forward-only cipher that takes no nonce; `nonce` must be empty.
-pub(super) fn forward_key_only<C: KeyInit + StreamCipher + Send + 'static>(
+pub(super) fn forward_key_only<C: KeyInit + StreamCipher + ZeroizeOnDrop + Send + 'static>(
     key: &[u8],
     nonce: &[u8],
     key_error: &str,
