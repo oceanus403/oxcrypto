@@ -183,7 +183,7 @@ macro_rules! aead_family {
         impl $name {
             /// Generate a key from the operating system CSPRNG.
             #[pyo3(signature = ($(*, $tag = $default)?))]
-            fn generate(&self, $($tag: usize)?) -> ::pyo3::PyResult<$key> {
+            fn generate(&self, $(#[pyo3(from_py_with = $crate::int::extract)] $tag: usize)?) -> ::pyo3::PyResult<$key> {
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let size = self.backend(tag_length, None)?.key_size;
                 let mut key = ::zeroize::Zeroizing::new(vec![0; size]);
@@ -196,7 +196,7 @@ macro_rules! aead_family {
             /// Load a raw key.
             #[pyo3(signature = (key, / $(, *, $tag = $default)?))]
             #[allow(clippy::wrong_self_convention, reason = "selector variants build keys")]
-            fn from_bytes(&self, key: &[u8], $($tag: usize)?) -> ::pyo3::PyResult<$key> {
+            fn from_bytes(&self, key: &[u8], $(#[pyo3(from_py_with = $crate::int::extract)] $tag: usize)?) -> ::pyo3::PyResult<$key> {
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let size = self.backend(tag_length, None)?.key_size;
                 if key.len() != size {
@@ -215,7 +215,7 @@ macro_rules! aead_family {
                 nonce: &[u8],
                 data: &[u8],
                 associated_data: &[u8],
-                $($tag: usize)?
+                $(#[pyo3(from_py_with = $crate::int::extract)] $tag: usize)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
@@ -232,7 +232,7 @@ macro_rules! aead_family {
                 nonce: &[u8],
                 data: &[u8],
                 associated_data: &[u8],
-                $($tag: usize)?
+                $(#[pyo3(from_py_with = $crate::int::extract)] $tag: usize)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
@@ -249,7 +249,7 @@ macro_rules! aead_family {
                 nonce: &[u8],
                 data: &[u8],
                 associated_data: &[u8],
-                $($tag: usize)?
+                $(#[pyo3(from_py_with = $crate::int::extract)] $tag: usize)?
             ) -> ::pyo3::PyResult<(
                 ::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
                 ::pyo3::Bound<'py, ::pyo3::types::PyBytes>,

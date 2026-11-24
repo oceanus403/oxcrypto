@@ -6,7 +6,7 @@ use super::template::{HashSpec, RtVariable, fixed_digest, fixed_size, variable_s
 fixed_digest! {
     /// Kupyna digest algorithms.
     KupynaFamily, "KUPYNA", "oxcrypto.hash.kupyna"
-        options(digest_size: Option<isize> = None) {
+        options(#[pyo3(from_py_with = crate::int::extract)] digest_size: Option<isize> = None) {
         Kupyna224 => {
             fixed_size(digest_size, 0)?;
             HashSpec::of::<kupyna::Kupyna224>()

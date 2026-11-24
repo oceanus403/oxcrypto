@@ -21,8 +21,8 @@ impl Shamir {
         &self,
         py: Python<'py>,
         secret: &[u8],
-        threshold: usize,
-        shares: usize,
+        #[pyo3(from_py_with = crate::int::extract)] threshold: usize,
+        #[pyo3(from_py_with = crate::int::extract)] shares: usize,
     ) -> PyResult<Vec<Bound<'py, PyBytes>>> {
         let split = Gf256::split_bytes(threshold, shares, secret, rng()).map_err(error)?;
         Ok(split

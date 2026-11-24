@@ -20,7 +20,11 @@ pub(super) enum Variant {
 impl Variant {
     /// Hash a password with a random salt and return an encoded string.
     #[pyo3(signature = (password, *, cost=DEFAULT_COST))]
-    fn hash(&self, password: &Bound<'_, PyBytes>, cost: u32) -> PyResult<String> {
+    fn hash(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        #[pyo3(from_py_with = crate::int::extract)] cost: u32,
+    ) -> PyResult<String> {
         let bytes = password.as_bytes();
         let parts = password
             .py()

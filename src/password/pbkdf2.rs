@@ -44,7 +44,11 @@ impl Variant {
     ///
     /// The PHC format is only defined for PBKDF2_SHA256 and PBKDF2_SHA512.
     #[pyo3(signature = (password, *, rounds=None))]
-    fn hash(&self, password: &Bound<'_, PyBytes>, rounds: Option<u32>) -> PyResult<String> {
+    fn hash(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        #[pyo3(from_py_with = crate::int::extract)] rounds: Option<u32>,
+    ) -> PyResult<String> {
         let algorithm = self.algorithm().ok_or_else(|| {
             PyValueError::new_err(
                 "PHC records are only defined for PBKDF2_SHA256 and PBKDF2_SHA512",
@@ -74,8 +78,8 @@ impl Variant {
         &self,
         password: &Bound<'py, PyBytes>,
         salt: &Bound<'py, PyBytes>,
-        rounds: std::num::NonZeroU32,
-        length: usize,
+        #[pyo3(from_py_with = crate::int::extract)] rounds: std::num::NonZeroU32,
+        #[pyo3(from_py_with = crate::int::extract)] length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         support::derive(password, salt, length, |password, salt, output| {
             let rounds = rounds.get();

@@ -157,7 +157,7 @@ class FrostTests(unittest.TestCase):
                 suite.dkg_part1(1, min_signers=min_signers, max_signers=max_signers)
         with self.assertRaises(ValueError):
             suite.dkg_part1(0, min_signers=2, max_signers=3)
-        with self.assertRaises(OverflowError):
+        with self.assertRaises(ValueError):
             suite.dkg_part1(65536, min_signers=2, max_signers=3)
         for load in (
             suite.load_secret_share,

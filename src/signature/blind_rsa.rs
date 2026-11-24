@@ -111,7 +111,11 @@ impl Variant {
 impl Variant {
     /// Generate an RSA key with a `bits`-bit modulus (2048 to 4096) from the OS CSPRNG.
     #[pyo3(signature = (*, bits = 2048))]
-    fn generate(&self, py: Python<'_>, bits: usize) -> PyResult<PrivateKey> {
+    fn generate(
+        &self,
+        py: Python<'_>,
+        #[pyo3(from_py_with = crate::int::extract)] bits: usize,
+    ) -> PyResult<PrivateKey> {
         let pair = py
             .detach(|| KeyPair::<Sha384, PSS, Randomized>::generate(&mut rng(), bits))
             .map_err(err)?;

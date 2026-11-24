@@ -62,8 +62,8 @@ impl Hotp {
         &self,
         py: Python<'py>,
         secret: &[u8],
-        counter: u64,
-        digits: u64,
+        #[pyo3(from_py_with = crate::int::extract)] counter: u64,
+        #[pyo3(from_py_with = crate::int::extract)] digits: u64,
     ) -> PyResult<Bound<'py, PyString>> {
         // RFC 6238 defines TOTP as HOTP over a time counter, so a 1-second step at time
         // `counter` is RFC 4226 HOTP.
@@ -79,9 +79,9 @@ impl Hotp {
         &self,
         secret: &[u8],
         token: &str,
-        counter: u64,
-        digits: u64,
-        window: u16,
+        #[pyo3(from_py_with = crate::int::extract)] counter: u64,
+        #[pyo3(from_py_with = crate::int::extract)] digits: u64,
+        #[pyo3(from_py_with = crate::int::extract)] window: u16,
     ) -> PyResult<bool> {
         Ok(self
             .matched(secret, token, counter, digits, window)?
@@ -96,9 +96,9 @@ impl Hotp {
         &self,
         secret: &[u8],
         token: &str,
-        counter: u64,
-        digits: u64,
-        window: u16,
+        #[pyo3(from_py_with = crate::int::extract)] counter: u64,
+        #[pyo3(from_py_with = crate::int::extract)] digits: u64,
+        #[pyo3(from_py_with = crate::int::extract)] window: u16,
     ) -> PyResult<Option<u64>> {
         let last = counter
             .checked_add(window.into())
@@ -126,9 +126,9 @@ impl TotpFunction {
         &self,
         py: Python<'py>,
         secret: &[u8],
-        time: Option<u64>,
-        digits: u64,
-        period: u64,
+        #[pyo3(from_py_with = crate::int::extract)] time: Option<u64>,
+        #[pyo3(from_py_with = crate::int::extract)] digits: u64,
+        #[pyo3(from_py_with = crate::int::extract)] period: u64,
     ) -> PyResult<Bound<'py, PyString>> {
         let otp = build(self.algorithm(), secret, digits, period, 0)?;
         let value = match time {
@@ -146,10 +146,10 @@ impl TotpFunction {
         &self,
         secret: &[u8],
         token: &str,
-        time: Option<u64>,
-        digits: u64,
-        period: u64,
-        skew: u16,
+        #[pyo3(from_py_with = crate::int::extract)] time: Option<u64>,
+        #[pyo3(from_py_with = crate::int::extract)] digits: u64,
+        #[pyo3(from_py_with = crate::int::extract)] period: u64,
+        #[pyo3(from_py_with = crate::int::extract)] skew: u16,
     ) -> PyResult<bool> {
         Ok(self
             .matched(secret, token, time, digits, period, skew)?
@@ -164,10 +164,10 @@ impl TotpFunction {
         &self,
         secret: &[u8],
         token: &str,
-        time: Option<u64>,
-        digits: u64,
-        period: u64,
-        skew: u16,
+        #[pyo3(from_py_with = crate::int::extract)] time: Option<u64>,
+        #[pyo3(from_py_with = crate::int::extract)] digits: u64,
+        #[pyo3(from_py_with = crate::int::extract)] period: u64,
+        #[pyo3(from_py_with = crate::int::extract)] skew: u16,
     ) -> PyResult<Option<u64>> {
         let otp = build(self.algorithm(), secret, digits, period, skew)?;
         Ok(match time {

@@ -21,9 +21,9 @@ impl Variant {
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
-        n: u64,
-        r: u32,
-        p: u32,
+        #[pyo3(from_py_with = crate::int::extract)] n: u64,
+        #[pyo3(from_py_with = crate::int::extract)] r: u32,
+        #[pyo3(from_py_with = crate::int::extract)] p: u32,
         mode: &str,
     ) -> PyResult<String> {
         let params = params(mode, n, r, p)?;
@@ -44,10 +44,10 @@ impl Variant {
         &self,
         password: &Bound<'py, PyBytes>,
         salt: &Bound<'py, PyBytes>,
-        n: u64,
-        r: u32,
-        p: u32,
-        length: usize,
+        #[pyo3(from_py_with = crate::int::extract)] n: u64,
+        #[pyo3(from_py_with = crate::int::extract)] r: u32,
+        #[pyo3(from_py_with = crate::int::extract)] p: u32,
+        #[pyo3(from_py_with = crate::int::extract)] length: usize,
         mode: &str,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let params = params(mode, n, r, p)?;

@@ -230,8 +230,8 @@ impl Feldman {
         &self,
         py: Python<'py>,
         secret: &[u8],
-        threshold: usize,
-        shares: usize,
+        #[pyo3(from_py_with = crate::int::extract)] threshold: usize,
+        #[pyo3(from_py_with = crate::int::extract)] shares: usize,
     ) -> PyResult<(PyList<'py>, PyList<'py>)> {
         let (shares, verifiers) = curves!(self.curve(), feldman_split(secret, threshold, shares))?;
         Ok((to_py(py, &shares), to_py(py, &verifiers)))
@@ -290,8 +290,8 @@ impl Pedersen {
         &self,
         py: Python<'py>,
         secret: &[u8],
-        threshold: usize,
-        shares: usize,
+        #[pyo3(from_py_with = crate::int::extract)] threshold: usize,
+        #[pyo3(from_py_with = crate::int::extract)] shares: usize,
     ) -> PyResult<(PyList<'py>, PyList<'py>, PyList<'py>)> {
         let (shares, blinders, verifiers) =
             curves!(self.curve(), pedersen_split(secret, threshold, shares))?;

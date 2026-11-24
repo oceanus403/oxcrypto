@@ -68,9 +68,9 @@ impl Variant {
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
-        space_cost: u32,
-        time_cost: u32,
-        parallelism: u32,
+        #[pyo3(from_py_with = crate::int::extract)] space_cost: u32,
+        #[pyo3(from_py_with = crate::int::extract)] time_cost: u32,
+        #[pyo3(from_py_with = crate::int::extract)] parallelism: u32,
         digest: &str,
     ) -> PyResult<String> {
         let params =
@@ -101,9 +101,9 @@ impl Variant {
         &self,
         password: &Bound<'py, PyBytes>,
         salt: &Bound<'py, PyBytes>,
-        space_cost: u32,
-        time_cost: u32,
-        parallelism: u32,
+        #[pyo3(from_py_with = crate::int::extract)] space_cost: u32,
+        #[pyo3(from_py_with = crate::int::extract)] time_cost: u32,
+        #[pyo3(from_py_with = crate::int::extract)] parallelism: u32,
         digest: &str,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let params =

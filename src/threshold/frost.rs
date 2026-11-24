@@ -304,8 +304,8 @@ impl Suite {
     fn generate_with_dealer<'py>(
         &self,
         py: Python<'py>,
-        min_signers: u16,
-        max_signers: u16,
+        #[pyo3(from_py_with = crate::int::extract)] min_signers: u16,
+        #[pyo3(from_py_with = crate::int::extract)] max_signers: u16,
     ) -> PyResult<(Bound<'py, PyDict>, PublicKeyPackageObject)> {
         let (shares, public) = self.ops().dealer(min_signers, max_signers)?;
         Ok((
@@ -345,9 +345,9 @@ impl Suite {
     fn dkg_part1<'py>(
         &self,
         py: Python<'py>,
-        identifier: u16,
-        min_signers: u16,
-        max_signers: u16,
+        #[pyo3(from_py_with = crate::int::extract)] identifier: u16,
+        #[pyo3(from_py_with = crate::int::extract)] min_signers: u16,
+        #[pyo3(from_py_with = crate::int::extract)] max_signers: u16,
     ) -> PyResult<(DkgRound1, Bound<'py, PyBytes>)> {
         let (secret, package) = self.ops().dkg_part1(identifier, min_signers, max_signers)?;
         let state = DkgRound1 {

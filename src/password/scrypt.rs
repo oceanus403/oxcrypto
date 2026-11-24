@@ -36,9 +36,9 @@ impl Variant {
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
-        log_n: u8,
-        r: u32,
-        p: u32,
+        #[pyo3(from_py_with = crate::int::extract)] log_n: u8,
+        #[pyo3(from_py_with = crate::int::extract)] r: u32,
+        #[pyo3(from_py_with = crate::int::extract)] p: u32,
         format: &str,
     ) -> PyResult<String> {
         let params = params(log_n, r, p)?;
@@ -71,10 +71,10 @@ impl Variant {
         &self,
         password: &Bound<'py, PyBytes>,
         salt: &Bound<'py, PyBytes>,
-        log_n: u8,
-        r: u32,
-        p: u32,
-        length: usize,
+        #[pyo3(from_py_with = crate::int::extract)] log_n: u8,
+        #[pyo3(from_py_with = crate::int::extract)] r: u32,
+        #[pyo3(from_py_with = crate::int::extract)] p: u32,
+        #[pyo3(from_py_with = crate::int::extract)] length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let params = params(log_n, r, p)?;
         support::derive(password, salt, length, |password, salt, output| {

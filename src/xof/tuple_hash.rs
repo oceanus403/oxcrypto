@@ -29,7 +29,7 @@ impl TupleHashFunction {
     fn digest<'py>(
         &self,
         items: &Bound<'py, PyAny>,
-        length: isize,
+        #[pyo3(from_py_with = crate::int::extract)] length: isize,
         customization: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         let length = usize::try_from(length)

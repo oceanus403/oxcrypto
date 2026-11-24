@@ -7,7 +7,7 @@ use super::template::{Xof, extendable_output};
 extendable_output! {
     /// RFC 9861 TurboSHAKE algorithms with a selectable domain separation byte.
     Turboshake, "TURBOSHAKE", "oxcrypto.xof.turboshake"
-    options(domain_separation: isize = 0x1F) {
+    options(#[pyo3(from_py_with = crate::int::extract)] domain_separation: isize = 0x1F) {
         Turboshake128 => turboshake::<168>(domain_separation)?,
         Turboshake256 => turboshake::<136>(domain_separation)?,
     }

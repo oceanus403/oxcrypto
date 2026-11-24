@@ -24,7 +24,11 @@ pub(super) enum ChaCha {
 impl ChaCha {
     /// Create a generator from a 32-byte seed and a 64-bit stream number.
     #[pyo3(name = "new", signature = (seed, /, *, stream = 0))]
-    fn seeded(&self, seed: &Bound<'_, PyBytes>, stream: i128) -> PyResult<ChaChaRng> {
+    fn seeded(
+        &self,
+        seed: &Bound<'_, PyBytes>,
+        #[pyo3(from_py_with = crate::int::extract)] stream: i128,
+    ) -> PyResult<ChaChaRng> {
         let stream = u64::try_from(stream)
             .map_err(|_| PyValueError::new_err("stream must be in [0, 2**64)"))?;
         let seed = Zeroizing::new(
@@ -66,7 +70,11 @@ impl ChaChaRng {
 impl ChaChaRng {
     /// Return the next n bytes of output.
     #[pyo3(signature = (n, /))]
-    fn bytes<'py>(&self, py: Python<'py>, n: isize) -> PyResult<Bound<'py, PyBytes>> {
+    fn bytes<'py>(
+        &self,
+        py: Python<'py>,
+        #[pyo3(from_py_with = crate::int::extract)] n: isize,
+    ) -> PyResult<Bound<'py, PyBytes>> {
         let n = usize::try_from(n).map_err(|_| PyValueError::new_err("n must be non-negative"))?;
         PyBytes::new_with(py, n, |output| {
             py.detach(|| self.fill_bytes(output));

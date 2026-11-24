@@ -20,7 +20,11 @@ pub(super) enum Variant {
 impl Variant {
     /// Hash a password with a random salt and return an encoded string.
     #[pyo3(signature = (password, *, rounds=Params::RECOMMENDED_ROUNDS))]
-    fn hash(&self, password: &Bound<'_, PyBytes>, rounds: u32) -> PyResult<String> {
+    fn hash(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        #[pyo3(from_py_with = crate::int::extract)] rounds: u32,
+    ) -> PyResult<String> {
         let params = Params::new(rounds).map_err(support::value_error)?;
         support::hash(password, ShaCrypt::new(self.algorithm(), params))
     }

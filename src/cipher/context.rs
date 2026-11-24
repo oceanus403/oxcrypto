@@ -326,7 +326,11 @@ impl SeekableContext {
 
     /// Move to a byte offset in the keystream.
     #[pyo3(signature = (offset, /))]
-    fn seek(&self, py: Python<'_>, offset: i128) -> PyResult<()> {
+    fn seek(
+        &self,
+        py: Python<'_>,
+        #[pyo3(from_py_with = crate::int::extract)] offset: i128,
+    ) -> PyResult<()> {
         let offset = u64::try_from(offset)
             .map_err(|_| value_error("offset must be a 64-bit unsigned integer"))?;
         self.with(py, |stream| stream.seek(offset))
