@@ -1,0 +1,17 @@
+[
+  {
+    "algorithm": "BELT_HASH",
+    "message_hex": "b194bac80a08f53b366d008e58",
+    "digest_hex": "abef9725d4c5a83597a367d14494cc2542f20f659ddfecc961a3ec550cba8c75"
+  },
+  {
+    "algorithm": "BELT_HASH",
+    "message_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d",
+    "digest_hex": "749e4c3653aece5e48db4761227742eb6dbe13f4a80f7beff1a9cf8d10ee7786"
+  },
+  {
+    "algorithm": "BELT_HASH",
+    "message_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b",
+    "digest_hex": "9d02ee446fb6a29fe5c982d4b13af9d3e90861bc4cef27cf306bfb0b174a154a"
+  }
+]
