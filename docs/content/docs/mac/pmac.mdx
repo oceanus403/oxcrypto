@@ -1,0 +1,15 @@
+---
+title: PMAC
+description: Authenticate messages with the parallelizable PMAC.
+---
+
+```python
+from oxcrypto.mac.pmac import PMAC
+
+key = PMAC.AES128.generate_key()
+tag = PMAC.AES128.mac(key, b"message")
+```
+
+PMAC (Black and Rogaway) is offered over the same ciphers as
+[CMAC](./cmac.mdx). PMAC is a published academic design, not a NIST or ISO
+standard.

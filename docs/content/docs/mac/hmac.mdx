@@ -1,0 +1,19 @@
+---
+title: HMAC
+description: Authenticate messages with HMAC over any oxcrypto hash.
+---
+
+```python
+from oxcrypto.mac.hmac import HMAC
+
+tag = HMAC.SHA256.mac(b"key", b"message")
+```
+
+HMAC (RFC 2104, FIPS 198-1) is available for every hash in `oxcrypto.hash`,
+with the same variant names, for example `HMAC.SHA3_256` or `HMAC.STREEBOG512`.
+Keys of any length are accepted; `generate_key()` returns one hash block.
+Tags have the hash's output length.
+
+HMAC over MD2, MD4, MD5 and SHA-1 exists for interoperability with legacy
+protocols. For BLAKE2 and BLAKE3, prefer their native keyed
+modes when a protocol allows it.

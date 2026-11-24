@@ -1,0 +1,41 @@
+---
+title: Message authentication codes
+description: Authenticate messages with a secret key.
+---
+
+Choose an algorithm, then call `mac(key, data)` for a tag,
+`verify(key, data, tag)` to check one, or `new(key)` for incremental input.
+`verify` raises `oxcrypto.InvalidTag` when the tag does not match and compares
+tags in constant time. `generate_key()` returns a random key of the
+algorithm's nominal size from the operating system CSPRNG.
+
+```python
+from oxcrypto.mac.hmac import HMAC
+
+algorithm = HMAC.SHA256
+key = algorithm.generate_key()
+tag = algorithm.mac(key, b"message")
+algorithm.verify(key, b"message", tag)
+
+state = algorithm.new(key)
+state.update(b"mess")
+state.update(b"age")
+state.verify(tag)
+```
+
+`new(key)` returns a `MacState` with `update(data)`, `copy()`, `finalize()`,
+`verify(tag)` and `reset()`. `finalize()` and `verify(tag)` finish the state;
+using it afterwards raises `ValueError` until you call `reset()`, which
+restarts from the keyed initial state. States cannot be pickled and keys are
+zeroized when the state is dropped.
+
+## Algorithms
+
+- [HMAC](./hmac.mdx) over every hash in `oxcrypto.hash`.
+- [CMAC](./cmac.mdx) NIST SP 800-38B CMAC, including GOST R 34.13-2015 Kuznyechik and Magma.
+- [PMAC](./pmac.mdx) Parallelizable MAC over 64-, 128- and 256-bit block ciphers.
+- [CBC-MAC](./cbc_mac.mdx) ISO/IEC 9797-1 MAC algorithm 1.
+- [Retail MAC](./retail_mac.mdx) ISO/IEC 9797-1 MAC algorithm 3.
+- [belt-mac](./belt_mac.mdx) STB 34.101.31-2020.
+
+For Poly1305, GHASH and POLYVAL see [universal hashes](../universal_hash/index.mdx).

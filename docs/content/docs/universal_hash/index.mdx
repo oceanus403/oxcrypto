@@ -1,0 +1,27 @@
+---
+title: Universal hashes
+description: One-time-key authenticators used inside AEAD constructions.
+---
+
+Universal hashes are **one-time-key** primitives. A key must authenticate only
+one message; reusing it lets an attacker forge tags or recover the key. AEAD
+modes derive a fresh key per nonce. Use [HMAC or CMAC](../mac/index.mdx) when
+you need a reusable key.
+
+The API matches the [MAC family](../mac/index.mdx): one-shot
+`mac(key, data)` and `verify(key, data, tag)`, and incremental `new(key)`
+returning a `MacState`. `verify` raises `oxcrypto.InvalidTag` and compares in
+constant time.
+
+```python
+from oxcrypto.universal_hash.poly1305 import POLY1305
+
+key = POLY1305.POLY1305.generate_key()
+tag = POLY1305.POLY1305.mac(key, b"message")
+```
+
+## Algorithms
+
+- [Poly1305](./poly1305.mdx) RFC 8439 one-time authenticator.
+- [GHASH](./ghash.mdx) The GCM hash from NIST SP 800-38D.
+- [POLYVAL](./polyval.mdx) The AES-GCM-SIV hash from RFC 8452.
