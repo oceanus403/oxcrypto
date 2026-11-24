@@ -12,6 +12,7 @@ mod turboshake;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let xof = PyModule::new(module.py(), "xof")?;
+    xof.add_class::<ascon_xof128::AsconCxof>()?;
     xof.add_class::<ascon_xof128::AsconXof>()?;
     xof.add_class::<bash_prg_hash::BashPrg>()?;
     xof.add_class::<cshake::Cshake>()?;

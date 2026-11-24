@@ -1,13 +1,13 @@
 import pytest
 from oxcrypto.xof import XofHasher, XofReader
-from oxcrypto.xof.ascon_xof128 import ASCON_XOF128
+from oxcrypto.xof.ascon_xof128 import ASCON_CXOF128, ASCON_XOF128
 from oxcrypto.xof.bash_prg_hash import BASH_PRG_HASH
 from oxcrypto.xof.cshake import CSHAKE
 from oxcrypto.xof.k12 import K12
 from oxcrypto.xof.shake import SHAKE
 from oxcrypto.xof.turboshake import TURBOSHAKE
 
-SELECTORS = (ASCON_XOF128, BASH_PRG_HASH, CSHAKE, K12, SHAKE, TURBOSHAKE)
+SELECTORS = (ASCON_CXOF128, ASCON_XOF128, BASH_PRG_HASH, CSHAKE, K12, SHAKE, TURBOSHAKE)
 ALGORITHMS = [
     getattr(selector, name)
     for selector in SELECTORS
@@ -15,6 +15,7 @@ ALGORITHMS = [
     if name.isupper() and isinstance(getattr(selector, name), selector)
 ]
 OPTIONS = {
+    ASCON_CXOF128: {"customization": b"app"},
     BASH_PRG_HASH: {"header": bytes(4)},
     CSHAKE: {"customization": b"app", "function_name": b"fn"},
     K12: {"customization": b"app"},
@@ -27,7 +28,7 @@ def options_for(algorithm):
 
 
 def test_every_variant_is_covered():
-    assert len(ALGORITHMS) == 15
+    assert len(ALGORITHMS) == 16
 
 
 @pytest.mark.parametrize("algorithm", ALGORITHMS, ids=repr)

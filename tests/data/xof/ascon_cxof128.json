@@ -1,0 +1,110 @@
+[
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "",
+    "output": "4f50159ef70bb3dad8807e034eaebd44c4fa2cbbc8cf1f05511ab66cdcc529905ca12083fc186ad899b270b1473dc5f7ec88d1052082dcdfe69fb75d269e7b74",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 1",
+    "options": {
+      "customization": ""
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "",
+    "output": "0c93a483e7d574d49fe52cce03ee646117977d57a8aa57704ab4daf44b501430ff6ac11a5d1fd6f2154b5c65728268270c8bb578508487b8965718ada6272fd6",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 2",
+    "options": {
+      "customization": "10"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "",
+    "output": "6a53a6dbf1bec15a79ce1214ff76a4d6bb16f60cfa56bf2c218aec5e160372117d2a2e647b128624e9b1d2259faf083f2bedd0fc751a2e2ff268d0ee026b6449",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 4",
+    "options": {
+      "customization": "101112"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "",
+    "output": "72e0839aebccc2116554b130366abbde93a425c2449c960834a6c90f99443fd14a9f3e20221350d14729e294e51c87a1572176330d65384f5f251eaa2598b3de",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 17",
+    "options": {
+      "customization": "101112131415161718191a1b1c1d1e1f"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "",
+    "output": "5144599bd5f7ac55d4fb51d3ef3ce50cef6e1a05354c5546088b761936d0a7253d2f0697af657fb7875a899b375210fa8e88d28efd0ec8762b9e9e7f1859c6ab",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 33",
+    "options": {
+      "customization": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "00",
+    "output": "7f0c0ddd4bc9603deed19510cdb954d65cf254f59234bfbf5a730d03d2712daab9161c6553f65fa72a25b3174ac13a33218c393577a85b6d6f4319d1ef8a7541",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 34",
+    "options": {
+      "customization": ""
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "00",
+    "output": "63fa8ba86382f2d544580f51322d080424b42c556eb74503cd73cf052bb993bd6f5210984c71c9c445f43ccc5b158226e509bd339cd634414377f79411aa8d5c",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 35",
+    "options": {
+      "customization": "10"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "00",
+    "output": "691ec146df46b7c5fdbd6456866bdc126277a0dbab0a490be01463595a2343ccb6b7ce09d72f4265c94709e29ba746ffc36861ed9717e52659e8daf1009ec196",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 66",
+    "options": {
+      "customization": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "000102",
+    "output": "1093da88c318f6d9f26e1a222dbc30016d03953edfd9ba3d75d7d8451b9df542d7d00745922b271a911fdc5209f6e63fc3d3a279c65b78d4f3c84bf3aaeb8493",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 100",
+    "options": {
+      "customization": ""
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "000102030405060708",
+    "output": "e79fb2b17e2da9617f1bebab0decd4340e16fd8a466f15a1634b6bd0914cbe2cd5519c33f58b9c53ba9799e96bc8edff7967b75e8924ff8e0f0be9f81c06f01c",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 300",
+    "options": {
+      "customization": "1011"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "000102030405060708090a0b0c0d0e0f",
+    "output": "46f53b129127fd69d2c51b74b4258e34881618ecd61e29e607a94850171706e1d3a84874476ee7cabb94f240feaf51feb5d7df30a3e0f753674e14041473e0d0",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 560",
+    "options": {
+      "customization": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e"
+    }
+  },
+  {
+    "variant": "ASCON_CXOF128",
+    "input": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "output": "f22e68afdbc5ced421b3679e8606666b1e9f080ef42a70ef9bc32d764dddf27fcd879490428977c5ac7d7db6cb16c9e26a2cea1586ec0ae2aa5c8b0135cfc38c",
+    "source": "ascon-c LWC_CXOF_KAT_128_512.txt, Count = 1089",
+    "options": {
+      "customization": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+    }
+  }
+]
