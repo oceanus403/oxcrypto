@@ -13,7 +13,6 @@ crate-type = ["cdylib"]
 [dependencies]
 aead = { version = "0.6", features = ["alloc"] }
 aead-stream = "0.6"
-ascon-aead = { version = "0.6", features = ["zeroize"] }
 aes = { version = "0.9", features = ["zeroize"] }
 aes-gcm = { version = "0.11", features = ["zeroize"] }
 aes-gcm-siv = { version = "0.12", features = ["zeroize"] }
@@ -22,6 +21,7 @@ ansi-x963-kdf = "0.1"
 argon2 = { version = "0.6", features = ["zeroize"] }
 aria = { version = "0.2", features = ["zeroize"] }
 ascon = "0.5"
+ascon-aead = { version = "0.6", features = ["zeroize"] }
 ascon-hash256 = { version = "0.1", features = ["zeroize"] }
 ascon-xof128 = "0.2"
 bake-kdf = "=0.1.0-rc.1"
