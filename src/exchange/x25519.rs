@@ -102,8 +102,8 @@ const _: () = {
 
 /// An X25519 private key.
 #[pyclass(name = "X25519PrivateKey", module = "oxcrypto.exchange.x25519", frozen)]
-pub(super) struct PrivateKey {
-    key: StaticSecret,
+pub(crate) struct PrivateKey {
+    pub(crate) key: StaticSecret,
 }
 
 #[pymethods]
@@ -167,8 +167,8 @@ impl PrivateKey {
 
 /// An X25519 public key.
 #[pyclass(name = "X25519PublicKey", module = "oxcrypto.exchange.x25519", frozen)]
-pub(super) struct PublicKey {
-    key: Point,
+pub(crate) struct PublicKey {
+    pub(crate) key: Point,
 }
 
 #[pymethods]

@@ -3,7 +3,7 @@ use pyo3::types::PyModule;
 
 mod bign;
 mod ecdh;
-mod x25519;
+pub(crate) mod x25519;
 mod x448;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
