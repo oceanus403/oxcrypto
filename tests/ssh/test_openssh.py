@@ -5,6 +5,7 @@ import pickle
 import shutil
 import struct
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -280,7 +281,15 @@ def test_ssh_keygen_reads_encoded_keys(tmp_path):
     private = ECDSA.P384.generate()
     path = tmp_path / "key"
     path.write_bytes(O.encode_private_key(private, password=b"pw"))
-    path.chmod(0o600)
+    if sys.platform == "win32":
+        account = subprocess.check_output(["whoami"], text=True).strip()
+        subprocess.run(
+            ["icacls", path, "/inheritance:r", "/grant:r", f"{account}:(F)"],
+            check=True,
+            capture_output=True,
+        )
+    else:
+        path.chmod(0o600)
     out = subprocess.run(
         [SSH_KEYGEN, "-y", "-P", "pw", "-f", path],
         check=True,
