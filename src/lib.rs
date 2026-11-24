@@ -12,6 +12,7 @@ mod keywrap;
 mod mac;
 mod password;
 mod random;
+mod signature;
 mod stream;
 mod universal_hash;
 mod xof;
@@ -30,6 +31,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     mac::register(module)?;
     password::register(module)?;
     random::register(module)?;
+    signature::register(module)?;
     stream::register(module)?;
     universal_hash::register(module)?;
     xof::register(module)
