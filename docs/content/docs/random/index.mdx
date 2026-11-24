@@ -3,8 +3,10 @@ title: Random generation
 description: Read random bytes from the operating system or a seeded generator.
 ---
 
-Use `oxcrypto.random.bytes` for keys, nonces, and salts.
+Use `oxcrypto.random.bytes` for keys, nonces, and salts. Use a seeded
+generator only when the same seed must reproduce the same output.
 
 ## Algorithms
 
 - [Operating system CSPRNG](./getrandom.mdx) Read random bytes from the operating system.
+- [ChaCha](./chacha.mdx) Generate reproducible bytes from a seed with ChaCha8, ChaCha12, or ChaCha20.

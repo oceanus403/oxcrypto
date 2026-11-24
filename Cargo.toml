@@ -21,6 +21,7 @@ bcrypt-pbkdf = "0.11"
 belt-hash = "0.2"
 blake2 = "0.11"
 blake3 = { version = "1.8", features = ["traits-preview"] }
+chacha20 = { version = "0.10", default-features = false, features = ["rng", "zeroize"] }
 cshake = "0.2"
 digest = "0.11"
 fsb = "0.2"
@@ -53,3 +54,4 @@ tiger = "0.3"
 turboshake = "0.7"
 whirlpool = "0.11"
 yescrypt = "0.1"
+zeroize = "1"
