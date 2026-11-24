@@ -10,7 +10,7 @@ use super::pkcs8::{self, ED25519 as OID};
 /// Ed25519 signatures (RFC 8032).
 #[pyclass(name = "ED25519", module = "oxcrypto.signature.ed25519", frozen, eq)]
 #[derive(Clone, Copy, PartialEq)]
-pub(super) enum Variant {
+pub(crate) enum Variant {
     #[pyo3(name = "ED25519")]
     Pure,
     #[pyo3(name = "ED25519PH")]
@@ -36,7 +36,7 @@ impl Variant {
         Ok(PrivateKey { variant: self, key })
     }
 
-    fn public_key(self, public: &[u8]) -> PyResult<PublicKey> {
+    pub(crate) fn public_key(self, public: &[u8]) -> PyResult<PublicKey> {
         // Small-order keys are rejected (as Ed448 does); mixed-order keys stay accepted.
         let key = VerifyingKey::try_from(public)
             .ok()
@@ -130,9 +130,9 @@ const _: () = {
     module = "oxcrypto.signature.ed25519",
     frozen
 )]
-pub(super) struct PrivateKey {
-    variant: Variant,
-    key: SigningKey,
+pub(crate) struct PrivateKey {
+    pub(crate) variant: Variant,
+    pub(crate) key: SigningKey,
 }
 
 #[pymethods]
@@ -211,9 +211,9 @@ impl PrivateKey {
     module = "oxcrypto.signature.ed25519",
     frozen
 )]
-pub(super) struct PublicKey {
-    variant: Variant,
-    key: VerifyingKey,
+pub(crate) struct PublicKey {
+    pub(crate) variant: Variant,
+    pub(crate) key: VerifyingKey,
 }
 
 #[pymethods]

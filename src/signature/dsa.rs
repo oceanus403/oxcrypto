@@ -18,12 +18,12 @@ const SPKI: &str = r#""spki""#;
 
 /// A DSA private key. The private component `x` is zeroized when it is freed.
 #[pyclass(name = "DSAPrivateKey", module = "oxcrypto.signature.dsa", frozen)]
-pub(super) struct DsaPrivateKey(SigningKey);
+pub(crate) struct DsaPrivateKey(pub(crate) SigningKey);
 
 /// A DSA public key with its domain parameters.
 #[pyclass(name = "DSAPublicKey", module = "oxcrypto.signature.dsa", frozen, eq)]
 #[derive(PartialEq)]
-pub(super) struct DsaPublicKey(VerifyingKey);
+pub(crate) struct DsaPublicKey(pub(crate) VerifyingKey);
 
 fn check_format(format: &str, expected: &str) -> PyResult<()> {
     if format == expected.trim_matches('"') {
@@ -144,7 +144,7 @@ fn signed<'py>(
 }
 
 /// `dsa` 0.7 panics when `g` or `y` is narrower than `p`, so widen both before use.
-fn widen(components: &Components, y: &BoxedUint) -> PyResult<VerifyingKey> {
+pub(crate) fn widen(components: &Components, y: &BoxedUint) -> PyResult<VerifyingKey> {
     let bits = components.p().bits_precision();
     let widen = |value: &BoxedUint| {
         BoxedUint::from_be_slice(&value.to_be_bytes(), bits)
@@ -160,7 +160,7 @@ fn widen(components: &Components, y: &BoxedUint) -> PyResult<VerifyingKey> {
 }
 
 /// Pairwise consistency test: `dsa` accepts a PKCS#8 public value that does not match `x`.
-fn consistent(key: SigningKey) -> PyResult<DsaPrivateKey> {
+pub(crate) fn consistent(key: SigningKey) -> PyResult<DsaPrivateKey> {
     let public = widen(key.verifying_key().components(), key.verifying_key().y())?;
     let key = SigningKey::from_components(public, (**key.x()).clone()).map_err(value_error)?;
     let prehash = [0; 32];

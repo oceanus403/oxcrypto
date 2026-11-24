@@ -26,12 +26,12 @@ macro_rules! ecdsa_curves {
             $($variant),+
         }
 
-        enum Secret {
+        pub(crate) enum Secret {
             $($variant(SigningKey<$curve>)),+
         }
 
         #[derive(PartialEq)]
-        enum Public {
+        pub(crate) enum Public {
             $($variant(VerifyingKey<$curve>)),+
         }
 
@@ -305,7 +305,7 @@ ecdsa_curves! {
 
 /// An ECDSA private key. Its scalar is zeroized on drop by the `ecdsa` crate.
 #[pyclass(name = "ECDSAPrivateKey", module = "oxcrypto.signature.ecdsa", frozen)]
-pub(crate) struct EcdsaPrivateKey(Secret);
+pub(crate) struct EcdsaPrivateKey(pub(crate) Secret);
 
 impl EcdsaPrivateKey {
     pub(crate) fn secp256k1(key: SigningKey<k256::Secp256k1>) -> Self {
@@ -402,7 +402,7 @@ impl EcdsaPrivateKey {
     eq
 )]
 #[derive(PartialEq)]
-pub(crate) struct EcdsaPublicKey(Public);
+pub(crate) struct EcdsaPublicKey(pub(crate) Public);
 
 impl EcdsaPublicKey {
     pub(crate) fn secp256k1(key: VerifyingKey<k256::Secp256k1>) -> Self {

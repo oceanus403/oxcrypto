@@ -34,7 +34,7 @@ impl RsaPrivateKey {
     }
 }
 
-fn loaded(key: PrivateKey) -> PyResult<RsaPrivateKey> {
+pub(crate) fn loaded(key: PrivateKey) -> PyResult<RsaPrivateKey> {
     let bits = key.n().bit_width() as usize;
     if (PublicKey::MIN_SIZE..=PublicKey::MAX_SIZE).contains(&bits) {
         Ok(RsaPrivateKey::new(key))

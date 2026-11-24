@@ -3,9 +3,9 @@ use pyo3::types::PyModule;
 
 mod blind_rsa;
 mod bls;
-mod dsa;
+pub(crate) mod dsa;
 pub(crate) mod ecdsa;
-mod ed25519;
+pub(crate) mod ed25519;
 mod ed448;
 mod fn_dsa;
 mod ml_dsa;
