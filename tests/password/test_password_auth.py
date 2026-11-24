@@ -66,6 +66,15 @@ def test_stronger_argon2id_parameters_need_rehash():
     assert AUTH.needs_rehash(encoded)
 
 
+def test_old_argon2_version_needs_rehash():
+    params = Parameters(memory_cost=19_456, time_cost=2, parallelism=1)
+    current = ARGON2.ARGON2ID.hash(PASSWORD, params=params)
+    assert AUTH.needs_rehash(current) is False
+    old = ARGON2.ARGON2ID.hash(PASSWORD, params=params, version=16)
+    assert AUTH.needs_rehash(old)
+    assert AUTH.needs_rehash(old.replace("$v=16$", "$"))
+
+
 @pytest.mark.parametrize("encoded", ["", "not a PHC string", "$5$rounds=5000$x$y"])
 def test_invalid_records(encoded):
     with pytest.raises(ValueError):

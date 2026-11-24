@@ -1,3 +1,4 @@
+use argon2::password_hash::phc::PasswordHash;
 use password_auth::{VerifyError, generate_hash, is_hash_obsolete, verify_password};
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
@@ -37,6 +38,11 @@ impl Variant {
 
     /// Return whether a PHC string should be replaced by a fresh `hash`.
     fn needs_rehash(&self, encoded: &str) -> PyResult<bool> {
-        is_hash_obsolete(encoded).map_err(support::value_error)
+        let obsolete = is_hash_obsolete(encoded).map_err(support::value_error)?;
+        // `password-auth` ignores the Argon2 version; records without `v=` are 0x10.
+        let old_argon2 = PasswordHash::new(encoded).is_ok_and(|hash| {
+            hash.algorithm.as_str().starts_with("argon2") && hash.version != Some(0x13)
+        });
+        Ok(obsolete || old_argon2)
     }
 }
