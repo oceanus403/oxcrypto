@@ -13,6 +13,7 @@ mod sha1;
 mod sha1_checked;
 mod sha2;
 mod sha3;
+mod shabal;
 mod sm3;
 mod template;
 mod tiger;
@@ -33,6 +34,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash.add_class::<template::CollisionResult>()?;
     hash.add_class::<sha2::Sha2>()?;
     hash.add_class::<sha3::Sha3>()?;
+    hash.add_class::<shabal::Shabal>()?;
     hash.add_class::<sm3::Sm3>()?;
     hash.add_class::<tiger::TigerFamily>()?;
     hash.add_class::<whirlpool::Whirlpool>()?;

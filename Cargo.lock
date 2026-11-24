@@ -240,6 +240,7 @@ dependencies = [
  "sha1-checked",
  "sha2",
  "sha3",
+ "shabal",
  "shake",
  "sm3",
  "tiger",
@@ -404,6 +405,15 @@ dependencies = [
  "digest",
  "keccak",
  "sponge-cursor",
+]
+
+[[package]]
+name = "shabal"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0bd3eeca4b3a9f418015311a4c3cdb3283d50b5da106aebe2cc700affa653cf1"
+dependencies = [
+ "digest",
 ]
 
 [[package]]
