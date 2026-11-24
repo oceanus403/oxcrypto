@@ -31,7 +31,7 @@ restarts from the keyed initial state. States cannot be pickled. See
 
 ## Algorithms
 
-- [HMAC](./hmac.mdx) over every hash in `oxcrypto.hash`.
+- [HMAC](./hmac.mdx) over the hashes in `oxcrypto.hash`, except those blocked below.
 - [CMAC](./cmac.mdx) NIST SP 800-38B CMAC, including GOST R 34.13-2015 Kuznyechik and Magma.
 - [PMAC](./pmac.mdx) Parallelizable MAC over 64-, 128- and 256-bit block ciphers.
 - [CBC-MAC](./cbc_mac.mdx) ISO/IEC 9797-1 MAC algorithm 1.
@@ -48,19 +48,24 @@ does not wipe them, and the interpreter or your code may copy them. Compiler
 register spills and arithmetic temporaries inside cipher and field operations
 are also out of reach.
 
-Inside Rust, every state is dropped through the upstream `zeroize` support,
-which covers the cipher key schedules, hash states, block buffers and MAC
-accumulators. Upstream gaps are tracked as blocked until a release fixes them:
+Inside Rust, dropping a state wipes everything it keeps: cipher key schedules,
+hash states, block buffers and MAC accumulators. Some upstream code also makes
+short-lived copies of key-derived values on the stack during setup or
+finalization and does not wipe them:
 
-| Algorithm | Zeroized on drop | Not yet wiped (blocked upstream) |
+| Algorithm | (a) State the object keeps | (b) Short-lived stack copies left unwiped |
 |---|---|---|
-| HMAC over SHA-1/2, MD, RIPEMD, Streebog, SM3 and other block-level hashes | inner and outer hash states, buffers | the `K ⊕ ipad`/`K ⊕ opad` block and hashed long keys during `new` |
-| HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and SHA-1 checked | inner hash state, buffers | the stored `K ⊕ opad` block, the `K ⊕ ipad` block and hashed long keys |
-| CMAC | cipher key schedule, chaining state | the subkeys `L`, `K1` and `K2` derived during `finalize` |
-| PMAC | cipher key schedule, `L` cache, `L⁻¹`, offset, tag | one leftover multiple of `L` during `new` |
-| belt-mac | cipher key schedule, `r`, chaining state | the masked `r` and state copy during `finalize` |
-| CBC-MAC, Retail MAC | cipher key schedules, chaining state | none |
+| HMAC | inner and outer hash states, buffers: wiped | the `K ⊕ ipad`/`K ⊕ opad` block and a hashed long key in `new` |
+| CMAC | key schedule, chaining state: wiped | the subkeys `L`, `K1` and `K2` in `finalize` |
+| PMAC | key schedule, `L` cache, `L⁻¹`, offset, tag: wiped | one leftover multiple of `L` in `new` |
+| belt-mac | key schedule, `r`, chaining state: wiped | the masked `r` and a state copy in `finalize` |
+| CBC-MAC, Retail MAC | key schedules, chaining state: wiped | none |
 
-HMAC, CMAC, PMAC and belt-mac zeroization is **blocked (upstream:
-[RustCrypto/MACs](https://github.com/RustCrypto/MACs), patch prepared)**. One
-patch fixes all four, and oxcrypto will pick it up once it is released.
+The copies in column (b) are a known limitation. A patch to
+[RustCrypto/MACs](https://github.com/RustCrypto/MACs) that wipes them is
+prepared, and oxcrypto will pick it up once it is released.
+
+HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and collision-checked SHA-1 is
+**blocked (upstream: RustCrypto/MACs, patch prepared)**. Upstream's
+`SimpleHmac`, which those hashes need, keeps the `K ⊕ opad` block in the state
+and never wipes it. The same patch fixes it.
