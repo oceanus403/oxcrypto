@@ -25,7 +25,12 @@ fn hash_into(
     salt: &[u8],
     output: &mut [u8],
 ) -> argon2::Result<()> {
-    let mut memory = Zeroizing::new(vec![Block::default(); hasher.params().block_count()]);
+    let blocks = hasher.params().block_count();
+    let mut memory = Zeroizing::new(Vec::new());
+    memory
+        .try_reserve_exact(blocks)
+        .map_err(|_| argon2::Error::OutOfMemory)?;
+    memory.resize(blocks, Block::default());
     hasher.hash_password_into_with_memory(password, salt, output, memory.as_mut_slice())
 }
 
