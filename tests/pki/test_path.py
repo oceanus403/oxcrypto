@@ -9,7 +9,7 @@ from .conftest import LATER, NOW, X, pkits, self_signed
 
 # Vectors: NIST PKITS 2011 4.1.1 (valid), 4.1.2-4.1.3 (bad signatures), 4.2.2 (expired EE),
 # 4.4.3 (revoked EE).
-TIME = dt.datetime(2020, 1, 1, tzinfo=dt.timezone.utc)
+TIME = dt.datetime(2020, 1, 1, tzinfo=dt.UTC)
 
 
 def pkits_validate(name, **kwargs):
@@ -79,7 +79,7 @@ def test_built_chain(signer):
         not_valid_after=LATER,
         dns_names=["leaf.example"],
     )
-    time = dt.datetime(2030, 1, 1, tzinfo=dt.timezone.utc)
+    time = dt.datetime(2030, 1, 1, tzinfo=dt.UTC)
     common = {"trust_anchors": [root], "intermediates": [ca], "time": time}
     for usage in (WEBPKI.SERVER_AUTH, WEBPKI.CLIENT_AUTH):
         assert usage.validate(leaf, server_name="leaf.example", **common) == [
@@ -90,7 +90,7 @@ def test_built_chain(signer):
     for kwargs in (
         {"server_name": "other.example"},
         {"intermediates": []},
-        {"time": dt.datetime(2040, 1, 1, tzinfo=dt.timezone.utc)},
+        {"time": dt.datetime(2040, 1, 1, tzinfo=dt.UTC)},
         {"trust_anchors": [self_signed(ED25519.ED25519.generate())]},
     ):
         with pytest.raises(ValueError):

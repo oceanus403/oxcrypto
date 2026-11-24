@@ -22,7 +22,7 @@ def test_pkits_signatures():
     assert ee.subject == "CN=Valid EE Certificate Test1,O=Test Certificates 2011,C=US"
     assert ee.serial_number == 1
     assert ee.signature_algorithm == "1.2.840.113549.1.1.11"
-    assert ee.not_valid_before == dt.datetime(2010, 1, 1, 8, 30, tzinfo=dt.timezone.utc)
+    assert ee.not_valid_before == dt.datetime(2010, 1, 1, 8, 30, tzinfo=dt.UTC)
     assert root.verify(root.public_key()) is True
     assert good.verify(root.public_key()) is True
     assert bad.verify(root.public_key()) is False
@@ -49,7 +49,7 @@ def test_pkits_crls():
     assert pkits("BadSignedCACRL.crl").verify(good.public_key()) is False
     revoked = pkits("InvalidRevokedEETest3EE.crt").serial_number
     assert revoked in [serial for serial, _ in crl.revoked_certificates]
-    assert crl.next_update == dt.datetime(2030, 12, 31, 8, 30, tzinfo=dt.timezone.utc)
+    assert crl.next_update == dt.datetime(2030, 12, 31, 8, 30, tzinfo=dt.UTC)
     assert X.load_pem_crl(crl.to_pem()) == crl
 
 

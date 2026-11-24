@@ -10,8 +10,8 @@ from oxcrypto.signature.ml_dsa import ML_DSA
 from oxcrypto.signature.rsa import RSA
 
 DATA = Path(__file__).parents[1] / "data" / "pki"
-NOW = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
-LATER = dt.datetime(2036, 1, 1, tzinfo=dt.timezone.utc)
+NOW = dt.datetime(2026, 1, 1, tzinfo=dt.UTC)
+LATER = dt.datetime(2036, 1, 1, tzinfo=dt.UTC)
 X = X509.RFC5280
 
 
