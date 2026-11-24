@@ -17,7 +17,7 @@ VARIANTS = {"Ed25519": ED25519.ED25519, "Ed25519ph": ED25519.ED25519PH}
 def test_rfc8032(vector):
     if vector["algorithm"] == "Ed25519ctx":
         key = ED25519.ED25519.load_private_bytes(bytes.fromhex(vector["secret"]))
-        with pytest.raises(ValueError, match="Ed25519ctx"):
+        with pytest.raises(ValueError, match="context requires ED25519PH"):
             key.sign(bytes.fromhex(vector["message"]), context=b"foo")
         return
     algorithm = VARIANTS[vector["algorithm"]]
