@@ -273,7 +273,7 @@ macro_rules! fixed_digest {
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
         #[derive(PartialEq)]
-        pub(super) enum $name {
+        pub(crate) enum $name {
             $($variant),+
         }
 
