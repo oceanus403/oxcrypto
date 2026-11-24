@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+authors = [{ name = "Oceanus", email = "295322314+oceanus403@users.noreply.github.com" }]
+name = "oxcrypto"
+dynamic = ["version"]
+description = "Rust-based cryptographic infrastructure for Python"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.maturin]
+python-source = "python"
+module-name = "oxcrypto._native"
