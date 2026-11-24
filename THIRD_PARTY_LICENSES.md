@@ -2036,7 +2036,7 @@ DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
-- [bech32 0.11.1](https://github.com/rust-bitcoin/rust-bech32)
+- [bech32 0.12.0](https://github.com/rust-bitcoin/rust-bech32)
 
 ```text
 Copyright (c) 2017 Clark Moody
