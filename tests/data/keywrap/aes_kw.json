@@ -1,0 +1,142 @@
+[
+ {
+  "variant": "KW_AES128",
+  "kek": "000102030405060708090a0b0c0d0e0f",
+  "key": "00112233445566778899aabbccddeeff",
+  "wrapped": "1fa68b0a8112b447aef34bd8fb5a7b829d3e862371d2cfe5",
+  "source": "RFC 3394 section 4"
+ },
+ {
+  "variant": "KW_AES192",
+  "kek": "000102030405060708090a0b0c0d0e0f1011121314151617",
+  "key": "00112233445566778899aabbccddeeff",
+  "wrapped": "96778b25ae6ca435f92b5b97c050aed2468ab8a17ad84e5d",
+  "source": "RFC 3394 section 4"
+ },
+ {
+  "variant": "KW_AES256",
+  "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "key": "00112233445566778899aabbccddeeff",
+  "wrapped": "64e8c3f9ce0f5ba263e9777905818a2a93c8191e7d6e8ae7",
+  "source": "RFC 3394 section 4"
+ },
+ {
+  "variant": "KW_AES192",
+  "kek": "000102030405060708090a0b0c0d0e0f1011121314151617",
+  "key": "00112233445566778899aabbccddeeff0001020304050607",
+  "wrapped": "031d33264e15d33268f24ec260743edce1c6c7ddee725a936ba814915c6762d2",
+  "source": "RFC 3394 section 4"
+ },
+ {
+  "variant": "KW_AES256",
+  "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "key": "00112233445566778899aabbccddeeff0001020304050607",
+  "wrapped": "a8f9bc1612c68b3ff6e6f4fbe30e71e4769c8b80a32cb8958cd5d17d6b254da1",
+  "source": "RFC 3394 section 4"
+ },
+ {
+  "variant": "KW_AES256",
+  "kek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "key": "00112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f",
+  "wrapped": "28c9f404c4b810f4cbccb35cfb87f8263f5786e2d80ed326cbc7f0e71a99f43bfb988b9b7a02dd21",
+  "source": "RFC 3394 section 4"
+ },
+ {
+  "variant": "KWP_AES192",
+  "kek": "5840df6e29b02af1ab493b705bf16ea1ae8338f4dcc176a8",
+  "key": "c37b7e6492584340bed12207808941155068f738",
+  "wrapped": "138bdeaa9b8fa7fc61f97742e72248ee5ae6ae5360d1ae6a5f54f373fa543b6a",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES192",
+  "kek": "5840df6e29b02af1ab493b705bf16ea1ae8338f4dcc176a8",
+  "key": "466f7250617369",
+  "wrapped": "afbeb0f07dfbf5419200f2ccb50bb24f",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES128",
+  "kek": "af83ae6624fc006da13b3c37b8a5933b",
+  "key": "13126a",
+  "wrapped": "a661f530339c9f344fa4755ad4cc3558",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES192",
+  "kek": "ba0cfc260103ddd629fa8826982f5547d245f5ab0711f10f",
+  "key": "c01990",
+  "wrapped": "91e3b5e73a25ec91e91d337d0485b960",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES256",
+  "kek": "6d60c0d0941cf3750b864c6f1fa580ae074c00edeb386f9fc299178a70fcccd1",
+  "key": "6b54a0",
+  "wrapped": "24255140b4a9f8a9e35b9da2bfa0e0c3",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES128",
+  "kek": "d19c43011c2a0242a38bd58b8d76456d",
+  "key": "4202c90d7298cb4b",
+  "wrapped": "65befaeaacbb4620d1a5d64e7b57a760",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES192",
+  "kek": "d65980b811b696a44afb3de6ddca07910fab2a4c898b51af",
+  "key": "e63d206e6321cbca",
+  "wrapped": "7f3b9764d9b28aa7d2e4eda430afba21",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES256",
+  "kek": "eb950b844b97145a594b7f91aa81844045874aaa46db522cf91144f63a6fed37",
+  "key": "a4ce3f7d7c49b11a",
+  "wrapped": "f5939d472407e28ee6d7269fa75dac88",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES128",
+  "kek": "ebee1b9211aadefd06d258605f7134fb",
+  "key": "4029f7da4f8c29e4bb951a6f9d7f5305",
+  "wrapped": "634194eaca80d77a21d11dd3e739dc5aa3feca2ce0990507",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES192",
+  "kek": "029194f464dcf06c0e7ca8f05927874a3ac4aa93262459fc",
+  "key": "d45e4b35d47f2f559ee2b78d71e73c23",
+  "wrapped": "2519d224f9cab21c69ed5758f41beb4d145fc68a3387badf",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES256",
+  "kek": "314a549913256a71c6348eaab9b85efc755fe736568f0dbc9f6f8bc3ca3d12ee",
+  "key": "3b700e9682275d8dbe61ca7c1ec900e8",
+  "wrapped": "70c684c49112ad8b8c3e13b99992127b58dcb9b59ce5c3fd",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES128",
+  "kek": "83696b21d199c224415370f2c9857e67",
+  "key": "8d6220459626a496036389df998b45029ce7",
+  "wrapped": "c255c96564c96f0a381a8a8091389d654357ab826c9f1acf16ea8e1db2f820e9",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES192",
+  "kek": "2f65e32f3bc3f0f3ea7e74e86ed66162a7447e723d30e72f",
+  "key": "cb4be52bab46b64322fffff30d1a39d17359",
+  "wrapped": "4c27bae9e7a7814b78946a6f06902a14c51da65344524eaa645be30f14c400d5",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ },
+ {
+  "variant": "KWP_AES256",
+  "kek": "f2882a99e67fd1f0e024d2e973ee55bf2ae94d6798bc3b3a7ef94bfc9197a7f6",
+  "key": "13cdd6837c4c40fde0b9ec150093713771ac",
+  "wrapped": "d096d3702ea4252da0d36666d01f1f450bcd26c87814a8041f8eefd229ec4828",
+  "source": "RFC 5649 section 6 / NIST CAVP KWP"
+ }
+]
