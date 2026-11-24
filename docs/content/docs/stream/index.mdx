@@ -1,0 +1,23 @@
+---
+title: Stream ciphers
+description: Encrypt or decrypt bytes by XORing them with a keystream.
+---
+
+Choose an algorithm and pass a key, a nonce and the data. `apply_keystream`
+returns the data XORed with the keystream, so the same call encrypts and
+decrypts. `new` returns a cipher object that keeps its keystream position
+across calls. Cipher objects cannot be copied or pickled, because a copy would
+reuse keystream.
+
+Stream ciphers do not authenticate data. Never reuse a key and nonce pair.
+
+Invalid key, nonce, counter or offset values raise `ValueError`. Inputs that
+are not `bytes` or `int` raise `TypeError`.
+
+## Algorithms
+
+- [ChaCha](./chacha20.mdx) ChaCha8/12/20 (RFC 8439), XChaCha8/12/20 and the original 64-bit-nonce ChaCha20.
+- [Salsa20](./salsa20.mdx) Salsa20/8, Salsa20/12, Salsa20 and XSalsa20 variants.
+- [HC-256](./hc_256.mdx) The eSTREAM software-portfolio cipher.
+- [Rabbit](./rabbit.mdx) RFC 4503, with or without IV setup.
+- [RC4](./rc4.mdx) Legacy cipher for interoperability only.

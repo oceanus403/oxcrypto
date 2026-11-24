@@ -1,0 +1,33 @@
+---
+title: ChaCha
+description: Encrypt with ChaCha8, ChaCha12, ChaCha20, XChaCha or the original 64-bit-nonce ChaCha20.
+---
+
+```python
+from oxcrypto.stream.chacha20 import CHACHA
+
+key = bytes(32)
+nonce = bytes(12)
+ciphertext = CHACHA.CHACHA20.apply_keystream(key, nonce, b"hello", counter=1)
+assert CHACHA.CHACHA20.apply_keystream(key, nonce, ciphertext, counter=1) == b"hello"
+
+cipher = CHACHA.CHACHA20.new(key, nonce)
+first = cipher.apply_keystream(b"hel")
+cipher.seek(64)
+assert cipher.position == 64
+```
+
+| Variant | Key | Nonce | Usable keystream |
+| --- | --- | --- | --- |
+| `CHACHA8`, `CHACHA12`, `CHACHA20` | 32 bytes | 12 bytes | 2³² − 1 blocks |
+| `XCHACHA8`, `XCHACHA12`, `XCHACHA20` | 32 bytes | 24 bytes | 2³² − 1 blocks |
+| `CHACHA20_LEGACY` | 32 bytes | 8 bytes | 2⁶⁴ − 1 blocks |
+
+`CHACHA20` is the RFC 8439 cipher. `XCHACHA20` follows
+draft-irtf-cfrg-xchacha, which is an expired Internet-Draft. `CHACHA8` and
+`CHACHA12` are reduced-round variants with the RFC 8439 layout.
+`CHACHA20_LEGACY` is the original design with a 64-bit nonce and counter.
+
+`counter` is the starting 64-byte block. `seek` and `position` use byte
+offsets. The upstream crate does not produce the final block of the counter
+range, so processing past the usable keystream raises `ValueError`.
