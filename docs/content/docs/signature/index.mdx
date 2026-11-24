@@ -1,41 +1,52 @@
 ---
 title: Signatures
-description: Sign and verify messages with RSA or DSA key pairs.
+description: Sign and verify messages with RSA, DSA and elliptic-curve key pairs.
 ---
 
-Each selector variant names a signature scheme and its hash, for example
-`RSA.PSS_SHA256`. `sign(private_key, message)` hashes the message and returns
-the signature. `verify(public_key, signature, message)` returns `True` or
-`False`. `sign_prehash` and `verify_prehash` take a digest computed with the
+Each selector variant names a signature scheme, and for RSA and DSA its hash,
+for example `RSA.PSS_SHA256` or `ECDSA.P256`. `sign` returns signature bytes
+and `verify` returns `True` or `False`. A signature that does not verify,
+including a malformed one, returns `False`. RSA and DSA also provide
+`sign_prehash` and `verify_prehash`, which take a digest computed with the
 variant's hash instead of the message.
 
-Keys come from `generate()` or the selector's `load_private_der`,
-`load_private_pem`, `load_public_der` and `load_public_pem` functions.
+Keys come from `generate()` or the selector's load functions, and
 `private_key.public_key()` returns the matching public key. Keys serialize
-with `to_der()` and `to_pem()`, which take a keyword-only `format`. PKCS#8
-private keys accept a keyword-only `password`, which encrypts them with PBES2
-(scrypt and AES-256-CBC, the `pkcs8` crate's default).
-Before deriving a key, imports raise `ValueError` unless scrypt `N` is a
-power of two from 2 to 2\*\*20, `r * p` is below 2\*\*30 and the scrypt
-memory `128 * r * N` is at most 1 GiB, and unless the PBKDF2 iteration count
-is at most 10,000,000.
+with `to_der()` and `to_pem()`. PKCS#8 private keys accept a keyword-only
+`password`, which encrypts them with PBES2 (scrypt and AES-256-CBC, the
+`pkcs8` crate's default). Before deriving a key, imports raise `ValueError`
+unless scrypt `N` is a power of two from 2 to 2\*\*20, `r * p` is below
+2\*\*30 and the scrypt memory `128 * r * N` is at most 1 GiB, and unless the
+PBKDF2 iteration count is at most 10,000,000.
 
 Invalid parameters, malformed keys and wrong passwords raise `ValueError`.
-Inputs that are not `bytes`, `int` or the expected key type raise
-`TypeError`. Private keys have no `repr` of their contents, cannot be copied
-or pickled, and compare in constant time through their PKCS#8 encodings.
+Inputs that are not `bytes`, `int`, the expected key type or a hash selector
+from `oxcrypto.hash` raise `TypeError`.
 
 ## Algorithms
 
 - [RSA](./rsa.mdx) RSASSA-PKCS1-v1_5 and RSASSA-PSS (RFC 8017).
 - [DSA](./dsa.mdx) Legacy FIPS 186-4 DSA with deterministic RFC 6979 nonces.
+- [ECDSA](./ecdsa.mdx) P-224, P-256, P-384, P-521, secp256k1, brainpoolP256r1,
+  brainpoolP384r1, brainpoolP256t1 and brainpoolP384t1.
+- [Schnorr](./schnorr.mdx) BIP 340 Schnorr signatures over secp256k1.
+
+## Keys
+
+Private keys are concrete classes per algorithm (for example
+`ECDSAPrivateKey`). Their `repr` does not show key material, they cannot be
+copied or pickled, and equality is computed in constant time. `generate()`
+draws key material from the operating system CSPRNG.
 
 ## Zeroization
 
 The upstream crates are written to zeroize the secret parts of the key objects
 oxcrypto keeps when they are freed: the RSA private exponent and primes
-(`rsa`) and the DSA private component `x` (`dsa`). oxcrypto has not verified
-this independently beyond reading the crate sources.
+(`rsa`), the DSA private component `x` (`dsa`) and the secret scalar of
+`ecdsa::SigningKey` and `k256::schnorr::SigningKey`. oxcrypto has not
+verified this independently beyond reading the crate sources. The DER and raw
+buffers oxcrypto builds while serializing a private key are wiped before they
+are freed.
 
 `rsa` 0.10 does not zeroize its cached CRT values (the coefficient `qInv` and
 the Montgomery parameters of `p` that it references). oxcrypto therefore drops
@@ -49,14 +60,41 @@ zeroizes these values.
 Zeroization does not cover:
 
 - Messages, digests, signatures, passwords and serialized keys passed in or
-  returned as Python `bytes`. Python owns these objects. oxcrypto does not
-  wipe them, and Python may copy them or leave them in freed memory.
-- Short-lived copies the upstream crates make during a call. These include
-  the CRT values freed once at load or generation time, `crypto-bigint`
-  temporaries during RSA private operations and DSA signing (blinding factors,
-  resized copies of `x`, the nonce `k` and its inverse), the RFC 6979
-  HMAC-DRBG state, and the PBES2 key derived from a password.
+  returned as Python `bytes`, including `to_bytes()`, `to_der()` and
+  `to_pem()` output of a private key. Python owns these objects. oxcrypto
+  does not wipe them, and Python may copy them or leave them in freed memory.
+- Short-lived copies the upstream crates make during a call:
+  - RSA and DSA: the CRT values freed once at load or generation time,
+    `crypto-bigint` temporaries during RSA private operations and DSA signing
+    (blinding factors, resized copies of `x`, the nonce `k` and its inverse).
+  - ECDSA and Schnorr: the encoded secret scalar and the ephemeral scalar `k`
+    in `ecdsa`, and the BIP 340 nonce inputs in `k256`. Upstream patches are
+    prepared for `rfc6979`, `ecdsa` and `k256`.
+  - All deterministic-nonce schemes: the RFC 6979 HMAC_DRBG state `K` and `V`.
+- The PBES2 key that `pkcs5` derives from `password` while encrypting or
+  decrypting a PKCS#8 document; `pkcs5` 0.8.1 does not wipe it. An upstream
+  patch is prepared for RustCrypto/formats.
 - Copies left behind when Rust moves a key into its Python object.
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are
 gone from process memory.
+
+## Alternatives evaluated
+
+The upstream-first policy asks for other maintained, permissively licensed
+crates before an algorithm is deferred. None of these qualified, so SM2 and
+BIGN-256 signatures stay blocked on the RustCrypto patch:
+
+| Crate | License | Last release | Declared `rust-version` | Reason not used |
+| --- | --- | --- | --- | --- |
+| `libsm` 0.6.1 | Apache-2.0 | 2026-05 | none | Secret key is a heap `num_bigint::BigUint` with variable-time arithmetic and no zeroization |
+| `efficient-sm2` 0.2.5 | Apache-2.0 | 2026-05 | none | `KeyPair` holds the secret scalar with no `Drop` or `zeroize`; depends on `libsm` |
+| `smcrypto` 0.3.1 | MIT | 2024-08 | none | Keys are hex `String`s handled with `num-bigint`; no zeroization; inactive since 2024 |
+| `gm-sm2` 0.13.0 | MIT | 2024-04 | none | `Sm2PrivateKey` has a public `d` field, derives `Clone`/`Debug`, and has no `Drop`; inactive since 2024 |
+| `gmsm` 0.1.0 | Apache-2.0 | 2021-08 | none | `BigUint` secret key, no zeroization, unmaintained |
+| `bign256` 0.13.1 | Apache-2.0 OR MIT | 2024-01 | 1.65 | Older RustCrypto release of `bignp256`, same missing signing-key wipe, superseded |
+| `bee2-rs` 0.2.3 | Apache-2.0 | 2025-08 | none | Single-author FFI bindings to the C Bee2 library built with CMake and bindgen; below the maturity bar and not Rust-native |
+
+No other BIGN crate is published on crates.io (`bign-genk` is the nonce
+generator `bignp256` already uses). Every candidate failed the zeroization or
+maturity check, so their Rust 1.88 builds and test vectors were not pursued.
