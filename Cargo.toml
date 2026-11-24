@@ -18,7 +18,6 @@ aes = { version = "0.9", features = ["zeroize"] }
 aes-gcm = { version = "0.11", features = ["zeroize"] }
 aes-gcm-siv = { version = "0.12", features = ["zeroize"] }
 aes-kw = { version = "0.3", features = ["zeroize"] }
-aes-siv = { version = "0.8", features = ["pmac", "zeroize"] }
 ansi-x963-kdf = "0.1"
 argon2 = { version = "0.6", features = ["zeroize"] }
 aria = { version = "0.2", features = ["zeroize"] }

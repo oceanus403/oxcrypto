@@ -4,10 +4,10 @@ description: Encrypt and authenticate data with associated data (AEAD).
 ---
 
 Choose an algorithm, then encrypt with a key, a nonce and the plaintext.
-`encrypt` returns the ciphertext followed by the tag (AES-SIV puts the tag
-first), and `decrypt` raises `oxcrypto.InvalidTag` when the ciphertext, tag,
-nonce or associated data do not match. `encrypt_detached` returns
-`(ciphertext, tag)` and `decrypt_detached` takes them separately.
+`encrypt` returns the ciphertext followed by the tag, and `decrypt` raises
+`oxcrypto.InvalidTag` when the ciphertext, tag, nonce or associated data do
+not match. `encrypt_detached` returns `(ciphertext, tag)` and
+`decrypt_detached` takes them separately.
 
 ```python
 import os
@@ -34,7 +34,6 @@ nonce with the same key unless the algorithm is nonce-misuse resistant.
 
 - [AES-GCM](./aes_gcm.mdx) Encrypt with AES-128, AES-192 or AES-256 in Galois/Counter Mode.
 - [AES-GCM-SIV](./aes_gcm_siv.mdx) Nonce-misuse-resistant AES-GCM-SIV with AES-128 or AES-256.
-- [AES-SIV](./aes_siv.mdx) Deterministic, nonce-misuse-resistant AES-SIV with CMAC or PMAC.
 - [ChaCha20-Poly1305](./chacha20poly1305.mdx) Encrypt with ChaCha20-Poly1305, XChaCha20-Poly1305 or their reduced-round forms.
 - [Deoxys](./deoxys.mdx) Encrypt with Deoxys-I or the nonce-misuse-resistant Deoxys-II.
 - [belt-dwp](./belt_dwp.mdx) Encrypt with the Belarusian belt-dwp authenticated encryption mode.
@@ -46,8 +45,7 @@ nonce with the same key unless the algorithm is nonce-misuse resistant.
 ## Zeroization
 
 For each algorithm on this page, the Rust cipher objects wipe their keys,
-expanded round keys, authenticator keys (GHASH, POLYVAL, Poly1305, CMAC and
-PMAC) and permutation state when dropped. oxcrypto wipes its own copies of
+expanded round keys, authenticator keys (GHASH, POLYVAL and Poly1305) and permutation state when dropped. oxcrypto wipes its own copies of
 keys, of plaintexts and of the buffer of a failed decryption, and a failed
 decryption never returns partial plaintext. Some short-lived stack temporaries
 inside upstream crates, such as a padded partial block, are not wiped.

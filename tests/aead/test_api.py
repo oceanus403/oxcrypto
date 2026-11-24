@@ -6,7 +6,6 @@ import unittest
 from oxcrypto import InvalidTag
 from oxcrypto.aead.aes_gcm import AES_GCM
 from oxcrypto.aead.aes_gcm_siv import AES_GCM_SIV
-from oxcrypto.aead.aes_siv import AES_SIV
 from oxcrypto.aead.ascon_aead128 import ASCON_AEAD128
 from oxcrypto.aead.belt_dwp import BELT_DWP
 from oxcrypto.aead.chacha20poly1305 import CHACHA20_POLY1305
@@ -18,15 +17,6 @@ from oxcrypto.aead.xoodyak import XOODYAK
 CASES = [
     *((a, 12, 16) for a in (AES_GCM.AES128, AES_GCM.AES192, AES_GCM.AES256)),
     *((a, 12, 16) for a in (AES_GCM_SIV.AES128, AES_GCM_SIV.AES256)),
-    *(
-        (a, 16, 16)
-        for a in (
-            AES_SIV.AES128_CMAC,
-            AES_SIV.AES256_CMAC,
-            AES_SIV.AES128_PMAC,
-            AES_SIV.AES256_PMAC,
-        )
-    ),
     *(
         (a, 12, 16)
         for a in (

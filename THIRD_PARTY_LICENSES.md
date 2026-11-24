@@ -641,10 +641,8 @@ DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
-- [cmac 0.8.0](https://github.com/RustCrypto/MACs)
 - [digest 0.10.7](https://github.com/RustCrypto/traits)
 - [hmac 0.13.0](https://github.com/RustCrypto/MACs)
-- [pmac 0.8.0](https://github.com/RustCrypto/MACs)
 
 ```text
 Copyright (c) 2017 Artyom Pavlov
@@ -923,7 +921,6 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 - [block-buffer 0.12.1](https://github.com/RustCrypto/utils)
-- [dbl 0.5.0](https://github.com/RustCrypto/utils)
 
 ```text
 Copyright (c) 2018-2025 The RustCrypto Project Developers
@@ -1201,7 +1198,6 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 - [aes-gcm-siv 0.12.1](https://github.com/RustCrypto/AEADs)
 - [aes-gcm 0.11.1](https://github.com/RustCrypto/AEADs)
-- [aes-siv 0.8.0](https://github.com/RustCrypto/AEADs)
 - [chacha20 0.10.2](https://github.com/RustCrypto/stream-ciphers)
 - [chacha20poly1305 0.11.0](https://github.com/RustCrypto/AEADs)
 - [ghash 0.6.0](https://github.com/RustCrypto/universal-hashes)

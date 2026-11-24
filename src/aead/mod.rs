@@ -3,7 +3,6 @@ use pyo3::types::PyModule;
 
 mod aes_gcm;
 mod aes_gcm_siv;
-mod aes_siv;
 mod ascon_aead128;
 mod belt_dwp;
 mod chacha20poly1305;
@@ -21,8 +20,6 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     aead.add_class::<aes_gcm::AesGcmKey>()?;
     aead.add_class::<aes_gcm_siv::AesGcmSiv>()?;
     aead.add_class::<aes_gcm_siv::AesGcmSivKey>()?;
-    aead.add_class::<aes_siv::AesSiv>()?;
-    aead.add_class::<aes_siv::AesSivKey>()?;
     aead.add_class::<belt_dwp::BeltDwpFamily>()?;
     aead.add_class::<belt_dwp::BeltDwpKey>()?;
     aead.add_class::<chacha20poly1305::ChaCha20Poly1305>()?;
