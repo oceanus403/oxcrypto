@@ -69,8 +69,10 @@ chacha20-0-9 = { package = "chacha20", version = "0.9", features = ["zeroize"] }
 chacha20poly1305 = { version = "0.11", features = ["reduced-round", "zeroize"] }
 cipher = { version = "0.5.2", features = ["zeroize"] }
 cmac = { version = "0.8", features = ["zeroize"] }
+cms = { version = "=0.3.0-rc.2", features = ["builder"] }
 coins-bip32 = "0.17.2"
 coins-bip39 = "0.17.2"
+const-oid = { version = "0.10.3", features = ["db"] }
 crypto_box = { version = "0.9.1", features = ["chacha20", "salsa20", "seal"] }
 crypto_secretbox = { version = "0.1.1", features = ["chacha20", "salsa20"] }
 cshake = "0.2"
@@ -149,6 +151,8 @@ rc5 = { version = "0.1", features = ["zeroize"] }
 retail-mac = { version = "0.1", features = ["zeroize"] }
 ripemd = { version = "0.2", features = ["zeroize"] }
 rsa = { version = "0.10", features = ["pkcs1v15", "pkcs5"] }
+rustls-pki-types = { version = "1.16", features = ["std"] }
+rustls-webpki = { version = "0.103.17", default-features = false, features = ["std"] }
 salsa20 = { version = "0.11", features = ["zeroize"] }
 schnorrkel = "0.11.5"
 scrypt = { version = "0.12", features = ["phc", "mcf", "getrandom", "alloc"] }
@@ -162,6 +166,7 @@ sha3 = { version = "0.12", features = ["zeroize"] }
 sha3-0-11 = { package = "sha3", version = "0.11", default-features = false, features = ["zeroize"] }
 shabal = { version = "0.5", features = ["zeroize"] }
 shake = { version = "0.1", features = ["zeroize"] }
+signature = "3"
 skein = { version = "0.2", features = ["zeroize"] }
 slh-dsa = { version = "=0.2.0-rc.5", features = ["zeroize"] }
 sm3 = { version = "0.5", features = ["zeroize"] }
@@ -187,6 +192,7 @@ whirlpool = { version = "0.11", features = ["zeroize"] }
 x-wing = { version = "0.1.1", features = ["getrandom", "zeroize"] }
 x25519-dalek = { version = "3", default-features = false, features = ["static_secrets", "zeroize"] }
 x448 = "=0.14.0-pre.12"
+x509-cert = { version = "0.3.1", features = ["builder", "pem"] }
 xaes-256-gcm = { version = "0.1", features = ["zeroize"] }
 xmss = "=0.1.0-pre.0"
 xoodyak = "0.8"
