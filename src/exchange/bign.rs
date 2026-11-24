@@ -4,11 +4,11 @@ use pkcs8::{DecodePrivateKey, EncodePrivateKey};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
-use spki::{DecodePublicKey, EncodePublicKey};
+use spki::EncodePublicKey;
 use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
 
-use crate::signature::template::{invalid, pem, unpem};
+use crate::signature::template::{invalid, pem, public_from_der, public_from_pem, unpem};
 
 /// Diffie-Hellman over the STB 34.101.45 bign-curve256v1 curve (`bignp256` crate).
 #[pyclass(
@@ -103,22 +103,13 @@ impl Bign {
     /// Load a DER SubjectPublicKeyInfo public key.
     #[pyo3(signature = (data, /, *, format = "spki"))]
     fn load_public_key_der(&self, data: &[u8], format: &str) -> PyResult<BignPublicKey> {
-        check_format(format, "spki")?;
-        PublicKey::from_public_key_der(data)
-            .map(BignPublicKey)
-            .map_err(invalid("invalid or wrong-curve public key"))
+        public_from_der(data, format).map(BignPublicKey)
     }
 
     /// Load a PEM SubjectPublicKeyInfo public key.
     #[pyo3(signature = (data, /))]
     fn load_public_key_pem(&self, data: &[u8]) -> PyResult<BignPublicKey> {
-        let (label, der) = unpem(data)?;
-        if label != "PUBLIC KEY" {
-            return Err(PyValueError::new_err(format!(
-                "unexpected PEM label {label:?}"
-            )));
-        }
-        self.load_public_key_der(&der, "spki")
+        public_from_pem(data).map(BignPublicKey)
     }
 }
 
