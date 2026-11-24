@@ -1,0 +1,52 @@
+use digest::consts::{U12, U16};
+
+use super::template::mac_family;
+
+mac_family! {
+    /// Retail MAC (ISO/IEC 9797-1 MAC algorithm 3, zero padding) over RustCrypto block ciphers.
+    RetailMac, "RETAIL_MAC", "oxcrypto.mac.retail_mac" {
+        Aes128 => retail_mac::RetailMac<aes::Aes128> | aes::Aes128,
+        Aes192 => retail_mac::RetailMac<aes::Aes192> | aes::Aes192,
+        Aes256 => retail_mac::RetailMac<aes::Aes256> | aes::Aes256,
+        Aria128 => retail_mac::RetailMac<aria::Aria128> | aria::Aria128,
+        Aria192 => retail_mac::RetailMac<aria::Aria192> | aria::Aria192,
+        Aria256 => retail_mac::RetailMac<aria::Aria256> | aria::Aria256,
+        BeltBlock => retail_mac::RetailMac<belt_block::BeltBlock> | belt_block::BeltBlock,
+        Blowfish => retail_mac::RetailMac<blowfish::Blowfish> | blowfish::Blowfish,
+        BlowfishLe => retail_mac::RetailMac<blowfish::BlowfishLE> | blowfish::BlowfishLE,
+        Camellia128 => retail_mac::RetailMac<camellia::Camellia128> | camellia::Camellia128,
+        Camellia192 => retail_mac::RetailMac<camellia::Camellia192> | camellia::Camellia192,
+        Camellia256 => retail_mac::RetailMac<camellia::Camellia256> | camellia::Camellia256,
+        Cast5 => retail_mac::RetailMac<cast5::Cast5> | cast5::Cast5,
+        Cast6 => retail_mac::RetailMac<cast6::Cast6> | cast6::Cast6,
+        Des => retail_mac::RetailMac<des::Des> | des::Des,
+        Gift128 => retail_mac::RetailMac<gift_cipher::Gift128> | gift_cipher::Gift128,
+        Gost89CryptoProA => retail_mac::RetailMac<magma::Gost89CryptoProA> | magma::Gost89CryptoProA,
+        Gost89CryptoProB => retail_mac::RetailMac<magma::Gost89CryptoProB> | magma::Gost89CryptoProB,
+        Gost89CryptoProC => retail_mac::RetailMac<magma::Gost89CryptoProC> | magma::Gost89CryptoProC,
+        Gost89CryptoProD => retail_mac::RetailMac<magma::Gost89CryptoProD> | magma::Gost89CryptoProD,
+        Gost89Test => retail_mac::RetailMac<magma::Gost89Test> | magma::Gost89Test,
+        Idea => retail_mac::RetailMac<idea::Idea> | idea::Idea,
+        Kuznyechik => retail_mac::RetailMac<kuznyechik::Kuznyechik> | kuznyechik::Kuznyechik,
+        Magma => retail_mac::RetailMac<magma::Magma> | magma::Magma,
+        Rc2 => retail_mac::RetailMac<rc2::Rc2> | rc2::Rc2,
+        Rc5_32_12_16 => retail_mac::RetailMac<rc5::RC5<u32, U12, U16>> | rc5::RC5<u32, U12, U16>,
+        Serpent => retail_mac::RetailMac<serpent::Serpent> | serpent::Serpent,
+        Sm4 => retail_mac::RetailMac<sm4::Sm4> | sm4::Sm4,
+        Speck128_128 => retail_mac::RetailMac<speck_cipher::Speck128_128> | speck_cipher::Speck128_128,
+        Speck128_192 => retail_mac::RetailMac<speck_cipher::Speck128_192> | speck_cipher::Speck128_192,
+        Speck128_256 => retail_mac::RetailMac<speck_cipher::Speck128_256> | speck_cipher::Speck128_256,
+        Speck64_128 => retail_mac::RetailMac<speck_cipher::Speck64_128> | speck_cipher::Speck64_128,
+        Speck64_96 => retail_mac::RetailMac<speck_cipher::Speck64_96> | speck_cipher::Speck64_96,
+        Speck96_144 => retail_mac::RetailMac<speck_cipher::Speck96_144> | speck_cipher::Speck96_144,
+        Speck96_96 => retail_mac::RetailMac<speck_cipher::Speck96_96> | speck_cipher::Speck96_96,
+        TdesEde2 => retail_mac::RetailMac<des::TdesEde2> | des::TdesEde2,
+        TdesEde3 => retail_mac::RetailMac<des::TdesEde3> | des::TdesEde3,
+        TdesEee2 => retail_mac::RetailMac<des::TdesEee2> | des::TdesEee2,
+        TdesEee3 => retail_mac::RetailMac<des::TdesEee3> | des::TdesEee3,
+        Threefish1024 => retail_mac::RetailMac<threefish::Threefish1024> | threefish::Threefish1024,
+        Threefish256 => retail_mac::RetailMac<threefish::Threefish256> | threefish::Threefish256,
+        Threefish512 => retail_mac::RetailMac<threefish::Threefish512> | threefish::Threefish512,
+        Twofish => retail_mac::RetailMac<twofish::Twofish> | twofish::Twofish,
+    }
+}

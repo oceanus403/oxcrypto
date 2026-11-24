@@ -1,0 +1,52 @@
+use digest::consts::{U12, U16};
+
+use super::template::mac_family;
+
+mac_family! {
+    /// CBC-MAC (ISO/IEC 9797-1 MAC algorithm 1, zero padding) over RustCrypto block ciphers.
+    CbcMac, "CBC_MAC", "oxcrypto.mac.cbc_mac" {
+        Aes128 => cbc_mac::CbcMac<aes::Aes128>,
+        Aes192 => cbc_mac::CbcMac<aes::Aes192>,
+        Aes256 => cbc_mac::CbcMac<aes::Aes256>,
+        Aria128 => cbc_mac::CbcMac<aria::Aria128>,
+        Aria192 => cbc_mac::CbcMac<aria::Aria192>,
+        Aria256 => cbc_mac::CbcMac<aria::Aria256>,
+        BeltBlock => cbc_mac::CbcMac<belt_block::BeltBlock>,
+        Blowfish => cbc_mac::CbcMac<blowfish::Blowfish>,
+        BlowfishLe => cbc_mac::CbcMac<blowfish::BlowfishLE>,
+        Camellia128 => cbc_mac::CbcMac<camellia::Camellia128>,
+        Camellia192 => cbc_mac::CbcMac<camellia::Camellia192>,
+        Camellia256 => cbc_mac::CbcMac<camellia::Camellia256>,
+        Cast5 => cbc_mac::CbcMac<cast5::Cast5>,
+        Cast6 => cbc_mac::CbcMac<cast6::Cast6>,
+        Des => cbc_mac::CbcMac<des::Des>,
+        Gift128 => cbc_mac::CbcMac<gift_cipher::Gift128>,
+        Gost89CryptoProA => cbc_mac::CbcMac<magma::Gost89CryptoProA>,
+        Gost89CryptoProB => cbc_mac::CbcMac<magma::Gost89CryptoProB>,
+        Gost89CryptoProC => cbc_mac::CbcMac<magma::Gost89CryptoProC>,
+        Gost89CryptoProD => cbc_mac::CbcMac<magma::Gost89CryptoProD>,
+        Gost89Test => cbc_mac::CbcMac<magma::Gost89Test>,
+        Idea => cbc_mac::CbcMac<idea::Idea>,
+        Kuznyechik => cbc_mac::CbcMac<kuznyechik::Kuznyechik>,
+        Magma => cbc_mac::CbcMac<magma::Magma>,
+        Rc2 => cbc_mac::CbcMac<rc2::Rc2>,
+        Rc5_32_12_16 => cbc_mac::CbcMac<rc5::RC5<u32, U12, U16>>,
+        Serpent => cbc_mac::CbcMac<serpent::Serpent>,
+        Sm4 => cbc_mac::CbcMac<sm4::Sm4>,
+        Speck128_128 => cbc_mac::CbcMac<speck_cipher::Speck128_128>,
+        Speck128_192 => cbc_mac::CbcMac<speck_cipher::Speck128_192>,
+        Speck128_256 => cbc_mac::CbcMac<speck_cipher::Speck128_256>,
+        Speck64_128 => cbc_mac::CbcMac<speck_cipher::Speck64_128>,
+        Speck64_96 => cbc_mac::CbcMac<speck_cipher::Speck64_96>,
+        Speck96_144 => cbc_mac::CbcMac<speck_cipher::Speck96_144>,
+        Speck96_96 => cbc_mac::CbcMac<speck_cipher::Speck96_96>,
+        TdesEde2 => cbc_mac::CbcMac<des::TdesEde2>,
+        TdesEde3 => cbc_mac::CbcMac<des::TdesEde3>,
+        TdesEee2 => cbc_mac::CbcMac<des::TdesEee2>,
+        TdesEee3 => cbc_mac::CbcMac<des::TdesEee3>,
+        Threefish1024 => cbc_mac::CbcMac<threefish::Threefish1024>,
+        Threefish256 => cbc_mac::CbcMac<threefish::Threefish256>,
+        Threefish512 => cbc_mac::CbcMac<threefish::Threefish512>,
+        Twofish => cbc_mac::CbcMac<twofish::Twofish>,
+    }
+}

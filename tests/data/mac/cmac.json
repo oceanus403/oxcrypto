@@ -1,0 +1,1577 @@
+[
+ {
+  "algorithm": "AES128",
+  "key": "2b7e151628aed2a6abf7158809cf4f3c",
+  "message": "",
+  "tag": "bb1d6929e95937287fa37d129b756746",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "2b7e151628aed2a6abf7158809cf4f3c",
+  "message": "6bc1bee22e409f96e93d7e117393172a",
+  "tag": "070a16b46b4d4144f79bdd9dd04a287c",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "2b7e151628aed2a6abf7158809cf4f3c",
+  "message": "6bc1bee22e409f96e93d7e117393172aae2d8a57",
+  "tag": "7d85449ea6ea19c823a7bf78837dfade",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "2b7e151628aed2a6abf7158809cf4f3c",
+  "message": "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710",
+  "tag": "51f0bebf7e3b9d92fc49741779363cfe",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b",
+  "message": "",
+  "tag": "d17ddf46adaacde531cac483de7a9367",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b",
+  "message": "6bc1bee22e409f96e93d7e117393172a",
+  "tag": "9e99a7bf31e710900662f65e617c5184",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b",
+  "message": "6bc1bee22e409f96e93d7e117393172aae2d8a57",
+  "tag": "3d75c194ed96070444a9fa7ec740ecf8",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b",
+  "message": "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710",
+  "tag": "a1d5df0eed790f794d77589659f39a11",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+  "message": "",
+  "tag": "028962f61b7bf89efc6b551f4667d983",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+  "message": "6bc1bee22e409f96e93d7e117393172a",
+  "tag": "28a7023f452e8f82bd4bf28d8c37c35c",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+  "message": "6bc1bee22e409f96e93d7e117393172aae2d8a57",
+  "tag": "156727dc0878944a023c1fe03bad6d93",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+  "message": "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710",
+  "tag": "e1992190549f6ed5696a2c056c315410",
+  "source": "NIST SP 800-38B"
+ },
+ {
+  "algorithm": "KUZNYECHIK",
+  "key": "8899aabbccddeeff0011223344556677fedcba98765432100123456789abcdef",
+  "message": "1122334455667700ffeeddccbbaa998800112233445566778899aabbcceeff0a112233445566778899aabbcceeff0a002233445566778899aabbcceeff0a0011",
+  "tag": "336f4d296059fbe34ddeb35b37749c67",
+  "source": "GOST R 34.13-2015"
+ },
+ {
+  "algorithm": "MAGMA",
+  "key": "ffeeddccbbaa99887766554433221100f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+  "message": "92def06b3c130a59db54c704f8189d204a98fb2e67a8024c8912409b17b57e41",
+  "tag": "154e72102030c5bb",
+  "source": "GOST R 34.13-2015"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "3364169ee077cafb9b15cbabafa4f3f1ea138bbc09756470",
+  "message": "",
+  "tag": "57aab646105c5e5b80214b87fffa3847",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "30834308187b8be1be405d4b274d97b5d8ab71905064185f",
+  "message": "",
+  "tag": "f4891369691f0329fb3b3160d1bcd710",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "b822517136e97ea5ae89c49da642f5369877788945b13f14",
+  "message": "",
+  "tag": "c2d140417892dacbf0026b35556047cf",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "83b4dae82b50879c24648729121b263e39b27f1c29894047",
+  "message": "",
+  "tag": "b088a52d4a5eff371531ea26c6362cf6",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "cd941a2a84873c131a10fcff0f4370bdc87dcfb7d79bd5c7",
+  "message": "",
+  "tag": "ab46bec76a2e76ca823b2e2b0a2723ea",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "6fd6aa04a13bcafbfab60c5ba5912164f4acff82af7ad774",
+  "message": "",
+  "tag": "d1e17cf8edd738f3948178d9daaf14f7",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "b9ae557c9daaa405e08857494216d1abece82b7356a733c3",
+  "message": "",
+  "tag": "5cad436ec51e080df056925ab3cd4589",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "7b32391369aa4ca97558095be3c3ec862bd057cef1e32d62",
+  "message": "",
+  "tag": "e4d9340b03e67defd4969cc1ed3735e6",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "2051af34762ebe556f72a5c6edc7771eb9245fad76f034be",
+  "message": "ae8e93c9c991cf896a491a8907df4e4be5186ae496cd340dc19b237821db7b60",
+  "tag": "74f74608c04f0f4e47fa640433b6e6fb",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "4513f55f243b70544fd97fafe65a68ed82c4acdcc9f739ff",
+  "message": "bb525cbd4cfe784d33c4fa8b6e75006e256911b03ec4542f2cf8ff94078b1332",
+  "tag": "52d23939e598a7e554d3604dddf790b5",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "cd9806785db29769de6fdf5223e4f20878bf13cfe37d1c2a",
+  "message": "dfddb719d00398bf48a6cefd27736389e654a93b8595cd5ac446af1996e0f161",
+  "tag": "09c4d337db146f920d937ed283cc6944",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8759909675383ef1753b652324a023671f9d9fd6693c90dd",
+  "message": "2e6d3ae7949ebc6165ad4db2a3a1a93982ed4621cd44dada86ae1dc9cddcd03e",
+  "tag": "296d7f3d432d491f514c836ace9a9560",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "82b8c736037ce2f2e8c36a7b26bca889e9f4c333356b87aa",
+  "message": "940ee53e86ea7462e9924ab4b330b7d64e9c067af62cffd262ccb147a6516e6e",
+  "tag": "c168a195c3cae1cff58a7e358f8bc936",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "f6ef9ac4f4c9ce1e4309c64fa8318b899f9ba28ef2b93d16",
+  "message": "d80f90cb55bd6207c62ef9c3567d59fecdd845849f79607b28d79238361ead57",
+  "tag": "7c9ff40d08ee17b14ebe89abe8cf92d3",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "ff3812e67323bedbe803a0eec47868604b81a7d0b9438416",
+  "message": "0a1423e291b2f0c6499f2d408237d72d3ad7e6744941238bdb423a3d239210aa",
+  "tag": "6864cb7f9a9c5f6854a697669309661a",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "e8e477975d89c1539ea7fa2ad320929c091336766e49a152",
+  "message": "12865171bb4cf9c51c53a5bc808c107a8cd53068167ab1d73bfca1e6ab116da5",
+  "tag": "316b5f37859ca7508d5bc5f989a3329c",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "50d024a3e7455d7249ef2ae59d2d00f111469aaf6eab36bb",
+  "message": "b6219c241267fabe6b2e751e17ffc331263c0d8da256514a154105134c25fd7c5b578e96e187f4c28d3bf1c2e17cb716",
+  "tag": "dedaed2fe49cc9ead5b6c622d57a37a1",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "317a704cee13750d7b42aa6ba729f7bf3cf91ae084654838",
+  "message": "0213fe13c49083d7c00335e1864dc139c9e7123162d171f997cbf16e9ec80a335da08403740596457db850e192fc3653",
+  "tag": "079824e11466823db9e26a0770f28a40",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "105358cc17b12107e023a23d57b44c66a2c58d8db0510031",
+  "message": "a42a2b1e50cb962f67e857e5a16b80944e718a693c9f5159dbb960579f706fcaa67c2a3e9beb3459dab96c11d4a06f1d",
+  "tag": "5769c65b91d010673cd9fa8b7a52e70f",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8e9e603595486c3855ef030c4ee2ce088fc862b68429b97c",
+  "message": "1b0c9ac2018fb3ce17da6a20fbe66220800538494923b689974b4aeb5f6db673a05e0849f320cd1b646482bc804d4b11",
+  "tag": "439c5c929e5b80e0ae9b5e85782bd577",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "a206a1eb70a9d24bb5e72f314e7d91de074f59055653bdd2",
+  "message": "a24666544c071b86072afb4db5532327708897d87b4dd6af780db10cdbbc5c1f9ebbc6f237fc26aac766d60a947b6538",
+  "tag": "e690dfcb1ca782b5eb90d96a1636447e",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "7cdc26bb8e8d990fcd68860ad4a31dacf953eed5e982acfe",
+  "message": "016d049fda747301ebdda569f72e9144c5e4538f727322f50b8882375c91bad1027f89dbc8ca152d30b624c64fd68e6f",
+  "tag": "58533e9f0cb94d916f8054cfce77be43",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "a6ac5692e0e347418cf3180cbaff73be98cc16f1e56be2d4",
+  "message": "0cfcd5f96da1c6c66cbd6c2a82f0b6e5c7011d1d1675e5986b61a02e8f7cf57ef8789fe1ea93b89ce369385a360cb9d9",
+  "tag": "da6e08eed7f5f5ae509ec32f6279497e",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "647a161552dda7753a54fb96bf42f3a3f8b676b7214cc4e6",
+  "message": "0d737f50ed1901b544c42af8803e7244741edf14fbe1cbebdf3ce946f9b183ce996105d32821bff60bcfe725cbe7ddcd",
+  "tag": "363f136d53ff69be32a881c8ba872330",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "1159f381b1c21e0d2853cb29ac7981cea902a954642f4c2a",
+  "message": "59397e76e777509ddba4f1811a5e9949c7928df36fe5f4e08353e6930c16c7b69acad35d7dcef98f38eded03333e7927b048",
+  "tag": "351bdcb858f7dbcf66b1a130c22e7cde",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "1fe8800fcb0dd8f1ab1aeb4e159e575a3999722ba7ece6cb",
+  "message": "934ea4c100addb647c4a0debcce7ca389c95b0001ec7307bf4aa956050b941105a8c3a11d2f0e6bff63d133ea6e43ab3c648",
+  "tag": "3d05c0d6e14e06f54b7eb421175b1fd0",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "c218a9693b3fb6f8b3b213027027ea1b88f489695b8209b4",
+  "message": "0e6c9fced82669cffe7b5a6f09dceec8f95bc397e7bd55f0e9d10c3036017a348b27ddc8cda2ec62efa8d01116dd70b0fb25",
+  "tag": "643bbd262be43655392f685718c9ae43",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "90841f19366f06a9f62355c0ebdaab8e5271c1f9491c4cf1",
+  "message": "57d922078c103faedf7ff4ca1c57fe328c4c9553bc464b807f59388a36f754914f6424190c6b9960865035f0f1056f7021a0",
+  "tag": "1a0fc66cc8605d7bc956253a42ac7365",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "813e2aab493d6b748ed2bf77c5aeebf871562ad747be71bf",
+  "message": "3384f8563cfd0fc8019bacc9b691c9ba4ae6dc8cf4c006290fe18d0f27728c3e54ffe955c6c488f8a227be740d8509a68531",
+  "tag": "a906f46509965a3a353501a1450b59f7",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "84adfa66165defb6de1bb7a09ab9a3c3beef639f1566ca4c",
+  "message": "ca5893a1e5c06b218d91d87dd4e89259621d9c7f66ecd324d3d7c86dc8c6cb314ff148014bff5765ac6f8e69e5381958a0ac",
+  "tag": "7a401f27996cb868c76e9d3d7636c5f4",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "22b7f1056e760703f5a186cc0b4df84f33ffa549887811b9",
+  "message": "deee257fdf2129d9de3ebf8ab0580155dd675516a43d95523fbc6d12684504f21b73de759e0a019bbf2a56b65dc953792960",
+  "tag": "8b16dc6d0159115618c48a507a372bdc",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "b41cfb8816b91b806473424e731a0fe203bf5e79f2191c1c",
+  "message": "27cabc40da0e1eda0ea5f8abbb7c179e30776250a7b30d711b0e106c5ee9d84a662c3cd3e78bb2f72808c36d0fb9bc9a7dcc",
+  "tag": "8bca66651da0dd4086774941b814aa91",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "1d674eb5d85945a6c7842042adebe549d4fe515501c06c1b",
+  "message": "a120e20ca92f79398e7ed29d5787cfa09b155d9042fb54f18f059f145f2f9cebab15c51b54ab9153202e95dcff5aef7294dee453",
+  "tag": "8492b0304ef44f1166185c8cd708f4b8",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "f680853dacc7b0fcf4a72789b08984abdf7c6710c4ccbb88",
+  "message": "37b7ac22b15bcae64b1b1e6c70c707281494b814986f38a6ee90acfffd51d9654741e5f3c9745d8f221e7d1df860abf29862448c",
+  "tag": "f90e54cf7386b7ebf1d3d367d0775ed3",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "a4a8b5f7e33569048539e53b161abf6f755067dd362eaea7",
+  "message": "947c01ab308974bdf67ff25ffaf83d9c28fad44520786a94441b96100e42ccb0a8478c43b604d90f7695edb90c602b651753551d",
+  "tag": "5a0dce29985f07cddfa43c1b118cd7fc",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "b111be3d59a8809c8f54dbb0217342742f74f76c4099c589",
+  "message": "eae81f13e125406aea2241c01e22aa8aef611609694b9420b8ec4c63e9a86670f52c2782fba45d43cd2efee2ae8f0c665a26bb42",
+  "tag": "8416520121ffdf5e01dba3768001efa0",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "f800bd782769e3201dfd065ac05a5b5a08e8b965b5bcf3d8",
+  "message": "548e2152f3a15b8fb81dc01062d99f7b4fc8f074e5cbdc1030c97f8ccc02ec3f06a071cd3e8f1d9e908f808eb388b2e6201d978c",
+  "tag": "a8f83574a207ee91638696a25aed154a",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "7cec94219eab2a29630177975d88bb78f1669bb0082b73f6",
+  "message": "3a75afb245a668ddff0ac85ddd910a5117e73e585a539b9cbedf160ff7b934f4cfd91ca2d4e4f0844d505d6573ca71eaded4ad60",
+  "tag": "474ed0c98c4ff08ac3ab80ff9a2ef53a",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "228a8e3cb6abced136ac8d93351f214ce3c84f843b0219ff",
+  "message": "539407bb6930d5adbdf19a7e285ba1dee5caa03ef54e3a3fc1b8c86a02f55921de9bf7d553c22d7ad915c6384329d664e70dffae",
+  "tag": "41b8bb6318f9a303793820597d267cb3",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8759909675383ef1753b652324a023671f9d9fd6693c90dd",
+  "message": "2e6d3ae7949ebc6165ad4db2a3a1a93982ed4621cd44dada86ae1dc9cddcd03e02b8fea72e4182049f96c99bd350d9ed981592e8",
+  "tag": "9c8a610b382ee655601ebee3633d9ef1",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "be5e932881207358c3234c6318ff693d35e3473da580ec22",
+  "message": "8ff821e97cef3fc38e19e2b95121186e6c63dcc1d351eb4f3d15d338d9784d273c02cc8c9e62562c471193dc443324895ebe357c4ddd56dc28978675",
+  "tag": "ba445d3dd3feb1aeab21d4fd99097752",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8598a0b22e1402458423e2c1fd3383ac169b72adeadbbbf0",
+  "message": "d4a9a08cc1e1354c4265dd0451d10968a593c56b345a5356f7cc1317ed78a7dc620b53e171c6aa86c82f67a5ab0799223c7d03c4f9a1c243861b30a2",
+  "tag": "0c9a2a9127e90b0768253aa2aadb014f",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "a537a656fecf2c1af562505a6d923878d071c1ad04a1144d",
+  "message": "9e60eb43006f5c54dedb4656e1fab0fe77d39c19c73a97d0ea3d8f2a58bfe5d2a063c31b5dacb041656261f24337d20ce8aa96a99d2c6c593c8112ae",
+  "tag": "38820063ae422d7cf8c2847737a8eb3c",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "4322ae7dea85bee71ce116dd86feeffe5d0a5088f5df3dc0",
+  "message": "6a35dbc4a890ce23287efdeeff9042e7f931f26030e410a1ddcdc18a6f73007adac4936f325a3e6e78fc3625b468d8cf434f9b5873a244c14d0c59c7",
+  "tag": "fccf8b23a997babfbc0732ba276eb8a2",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "a12a70ebcaad310f6502fe82c308cfa8c1f68b1f9ce57b5a",
+  "message": "e19ac08aeb3cd78e40548db43c5aca50ad7860fe923eeff02397068611fc8a1f0ee75c30908b3693d2c2d6211c475f824525fc44766fc62b3032e8c8",
+  "tag": "86c44150fed84d2e1897666127e3b56e",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "62b8263dc015ef873cd16272e4da89799b910f2b04204420",
+  "message": "8b4d85d9952650aeb2391f701f1d342b45e46f0a33b6671d4cb8b9593d32a0e133f2c6844aeb5a86482263a38bcb545140aee046d6d00f3ab25092ee",
+  "tag": "ca558a0bea31ff1299eeb94bc06cda38",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "3da1c7cffaa167557b250634e8052fa030c662e8fbbeabb3",
+  "message": "d1de1be5f7a46191bb3d24d86fc3eabd5b6fd6655fb06fcbda7aa4b5cae10ce734e67296c691901fbb401bf9ff3e00e89397ee74342b149a37022cc1",
+  "tag": "a9226f20db947f835e8575421c05a241",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "012d3f35fe162ac6999ad84d9057fffb5cac15bc4e780917",
+  "message": "940cec23e887569aa81d5499025037be68db9ac7f28be806fd501e101994d2b622cb7536ac4cd5b2a45fe5e03597c104e962ed1b11dedd5966eebbd6",
+  "tag": "d1f90c9f6529db7c7bfa8e7924805925",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "f87c4c3df71fd98ce532f41ffe315820514fad7c7aae2f46",
+  "message": "",
+  "tag": "19fbd3dc154bc139",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "b352310ef7ec6b85700208efd0166254085bc2ecfb15310d",
+  "message": "",
+  "tag": "adb19782ae6b048e",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "7fa89e979492ab5873f73b23bfa7b0768a51732c49feec64",
+  "message": "",
+  "tag": "4cbe8146c8df4984",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "0d046bc2cb68a1329be69b6b23ae62ef75294089731fc8e6",
+  "message": "",
+  "tag": "7f42a0854699dabb",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "8cc723645164c72c5b014fdc438c232ff81cadfb4629ea5e",
+  "message": "",
+  "tag": "269445959d377a25",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "921f52a29408047cad34d9f1912a5b796dfbbfd651ce04fe",
+  "message": "",
+  "tag": "b3d72c414792825f",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "9b2a45434f4964a72ce32ff7cb40b5c8f4d3a4614c1c2607",
+  "message": "",
+  "tag": "d99da5f05453c6eb",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "2aeffbc1dcb367a42cfb7cd915a49b6b191c4cfb643d2029",
+  "message": "",
+  "tag": "f8510a650241a785",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "01c125c279cbe90ddfc2c1b04ca8ae491616ad64433d834a",
+  "message": "0a258b6719e2e0079b780a0863ff115b",
+  "tag": "a7bcbe720ac2a7e5",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "a252daad731c1097454638abf1f8406dd0aecbc78c018aa8",
+  "message": "1d99920c5973997cc059d442467f7659",
+  "tag": "7c149012d6120ec6",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "5ec14a86753de0ec57b64c20ce70feb0686d1345ae16dcc8",
+  "message": "79fc4d3a8a47385db73e19a5572a2741",
+  "tag": "c11e5b01f23b8b9b",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "0d6de5a12cb5450e4ceaa8919bad9e40a215163dbc1086fd",
+  "message": "7ac423806d4cabc8336080569e16ae16",
+  "tag": "27edafca30c24478",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "156b1634e562320ef4343eb6bfc8f19d49f2ceda4fd391a7",
+  "message": "00845287fe859c01c8bf667ff875b28d",
+  "tag": "68b06080e0d8bbaa",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "988cdf91e949efdf734575dfe66dad648c6d6791f1ad947a",
+  "message": "6dc488564948f6599a8dc16f336b6ddc",
+  "tag": "4a7d85b43ef3ed43",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "d3079267b0f180cbdac4fe918a402691cdb008a8cb9802f2",
+  "message": "5787fcfe8a1ee76afaef54cb22d8b2a2",
+  "tag": "0bb78720fc91e2d4",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "c407fd163b2f2ad6c185108f9d0b75cb75076ba2b67f89ea",
+  "message": "2d07f8169c5672b4df7f6cac851b2707",
+  "tag": "a10650c22f17e49b",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "f245f8d585133e3104d3fbc2d0ec80f43ece1fd9a28f5ed5",
+  "message": "993dacbc221ed32a6fb3d90559c674fb68089eea8df9eaec14071991d4fae86b",
+  "tag": "25fb962ea93b897f",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "89bcd952a8c8ab371af48ac7d07085d5eff702e6d62cdc23",
+  "message": "fa620c1bbe97319e9a0cf0492121f7a20eb08a6a709dcbd00aaf38e4f99e754e",
+  "tag": "8f49a1b7d6aa2258",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "f12cefb9dce3b0103843b6137ab9d37f68a243e52fad4a97",
+  "message": "1f3aa619ccff2f3590aa8a4d0f1da4eabad4970ca36a20cc8f5f53404d188d9f",
+  "tag": "412031aab6d04fe7",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "0b151cfd2f160e8c68fdfdbc6813bfa7107cc2800bc77cd0",
+  "message": "bedf10354f5282bb635ec7f1f16faa4a2844fd17a7507808f060c4ef1a7fd2c8",
+  "tag": "6a8e092537cdbd3e",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "4cc7da8c67fbfe1c319b463e5e0e38c8b0024aea0d40cdea",
+  "message": "6101be5dec2d0c365747ec4e26d3a0704a0d41e0457f03908ed2ba9637e59dde",
+  "tag": "4b585b7cd82b0df0",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "43d575bce610809b752c2cdc25f8679dbaf7a8ce4fe026d5",
+  "message": "68b0bd1cddb1e08180894f90823c4e8ce4548d737ed7508e4676cd46cf07d539",
+  "tag": "0bcdd13308a7c685",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "983bb989e657979b70838ae002e554f1effbf71a13f41ab3",
+  "message": "185577b48237acbdaa3590b8057fe374f875ce829b62c98fbd67bcf128b5647f",
+  "tag": "74f077d02135d3e5",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "62f4f87361abfb325decf2295b4537bf4c8ffd85267fefa1",
+  "message": "50f6e6dd57bd3a24f6bfdc8b1c7b5a36ebdd07fd6d194e6e82da47151d9c88fb",
+  "tag": "4d56f473b4159e2a",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "9e98d02ac8da0da83820da4383ce6eea1619a47fe0a1a113",
+  "message": "a1b0d365ea1bfbf084",
+  "tag": "9cf6ad27deb84ee7",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "c29ec12ca483c261c1fea734f4ad08108ac27502682c67dc",
+  "message": "195c0b84baacc88a33",
+  "tag": "e3ebff9612494245",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "ce40fb07e531c708c7eac2e03df2a77f232601b30738c7ab",
+  "message": "af46fba3c3ca707bd5",
+  "tag": "37245b1bdd83d0a0",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "8a15a1f1cdba9e58bf3eb651ad89ce64b6a7c1ad67348938",
+  "message": "a6dea0cae8eb3cf0ca",
+  "tag": "f033ccd7e3320e0f",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "3225570eb05be03b8cb9a7327c0e73a1015b9d19524583bf",
+  "message": "66119c44a5ec865833",
+  "tag": "703e74ce50ffc783",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "cb1f70cd2a62c1c42a576eb9dc62294916bfeaa7a73b2c01",
+  "message": "87ea81e9db767e49f1",
+  "tag": "ce3cb6297282b3ed",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "f761a28a2aefad8fd0700758d5f4010e3e790d86a120ef9b",
+  "message": "2222135e545f2af53b",
+  "tag": "95869470a9e3d205",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "e6292368b07683ad6e0ddaa420d338c8ec9d94c454f2268a",
+  "message": "d9b0eaaff786165f88",
+  "tag": "67d75ed0db843d1c",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "f7eca791b902928fbf58b3a1928098132cf883c451efbf01",
+  "message": "7d55c926d1bab1666c1945d4decf3edb36",
+  "tag": "cb753ed5b0ad26ad",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "165e4a6bd0f28032e59883a2d5f71fe6b69e26fda7d0cd92",
+  "message": "7d71b8aaf179b9a44fb639bb82fb1372ca",
+  "tag": "03816a5967bbd836",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "2c94f73ba27ab6dcb0d3f8c8c8efb5a273b3914c910badbf",
+  "message": "31dff7f61598dc59f3201d4d3350fe96d5",
+  "tag": "f77efebe1695da9a",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "07fd6479c401dcbfe654853843effe3dd34557d08c51c807",
+  "message": "33d32b2b02272a7d63425f914e4f141800",
+  "tag": "7385dfb50d006a70",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "5734dcdaeac8705ed68a6d4301efd58cfd8983a251929238",
+  "message": "75b53fb352f1506e98fbdd045a6bae73ae",
+  "tag": "8e253c8d3bbf5485",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "c161466ecbf4b5e02a19ab4926579eae2afd76f2b008ba31",
+  "message": "004f1b011c524cfbc7cbbb66a2223b944b",
+  "tag": "e08b259a68462fc6",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "756704f8292a52806d2a081532833b0e68ec8f5758f42c8c",
+  "message": "ede8d466df5405b0a748865d5467f8d7b8",
+  "tag": "66613ee2ffc53da9",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "8fa8ef15b6c4250e9ec81a68ab9143b96b6ebac70e5e9d40",
+  "message": "385224798ad7639ad33eab8be4a000527b",
+  "tag": "30340585cc81f9fb",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "b5ecb04a3204e67073684ac4a20def6179bf89cbd33baec2",
+  "message": "2f65604be24705b4deef860e7a5fa5a42269bef1b5804c132cc8ae7c7d6f2ceb",
+  "tag": "5a335b8080099905",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "75767a49759207327302c2205737c875fbce2f73a4805491",
+  "message": "f04636bb9d57f8d861f88cfaa18d12d50d9170c26c3f3d119c92dea1d470eeaf",
+  "tag": "087e22d80172924c",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "156437b3d06e9b29fe1f16978f2cf22c29cd6ba2c1467f2a",
+  "message": "a1a05f1a7861889d2fb94d2b30f710ad8d75136944cbe0d7c243e8afa58d6a47",
+  "tag": "4414d27fd2b9aa62",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "1c04b56164ae7a10b6d07034aed9c14058b35ecd1c9762fb",
+  "message": "744629263041f0eccfce4a1ebcc18c4c984010f9241d35966263a8b2f72ee26b",
+  "tag": "d9730aaa702885ae",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "208f806b16c4c801e3e315e379209bbcd5c7834af715ba79",
+  "message": "9e4009917f9759e6f21f5a588010f57e6d6eae178d8b20ab59cda66f42b15c6a",
+  "tag": "84c4482a3751c217",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "f71cf7ae23a76776a443266d34c261df1fa126d6b63b73ea",
+  "message": "ce6e57f0140e5f606e404b5991f51679eee7626ad92dbd14ea0c2410a311c560",
+  "tag": "c8463d049cbf725b",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "79c17afe0e02ea5267bf7c1a2ae9ceec5ecdcd9eab2f16b0",
+  "message": "799ea038ca740a7cbab457a7404a5b90e9611e6b296ed4eeee710fb37b7834de",
+  "tag": "d8ba85e2bb73fed6",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "TDES_EDE3",
+  "key": "7c34e67a2a8fef581cc4f7dceaea130dad52c189739e401f",
+  "message": "eb3365a0a9d141270334065547418fe64c47823c024082b94d54a66d149f2af1",
+  "tag": "e1d7c3736739e726",
+  "source": "NIST CAVP CMACGenAES/CMACGenTDES via RustCrypto/MACs"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "e34f15c7bd819930fe9d66e0c166e61c",
+  "message": "",
+  "tag": "d47afca1d857a5933405b1eb7a5cb7af",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "e1e726677f4893890f8c027f9d8ef80d",
+  "message": "3f",
+  "tag": "15f856bbed3b321952a584b3c4437a63",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "b151f491c4c006d1f28214aa3da9a985",
+  "message": "27d9",
+  "tag": "bdbbebac982dd62b9f682618a6a604e9",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "c36ff15f72777ee21deec07b63c1a0cd",
+  "message": "50b428",
+  "tag": "be0c3ede157568af394023eb9a7cc983",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "32b9c5c78c3a0689a86052420fa1e8fc",
+  "message": "0b9262ec",
+  "tag": "57e1506856c55dd32cd9ca821adb6c81",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "43151bbaef367277ebfc97509d0aa49c",
+  "message": "eaa91273e7",
+  "tag": "e01adc3be6a7621824232c4285dd35b9",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "481440298525cc261f8159159aedf62d",
+  "message": "6123c556c5cc",
+  "tag": "a281e0d2d5378dfdcc1310fd9782ca56",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "9ca26eb88731efbf7f810d5d95e196ac",
+  "message": "7e48f06183aa40",
+  "tag": "fc81761f2f7b4ce13b53d36e32677332",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "48f0d03e41cc55c4b58f737b5acdea32",
+  "message": "f4a133aa6d5985a0",
+  "tag": "1f1cd0327c02e6d00086915937dd61d9",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "1c958849f31996b28939ce513087d1be",
+  "message": "b0d2fee11b8e2f86b7",
+  "tag": "555f462151f7dd16de698d639fb26760",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "39de0ebea97c09b2301a90009a423253",
+  "message": "81e5c33b4c620852f044",
+  "tag": "9b004f15b7f6f366374954e64bc58f5f",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "91656d8fc0aced60ddb1c4006d0dde53",
+  "message": "7b3e440fe566790064b2ec",
+  "tag": "76672ed16c29be449e0c80785cc38e89",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "af7d5134720b5386158d51ea126e7cf9",
+  "message": "7cc6fcc925c20f3c83b5567c",
+  "tag": "2dc5c88cf3b80ab6c0199f40be904abc",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "4ed56753de6f75a032ebabca3ce27971",
+  "message": "0c8c0f5619d9f8da5339281285",
+  "tag": "eab4366d97e99a0850f077329ad058c0",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "beba50c936b696c15e25046dffb23a64",
+  "message": "821ea8532fbabffb6e3d212e9b46",
+  "tag": "22f33cab09c173f75d3401fe44efeead",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "501d81ebf912ddb87fbe3b7aac1437bc",
+  "message": "2368e3c3636b5e8e94d2081adbf798",
+  "tag": "aeb784a3825168ddd61f72d0202125e6",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "e09eaa5a3f5e56d279d5e7a03373f6ea",
+  "message": "ef4eab37181f98423e53e947e7050fd0",
+  "tag": "40facf0e2fb51b73a7472681b033d6dc",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "831e664c9e3f0c3094c0b27b9d908eb2",
+  "message": "26603bb76dd0a0180791c4ed4d3b058807",
+  "tag": "a8144c8b24f2aa47d9c160cff4ab1716",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "549bd282ee21b4d7c3b1d02e3ee20ef7",
+  "message": "d84bf73c5eecbd38444f1a73556e2fa3253f4c54d6916545",
+  "tag": "7ed458afe02f4a513f59715b664b1bbe",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES128",
+  "key": "9bd3902ed0996c869b572272e76f3889",
+  "message": "a7ba19d49ee1ea02f098aa8e30c740d893a4456ccc294040484ed8a00a55f93e",
+  "tag": "45082218c2d05eef32247feb1133d0a3",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "3d6bf9edae6d881eade0ff8c7076a4835b71320c1f36b631",
+  "message": "",
+  "tag": "a8dd15fe2ce3495ec5b666744ec29220",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "915429743435c28997a33b33b6574a953d81dae0e7032e6a",
+  "message": "58",
+  "tag": "e13b3f7f7f510c3a059df7a68c7e2ad5",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "f0c288ba26b284f9fb321b444a6517b3cdda1a799d55fdff",
+  "message": "0f7e",
+  "tag": "06ef847f5f9dbf03a4f283da8c400220",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "6b55e4d4fd6847a80a6bfb0dcc0aa93f9fd797fc5c50292e",
+  "message": "33f530",
+  "tag": "dd135053a47ca8f282c299e83b8c57c4",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "1eb21a9e995a8e45c9e71ecbd6fe615b3e0318007c64b644",
+  "message": "3aa73c48",
+  "tag": "1e93fff846934a6eea0575eecb0f0e1f",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "710e2d5d4a9f0bc7e50796655e046a18cc5769d7764355da",
+  "message": "7e4c690a88",
+  "tag": "016d4df06c68a6a788a9ea052e1b550d",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "d8c09ea400779b63e774bdacd0cb7b5dd6f736ca23d52acf",
+  "message": "e9520280973b",
+  "tag": "8030ae9f98f5d20c6089f6b1bd87c29e",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "8e67e9a0863b55bed408866f1cbc05357abe3f9d79f406f2",
+  "message": "4880b412287a0b",
+  "tag": "bcaf50785f062a8fb8dd3c2c4cead2e1",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "28d8da67806410e5565bcc5a9d7ab9fb357413fa0158378c",
+  "message": "004e3f4a4e6db955",
+  "tag": "c4c2c0876be9eabeb5a956da53846b08",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "dc968dd89fd602bb7eca6f3a8a13e4f59c08d02a514b1934",
+  "message": "41a25354efeb1bc3b8",
+  "tag": "f33a62caf397f9aff71fe42941ba41d8",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "7658951c0f620d82afd92756cc2d7983b79da3e56fdd1b78",
+  "message": "f0e82fb5c5666f4af49f",
+  "tag": "4d724d05f3402967eb65ae1e32d5469e",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "d9574c3a221b986690931faac5258d9d3c52362b2cb9b054",
+  "message": "178ea8404ba54ee4e4522c",
+  "tag": "64a0e0b6757309ab58d74f72c310e473",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "704409bab28085c44981f28f75dd143a4f747106f63f262e",
+  "message": "cda5709e7f115624e74ab031",
+  "tag": "6ab2074334be14a95b6a241f897a43de",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "d8d06ef6a53bbff5c8f12d791b8f4c67e574bf440736d1cc",
+  "message": "a1171eae1979f48345dd9485a0",
+  "tag": "7aa57cf98b24897cc9230e3316758e61",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "71129e781613f39d9ac39fbde2628b44c250c14deb5ef9e2",
+  "message": "967593cc64bcbf7f3c58d04cb82b",
+  "tag": "6cc488b0a40eadbe4bcee2623239d126",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "850fc859e9f7b89a367611dee6698f33962d8245ca8dc331",
+  "message": "586f4f171af116519061a8e0e77940",
+  "tag": "fb11a360c9776991d73d6e41d07710a2",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "f4bfa5aa4f0f4d62cf736cd2969c43d580fdb92f2753bedb",
+  "message": "0e239f239705b282ce2200fe20de1165",
+  "tag": "ab20a6cf60873665b1d6999b05c7f9c6",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "cfd3f68873d81a27d2bfce876c79f6e609074dec39e34614",
+  "message": "b1973cb25aa87ef9d1a8888b0a0f5c04c6",
+  "tag": "b95a016b83a0ae4194023333c8a7345a",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "648a44468d67bb6744b235ee7a3fcd6ed4bdc29ec5b5fa1a",
+  "message": "c59d0d6981cca1be1d5519fc7881e6d230f39f6c12a9e827",
+  "tag": "a1b96272ae7f9aef567271795f21d1d3",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES192",
+  "key": "9d11abc1fcb248a436598e695be12c3c2ed90a18ba09d62c",
+  "message": "aa5182cae2a8fb068c0b3fb2be3e57ae523d13dffd1a944587707c2b67447f3f",
+  "tag": "8597d9a04d1c271d61d42f007b435175",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "7bf9e536b66a215c22233fe2daaa743a898b9acb9f7802de70b40e3d6e43ef97",
+  "message": "",
+  "tag": "736c7b56957db774c5ddf7c7a70ba8a8",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "e754076ceab3fdaf4f9bcab7d4f0df0cbbafbc87731b8f9b7cd2166472e8eebc",
+  "message": "40",
+  "tag": "9d47482c2d9252bace43a75a8335b8b8",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "ea3b016bdd387dd64d837c71683808f335dbdc53598a4ea8c5f952473fafaf5f",
+  "message": "6601",
+  "tag": "c7c44e31c466334992d6f9de3c771634",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "73d4709637857dafab6ad8b2b0a51b06524717fedf100296644f7cfdaae1805b",
+  "message": "f1d300",
+  "tag": "b7086603a85e11fceb8cadea9bd30939",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "d5c81b399d4c0d1583a13da56de6d2dc45a66e7b47c24ab1192e246dc961dd77",
+  "message": "2ae63cbf",
+  "tag": "ba383a3a15c9df64bba50d611113a024",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "2521203fa0dddf59d837b2830f87b1aa61f958155df3ca4d1df2457cb4284dc8",
+  "message": "af3a015ea1",
+  "tag": "b457137c548908c629f714fe83b1ed90",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "665a02bc265a66d01775091da56726b6668bfd903cb7af66fb1b78a8a062e43c",
+  "message": "3f56935def3f",
+  "tag": "b6d6fde93fc85de289b36b446d77b423",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "facd75b22221380047305bc981f570e2a1af38928ea7e2059e3af5fc6b82b493",
+  "message": "57bb86beed156f",
+  "tag": "8b1ef72d0a612735b08efef981f213c2",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "505aa98819809ef63b9a368a1e8bc2e922da45b03ce02d9a7966b15006dba2d5",
+  "message": "2e4e7ef728fe11af",
+  "tag": "f79606b83a7706a2a19e068bce818898",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "f942093842808ba47f64e427f7351dde6b9546e66de4e7d60aa6f328182712cf",
+  "message": "852a21d92848e627c7",
+  "tag": "a5a877f22ac743b7fb9e050d2e3ddb02",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "64be162b39c6e5f1fed9c32d9f674d9a8cde6eaa2443214d86bd4a1fb53b81b4",
+  "message": "195a3b292f93baff0a2c",
+  "tag": "6ea172e5c4d2fac075ca602de5757a62",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "b259a555d44b8a20c5489e2f38392ddaa6be9e35b9833b67e1b5fdf6cb3e4c6c",
+  "message": "afd73117330c6e8528a6e4",
+  "tag": "68020bfc9bd73fd80d3ce581ba3b1208",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "2c6fc62daa77ba8c6881b3dd6989898fef646663cc7b0a3db8228a707b85f2dc",
+  "message": "0ff54d6b6759120c2e8a51e3",
+  "tag": "110edd727a9bf7fa11a6358afe617d9d",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "abab815d51df29f740e4e2079fb798e0152836e6ab57d1536ae8929e52c06eb8",
+  "message": "f0058d412a104e53d820b95a7f",
+  "tag": "1fa24c6625a0f8e1fc37827ac84d3cc4",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "3d5da1af83f7287458bff7a7651ea5d8db72259401333f6b82096996dd7eaf19",
+  "message": "aacc36972f183057919ff57b49e1",
+  "tag": "868765a8fa6aa898ddec0f4123e996be",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "c19bdf314c6cf64381425467f42aefa17c1cc9358be16ce31b1d214859ce86aa",
+  "message": "5d066a92c300e9b6ddd63a7c13ae33",
+  "tag": "b96818b7acaf879c7a7f8271375a6914",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "612e837843ceae7f61d49625faa7e7494f9253e20cb3adcea686512b043936cd",
+  "message": "cc37fae15f745a2f40e2c8b192f2b38d",
+  "tag": "4b88e193000c5a4b23e95c7f2b26530b",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "73216fafd0022d0d6ee27198b2272578fa8f04dd9f44467fbb6437aa45641bf7",
+  "message": "d5247b8f6c3edcbfb1d591d13ece23d2f5",
+  "tag": "86911c7da51dc0823d6e93d4290d1ad4",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "0427a70e257528f3ab70640bba1a5de12cf3885dd4c8e284fbbb55feb35294a5",
+  "message": "13937f8544f44270d01175a011f7670e93fa6ba7ef02336e",
+  "tag": "ccb2c51bfbe2598f9109fc70ed07f0eb",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "AES256",
+  "key": "96e1e4896fb2cd05f133a6a100bc5609a7ac3ca6d81721e922dadd69ad07a892",
+  "message": "91a17e4dfcc3166a1add26ff0e7c12056e8a654f28a6de24f4ba739ceb5b5b18",
+  "tag": "925f177d85ea297ef14b203fe409f9ab",
+  "source": "Wycheproof via RustCrypto/MACs (full-length tags)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "8a08c994a57766f45c67b34b6e975677",
+  "message": "31",
+  "tag": "9b1726b0c5a4611a7349628a9466288d",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "073a42ea2c0d3206e49c92f2cc154eeb",
+  "message": "e0e1e7410663fb",
+  "tag": "4776070aa63fe91cf6eeb38bfe02c1fb",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "419290583ab5935c9f809a32d5a7eda1",
+  "message": "f3268f06d93e7e64",
+  "tag": "047c4b19f62bf9f038c22c344dd63cdd",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "3a7e6dd00f534cd3d416dfedff5b5454",
+  "message": "070ac9a83bc9008c58ffcd8eb1f6e8",
+  "tag": "86335cd4b556c54411a37c1ca0b662ac",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "cfdfea8d8320458bd3f5d93500dcbe2d",
+  "message": "01e0a31610841cd9ba12478a62669f10",
+  "tag": "581af24297991cb6ec1bdff9f7b632c3",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "a30222ace2a129b408cd9fc011774245",
+  "message": "d02795f9c9f0fc5118222a6f34efcb57a1",
+  "tag": "8470980a7bb71295a9f9bab10ab2af47",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "005e1e86c96602b8223d8649007358d7",
+  "message": "9a89ee950d316dfa002dd0c4dff2570855f5ab919b30a8874578f9874d1379",
+  "tag": "fb4beb78937139ed0ac62a3e311d2c34",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "5a41d5816d96be7d13c1ad534b136847",
+  "message": "94c205dec64db8da9cb342380285b4ed85440781755e14783da76a39a60b2873",
+  "tag": "e4335757c6406f80e5e1daede4ccf3a3",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "c48a88db9feb0ec95a168c73fb2830ce",
+  "message": "6c29eaca07a7bdce65e87c901a06d3f9ca16d580bf4d4b187036fa8477ff483ef1",
+  "tag": "8156eac5c2fccccf015161330eb83a1c",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "b41d6c27c820e7920b1712701717eb70",
+  "message": "153fa99b6339676bd3839e838bccb624b430eec78ecb987d73b08166b4ff3344de5a89adbfaf0212b5d624a7fda36d5886dd38c7a8c2aab192429ae538abafbb",
+  "tag": "82b3d9a9bca455a3fa763561b7666f8e",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA128",
+  "key": "faf7e4118557a317c1eae2b1665c5a94",
+  "message": "c75a08c58497484cd48f2f30dd66748b1f6e1ac9dc3859ba0f517206348b215c2cc8dcd2655c3c742c59446a1844e2976b1d5e9a1b42d9efee08f89cd5d611a2ae29f29aa7c5c76bf3a6730fbe82982e53dc7aa73f08e59706de5fc0776b0d91a3679a31",
+  "tag": "487e2bed2ec138bdb38054da09c7e66e",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "ccd3345e6d083e70cf6e72adcf8ff2fa338da7279e98f44c",
+  "message": "aa",
+  "tag": "788278937f4ac58b46d337e1d9248bbc",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "1f15adf418f848eb90895dd46bb60d450cd6ef3bae7b6e53",
+  "message": "68cdc0ccb4714a",
+  "tag": "da2bac5dcd3a93ce45c315afe092eee4",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "4676b314c4a5b3478f4b5c9d2d977c05cf4e85c2de5409ed",
+  "message": "903b2a5c1258d07a",
+  "tag": "a122eaca8342193efadef118dc777020",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "fb0335a746a21938e093e1578fecd04515d3a97209019e61",
+  "message": "c2538ceeda6528638f538eccfb1779",
+  "tag": "ee6a6cab0a8654345626ccd04f6b3a0e",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "8fb24758e52ceb005dd86454686398f05a236a0a627294e0",
+  "message": "bf22359752f4ccc1574cbd5e5b040314",
+  "tag": "1dbb7bd4e21cc28d67c808c5c92a51b5",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "144304d6c0f02c808d46cad84a8914b3ef3d55370fb507c7",
+  "message": "03d45fde6bd2d69d0ae22150a1736149ea",
+  "tag": "42e7bd7760f7bc2ee401ce703360a6fc",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "e0fe7f8f48757a7f994299625a45c16ce84704d503ef49ed",
+  "message": "2b8aeac4fa3a1654c58b2ec30dd5c918825c9b851e579c4f5a12a8bff66f67",
+  "tag": "38e245b3a2eb50c2a0b234ab24b4f6da",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "7c6ffa4aaa4e5ec86c83f9148b29dae9e6d6b51d2b4ee87e",
+  "message": "4f594d05f3db7182ce1d25970588ca44b83ed7c9d05e9046b93ca8d0dfce8c0a",
+  "tag": "4c9d364671a0372ea060c4a17e3954dc",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "74403c107ab880b9a6aaa4f8e6b0127b526c0658ce71b503",
+  "message": "c0bf9c9728a9c975a177c3f498cfd901983a6d8e04b2cb4ea129d9fa490513b1df",
+  "tag": "b95121d36df22beffd730d69d4620b83",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "fb292321a2dc66e1cc8ae04372de70d41cef94db443949e1",
+  "message": "52e716778476bb89b4ea07f56209e371273180d0a56c261063116e5adbd2a0e043d211e614ee748b203a077b2e0f872c1d3e13a5b03efdeeba0774faf09b69b8",
+  "tag": "cf20ba0e2c4b2188575f014ab6428333",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA192",
+  "key": "c87d053e2d0a2ceb5dc7726dda96c780078f3a31ad6a712a",
+  "message": "e25342e18f552fbee1368a63b725dab12d4adc2bf17086086ed9b319b00b45763813379a871985d279694106b48d388ec929a6bdffb44da32db59b846adbca2fb6c08b36a82c95f59a880257dd870ec8c9209f35159ad0bccc016e45a5915e7cab4fadb7",
+  "tag": "2e885f1424131bd776dd1a1de532fe07",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "1b820d875b7c3d3a6a6695de284b44ff64e870e676727c94acd9eb08b7acaa93",
+  "message": "da",
+  "tag": "57597b8ee3ac82421d7db20bb541d1b1",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "7d823e16bda7f957423be518766bb7a810884c380e17e9fc62961ef2c51716ba",
+  "message": "8f440e865579af",
+  "tag": "2d96f949551052ab02c0ac42a364a870",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "cc92dad1d55b352c65c0f2bea0d08171cf323b1f98e2673af72571e183070988",
+  "message": "b926cb76c3fece99",
+  "tag": "8546d06a4006640dc083aa36a8e64a49",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "8fa90c54a4c3f3781ee3d0cf09587ccbb991c447279de65ec8b1e45222f309d5",
+  "message": "892cc58ff0ef970e92c76ca2c207da",
+  "tag": "a935cadf77fe9c94f1ad0eec957c5e28",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "7135fb63be97ce873de5a42db0bc789a6b7d42ae92627d364123eb3b4cdd2ab5",
+  "message": "033109b86af698a4d796fb1caa4075c9",
+  "tag": "e7526bd69874ca83b001634acb0d08da",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "c79146a554272ea8d8115fbd398c72683cf4575e9780b2c44209e9a5bdb6633a",
+  "message": "5af530528074bf145c5ab6a79aa3b69422",
+  "tag": "0e488f18341184ddb141950522ecc929",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "028a004fd960ce55864ba2923c159ce434945f04b29b7252ce442c5ea7aa7533",
+  "message": "e336dc6377860c9dfe230c7a9c475f56cca397a424aa4f9217a46fce834a1f",
+  "tag": "b2ff63facb829b065b0c734510a19693",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "fd8e23aa44ee3915db88d606dfa7eaad14c3aee8de52c7fb729eee9f0f05b89b",
+  "message": "26914f76447f818cf4424589a5cca0cace8f8229862212e81e24c595edc3da0c",
+  "tag": "78effcd49510c04556009782d73e2262",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "3b835507098f7edac06f7df74a9451233391cc9176303fe404729174674fdde8",
+  "message": "e9c8505bd598a37986964162f16d49c736c42479218e396ce508805ab18ffe50a4",
+  "tag": "eacdaf4a0c6d49ed1ff4e6850d964528",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "9488da0e141a3654b360246265c2929ad09b00d515c8d93e6da502dbe0aecb7d",
+  "message": "ec8179629461a8000ae9a3f6c9b0406a1973fc2401d49ead8d5f994a6f64a71491393d3392a624d9a95c4446085cb06350f667a86c255f0d566a850da6f8bc19",
+  "tag": "0c78a9a9afeee771888ee29c345a30e6",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "CAMELLIA256",
+  "key": "a7c4eca71bea0233bac7917450c56905cf09461ac278b34be7c190d9c1eaac22",
+  "message": "92cfa1de35a5b892bb1f2738990fd178999ae113adab4834dfcd8d629d627c8101fdb75785732e279e6434b0ff89dc89739e11f8bac55ba1b3980e2f17bab2eaa83a043a64092e11c881f58bbfd185e7822577bca7653dcf052213766787023d495f8c9b",
+  "tag": "cf3ea2e6bb794ee3564870a371ca5fc0",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "1d7cedf7bb6e8af8f2b10e5c2bc7a892",
+  "message": "28",
+  "tag": "5d4a64a49fa8e39f0e890126d4e4b815",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "256d66d1ad4accb90d733bf08b18d922",
+  "message": "27cf3beed539eb",
+  "tag": "a89069a9aab6c2341906c275c439a96e",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "0ff851e68b85b268f8442db9be966fdb",
+  "message": "350b9b81560f761f",
+  "tag": "1bcc52f357c658eaddbba2348346fa27",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "4df8bb68b93b73d71aa0bb17e56fff52",
+  "message": "c48d2bb4ba0b097a324c4a7e12a1e0",
+  "tag": "a9bb7fae18ac2636a5d7a58ca2b836a0",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "afd8cf316517cc7ca0d9635245e8da58",
+  "message": "228e3c799c3dc25500b370216decc322",
+  "tag": "dc23848751e02e3038fd8632176b91b6",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "73c9d466d0cf5f1b1497e0d5e16a7a46",
+  "message": "7a32acdfbda3eb4ac2df47eeaef45b2021",
+  "tag": "c0638a1217c42ac86443a4a822f9d7cc",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "e7ba38349299181ff23c8d3ddb175cc5",
+  "message": "88a403929c310df69d31ef3a842b992ffdd72cb3fbd14700caae807c832483",
+  "tag": "9e994738dd1e5520a679bae1b13bfa45",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "551fdae84370c229d8fe86fe8f9f215a",
+  "message": "9ec294b596f24f2aae6b0b9e181500b51e61c1a015c9c46dbd61b5f895249704",
+  "tag": "d0cf00d71cce02a022f19eae1015f976",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "6551bb525551adc63325103e68fe91aa",
+  "message": "76c49f1e7b76fd1f0ad831878ee97ca7d346937e1f5f2424499f1076b71960ac98",
+  "tag": "c4af4a8460343661544772690ea42a31",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "e7af0708c12e95020ea1c25172943985",
+  "message": "f5433a1bcff5f5e00865f6ca21dcda30e4884ea123e103b924b4255e4f9744885e1be151628b00a47e59f23f461427c3b202cae905afff04d209d3beff3ad54f",
+  "tag": "d56e72ba350cf1819a603c058d3c590b",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "SM4",
+  "key": "45257e38427594f8906b5825a2545134",
+  "message": "2f6ebf8459e24080eac4c19cf20e3fb16a4d5909b7a73e55f788e3a766cdb8a1af5645b106f4e5e06d1bc354bb2e6de9fe4616c41a5f32a6f30e9669ca48bc1e423b357c3abf0187cc2b6904afe330323496c4f633129e420d8034044bf0612b00a3b96b",
+  "tag": "e5b8bacd7341ea4f2c6c7888d49e2dd5",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "9331056cf0ae2ac8",
+  "message": "73",
+  "tag": "bdce378bee1e4026",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "aed09c94a6f057c9",
+  "message": "57217cdf463ea3",
+  "tag": "4d554f6f98c152e2",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "b618840308d3125b",
+  "message": "c7fe48197e2f785a",
+  "tag": "1e2ee675092c7477",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "f5fcf0ba747ece4e",
+  "message": "712244fb930a7b28dfe0ebdfff7542",
+  "tag": "34f19c300a71d766",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "c10e99f76c751374",
+  "message": "1e5db1afe9825a24eec071622ab44d6e",
+  "tag": "dbbc0f5193f048ed",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "710ffb55e9aa6053",
+  "message": "4ca388939473c85cd018322ec20f253175",
+  "tag": "339e15931a879043",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "574eb95c040e00e0",
+  "message": "6a4507a07d9fddd49e2566d931b389abbe187152ec79529c9ffaccc714fa1c",
+  "tag": "fc86885847833d59",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "4fbd66d897a29571",
+  "message": "4f8aa05f087dbed186ebd51a534b6d039ffa4bd27de3d64cf28be5eaca7837c2",
+  "tag": "438217a4c9ccab1b",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "4ead4f2f49323719",
+  "message": "20df5f558346c9e5a0bd533a99606d6c9f651659089f37930a2d5b376eeb570724",
+  "tag": "d84e017b75d88acb",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "8df7a4deffb26938",
+  "message": "d0959fd160a03d23ab84b2d2c76a4e4309b39f47582b94e616efe975f7aac1af8b665cccf8c3bf56281d4d661139bc0cfe259ecf924b254981f83de7e012ef5c",
+  "tag": "285b9fb043fe7de2",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "DES",
+  "key": "c1584b5c2527440c",
+  "message": "e1cf1e43465b7897fe356b70696f72291cdd458ca5841e7bf39f67c02680818de8f37dae92ac52bb88f25ad2cc45ccd11232d05d68029584cfa0754a619159dc23918d817a42c5a6e1aede3d2dc53c3ea69a3df9ead61bf41d4b0111835d2111a42ed1df",
+  "tag": "3c23483d900d4ea3",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ }
+]
