@@ -7,6 +7,7 @@ mod cshake;
 mod k12;
 mod shake;
 mod template;
+mod tuple_hash;
 mod turboshake;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
@@ -16,6 +17,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     xof.add_class::<cshake::Cshake>()?;
     xof.add_class::<k12::K12>()?;
     xof.add_class::<shake::Shake>()?;
+    xof.add_class::<tuple_hash::TupleHashFunction>()?;
     xof.add_class::<turboshake::Turboshake>()?;
     module.add_submodule(&xof)
 }

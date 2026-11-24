@@ -1,0 +1,126 @@
+[
+  {
+    "variant": "TUPLE_HASH128",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "",
+    "output": "c5d8786c1afb9b82111ab34b65b2c0048fa64e6d48e263264ce1707d3ffc8ed1",
+    "source": "NIST SP 800-185 TupleHash sample #1"
+  },
+  {
+    "variant": "TUPLE_HASH128",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "75cdb20ff4db1154e841d758e24160c54bae86eb8c13e7f5f40eb35588e96dfb",
+    "source": "NIST SP 800-185 TupleHash sample #2"
+  },
+  {
+    "variant": "TUPLE_HASH128",
+    "tuple": [
+      "000102",
+      "101112131415",
+      "202122232425262728"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "e60f202c89a2631eda8d4c588ca5fd07f39e5151998deccf973adb3804bb6e84",
+    "source": "NIST SP 800-185 TupleHash sample #3"
+  },
+  {
+    "variant": "TUPLE_HASH256",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "",
+    "output": "cfb7058caca5e668f81a12a20a2195ce97a925f1dba3e7449a56f82201ec607311ac2696b1ab5ea2352df1423bde7bd4bb78c9aed1a853c78672f9eb23bbe194",
+    "source": "NIST SP 800-185 TupleHash sample #4"
+  },
+  {
+    "variant": "TUPLE_HASH256",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "147c2191d5ed7efd98dbd96d7ab5a11692576f5fe2a5065f3e33de6bba9f3aa1c4e9a068a289c61c95aab30aee1e410b0b607de3620e24a4e3bf9852a1d4367e",
+    "source": "NIST SP 800-185 TupleHash sample #5"
+  },
+  {
+    "variant": "TUPLE_HASH256",
+    "tuple": [
+      "000102",
+      "101112131415",
+      "202122232425262728"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "45000be63f9b6bfd89f54717670f69a9bc763591a4f05c50d68891a744bcc6e7d6d5b5e82c018da999ed35b0bb49c9678e526abd8e85c13ed254021db9e790ce",
+    "source": "NIST SP 800-185 TupleHash sample #6"
+  },
+  {
+    "variant": "TUPLE_HASH_XOF128",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "",
+    "output": "2f103cd7c32320353495c68de1a8129245c6325f6f2a3d608d92179c96e68488",
+    "source": "NIST SP 800-185 TupleHashXOF sample #1"
+  },
+  {
+    "variant": "TUPLE_HASH_XOF128",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "3fc8ad69453128292859a18b6c67d7ad85f01b32815e22ce839c49ec374e9b9a",
+    "source": "NIST SP 800-185 TupleHashXOF sample #2"
+  },
+  {
+    "variant": "TUPLE_HASH_XOF128",
+    "tuple": [
+      "000102",
+      "101112131415",
+      "202122232425262728"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "900fe16cad098d28e74d632ed852f99daab7f7df4d99e775657885b4bf76d6f8",
+    "source": "NIST SP 800-185 TupleHashXOF sample #3"
+  },
+  {
+    "variant": "TUPLE_HASH_XOF256",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "",
+    "output": "03ded4610ed6450a1e3f8bc44951d14fbc384ab0efe57b000df6b6df5aae7cd568e77377daf13f37ec75cf5fc598b6841d51dd207c991cd45d210ba60ac52eb9",
+    "source": "NIST SP 800-185 TupleHashXOF sample #4"
+  },
+  {
+    "variant": "TUPLE_HASH_XOF256",
+    "tuple": [
+      "000102",
+      "101112131415"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "6483cb3c9952eb20e830af4785851fc597ee3bf93bb7602c0ef6a65d741aeca7e63c3b128981aa05c6d27438c79d2754bb1b7191f125d6620fca12ce658b2442",
+    "source": "NIST SP 800-185 TupleHashXOF sample #5"
+  },
+  {
+    "variant": "TUPLE_HASH_XOF256",
+    "tuple": [
+      "000102",
+      "101112131415",
+      "202122232425262728"
+    ],
+    "customization": "4d79205475706c6520417070",
+    "output": "0c59b11464f2336c34663ed51b2b950bec743610856f36c28d1d088d8a2446284dd09830a6a178dc752376199fae935d86cfdee5913d4922dfd369b66a53c897",
+    "source": "NIST SP 800-185 TupleHashXOF sample #6"
+  }
+]
