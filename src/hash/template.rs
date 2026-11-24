@@ -10,8 +10,8 @@ use pyo3::types::{PyAnyMethods, PyBytes, PyBytesMethods};
 /// Type-erased incremental hash state.
 pub(super) trait HashState: Send + Sync {
     fn update(&mut self, data: &[u8]);
-    /// Digest of the data so far, leaving the state usable.
-    fn finish(&self) -> Vec<u8>;
+    /// Write the digest of the data so far into `out`, leaving the state usable.
+    fn finish(&self, out: &mut [u8]);
     fn fork(&self) -> Box<dyn HashState>;
 }
 
@@ -20,8 +20,8 @@ impl<D: Digest + Clone + Send + Sync + 'static> HashState for D {
         Digest::update(self, data);
     }
 
-    fn finish(&self) -> Vec<u8> {
-        self.clone().finalize().to_vec()
+    fn finish(&self, out: &mut [u8]) {
+        out.copy_from_slice(&self.clone().finalize());
     }
 
     fn fork(&self) -> Box<dyn HashState> {
@@ -80,7 +80,10 @@ impl HashSpec {
         for chunk in chunks {
             self.state.update(chunk?.as_ref());
         }
-        Ok(PyBytes::new(py, &self.state.finish()))
+        PyBytes::new_with(py, self.digest_size, |out| {
+            self.state.finish(out);
+            Ok(())
+        })
     }
 }
 
@@ -116,7 +119,7 @@ where
         buffer.digest_blocks(data, |blocks| core.update_blocks(blocks));
     }
 
-    fn finish(&self) -> Vec<u8> {
+    fn finish(&self, out: &mut [u8]) {
         let Self {
             mut core,
             mut buffer,
@@ -126,8 +129,8 @@ where
         core.finalize_variable_core(&mut buffer, &mut full);
         // Same truncation as digest's compile-time `CtOutWrapper`.
         match C::TRUNC_SIDE {
-            TruncSide::Left => full[..size].to_vec(),
-            TruncSide::Right => full[full.len() - size..].to_vec(),
+            TruncSide::Left => out.copy_from_slice(&full[..size]),
+            TruncSide::Right => out.copy_from_slice(&full[full.len() - size..]),
         }
     }
 
@@ -218,8 +221,11 @@ impl Hasher {
     }
 
     /// Return the digest of the data so far without changing the state.
-    fn digest<'py>(&self, py: Python<'py>) -> Bound<'py, PyBytes> {
-        PyBytes::new(py, &self.lock().finish())
+    fn digest<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {
+        PyBytes::new_with(py, self.digest_size, |out| {
+            self.lock().finish(out);
+            Ok(())
+        })
     }
 
     /// Restore the state created by `new()`, keeping its parameters.

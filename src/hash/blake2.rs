@@ -122,8 +122,8 @@ macro_rules! parallel_state {
                 self.0.update(data);
             }
 
-            fn finish(&self) -> Vec<u8> {
-                self.0.finalize().as_bytes().to_vec()
+            fn finish(&self, out: &mut [u8]) {
+                out.copy_from_slice(self.0.finalize().as_bytes());
             }
 
             fn fork(&self) -> Box<dyn HashState> {

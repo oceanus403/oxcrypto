@@ -55,6 +55,11 @@ class Blake3Tests(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 BLAKE3.BLAKE3.new(**kwargs)
 
+    def test_oversized_output_raises_memory_error(self):
+        hasher = BLAKE3.BLAKE3.new(digest_size=2**62)
+        with self.assertRaises(MemoryError):
+            hasher.digest()
+
     def test_wrong_option_types(self):
         with self.assertRaises(TypeError):
             BLAKE3.BLAKE3.digest(b"", key="0" * 32)

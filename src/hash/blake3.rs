@@ -16,7 +16,6 @@ fixed_digest! {
 #[derive(Clone)]
 struct Blake3State {
     hasher: blake3::Hasher,
-    size: usize,
 }
 
 impl Drop for Blake3State {
@@ -30,10 +29,8 @@ impl HashState for Blake3State {
         self.hasher.update(data);
     }
 
-    fn finish(&self) -> Vec<u8> {
-        let mut out = vec![0; self.size];
-        self.hasher.finalize_xof().fill(&mut out);
-        out
+    fn finish(&self, out: &mut [u8]) {
+        self.hasher.finalize_xof().fill(out);
     }
 
     fn fork(&self) -> Box<dyn HashState> {
@@ -46,7 +43,6 @@ fn blake3_spec(
     key: Option<&[u8]>,
     context: Option<&str>,
 ) -> PyResult<HashSpec> {
-    // shortcut: output is buffered in memory, so very large digest_size values cost RAM; stream via an XOF reader if needed.
     let size = variable_size(digest_size, blake3::OUT_LEN, isize::MAX as usize)?;
     let hasher = match (key, context) {
         (None, None) => blake3::Hasher::new(),
@@ -64,7 +60,7 @@ fn blake3_spec(
         }
     };
     Ok(HashSpec::from_state(
-        Blake3State { hasher, size },
+        Blake3State { hasher },
         size,
         blake3::BLOCK_LEN,
     ))
