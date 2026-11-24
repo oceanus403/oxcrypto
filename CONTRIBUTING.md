@@ -25,6 +25,14 @@ one consistent Python API. These contracts apply to every algorithm family.
   `cargo about generate --locked --fail about.hbs -o THIRD_PARTY_LICENSES.md`.
 - Dependencies used only for testing, such as `libcrux-*` for differential
   tests, go in `[dev-dependencies]` and are never linked into wheels.
+- Upstream first. When a crate falls short (for example it does not zeroize
+  secrets), look for another compliant upstream crate, then contribute the fix
+  upstream. Do not vendor or patch crates here, and do not add security
+  exceptions. An older RustCrypto trait generation is a cost to report, not a
+  reason to exclude a crate.
+- Ship the parts that are unaffected (for example unkeyed modes). Mark the rest
+  on its docs page as **blocked** (with the upstream issue or PR) or
+  **deferred** (with the reason), never as out of scope.
 
 ## Layout
 
@@ -72,6 +80,12 @@ a `template.rs` or `support.rs`, as in `src/hash/` and `src/password/`.
 - Secret material is zeroized on drop (`zeroize`), never appears in `repr`,
   and private keys do not support pickling or `copy`. Equality uses
   constant-time comparison.
+- Zeroization covers everything Rust owns: internal state, expanded keys and
+  round keys, and intermediate buffers, not only the original key. Check the
+  crate source, not just its `zeroize` feature.
+- Zeroization stops at the Python boundary. Python `bytes` passed in or
+  returned (keys, passwords, plaintext, derived keys) are immutable and are
+  not wiped, and Python may copy them. Docs must not promise more than that.
 
 ### Stateful objects
 
