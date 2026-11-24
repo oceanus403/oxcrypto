@@ -59,7 +59,6 @@ cipher = { version = "0.5.2", features = ["zeroize"] }
 cmac = { version = "0.8", features = ["zeroize"] }
 cshake = "0.2"
 ctr = { version = "0.10", features = ["zeroize"] }
-ctutils = "0.4"
 deoxys = { version = "0.2", features = ["zeroize"] }
 des = { version = "0.9", features = ["zeroize"] }
 digest = { version = "0.11", features = ["oid", "zeroize"] }

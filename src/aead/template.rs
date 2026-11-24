@@ -408,11 +408,11 @@ macro_rules! aead_family {
             }
 
             fn __eq__(&self, other: &Self) -> bool {
-                use ::ctutils::CtEq;
+                use ::subtle::ConstantTimeEq;
 
                 self.algorithm == other.algorithm
                     && self.tag_length == other.tag_length
-                    && self.key.as_slice().ct_eq(other.key.as_slice()).to_bool()
+                    && self.key.as_slice().ct_eq(other.key.as_slice()).into()
             }
 
             fn __repr__(&self, py: ::pyo3::Python<'_>) -> ::pyo3::PyResult<String> {
