@@ -1,0 +1,19 @@
+# Third-party licenses
+
+oxcrypto wheels statically link the Rust crates listed below. Where a crate
+offers a choice of licenses, the license reproduced here is the one elected
+for redistribution; the full upstream SPDX expression is kept in each wheel's
+`License-Expression` metadata.
+{{#each licenses}}
+
+## {{name}}
+
+Used by:
+{{#each used_by}}
+- [{{crate.name}} {{crate.version}}]({{#if crate.repository}}{{crate.repository}}{{else}}https://crates.io/crates/{{crate.name}}{{/if}})
+{{/each}}
+
+```text
+{{{text}}}
+```
+{{/each}}
