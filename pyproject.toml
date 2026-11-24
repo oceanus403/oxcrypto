@@ -27,7 +27,7 @@ cache-keys = [
 
 [dependency-groups]
 dev = [
-    "ruff==0.16.8",
+    "ruff==0.17.6",
 ]
 test = [
     "pytest>=9.2.0",
