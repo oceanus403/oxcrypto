@@ -114,9 +114,11 @@ def test_pss_salt_length(key):
     assert algorithm.sign(key, b"m", salt_length=0) == algorithm.sign(
         key, b"m", salt_length=0
     )
-    for bad in (-1, 2**64, 1000):
+    for bad in (-1, 2**40, 2**64, 1000):
         with pytest.raises(ValueError):
             algorithm.sign(key, b"message", salt_length=bad)
+        with pytest.raises(ValueError):
+            algorithm.sign_prehash(key, digest("PSS_SHA256", b"m"), salt_length=bad)
     assert not algorithm.verify(public_key, first, b"message", salt_length=1000)
     with pytest.raises(ValueError):
         algorithm.verify(public_key, first, b"message", salt_length=-1)
@@ -237,11 +239,31 @@ def test_loads_small_keys_for_compatibility():
     assert public_key.key_size == 2048
 
 
+RSA_512_PKCS1 = b"""-----BEGIN RSA PRIVATE KEY-----
+MIIBOwIBAAJBAMPVUw3nh33PxCizvlKLL9PjcEiAerkHkaAILJ9pqX9JKF3YBJf6
+H7M+yYUeotOHPIHnAQ1se6RtjHmvmBEA/TMCAwEAAQJAX+g5pLWfRZ5bExP0Qbio
+07yvYNKLR9LNHvLh57B3sj3k6v7/bcKWT81KaTBzBAX8dkHxv7ZHGweZg+tYYaCW
+AQIhAP1PTts+3GVHpvaG/HxvJ1no1sKsDRsLYdDZch7f43V7AiEAxenANX9im+aW
+VsUAfUOBUSTxzpMUSLkWi0t2rOaknakCIQCwDKqVnf63NTFJLU/Ve7sxta1s5v7E
+yQhWionSA3CmeQIgaZ6wrBw6ZNbvPolOFIuVFNfxj/vgJFtak6YHRIimK1kCIQCz
+nw19H718o7E1UF5akQZUIBvqSjRABQu3/gfRdBP0Bw==
+-----END RSA PRIVATE KEY-----
+"""
+
+
+def test_rejects_private_keys_outside_load_range():
+    with pytest.raises(ValueError):
+        RSA.load_private_pem(RSA_512_PKCS1, format="pkcs1")
+
+
 def test_key_objects(key):
     public_key = key.public_key()
     assert isinstance(key, RSAPrivateKey)
     assert isinstance(public_key, RSAPublicKey)
     assert key == RSA.load_private_der(key.to_der())
+    reloaded = RSA.load_public_der(public_key.to_der())
+    assert reloaded == public_key
+    assert hash(reloaded) == hash(public_key)
     assert key != RSA.generate(bits=2048)
     assert key != public_key
     assert public_key != RSA.generate(bits=2048).public_key()

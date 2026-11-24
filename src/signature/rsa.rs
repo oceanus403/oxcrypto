@@ -1,3 +1,5 @@
+use std::hash::{DefaultHasher, Hasher as _};
+
 use digest::{Digest, FixedOutputReset, const_oid::AssociatedOid};
 use getrandom::SysRng;
 use pkcs8::{DecodePublicKey, EncodePublicKey, LineEnding};
@@ -20,21 +22,26 @@ const SPKI_OR_PKCS1: &str = r#""spki" or "pkcs1""#;
 pub(crate) struct RsaPrivateKey(pub(crate) PrivateKey);
 
 /// An RSA public key.
-#[pyclass(
-    name = "RSAPublicKey",
-    module = "oxcrypto.signature.rsa",
-    frozen,
-    eq,
-    hash
-)]
-#[derive(PartialEq, Hash)]
+#[pyclass(name = "RSAPublicKey", module = "oxcrypto.signature.rsa", frozen, eq)]
+#[derive(PartialEq)]
 pub(crate) struct RsaPublicKey(pub(crate) PublicKey);
 
 impl RsaPrivateKey {
     fn new(mut key: PrivateKey) -> Self {
-        // rsa 0.10 does not zeroize the cached CRT coefficient, so keep only state it wipes.
+        // rsa 0.10 does not zeroize the cached CRT coefficient, so do not retain it.
         key.clear_precomputed();
         Self(key)
+    }
+}
+
+fn loaded(key: PrivateKey) -> PyResult<RsaPrivateKey> {
+    let bits = key.n().bit_width() as usize;
+    if (PublicKey::MIN_SIZE..=PublicKey::MAX_SIZE).contains(&bits) {
+        Ok(RsaPrivateKey::new(key))
+    } else {
+        Err(PyValueError::new_err(
+            "key size must be between 1024 and 8192 bits",
+        ))
     }
 }
 
@@ -109,6 +116,15 @@ impl RsaPublicKey {
         self.0.n().bit_width()
     }
 
+    fn __hash__(&self) -> u64 {
+        // `BoxedUint` hashes its limb count, which can differ between equal keys.
+        let mut hasher = DefaultHasher::new();
+        if let Ok(der) = self.0.to_pkcs1_der() {
+            hasher.write(der.as_bytes());
+        }
+        hasher.finish()
+    }
+
     /// Encode as DER: SubjectPublicKeyInfo or PKCS#1.
     #[pyo3(signature = (*, format = "spki"))]
     fn to_der<'py>(&self, py: Python<'py>, format: &str) -> PyResult<Bound<'py, PyBytes>> {
@@ -176,7 +192,7 @@ pub(crate) fn load_private_der(
         }
         _ => return Err(support::unsupported_format(format, PKCS8_OR_PKCS1)),
     };
-    Ok(RsaPrivateKey::new(key))
+    loaded(key)
 }
 
 pub(crate) fn load_private_pem(
@@ -195,7 +211,7 @@ pub(crate) fn load_private_pem(
         }
         _ => return Err(support::unsupported_format(format, PKCS8_OR_PKCS1)),
     };
-    Ok(RsaPrivateKey::new(key))
+    loaded(key)
 }
 
 pub(crate) fn load_public_der(data: &[u8], format: &str) -> PyResult<RsaPublicKey> {
@@ -351,6 +367,17 @@ fn salt<D: Digest>(padding: &Padding, salt_length: Option<&Bound<'_, PyInt>>) ->
     }
 }
 
+/// `rsa` allocates the salt before checking that it fits the key.
+fn check_salt(key: &PrivateKey, salt: usize) -> PyResult<()> {
+    if salt <= key.size() {
+        Ok(())
+    } else {
+        Err(PyValueError::new_err(
+            "salt_length is too large for the key",
+        ))
+    }
+}
+
 fn sign_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
     key: &PrivateKey,
     padding: &Padding,
@@ -391,6 +418,7 @@ rsa_selector!(Rsa {
         let key = &private_key.get().0;
         let signature = with_digest!(hash, D => {
             let salt = salt::<D>(&padding, salt_length)?;
+            check_salt(key, salt)?;
             py.detach(|| sign_hashed::<D>(key, &padding, salt, &D::digest(message)))
         })
         .map_err(value_error)?;
@@ -411,6 +439,7 @@ rsa_selector!(Rsa {
         let signature = with_digest!(hash, D => {
             support::check_digest::<D>(digest)?;
             let salt = salt::<D>(&padding, salt_length)?;
+            check_salt(key, salt)?;
             py.detach(|| sign_hashed::<D>(key, &padding, salt, digest))
         })
         .map_err(value_error)?;
