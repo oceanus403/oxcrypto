@@ -32,7 +32,7 @@ pub(super) enum Variant {
 fn decode(text: &str, hrp: &str) -> PyResult<Zeroizing<[u8; 32]>> {
     let invalid = || PyValueError::new_err(format!("expected a Bech32 string with prefix {hrp}1"));
     let parsed = CheckedHrpstring::new::<Bech32>(text).map_err(|_| invalid())?;
-    if parsed.hrp().to_lowercase() != hrp {
+    if parsed.hrp().to_lowercase() != hrp || parsed.validate_segwit_padding().is_err() {
         return Err(invalid());
     }
     let mut bytes = Zeroizing::new([0u8; 32]);

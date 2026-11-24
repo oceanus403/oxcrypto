@@ -85,6 +85,11 @@ def test_keys():
         ("load_identity", "AGE-SECRET-KEY-1QQQQQQQQQQ"),
         ("load_recipient", SECRET),
         ("load_recipient", ""),
+        # Valid checksum, nonzero padding bits.
+        (
+            "load_recipient",
+            "age1t7rxyev2z3rw82stdlrrepyc39nvn86l5078zqkf5uasdy86jp633hstu0",
+        ),
     ],
 )
 def test_invalid_strings(loader, text):
