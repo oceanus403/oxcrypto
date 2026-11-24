@@ -26,3 +26,17 @@ def test_hash_and_verify(name):
     encoded = algorithm.hash(password)
     assert algorithm.verify(password, encoded)
     assert algorithm.verify(b"wrong", encoded) is False
+
+
+@pytest.mark.parametrize(
+    ("name", "prefix"), [("SHA256_CRYPT", "$5$"), ("SHA512_CRYPT", "$6$")]
+)
+def test_hash_rounds(name, prefix):
+    algorithm = getattr(SHA_CRYPT, name)
+    assert algorithm.hash(b"password").startswith(f"{prefix}rounds=5000$")
+    encoded = algorithm.hash(b"password", rounds=1000)
+    assert encoded.startswith(f"{prefix}rounds=1000$")
+    assert algorithm.verify(b"password", encoded)
+    for rounds in (999, 1_000_000_000):
+        with pytest.raises(ValueError):
+            algorithm.hash(b"password", rounds=rounds)

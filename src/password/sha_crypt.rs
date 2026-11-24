@@ -19,11 +19,10 @@ pub(super) enum Variant {
 #[pymethods]
 impl Variant {
     /// Hash a password with a random salt and return an encoded string.
-    fn hash(&self, password: &Bound<'_, PyBytes>) -> PyResult<String> {
-        support::hash(
-            password,
-            ShaCrypt::new(self.algorithm(), Params::RECOMMENDED),
-        )
+    #[pyo3(signature = (password, *, rounds=Params::RECOMMENDED_ROUNDS))]
+    fn hash(&self, password: &Bound<'_, PyBytes>, rounds: u32) -> PyResult<String> {
+        let params = Params::new(rounds).map_err(support::value_error)?;
+        support::hash(password, ShaCrypt::new(self.algorithm(), params))
     }
 
     /// Verify a password using the salt and cost parameters in the encoded string.
