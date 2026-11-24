@@ -2,6 +2,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyModule;
 
 mod ascon_hash256;
+mod bao;
 mod bash_hash;
 mod belt_hash;
 mod blake2;
@@ -32,6 +33,8 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let hash = PyModule::new(module.py(), "hash")?;
     hash.add_class::<template::Hasher>()?;
     hash.add_class::<ascon_hash256::AsconHash256Family>()?;
+    hash.add_class::<bao::Bao>()?;
+    hash.add_class::<bao::BaoEncoder>()?;
     hash.add_class::<bash_hash::BashHashFamily>()?;
     hash.add_class::<belt_hash::BeltHashFamily>()?;
     hash.add_class::<blake2::Blake2>()?;

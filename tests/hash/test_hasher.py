@@ -11,6 +11,8 @@ def variants():
         selector = getattr(
             importlib.import_module(f"oxcrypto.hash.{module.name}"), module.name.upper()
         )
+        if not hasattr(selector, "digest"):
+            continue  # Bao is a tree encoding, not a fixed-output digest.
         for name in dir(selector):
             value = getattr(selector, name)
             if isinstance(value, selector):

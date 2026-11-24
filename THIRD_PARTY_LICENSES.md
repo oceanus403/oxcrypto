@@ -8,6 +8,7 @@ for redistribution; the full upstream SPDX expression is kept in each wheel's
 ## Apache License 2.0
 
 Used by:
+- [bao 0.13.1](https://github.com/oconnor663/bao)
 - [blake3 1.8.7](https://github.com/BLAKE3-team/BLAKE3)
 - [constant_time_eq 0.4.2](https://github.com/cesarb/constant_time_eq)
 

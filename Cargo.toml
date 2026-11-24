@@ -27,6 +27,7 @@ ascon-hash256 = { version = "0.1", features = ["zeroize"] }
 ascon-xof128 = "0.2"
 bake-kdf = "=0.1.0-rc.1"
 balloon-hash = { version = "0.5", features = ["zeroize"] }
+bao = "0.13"
 base16ct = "1.0"
 base32ct = "0.3"
 base64ct = "1.8"

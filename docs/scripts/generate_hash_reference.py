@@ -9,6 +9,7 @@ MODULES = DOCS.parent / "python" / "oxcrypto" / "hash"
 PAGES = DOCS / "content" / "docs" / "hashes"
 TITLES = {
     "ascon_hash256": "Ascon-Hash256",
+    "bao": "Bao",
     "bash_hash": "Bash",
     "belt_hash": "BelT",
     "groestl": "Grøstl",
@@ -25,6 +26,23 @@ EXAMPLE_VARIANTS = {
     "keccak": "KECCAK256",
     "sha2": "SHA256",
     "sha3": "SHA3_256",
+}
+EXAMPLES = {
+    "bao": [
+        "from oxcrypto.hash.bao import BAO",
+        "",
+        "algorithm = BAO.BAO",
+        'data = b"hello" * 1000',
+        "encoded, root = algorithm.encode(data)",
+        "assert algorithm.decode(encoded, root) == data",
+        "piece = algorithm.extract_slice(encoded, start=1024, length=10)",
+        "assert algorithm.decode_slice(piece, root, start=1024, length=10) == data[1024:1034]",
+        "",
+        "encoder = algorithm.new()",
+        "for chunk in (data[:2000], data[2000:]):",
+        "    encoder.update(chunk)",
+        "assert encoder.finalize() == (encoded, root)",
+    ],
 }
 PRIMARY_HASHES = {"sha2", "sha3", "blake2", "blake3", "ascon_hash256", "keccak"}
 LEGACY_HASHES = {"md2", "md4", "md5", "sha1", "sha1_checked"}
@@ -55,6 +73,13 @@ def generate(stub: Path) -> None:
         for node in selector.body
         if isinstance(node, ast.FunctionDef)
     ]
+    methods += [
+        f"{cls.name}.{node.name}({ast.unparse(node.args)}) -> {ast.unparse(node.returns)}"
+        for cls in classes.values()
+        if cls is not selector
+        for node in cls.body
+        if isinstance(node, ast.FunctionDef) and not node.decorator_list
+    ]
     example = [
         f"from oxcrypto.hash.{name} import {selector.name}",
         "",
@@ -68,6 +93,7 @@ def generate(stub: Path) -> None:
         "assert hasher.digest() == digest",
         "print(digest.hex())",
     ]
+    example = EXAMPLES.get(name, example)
     if "CollisionResult" in classes:
         example += [
             "",
