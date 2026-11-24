@@ -10,3 +10,17 @@ generator only when the same seed must reproduce the same output.
 
 - [Operating system CSPRNG](./getrandom.mdx) Read random bytes from the operating system.
 - [ChaCha](./chacha.mdx) Generate reproducible bytes from a seed with ChaCha8, ChaCha12, or ChaCha20.
+
+## Zeroization
+
+oxcrypto zeroizes only memory that Rust owns. The ChaCha state and its
+temporary Rust buffers are overwritten when the generator is freed.
+
+- Python objects are never wiped. That includes the seeds you pass in as
+  `bytes` and every `bytes` result. They stay in memory until Python reuses
+  it.
+- Python may copy buffers, for example when it builds or slices `bytes`, so
+  more copies than the ones you hold can exist.
+- Zeroization does not cover copies the operating system makes, such as swap
+  or core dumps.
+
