@@ -5,10 +5,10 @@ use super::template::fixed_digest;
 fixed_digest! {
     /// Pre-standard Keccak hash algorithms.
     Keccak, "KECCAK", "oxcrypto.hash.keccak" {
-        Keccak224 => Keccak224,
-        Keccak256 => Keccak256,
-        Keccak384 => Keccak384,
-        Keccak512 => Keccak512,
-        Keccak256Full => Keccak256Full,
+        Keccak224 => HashSpec::of::<Keccak224>(),
+        Keccak256 => HashSpec::of::<Keccak256>(),
+        Keccak384 => HashSpec::of::<Keccak384>(),
+        Keccak512 => HashSpec::of::<Keccak512>(),
+        Keccak256Full => HashSpec::of::<Keccak256Full>(),
     }
 }

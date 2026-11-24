@@ -61,6 +61,11 @@ def generate(stub: Path) -> None:
         f"algorithm = {selector.name}.{variant}",
         'digest = algorithm.digest(b"hello")',
         'assert digest == algorithm.digest_chunks([b"he", b"llo"])',
+        "",
+        "hasher = algorithm.new()",
+        'hasher.update(b"he")',
+        'hasher.update(b"llo")',
+        "assert hasher.digest() == digest",
         "print(digest.hex())",
     ]
     if "CollisionResult" in classes:
@@ -83,7 +88,7 @@ def generate(stub: Path) -> None:
         f"description: {json.dumps(description, ensure_ascii=False)}",
         "---",
         "",
-        *notes,
+        "\n\n".join(notes),
         "",
         "## Example",
         "",
@@ -110,5 +115,5 @@ def generate(stub: Path) -> None:
     (directory / f"{name}.mdx").write_text("\n".join(page), encoding="utf-8")
 
 
-for stub in sorted(MODULES.glob("*.pyi")):
+for stub in sorted(MODULES.glob("[!_]*.pyi")):
     generate(stub)

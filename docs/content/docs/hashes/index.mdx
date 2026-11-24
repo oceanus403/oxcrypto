@@ -29,6 +29,22 @@ def file_digest(path: Path) -> bytes:
         return BLAKE3.BLAKE3.digest_chunks(chunks)
 ```
 
+## Hash incrementally
+
+Call `new()` on a variant to get a `Hasher`. `update(data)` feeds bytes, `digest()` returns the digest so far without consuming the state, `copy()` forks the state, and `reset()` returns to the state `new()` created, keeping its parameters. `name`, `digest_size`, `block_size` and `oid` describe the algorithm; `oid` is `None` when the upstream crate defines no OID.
+
+```python
+from oxcrypto.hash.sha2 import SHA2
+
+hasher = SHA2.SHA256.new()
+hasher.update(b"he")
+prefix = hasher.copy()
+hasher.update(b"llo")
+assert hasher.digest() == SHA2.SHA256.digest(b"hello")
+assert prefix.digest() == SHA2.SHA256.digest(b"he")
+print(hasher.name, hasher.digest_size, hasher.oid)  # SHA256 32 2.16.840.1.101.3.4.2.1
+```
+
 ## Match an existing digest
 
 Choose the exact algorithm and variant specified by the file format or protocol. For example, Ethereum specifies [Keccak-256](/docs/hashes/keccak). A SHA-3 protocol can specify [SHA3-256](/docs/hashes/sha3). Each reference page shows the import, available variants, and runnable code.

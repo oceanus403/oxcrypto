@@ -30,6 +30,7 @@ mod whirlpool;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let hash = PyModule::new(module.py(), "hash")?;
+    hash.add_class::<template::Hasher>()?;
     hash.add_class::<ascon_hash256::AsconHash256Family>()?;
     hash.add_class::<bash_hash::BashHashFamily>()?;
     hash.add_class::<belt_hash::BeltHashFamily>()?;

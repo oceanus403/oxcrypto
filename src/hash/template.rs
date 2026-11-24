@@ -1,21 +1,167 @@
-use digest::Digest;
-use pyo3::prelude::*;
-use pyo3::types::PyBytes;
+use std::sync::{Mutex, MutexGuard};
 
-pub(super) fn digest_chunks<'py, D: Digest, B: AsRef<[u8]>>(
-    py: Python<'py>,
-    chunks: impl IntoIterator<Item = PyResult<B>>,
-) -> PyResult<Bound<'py, PyBytes>> {
-    let mut hasher = D::new();
-    for chunk in chunks {
-        hasher.update(chunk?);
+use digest::Digest;
+use digest::const_oid::{AssociatedOid, ObjectIdentifier};
+use pyo3::prelude::*;
+use pyo3::types::{PyAnyMethods, PyBytes, PyBytesMethods};
+
+/// Type-erased incremental hash state.
+pub(super) trait HashState: Send + Sync {
+    fn update(&mut self, data: &[u8]);
+    /// Digest of the data so far, leaving the state usable.
+    fn finish(&self) -> Vec<u8>;
+    fn fork(&self) -> Box<dyn HashState>;
+}
+
+impl<D: Digest + Clone + Send + Sync + 'static> HashState for D {
+    fn update(&mut self, data: &[u8]) {
+        Digest::update(self, data);
     }
-    Ok(PyBytes::new(py, &hasher.finalize()))
+
+    fn finish(&self) -> Vec<u8> {
+        self.clone().finalize().to_vec()
+    }
+
+    fn fork(&self) -> Box<dyn HashState> {
+        Box::new(self.clone())
+    }
+}
+
+/// A fresh hash state with the metadata reported by `Hasher`.
+pub(super) struct HashSpec {
+    pub state: Box<dyn HashState>,
+    pub digest_size: usize,
+    pub block_size: usize,
+    pub oid: Option<ObjectIdentifier>,
+}
+
+impl HashSpec {
+    pub(super) fn of<
+        D: Digest + Clone + digest::block_api::BlockSizeUser + Send + Sync + 'static,
+    >() -> Self {
+        Self {
+            state: Box::new(D::new()),
+            digest_size: <D as Digest>::output_size(),
+            block_size: D::block_size(),
+            oid: None,
+        }
+    }
+
+    pub(super) fn with_oid<
+        D: Digest + Clone + digest::block_api::BlockSizeUser + AssociatedOid + Send + Sync + 'static,
+    >() -> Self {
+        Self {
+            oid: Some(D::OID),
+            ..Self::of::<D>()
+        }
+    }
+
+    /// Hash `chunks` with a fresh state.
+    pub(super) fn digest<'py, B: AsRef<[u8]>>(
+        mut self,
+        py: Python<'py>,
+        chunks: impl IntoIterator<Item = PyResult<B>>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        for chunk in chunks {
+            self.state.update(chunk?.as_ref());
+        }
+        Ok(PyBytes::new(py, &self.state.finish()))
+    }
+}
+
+/// Incremental hash object returned by `<SELECTOR>.new()`.
+#[pyclass(name = "Hasher", module = "oxcrypto.hash", frozen)]
+pub(super) struct Hasher {
+    state: Mutex<Box<dyn HashState>>,
+    initial: Box<dyn HashState>,
+    name: String,
+    digest_size: usize,
+    block_size: usize,
+    oid: Option<ObjectIdentifier>,
+}
+
+impl Hasher {
+    pub(super) fn new(selector: &Bound<'_, PyAny>, spec: HashSpec) -> PyResult<Self> {
+        let repr = selector.repr()?.to_string();
+        let name = repr
+            .rsplit_once('.')
+            .map_or(repr.as_str(), |(_, name)| name)
+            .to_owned();
+        Ok(Self {
+            initial: spec.state.fork(),
+            state: Mutex::new(spec.state),
+            name,
+            digest_size: spec.digest_size,
+            block_size: spec.block_size,
+            oid: spec.oid,
+        })
+    }
+
+    fn lock(&self) -> MutexGuard<'_, Box<dyn HashState>> {
+        self.state.lock().expect("hasher state poisoned")
+    }
+}
+
+#[pymethods]
+impl Hasher {
+    /// Feed bytes into the hash state.
+    #[pyo3(signature = (data, /))]
+    fn update(&self, data: &Bound<'_, PyBytes>) {
+        let bytes = data.as_bytes();
+        data.py().detach(|| self.lock().update(bytes));
+    }
+
+    /// Return an independent copy of the current state.
+    fn copy(&self) -> Self {
+        Self {
+            state: Mutex::new(self.lock().fork()),
+            initial: self.initial.fork(),
+            name: self.name.clone(),
+            digest_size: self.digest_size,
+            block_size: self.block_size,
+            oid: self.oid,
+        }
+    }
+
+    /// Return the digest of the data so far without changing the state.
+    fn digest<'py>(&self, py: Python<'py>) -> Bound<'py, PyBytes> {
+        PyBytes::new(py, &self.lock().finish())
+    }
+
+    /// Restore the state created by `new()`, keeping its parameters.
+    fn reset(&self) {
+        *self.lock() = self.initial.fork();
+    }
+
+    /// Selector variant name, for example `SHA256`.
+    #[getter]
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    /// Digest length in bytes.
+    #[getter]
+    fn digest_size(&self) -> usize {
+        self.digest_size
+    }
+
+    /// Internal block length in bytes.
+    #[getter]
+    fn block_size(&self) -> usize {
+        self.block_size
+    }
+
+    /// Dotted algorithm OID where the upstream crate defines one.
+    #[getter]
+    fn oid(&self) -> Option<String> {
+        self.oid.map(|oid| oid.to_string())
+    }
 }
 
 macro_rules! fixed_digest {
-    ($(#[$meta:meta])* $name:ident, $python_name:literal, $python_module:literal {
-        $($variant:ident => $backend:ty),+ $(,)?
+    ($(#[$meta:meta])* $name:ident, $python_name:literal, $python_module:literal
+        $(options($($arg:ident : $arg_type:ty = $default:expr),+))? {
+        $($variant:ident => $backend:expr),+ $(,)?
     }) => {
         $(#[$meta])*
         #[::pyo3::pyclass(
@@ -33,35 +179,49 @@ macro_rules! fixed_digest {
         #[::pyo3::pymethods]
         impl $name {
             /// Hash one bytes value and return the digest bytes.
-            #[pyo3(signature = (data, /))]
+            #[pyo3(signature = (data, / $(, *, $($arg = $default),+)?))]
             fn digest<'py>(
                 &self,
                 data: &::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
-            ) -> ::pyo3::Bound<'py, ::pyo3::types::PyBytes> {
-                use ::pyo3::types::{PyBytes, PyBytesMethods};
+                $($($arg: $arg_type,)+)?
+            ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
+                use ::pyo3::types::PyBytesMethods;
 
-                match self {
-                    $(Self::$variant => {
-                        let output = <$backend as ::digest::Digest>::digest(data.as_bytes());
-                        PyBytes::new(data.py(), &output)
-                    }),+
-                }
+                self.spec($($($arg),+)?)?.digest(data.py(), ::std::iter::once(Ok(data.as_bytes())))
             }
 
             /// Hash an iterable of bytes chunks in order and return the digest bytes.
-            #[pyo3(signature = (chunks, /))]
+            #[pyo3(signature = (chunks, / $(, *, $($arg = $default),+)?))]
             fn digest_chunks<'py>(
                 &self,
                 chunks: &::pyo3::Bound<'py, ::pyo3::PyAny>,
+                $($($arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 use ::pyo3::types::{PyAnyMethods, PyBytes};
 
                 let bytes = chunks.try_iter()?.map(|chunk| Ok(chunk?.cast_into::<PyBytes>()?));
-                match self {
-                    $(Self::$variant => {
-                        $crate::hash::template::digest_chunks::<$backend, _>(chunks.py(), bytes)
-                    }),+
-                }
+                self.spec($($($arg),+)?)?.digest(chunks.py(), bytes)
+            }
+
+            /// Return an incremental hasher.
+            #[allow(clippy::new_ret_no_self)]
+            #[pyo3(signature = ($(*, $($arg = $default),+)?))]
+            fn new(
+                slf: &::pyo3::Bound<'_, Self>,
+                $($($arg: $arg_type,)+)?
+            ) -> ::pyo3::PyResult<$crate::hash::template::Hasher> {
+                $crate::hash::template::Hasher::new(slf.as_any(), slf.get().spec($($($arg),+)?)?)
+            }
+        }
+
+        impl $name {
+            #[allow(unused_imports)]
+            fn spec(&self $($(, $arg: $arg_type)+)?) -> ::pyo3::PyResult<$crate::hash::template::HashSpec> {
+                use $crate::hash::template::HashSpec;
+
+                Ok(match self {
+                    $(Self::$variant => $backend),+
+                })
             }
         }
     };
@@ -125,8 +285,19 @@ macro_rules! fixed_digest_checked {
                 let bytes = chunks.try_iter()?.map(|chunk| Ok(chunk?.cast_into::<PyBytes>()?));
                 match self {
                     $(Self::$variant => {
-                        $crate::hash::template::digest_chunks::<$backend, _>(chunks.py(), bytes)
+                        $crate::hash::template::HashSpec::of::<$backend>().digest(chunks.py(), bytes)
                     }),+
+                }
+            }
+
+            /// Return an incremental hasher.
+            #[allow(clippy::new_ret_no_self)]
+            fn new(slf: &::pyo3::Bound<'_, Self>) -> ::pyo3::PyResult<$crate::hash::template::Hasher> {
+                match slf.get() {
+                    $(Self::$variant => $crate::hash::template::Hasher::new(
+                        slf.as_any(),
+                        $crate::hash::template::HashSpec::with_oid::<$backend>(),
+                    )),+
                 }
             }
 
