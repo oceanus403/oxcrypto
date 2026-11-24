@@ -168,6 +168,24 @@ def test_rejects_mismatched_public_value(key):
         DSA.load_private_der(pkcs8(g))
 
 
+def integer(value):
+    return tlv(0x02, value.to_bytes(value.bit_length() // 8 + 1, "big"))
+
+
+def test_narrow_generator(key):
+    algorithm, _ = elements(key.public_key().to_der())
+    oid, parameters = elements(algorithm)
+    p, q, _ = (int.from_bytes(contents(v), "big") for v in elements(parameters))
+    narrow = tlv(0x30, oid + tlv(0x30, integer(p) + integer(q) + integer(4)))
+    y = integer(pow(2, (p - 1) // q, p))
+    public_key = DSA.load_public_der(tlv(0x30, narrow + tlv(0x03, b"\0" + y)))
+    assert not DSA.SHA256.verify(public_key, DSA.SHA256.sign(key, b"m"), b"m")
+    _, _, private = elements(key.to_der())
+    public = tlv(0x81, b"\0" + y)
+    with pytest.raises(ValueError):
+        DSA.load_private_der(tlv(0x30, integer(1) + narrow + private + public))
+
+
 def test_key_objects(key):
     public_key = key.public_key()
     assert isinstance(key, DSAPrivateKey)

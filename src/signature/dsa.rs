@@ -143,8 +143,26 @@ fn signed<'py>(
     ))
 }
 
+/// `dsa` 0.7 panics when `g` or `y` is narrower than `p`, so widen both before use.
+fn widen(components: &Components, y: &BoxedUint) -> PyResult<VerifyingKey> {
+    let bits = components.p().bits_precision();
+    let widen = |value: &BoxedUint| {
+        BoxedUint::from_be_slice(&value.to_be_bytes(), bits)
+            .map_err(|_| PyValueError::new_err("DSA parameters malformed"))
+    };
+    let components = Components::from_components(
+        (**components.p()).clone(),
+        (**components.q()).clone(),
+        widen(components.g())?,
+    )
+    .map_err(value_error)?;
+    VerifyingKey::from_components(components, widen(y)?).map_err(value_error)
+}
+
 /// Pairwise consistency test: `dsa` accepts a PKCS#8 public value that does not match `x`.
 fn consistent(key: SigningKey) -> PyResult<DsaPrivateKey> {
+    let public = widen(key.verifying_key().components(), key.verifying_key().y())?;
+    let key = SigningKey::from_components(public, (**key.x()).clone()).map_err(value_error)?;
     let prehash = [0; 32];
     let matches = key
         .sign_prehashed_rfc6979::<sha2::Sha256>(&prehash)
@@ -162,7 +180,6 @@ fn consistent(key: SigningKey) -> PyResult<DsaPrivateKey> {
     }
 }
 
-/// `dsa` 0.7 panics on a `y` encoded narrower than `p`, so widen it before validating.
 fn decode_public(der: &[u8]) -> PyResult<VerifyingKey> {
     let malformed = || PyValueError::new_err("SPKI cryptographic key data malformed");
     let spki = SubjectPublicKeyInfoRef::from_der(der).map_err(value_error)?;
@@ -178,7 +195,7 @@ fn decode_public(der: &[u8]) -> PyResult<VerifyingKey> {
     let y = UintRef::from_der(y).map_err(value_error)?;
     let y = BoxedUint::from_be_slice(y.as_bytes(), components.p().bits_precision())
         .map_err(|_| malformed())?;
-    VerifyingKey::from_components(components, y).map_err(|_| malformed())
+    widen(&components, &y).map_err(|_| malformed())
 }
 
 fn verify_prehash(key: &VerifyingKey, signature: &[u8], prehash: &[u8]) -> bool {
