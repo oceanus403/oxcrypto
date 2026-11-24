@@ -3,6 +3,7 @@ use pyo3::prelude::*;
 mod aead;
 mod cipher;
 mod encoding;
+mod encryption;
 mod errors;
 mod hash;
 mod hazmat;
@@ -22,6 +23,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     aead::register(module)?;
     cipher::register(module)?;
     encoding::register(module)?;
+    encryption::register(module)?;
     errors::register(module)?;
     hash::register(module)?;
     hazmat::register(module)?;
