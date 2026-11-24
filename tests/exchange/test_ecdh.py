@@ -18,6 +18,8 @@ SIZES = {
     "SECP256K1": 32,
     "BRAINPOOL_P256R1": 32,
     "BRAINPOOL_P384R1": 48,
+    "BRAINPOOL_P256T1": 32,
+    "BRAINPOOL_P384T1": 48,
 }
 CURVES = [(getattr(ECDH, name), size) for name, size in SIZES.items()]
 
@@ -68,6 +70,16 @@ class ECDHTests(unittest.TestCase):
                         + scalar(size, test["QIUTy"]),
                     )
                     self.assertEqual(key.exchange(peer), scalar(size, test["ZIUT"]))
+
+    def test_openssl_brainpool_t1(self):
+        # Wycheproof and CAVP have no t1 vectors; these were generated with OpenSSL 3.0.2.
+        for group in load("ecdh_openssl_brainpool_t1.json"):
+            curve = getattr(ECDH, group["curve"])
+            for index, test in enumerate(group["tests"]):
+                with self.subTest(curve=curve, index=index):
+                    key = curve.load_private_key_der(bytes.fromhex(test["private"]))
+                    peer = curve.load_public_key_der(bytes.fromhex(test["public"]))
+                    self.assertEqual(key.exchange(peer).hex(), test["shared"])
 
     def test_exchange_and_serialization(self):
         for curve, size in CURVES:

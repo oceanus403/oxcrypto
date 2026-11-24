@@ -70,6 +70,8 @@ class ECDSA:
     SECP256K1: ClassVar[ECDSA]
     BRAINPOOL_P256R1: ClassVar[ECDSA]
     BRAINPOOL_P384R1: ClassVar[ECDSA]
+    BRAINPOOL_P256T1: ClassVar[ECDSA]
+    BRAINPOOL_P384T1: ClassVar[ECDSA]
 
     def generate(self) -> ECDSAPrivateKey: ...
     def private_key_from_bytes(self, data: bytes, /) -> ECDSAPrivateKey: ...

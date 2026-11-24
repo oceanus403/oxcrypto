@@ -37,6 +37,8 @@ class ECDH:
     SECP256K1: ClassVar[ECDH]
     BRAINPOOL_P256R1: ClassVar[ECDH]
     BRAINPOOL_P384R1: ClassVar[ECDH]
+    BRAINPOOL_P256T1: ClassVar[ECDH]
+    BRAINPOOL_P384T1: ClassVar[ECDH]
 
     def generate(self) -> ECDHPrivateKey: ...
     def private_key_from_bytes(self, data: bytes, /) -> ECDHPrivateKey: ...

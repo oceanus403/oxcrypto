@@ -21,6 +21,8 @@ SIZES = {
     "SECP256K1": 32,
     "BRAINPOOL_P256R1": 32,
     "BRAINPOOL_P384R1": 48,
+    "BRAINPOOL_P256T1": 32,
+    "BRAINPOOL_P384T1": 48,
 }
 CURVES = [(getattr(ECDSA, name), size) for name, size in SIZES.items()]
 
@@ -83,6 +85,21 @@ class ECDSATests(unittest.TestCase):
                         ),
                         test["Result"] == "P",
                     )
+
+    def test_openssl_brainpool_t1(self):
+        # Wycheproof and CAVP have no t1 vectors; these were generated with OpenSSL 3.0.2.
+        for group in load("ecdsa_openssl_brainpool_t1.json"):
+            curve = getattr(ECDSA, group["curve"])
+            for index, test in enumerate(group["tests"]):
+                with self.subTest(curve=curve, index=index):
+                    key = curve.load_private_key_der(bytes.fromhex(test["private"]))
+                    public = curve.load_public_key_der(bytes.fromhex(test["public"]))
+                    self.assertEqual(key.public_key().to_der(), public.to_der())
+                    hash = getattr(SHA2, test["hash"])
+                    msg = bytes.fromhex(test["msg"])
+                    signature = bytes.fromhex(test["sig"])
+                    self.assertTrue(public.verify(signature, msg, hash=hash))
+                    self.assertFalse(public.verify(signature, msg + b"x", hash=hash))
 
     def test_rfc6979(self):
         key = ECDSA.P256.private_key_from_bytes(

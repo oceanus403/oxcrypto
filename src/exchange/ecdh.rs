@@ -188,6 +188,8 @@ ecdh_curves! {
     Secp256k1 => k256::Secp256k1,
     BrainpoolP256r1 => bp256::BrainpoolP256r1,
     BrainpoolP384r1 => bp384::BrainpoolP384r1,
+    BrainpoolP256t1 => bp256::BrainpoolP256t1,
+    BrainpoolP384t1 => bp384::BrainpoolP384t1,
 }
 
 /// An ECDH private key. Its scalar is zeroized on drop by the `elliptic-curve` crate.
@@ -302,5 +304,7 @@ fn curve_name(curve: Ecdh) -> &'static str {
         Ecdh::Secp256k1 => "ECDH.SECP256K1",
         Ecdh::BrainpoolP256r1 => "ECDH.BRAINPOOL_P256R1",
         Ecdh::BrainpoolP384r1 => "ECDH.BRAINPOOL_P384R1",
+        Ecdh::BrainpoolP256t1 => "ECDH.BRAINPOOL_P256T1",
+        Ecdh::BrainpoolP384t1 => "ECDH.BRAINPOOL_P384T1",
     }
 }

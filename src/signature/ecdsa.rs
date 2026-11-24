@@ -299,6 +299,8 @@ ecdsa_curves! {
     Secp256k1 => k256::Secp256k1,
     BrainpoolP256r1 => bp256::BrainpoolP256r1,
     BrainpoolP384r1 => bp384::BrainpoolP384r1,
+    BrainpoolP256t1 => bp256::BrainpoolP256t1,
+    BrainpoolP384t1 => bp384::BrainpoolP384t1,
 }
 
 /// An ECDSA private key. Its scalar is zeroized on drop by the `ecdsa` crate.
@@ -454,5 +456,7 @@ fn curve_name(curve: Ecdsa) -> &'static str {
         Ecdsa::Secp256k1 => "ECDSA.SECP256K1",
         Ecdsa::BrainpoolP256r1 => "ECDSA.BRAINPOOL_P256R1",
         Ecdsa::BrainpoolP384r1 => "ECDSA.BRAINPOOL_P384R1",
+        Ecdsa::BrainpoolP256t1 => "ECDSA.BRAINPOOL_P256T1",
+        Ecdsa::BrainpoolP384t1 => "ECDSA.BRAINPOOL_P384T1",
     }
 }
