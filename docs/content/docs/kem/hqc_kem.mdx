@@ -34,8 +34,9 @@ Retained state: the full secret key (PKE secret, `sigma`, `seed_kem`). The
 upstream `DecapsulationKey` wipes it on drop and the upstream key generation
 wipes its seed intermediates.
 
-Short-lived copies not wiped by the upstream crate: decapsulation
-intermediates and the shared-secret array the `kem` trait adapter returns
+Short-lived copies not wiped by the upstream crate: the 32-byte private seed
+copies the `kem` trait adapter makes in `generate` and `load_private_key`,
+decapsulation intermediates, and the shared-secret array the adapter returns
 before oxcrypto copies it into a wiped buffer.
 
 oxcrypto enables the `zeroize` features of `sha3` and `shake`, so the upstream
