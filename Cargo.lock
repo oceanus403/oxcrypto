@@ -1569,6 +1569,7 @@ dependencies = [
  "sha1",
  "sha1-checked",
  "sha2",
+ "sha3 0.11.0",
  "sha3 0.12.0",
  "shabal",
  "shake",

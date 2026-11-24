@@ -35,5 +35,5 @@ inner ML-KEM key on drop, and `x25519-dalek` wipes the X25519 secret.
 
 Short-lived copies not wiped by the upstream crate: the SHAKE256 seed
 expansion output and the X25519 shared value and combiner input during
-decapsulation. oxcrypto enables `sha3/zeroize` so the SHAKE sponge state is
-wiped.
+decapsulation. oxcrypto enables `shake/zeroize`, so the SHAKE sponge state is
+wiped on drop.

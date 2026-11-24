@@ -42,5 +42,5 @@ Short-lived copies not wiped by the upstream crate: the decapsulation
 intermediates (decrypted message, re-encryption randomness, candidate shared
 keys) and the shared key array before oxcrypto copies it into a wiped buffer.
 
-oxcrypto enables `sha3/zeroize`, so the upstream SHA-3 and SHAKE states are
-wiped on drop.
+oxcrypto enables the `zeroize` features of `sha3` and `shake`, so the upstream
+SHA-3 and SHAKE states are wiped on drop.

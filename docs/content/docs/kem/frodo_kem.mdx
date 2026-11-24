@@ -43,6 +43,8 @@ implementations; they are not released yet.
 
 Short-lived copies not wiped by the upstream crate: the key-generation,
 encapsulation and decapsulation routines wipe their matrix, seed and message
-buffers explicitly, but `frodo-kem` uses `sha3` 0.11 and `aes` without their
-`zeroize` features, so the SHAKE and AES states that expand seeds are not
-wiped. Register and spilled stack copies are not covered either.
+buffers explicitly. Register and spilled stack copies are not covered either.
+
+`frodo-kem` does not enable the `zeroize` features of `sha3` 0.11 and `aes`;
+oxcrypto enables them, so the SHAKE and AES states that expand seeds are wiped
+on drop.

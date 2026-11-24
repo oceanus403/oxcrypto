@@ -11,6 +11,7 @@ name = "_native"
 crate-type = ["cdylib"]
 
 [dependencies]
+# Feature unification only: frodo-kem 0.1 does not enable the zeroize features of its AES and SHA-3 dependencies.
 aead = { version = "0.6", features = ["alloc"] }
 aead-stream = "0.6"
 aes = { version = "0.9", features = ["zeroize"] }
@@ -116,8 +117,9 @@ sha1 = { version = "0.11", features = ["zeroize"] }
 sha1-checked = { version = "0.11.0-rc.0", features = ["zeroize"] }
 sha2 = { version = "0.11", features = ["zeroize"] }
 sha3 = { version = "0.12", features = ["zeroize"] }
+sha3-0-11 = { package = "sha3", version = "0.11", default-features = false, features = ["zeroize"] }
 shabal = { version = "0.5", features = ["zeroize"] }
-shake = "0.1"
+shake = { version = "0.1", features = ["zeroize"] }
 skein = { version = "0.2", features = ["zeroize"] }
 sm3 = { version = "0.5", features = ["zeroize"] }
 sm4 = { version = "0.6", features = ["zeroize"] }
