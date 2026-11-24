@@ -158,7 +158,8 @@ impl Argon2Variant {
             .map(Version::try_from)
             .transpose()
             .map_err(value_error)?
-            .unwrap_or_default();
+            // Records without `v=` predate version 0x13 in the reference format.
+            .unwrap_or(Version::V0x10);
         let params = Params::try_from(&hash).map_err(value_error)?;
         let hasher = self.hasher(secret, version, params)?;
         let mut output = vec![0; expected.len()];

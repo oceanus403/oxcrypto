@@ -93,6 +93,8 @@ class Argon2Tests(unittest.TestCase):
         encoded = ARGON2.ARGON2I.hash(password, params=params, version=16)
         self.assertTrue(encoded.startswith("$argon2i$v=16$m=1024,t=2,p=1$"))
         self.assertTrue(ARGON2.ARGON2I.verify(password, encoded))
+        versionless = encoded.replace("$v=16$", "$")
+        self.assertTrue(ARGON2.ARGON2I.verify(password, versionless))
 
         encoded = algorithm.hash(
             password,
