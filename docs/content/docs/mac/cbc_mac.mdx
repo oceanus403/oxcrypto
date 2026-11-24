@@ -12,7 +12,8 @@ tag = CBC_MAC.AES128.mac(key, b"exactly sixteen!")
 
 CBC-MAC is ISO/IEC 9797-1 MAC algorithm 1 with padding method 1: a trailing
 partial block is padded with zero bytes, and the empty message yields an
-all-zero tag. CBC-MAC is only secure for messages of one fixed length known to
-both parties; use [CMAC](./cmac.mdx) otherwise.
+all-zero tag. Tags can be forged when messages of different lengths share a key,
+so use CBC-MAC only for messages of one fixed length known to both parties and
+[CMAC](./cmac.mdx) otherwise.
 
 It is offered over the CMAC ciphers plus Speck96 and Threefish-512/1024.

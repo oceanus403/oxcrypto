@@ -5,8 +5,9 @@ description: Authenticate messages with a secret key.
 
 Choose an algorithm, then call `mac(key, data)` for a tag,
 `verify(key, data, tag)` to check one, or `new(key)` for incremental input.
-`verify` raises `oxcrypto.InvalidTag` when the tag does not match and compares
-tags in constant time. `generate_key()` returns a random key of the
+`verify` raises `oxcrypto.InvalidTag` when the tag does not match. It compares
+tags with the `digest` crate's `verify_slice`, which is written to run in
+constant time; oxcrypto has not verified this independently. `generate_key()` returns a random key of the
 algorithm's nominal size from the operating system CSPRNG.
 
 ```python
@@ -42,14 +43,17 @@ For Poly1305, GHASH and POLYVAL see [universal hashes](../universal_hash/index.m
 
 ## Zeroization
 
-Only memory owned by Rust is zeroized. The `bytes` you pass in as keys, the
+oxcrypto turns on the upstream crates' `zeroize` features, and only memory
+owned by Rust can be zeroized. The `bytes` you pass in as keys, the
 keys from `generate_key()` and the tags you get back are Python objects. Python
 does not wipe them, and the interpreter or your code may copy them. Compiler
 register spills and arithmetic temporaries inside cipher and field operations
 are also out of reach.
 
-Inside Rust, dropping a state wipes everything it keeps: cipher key schedules,
-hash states, block buffers and MAC accumulators. Some upstream code also makes
+From reading their source, the upstream crates are written to wipe the state
+they keep (cipher key schedules, hash states, block buffers and MAC
+accumulators) when it is dropped. oxcrypto has not verified this independently,
+for example in the compiled code. Some upstream code also makes
 short-lived copies of key-derived values on the stack during setup or
 finalization and does not wipe them:
 

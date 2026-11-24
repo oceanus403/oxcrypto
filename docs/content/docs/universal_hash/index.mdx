@@ -10,11 +10,13 @@ you need a reusable key.
 
 The API matches the [MAC family](../mac/index.mdx): one-shot
 `mac(key, data)` and `verify(key, data, tag)`, and incremental `new(key)`
-returning a `MacState`. `verify` raises `oxcrypto.InvalidTag` and compares in
-constant time.
+returning a `MacState`. `verify` raises `oxcrypto.InvalidTag`; its tag
+comparison is the `digest` crate's, which is written to run in constant time.
 
-Dropping a state zeroizes the Poly1305 `r`, `s` and accumulator, the GHASH and
-POLYVAL `H` powers and accumulator, and the buffered partial block. The
+The `poly1305`, `ghash` and `polyval` crates are written to zeroize the Poly1305
+`r`, `s` and accumulator and the GHASH and POLYVAL `H` powers and accumulator
+when a state is dropped, and oxcrypto zeroizes the buffered partial block.
+oxcrypto has not verified this independently. The
 [MAC zeroization notes](../mac/index.mdx#zeroization) on Python-owned keys and
 tags apply here too.
 
