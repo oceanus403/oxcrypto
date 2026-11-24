@@ -329,7 +329,7 @@ impl SeekableContext {
     fn seek(
         &self,
         py: Python<'_>,
-        #[pyo3(from_py_with = crate::int::extract)] offset: i128,
+        #[pyo3(from_py_with = crate::int::offset)] offset: i128,
     ) -> PyResult<()> {
         let offset = u64::try_from(offset)
             .map_err(|_| value_error("offset must be a 64-bit unsigned integer"))?;

@@ -7,7 +7,7 @@ use super::template::{HashSpec, HashState, fixed_digest, variable_size};
 fixed_digest! {
     /// BLAKE3 digest algorithms.
     Blake3, "BLAKE3", "oxcrypto.hash.blake3"
-        options(#[pyo3(from_py_with = crate::int::extract)] digest_size: Option<isize> = None, key: Option<&[u8]> = None, derive_key_context: Option<&str> = None) {
+        options(#[pyo3(from_py_with = crate::int::digest_size)] digest_size: Option<isize> = None, key: Option<&[u8]> = None, derive_key_context: Option<&str> = None) {
         Blake3 => blake3_spec(digest_size, key, derive_key_context)?,
     }
 }

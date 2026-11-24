@@ -8,7 +8,7 @@ use super::template::{HashSpec, HashState, RtVariable, fixed_digest, variable_si
 fixed_digest! {
     /// BLAKE2 digest algorithms.
     Blake2, "BLAKE2", "oxcrypto.hash.blake2"
-        options(#[pyo3(from_py_with = crate::int::extract)] digest_size: Option<isize> = None, key: &[u8] = b"".as_slice(), salt: &[u8] = b"".as_slice(), person: &[u8] = b"".as_slice()) {
+        options(#[pyo3(from_py_with = crate::int::digest_size)] digest_size: Option<isize> = None, key: &[u8] = b"".as_slice(), salt: &[u8] = b"".as_slice(), person: &[u8] = b"".as_slice()) {
         Blake2b128 => blake2b(Some(16), key, salt, person, digest_size)?,
         Blake2b256 => blake2b(Some(32), key, salt, person, digest_size)?,
         Blake2b512 => blake2b(Some(64), key, salt, person, digest_size)?,

@@ -114,7 +114,7 @@ impl Variant {
     fn generate(
         &self,
         py: Python<'_>,
-        #[pyo3(from_py_with = crate::int::extract)] bits: usize,
+        #[pyo3(from_py_with = crate::int::bits)] bits: usize,
     ) -> PyResult<PrivateKey> {
         let pair = py
             .detach(|| KeyPair::<Sha384, PSS, Randomized>::generate(&mut rng(), bits))

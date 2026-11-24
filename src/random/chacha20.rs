@@ -27,7 +27,7 @@ impl ChaCha {
     fn seeded(
         &self,
         seed: &Bound<'_, PyBytes>,
-        #[pyo3(from_py_with = crate::int::extract)] stream: i128,
+        #[pyo3(from_py_with = crate::int::stream)] stream: i128,
     ) -> PyResult<ChaChaRng> {
         let stream = u64::try_from(stream)
             .map_err(|_| PyValueError::new_err("stream must be in [0, 2**64)"))?;
@@ -73,7 +73,7 @@ impl ChaChaRng {
     fn bytes<'py>(
         &self,
         py: Python<'py>,
-        #[pyo3(from_py_with = crate::int::extract)] n: isize,
+        #[pyo3(from_py_with = crate::int::n)] n: isize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let n = usize::try_from(n).map_err(|_| PyValueError::new_err("n must be non-negative"))?;
         PyBytes::new_with(py, n, |output| {

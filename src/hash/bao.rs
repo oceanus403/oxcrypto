@@ -173,8 +173,8 @@ impl Bao {
         &self,
         py: Python<'py>,
         encoded: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] start: u64,
-        #[pyo3(from_py_with = crate::int::extract)] length: u64,
+        #[pyo3(from_py_with = crate::int::start)] start: u64,
+        #[pyo3(from_py_with = crate::int::length)] length: u64,
     ) -> PyResult<Bound<'py, PyBytes>> {
         read(py, SliceExtractor::new(Cursor::new(encoded), start, length))
     }
@@ -186,8 +186,8 @@ impl Bao {
         py: Python<'py>,
         data: &[u8],
         outboard: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] start: u64,
-        #[pyo3(from_py_with = crate::int::extract)] length: u64,
+        #[pyo3(from_py_with = crate::int::start)] start: u64,
+        #[pyo3(from_py_with = crate::int::length)] length: u64,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let extractor =
             SliceExtractor::new_outboard(Cursor::new(data), Cursor::new(outboard), start, length);
@@ -201,8 +201,8 @@ impl Bao {
         py: Python<'py>,
         slice: &[u8],
         hash: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] start: u64,
-        #[pyo3(from_py_with = crate::int::extract)] length: u64,
+        #[pyo3(from_py_with = crate::int::start)] start: u64,
+        #[pyo3(from_py_with = crate::int::length)] length: u64,
     ) -> PyResult<Bound<'py, PyBytes>> {
         read(py, SliceDecoder::new(slice, &root(hash)?, start, length))
     }

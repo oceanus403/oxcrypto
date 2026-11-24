@@ -120,7 +120,7 @@ impl Reader {
     fn read<'py>(
         &self,
         py: Python<'py>,
-        #[pyo3(from_py_with = crate::int::extract)] length: isize,
+        #[pyo3(from_py_with = crate::int::length)] length: isize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let length = output_length(length)?;
         // Lock without the GIL so a waiting reader cannot block the holder.
@@ -157,7 +157,7 @@ macro_rules! extendable_output {
             fn digest<'py>(
                 &self,
                 data: &::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
-                #[pyo3(from_py_with = $crate::int::extract)] length: isize,
+                #[pyo3(from_py_with = $crate::int::length)] length: isize,
                 $($($(#[$arg_meta])* $arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 use ::pyo3::types::PyBytesMethods;
@@ -170,7 +170,7 @@ macro_rules! extendable_output {
             fn digest_chunks<'py>(
                 &self,
                 chunks: &::pyo3::Bound<'py, ::pyo3::PyAny>,
-                #[pyo3(from_py_with = $crate::int::extract)] length: isize,
+                #[pyo3(from_py_with = $crate::int::length)] length: isize,
                 $($($(#[$arg_meta])* $arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 use ::pyo3::types::{PyAnyMethods, PyBytes};

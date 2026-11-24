@@ -25,8 +25,8 @@ impl Variant {
         &self,
         password: &Bound<'py, PyBytes>,
         salt: &Bound<'py, PyBytes>,
-        #[pyo3(from_py_with = crate::int::extract)] rounds: u32,
-        #[pyo3(from_py_with = crate::int::extract)] length: usize,
+        #[pyo3(from_py_with = crate::int::rounds)] rounds: u32,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         support::derive(password, salt, length, |password, salt, output| {
             bcrypt_pbkdf(password, salt, rounds, output)

@@ -23,7 +23,7 @@ impl Variant {
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
-        #[pyo3(from_py_with = crate::int::extract)] rounds: u32,
+        #[pyo3(from_py_with = crate::int::rounds)] rounds: u32,
     ) -> PyResult<String> {
         let params = Params::new(rounds).map_err(support::value_error)?;
         support::hash(password, ShaCrypt::new(self.algorithm(), params))

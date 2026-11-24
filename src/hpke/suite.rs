@@ -333,7 +333,7 @@ impl CipherSuite {
         py: Python<'py>,
         public_key: &PublicKey,
         exporter_context: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] length: usize,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
         info: &[u8],
         psk: Option<&[u8]>,
         psk_id: Option<&[u8]>,
@@ -356,7 +356,7 @@ impl CipherSuite {
         private_key: &PrivateKey,
         enc: &[u8],
         exporter_context: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] length: usize,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
         info: &[u8],
         psk: Option<&[u8]>,
         psk_id: Option<&[u8]>,
@@ -407,7 +407,7 @@ impl SenderContext {
         &self,
         py: Python<'py>,
         exporter_context: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] length: usize,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let context = self.context.lock().expect("HPKE context lock poisoned");
         export(py, exporter_context, length, |info, output| {
@@ -441,7 +441,7 @@ impl ReceiverContext {
         &self,
         py: Python<'py>,
         exporter_context: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] length: usize,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let context = self.context.lock().expect("HPKE context lock poisoned");
         export(py, exporter_context, length, |info, output| {

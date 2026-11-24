@@ -50,7 +50,7 @@ macro_rules! digest_kdf {
                 py: ::pyo3::Python<'py>,
                 secret: &[u8],
                 $info: &[u8],
-                #[pyo3(from_py_with = $crate::int::extract)] length: u128,
+                #[pyo3(from_py_with = $crate::int::length)] length: u128,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 use ::digest::OutputSizeUser;
                 match self {

@@ -21,7 +21,7 @@ impl BakeKdf {
         py: Python<'py>,
         secret: &[u8],
         info: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] number: u128,
+        #[pyo3(from_py_with = crate::int::number)] number: u128,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let output = Zeroizing::new(py.detach(|| bake_kdf(secret, info, number)));
         Ok(PyBytes::new(py, output.as_slice()))
@@ -63,7 +63,7 @@ impl BeltKeyrep {
         key: &[u8],
         level: &[u8],
         header: &[u8],
-        #[pyo3(from_py_with = crate::int::extract)] length: u128,
+        #[pyo3(from_py_with = crate::int::length)] length: u128,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let d = &sized::<12>("level", level)?;
         let i = &sized::<16>("header", header)?;

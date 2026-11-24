@@ -81,7 +81,7 @@ macro_rules! hkdf {
                 py: Python<'py>,
                 prk: &[u8],
                 info: &[u8],
-                #[pyo3(from_py_with = $crate::int::extract)] length: u128,
+                #[pyo3(from_py_with = $crate::int::length)] length: u128,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
                     $(Self::$variant => expand::<$hmac>(py, prk, info, length)),+
@@ -96,7 +96,7 @@ macro_rules! hkdf {
                 ikm: &[u8],
                 salt: Option<&[u8]>,
                 info: &[u8],
-                #[pyo3(from_py_with = $crate::int::extract)] length: u128,
+                #[pyo3(from_py_with = $crate::int::length)] length: u128,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
                     $(Self::$variant => derive::<$hmac>(py, ikm, salt, info, length)),+

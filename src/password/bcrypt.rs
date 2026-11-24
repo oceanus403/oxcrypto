@@ -23,7 +23,7 @@ impl Variant {
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
-        #[pyo3(from_py_with = crate::int::extract)] cost: u32,
+        #[pyo3(from_py_with = crate::int::cost)] cost: u32,
     ) -> PyResult<String> {
         let bytes = password.as_bytes();
         let parts = password

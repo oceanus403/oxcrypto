@@ -48,9 +48,9 @@ impl Parameters {
     #[new]
     #[pyo3(signature = (memory_cost=MEMORY_COST, time_cost=TIME_COST, parallelism=PARALLELISM))]
     fn new(
-        #[pyo3(from_py_with = crate::int::extract)] memory_cost: u32,
-        #[pyo3(from_py_with = crate::int::extract)] time_cost: u32,
-        #[pyo3(from_py_with = crate::int::extract)] parallelism: u32,
+        #[pyo3(from_py_with = crate::int::memory_cost)] memory_cost: u32,
+        #[pyo3(from_py_with = crate::int::time_cost)] time_cost: u32,
+        #[pyo3(from_py_with = crate::int::parallelism)] parallelism: u32,
     ) -> Self {
         Self {
             memory_cost,
@@ -108,7 +108,7 @@ impl Argon2Variant {
         &self,
         password: &Bound<'_, PyBytes>,
         params: Option<&Parameters>,
-        #[pyo3(from_py_with = crate::int::extract)] version: u32,
+        #[pyo3(from_py_with = crate::int::version)] version: u32,
         secret: Option<&Bound<'_, PyBytes>>,
         associated_data: Option<&Bound<'_, PyBytes>>,
     ) -> PyResult<String> {
@@ -188,7 +188,7 @@ impl Argon2Variant {
         password: &Bound<'py, PyBytes>,
         salt: &Bound<'py, PyBytes>,
         params: &Parameters,
-        #[pyo3(from_py_with = crate::int::extract)] length: usize,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let costs = Params::new(
             params.memory_cost,

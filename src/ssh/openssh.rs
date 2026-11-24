@@ -168,10 +168,10 @@ impl Variant {
         ca_private_key: &Bound<'_, PyAny>,
         public_key: &Bound<'_, PyAny>,
         principals: Vec<String>,
-        #[pyo3(from_py_with = crate::int::extract)] valid_after: u64,
-        #[pyo3(from_py_with = crate::int::extract)] valid_before: u64,
+        #[pyo3(from_py_with = crate::int::valid_after)] valid_after: u64,
+        #[pyo3(from_py_with = crate::int::valid_before)] valid_before: u64,
         cert_type: &str,
-        #[pyo3(from_py_with = crate::int::extract)] serial: u64,
+        #[pyo3(from_py_with = crate::int::serial)] serial: u64,
         key_id: &str,
         critical_options: Option<BTreeMap<String, String>>,
         extensions: Option<BTreeMap<String, String>>,
@@ -387,7 +387,7 @@ impl Certificate {
         &self,
         py: Python<'_>,
         ca_public_key: &Bound<'_, PyAny>,
-        #[pyo3(from_py_with = crate::int::extract)] timestamp: Option<u64>,
+        #[pyo3(from_py_with = crate::int::timestamp)] timestamp: Option<u64>,
     ) -> PyResult<bool> {
         let ca = convert::public_data(ca_public_key)?.fingerprint(HashAlg::Sha256);
         let timestamp = match timestamp {

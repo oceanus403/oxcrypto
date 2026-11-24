@@ -27,7 +27,7 @@ impl Keccak {
     fn permute<'py>(
         &self,
         state: &Bound<'py, PyBytes>,
-        #[pyo3(from_py_with = crate::int::extract)] rounds: Option<isize>,
+        #[pyo3(from_py_with = crate::int::rounds)] rounds: Option<isize>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let backend = Backend::new();
         match self {
