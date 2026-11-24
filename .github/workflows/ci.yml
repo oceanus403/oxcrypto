@@ -81,11 +81,20 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
           - python: "3.10"
             rust: "1.88.0"
+          - python: "3.11"
+            rust: stable
+          - python: "3.12"
+            rust: stable
+          - python: "3.13"
+            rust: stable
           - python: "3.14"
+            rust: stable
+          - python: "3.15"
             rust: stable
     env:
       RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
