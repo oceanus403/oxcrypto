@@ -1,0 +1,714 @@
+[
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES128",
+  "key": "1f8e4973953f3fb0bd6b16662e9a3c17",
+  "iv": "2fe2b333ceda8f98f4a99b40d2cd34a8",
+  "plaintext": "45cf12964fc824ab76616ae2f4bf0822",
+  "ciphertext": "0f61c4d44c5147c03c195ad7e2cc12b2",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES128",
+  "key": "0700d603a1c514e46b6191ba430a3a0c",
+  "iv": "aad1583cd91365e3bb2f0c3430d065bb",
+  "plaintext": "068b25c7bfb1f8bdd4cfc908f69dffc5ddc726a197f0e5f720f730393279be91",
+  "ciphertext": "c4dc61d9725967a3020104a9738f23868527ce839aab1752fd8bdb95a82c4d00",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES128",
+  "key": "3348aa51e9a45c2dbe33ccc47f96e8de",
+  "iv": "19153c673160df2b1d38c28060e59b96",
+  "plaintext": "9b7cee827a26575afdbb7c7a329f887238052e3601a7917456ba61251c214763d5e1847a6ad5d54127a399ab07ee3599",
+  "ciphertext": "d5aed6c9622ec451a15db12819952b6752501cf05cdbf8cda34a457726ded97818e1f127a28d72db5652749f0c6afee5",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES192",
+  "key": "ba75f4d1d9d7cf7f551445d56cc1a8ab2a078e15e049dc2c",
+  "iv": "531ce78176401666aa30db94ec4a30eb",
+  "plaintext": "c51fc276774dad94bcdc1d2891ec8668",
+  "ciphertext": "70dd95a14ee975e239df36ff4aee1d5d",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES192",
+  "key": "eab3b19c581aa873e1981c83ab8d83bbf8025111fb2e6b21",
+  "iv": "f3d6667e8d4d791e60f7505ba383eb05",
+  "plaintext": "9d4e4cccd1682321856df069e3f1c6fa391a083a9fb02d59db74c14081b3acc4",
+  "ciphertext": "51d44779f90d40a80048276c035cb49ca2a47bcb9b9cf7270b9144793787d53f",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES192",
+  "key": "16c93bb398f1fc0cf6d68fc7a5673cdf431fa147852b4a2d",
+  "iv": "eaaeca2e07ddedf562f94df63f0a650f",
+  "plaintext": "c5ce958613bf741718c17444484ebaf1050ddcacb59b9590178cbe69d7ad7919608cb03af13bbe04f3506b718a301ea0",
+  "ciphertext": "ed6a50e0c6921d52d6647f75d67b4fd56ace1fedb8b5a6a997b4d131640547d22c5d884a75e6752b5846b5b33a5181f4",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES256",
+  "key": "6ed76d2d97c69fd1339589523931f2a6cff554b15f738f21ec72dd97a7330907",
+  "iv": "851e8764776e6796aab722dbb644ace8",
+  "plaintext": "6282b8c05c5c1530b97d4816ca434762",
+  "ciphertext": "6acc04142e100a65f51b97adf5172c41",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES256",
+  "key": "dce26c6b4cfb286510da4eecd2cffe6cdf430f33db9b5f77b460679bd49d13ae",
+  "iv": "fdeaa134c8d7379d457175fd1a57d3fc",
+  "plaintext": "50e9eee1ac528009e8cbcd356975881f957254b13f91d7c6662d10312052eb00",
+  "ciphertext": "2fa0df722a9fd3b64cb18fb2b3db55ff2267422757289413f8f657507412a64c",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cbc",
+  "variant": "CBC",
+  "cipher": "AES256",
+  "key": "fe8901fecd3ccd2ec5fdc7c7a0b50519c245b42d611a5ef9e90268d59f3edf33",
+  "iv": "bd416cb3b9892228d8f1df575692e4d0",
+  "plaintext": "8d3aa196ec3d7c9b5bb122e7fe77fb1295a6da75abe5d3a510194d3a8a4157d5c89d40619716619859da3ec9b247ced9",
+  "ciphertext": "608e82c7ab04007adb22e389a44797fed7de090c8c03ca8a2c5acd9e84df37fbc58ce8edb293e98f02b640d6d1d72464",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES128",
+  "key": "085b8af6788fa6bc1a0b47dcf50fbd35",
+  "iv": "58cb2b12bb52c6f14b56da9210524864",
+  "plaintext": "4b5a872260293312eea1a570fd39c788",
+  "ciphertext": "e92c80e0cfb6d8b1c27fd58bc3708b16",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES128",
+  "key": "701ccc4c0e36e512ce077f5af6ccb957",
+  "iv": "5337ddeaf89a00dd4d58d860de968469",
+  "plaintext": "cc1172f2f80866d0768b25f70fcf6361aab7c627c8488f97525d7d88949beeea",
+  "ciphertext": "cdcf093bb7840df225683b58a479b00d5de5553a7e85eae4b70bf46dc729dd31",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES128",
+  "key": "0a8e8876c96cddf3223069002002c99f",
+  "iv": "b125a20ecd79e8b5ae91af738037acf7",
+  "plaintext": "4fd0ecac65bfd321c88ebca0daea35d2b061205d696aab08bea68320db65451a6d6c3679fdf633f37cf8ebcf1fa94b91",
+  "ciphertext": "cdd1ba252b2c009f34551a6a200602d71ffbf13e684a5e60478cdf74ffe61dfded344bdc7e8000c3b0b67552917f3e4c",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES192",
+  "key": "1bbb30016d3a908827693352ece9833415433618b1d97595",
+  "iv": "b2b48e8d60240bf2d9fa05cc2f90c161",
+  "plaintext": "b4e499de51e646fad80030da9dc5e7e2",
+  "ciphertext": "8b7ba98982063a55fca3492269bbe437",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES192",
+  "key": "69f9d29885743826d7c5afc53637e6b1fa9512a10eea9ca9",
+  "iv": "3743793c7144a755768437f4ef5a33c8",
+  "plaintext": "f84ebf42a758971c369949e288f775c9cf6a82ab51b286576b45652cd68c3ce6",
+  "ciphertext": "a3bd28bb817bdb3f6492827f2aa3e6e134c254129d8f20dbc92389b7d89702d6",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES192",
+  "key": "9b4c9e6410828173019caad0a2cd13dce21f318bf8b428c3",
+  "iv": "10ba56e67d96a0b25b71ec7461bc3b3b",
+  "plaintext": "5174f3f2eec0e7c894955401ac4b7fde3f5169690121f6088f734e53f5b1842373ac76eb818df44c100e24e313ea2466",
+  "ciphertext": "cd9967de6341671ddc172db19d0a1d432f57accfa6e931706f5f73caf78b4c8af0ad7ef9fe6a1e9b58b0fea85818b747",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES256",
+  "key": "e1c6e6884eee69552dbfee21f22ca92685d5d08ef0e3f37e5b338c533bb8d72c",
+  "iv": "cea9f23ae87a637ab0cda6381ecc1202",
+  "plaintext": "b72606c98d8e4fabf08839abf7a0ac61",
+  "ciphertext": "2981761d979bb1765a28b2dd19125b54",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES256",
+  "key": "ae59254c66d8f533e7f5002ced480c33984a421d7816e27be66c34c19bfbc2a8",
+  "iv": "821dd21653ece3af675cd25d26017ae3",
+  "plaintext": "3cb4f17e775c2d6d06dd60f15d6c3a103e5131727f9c6cb80d13e00f316eb904",
+  "ciphertext": "ae375db9f28148c460f6c6b6665fcc2ff6b50b8eaf82c64bba8c649efd4731bc",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "AES256",
+  "key": "cdeda3ecc356c6ac4ca56187f4410a4d9aa2323fd21ba77b87f75cbbe5c86d3f",
+  "iv": "e5ed193d8c5aedafa405528a381fcb12",
+  "plaintext": "c198f566ea881d4390172a30d474dff034af593e5470f21cfee96668670934b0b4f24747bcaed698101d89bb3932dd46",
+  "ciphertext": "ce62fe00eaed5a8c639e3179bd75216cf8e60b42936ced7cde0e803c923dfcfd46be83782519e4997dc741e22c10a172",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES128",
+  "key": "c57d699d89df7cfbef71c080a6b10ac3",
+  "iv": "fcb2bc4c006b87483978796a2ae2c42e",
+  "plaintext": "61",
+  "ciphertext": "24",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES128",
+  "key": "0d8f3dc3edee60db658bb97faf46fba3",
+  "iv": "e481fdc42e606b96a383c0a1a5520ebb",
+  "plaintext": "aacd",
+  "ciphertext": "5066",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES128",
+  "key": "c8fe9bf77b930f46d2078b8c0e657cd4",
+  "iv": "f475c64991b20eaee183a22629e21e22",
+  "plaintext": "c90635",
+  "ciphertext": "d27691",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES192",
+  "key": "32a1b0e3da368db563d7316b9779d3327e53d9a6d287ed97",
+  "iv": "3dd0e7e21f09d5842f3a699da9b57346",
+  "plaintext": "54",
+  "ciphertext": "6d",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES192",
+  "key": "a6381dcc18dd85d7729c1dce90743bbe1df580d857f5b9c4",
+  "iv": "c0ac501fad7f4a1465daf32e18fc1a4f",
+  "plaintext": "a456",
+  "ciphertext": "8fb6",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES192",
+  "key": "d08dbee4732c7ffc544c1695b201d30e795037325ef0aa18",
+  "iv": "a1e39aeeb972a8d70aa0fc7d6fac6eac",
+  "plaintext": "fd115d",
+  "ciphertext": "c4c016",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES256",
+  "key": "34e8091cee09f1bd3ebf1e8f05f51bfbd4899ef2ae006a3a0f7875052cdd46c8",
+  "iv": "43eb4dcc4b04a80216a20e4a09a7abb5",
+  "plaintext": "f9",
+  "ciphertext": "28",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES256",
+  "key": "e04e43173113109e1343393842fe6caef3f8a2e506d7f55f83dcb10444c6ad23",
+  "iv": "a38b88a293b077fb5546636aad90d663",
+  "plaintext": "2914",
+  "ciphertext": "69a6",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb8",
+  "variant": "CFB8",
+  "cipher": "AES256",
+  "key": "064874092f7a13cc4462247ad423d0e96edf42e8b67a5a23b7a0a6477b098e66",
+  "iv": "338c552ff1eca14408e05d8cf9f3b31b",
+  "plaintext": "b974fa",
+  "ciphertext": "1cff95",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES128",
+  "key": "d7d57bd847154af9722a8df096e61a42",
+  "iv": "fdde201c91e401d9723868c2a612b77a",
+  "plaintext": "81883f22165282ba6a442a8dd2a768d4",
+  "ciphertext": "84cc130b6867623696aa8f523d968ade",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES128",
+  "key": "c9f4ce21b4c7daaa4f93e292dc605bc5",
+  "iv": "5e5a8cf2808c720e01c1ed92d470a45d",
+  "plaintext": "8e19c5cacd015a662e7f40cdecadbf79a68081c06d9544b41c2dd248e77633b4",
+  "ciphertext": "885dc48add7ee6a1839bc5c5e03beae071301ecf91a0111520cde0d3a112f5d2",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES128",
+  "key": "7a70cc6b261eeccb05c57117d5763197",
+  "iv": "bb7b9667fbd76d5ee204828769a341b1",
+  "plaintext": "823cbaae3760c85512a3c83fd60bb54b7cfc739b295b63e05ef435d86e19fd15368c89ff08a0f21ce89a728ffb5d75df",
+  "ciphertext": "f5c49aae8a026bf05e525a12ab7e195eea8a1b71a8d32a5113aa8974858f2cfc0339805003a0cb1a7be19f376d4604eb",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES192",
+  "key": "2943e3edfa815260a8a697b386ca3ae3eee914f22b3857dc",
+  "iv": "c6995f00318c241217cdc82cf2fa43f9",
+  "plaintext": "67e2cf5d63334ae03dbda91100ab781b",
+  "ciphertext": "225e8bfb133c4332ba6e95ddb841370d",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES192",
+  "key": "6a32b19fc5f048a29efe97927e8f91df23390278d4fc81eb",
+  "iv": "39776bf5d8965c7b795e3c6f23115cac",
+  "plaintext": "e8bc8453a7d47de7a9ccd94385b008693e4645f3179311b4a9a1e09c328012dc",
+  "ciphertext": "18132430a50b89c64c72c5d9092d8bfb844291799d70151690ca85837d89a79d",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES192",
+  "key": "155f12744f6cf7e1f108df341c5e9c02ddd44812b285e46f",
+  "iv": "855a5899180472427a1002c0ba5a3dff",
+  "plaintext": "e7efcd84d52e30376d96ace92160e2ce247e4b82748c679d18041887a6b1488e0966d23581efa0cfeb48114d430d9d55",
+  "ciphertext": "d6079c22d740637b24fd801eb02ab24e6d0f32a9ae7c0eafb13b5fcfdf05e1811c2ed7f337e1b964ed0da10990b50de6",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES256",
+  "key": "6f419b4c683a44d67d234eaa6b57f622f912de657dddb280a14d0cb967ed951f",
+  "iv": "19b888800ff1d0116124f79dfae54ffe",
+  "plaintext": "3d12989faf41ba75bfa70e2bcc2fa222",
+  "ciphertext": "2d6b005e8d3bc6ea9f62dca36d47aea5",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES256",
+  "key": "a92577607968dbeee135a24edc2f3263926d97141f2c6d9f96c0012f45d1b3b0",
+  "iv": "97bfebec0c2e7704d002dc6a1fd36901",
+  "plaintext": "bb28705ef9e5151afc73e3886f25f52175dbb57ae36eacc5ac4e989b9d69bff9",
+  "ciphertext": "944169b510b2825505a14b22eaba744c19ee30da6ed697e3b879425f26808289",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ofb",
+  "variant": "OFB",
+  "cipher": "AES256",
+  "key": "c4c7fad6535cb8714a5c40779a8ba1d2533e23b4b258732a5b7801f4e371a794",
+  "iv": "5eb93313b871ff16b98a9bcb43330d6f",
+  "plaintext": "6d0bb079638471e939d4531486c14c259aeec6f3c00dfdd6c050a8baa820db71cc122c4e0c1715ef55f3995a6bf02a4c",
+  "ciphertext": "0f54617159d03ffc1bfafb602930d700f4a4a8e6dd93944664d219c4c54dde1b0453e173f51874aefd64a2e1e27613b0",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "BELT_BLOCK",
+  "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+  "iv": "be32971343fc9a48a02a885f194b09a1",
+  "plaintext": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b",
+  "ciphertext": "c31e490a90efa374626cc99e4b7b8540a6e48685464a5a06849c9ca769a1b0ae55c2cc5939303ec832dd2fe16c8e5a1b",
+  "source": "STB 34.101.31-2020 tables A.7-A.8"
+ },
+ {
+  "module": "cfb",
+  "variant": "CFB",
+  "cipher": "BELT_BLOCK",
+  "key": "92bd9b1ce5d141015445fbc95e4d0ef2682080aa227d642f2687f93490405511",
+  "iv": "7ecda4d01544af8ca58450bf66d2e88a",
+  "plaintext": "fa9d107a86f375ee65cd1db881224bd016aff814938ed39b3361abb0bf0851b652244eb06842dd4c94aa4500774e40bb",
+  "ciphertext": "e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c4ff33c657b637c306add4ea7799eb23d31",
+  "source": "STB 34.101.31-2020 tables A.7-A.8"
+ },
+ {
+  "module": "pcbc",
+  "variant": "PCBC",
+  "cipher": "AES128",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "iv": "101112131415161718191a1b1c1d1e1f",
+  "plaintext": "000000000000000000000000000000000000000000000000000000000000000099706487a1cde613bc6de0b6f24b1c7aa448c8b9c3403e3467a8cad89340f53b",
+  "ciphertext": "07feef74e1d5036e900eee118e94929389cf8408250bf8c4ac9a44865364b83754e0432cead98fa7ca5db40858ed9e27532dd30e15e74d9a0c8483a6d8b73268",
+  "source": "RustCrypto pcbc AES-128 vector"
+ },
+ {
+  "module": "ige",
+  "variant": "IGE",
+  "cipher": "AES128",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "iv": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "plaintext": "0000000000000000000000000000000000000000000000000000000000000000",
+  "ciphertext": "1a8519a6557be652e9da8e43da4ef4453cf456b4ca488aa383c79c98b34797cb",
+  "source": "OpenSSL IGE test vectors via RustCrypto ige"
+ },
+ {
+  "module": "ige",
+  "variant": "IGE",
+  "cipher": "AES128",
+  "key": "5468697320697320616e20696d706c65",
+  "iv": "6d656e746174696f6e206f6620494745206d6f646520666f72204f70656e5353",
+  "plaintext": "99706487a1cde613bc6de0b6f24b1c7aa448c8b9c3403e3467a8cad89340f53b",
+  "ciphertext": "4c2e204c6574277320686f70652042656e20676f74206974207269676874210a",
+  "source": "OpenSSL IGE test vectors via RustCrypto ige"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES128",
+  "key": "edfdb257cb37cdf182c5455b0c0efebb",
+  "iv": null,
+  "plaintext": "1695fe475421cace3557daca01f445ff",
+  "ciphertext": "7888beae6e7a426332a7eaa2f808e637",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES128",
+  "key": "edfdb257cb37cdf182c5455b0c0efebb",
+  "iv": null,
+  "plaintext": "1695fe475421cace3557daca01f445ff",
+  "ciphertext": "7888beae6e7a426332a7eaa2f808e637",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES128",
+  "key": "edfdb257cb37cdf182c5455b0c0efebb",
+  "iv": null,
+  "plaintext": "1695fe475421cace3557daca01f445ff",
+  "ciphertext": "7888beae6e7a426332a7eaa2f808e637",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES192",
+  "key": "61396c530cc1749a5bab6fbcf906fe672d0c4ab201af4554",
+  "iv": null,
+  "plaintext": "60bcdb9416bac08d7fd0d780353740a5",
+  "ciphertext": "24f40c4eecd9c49825000fcb4972647a",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES192",
+  "key": "61396c530cc1749a5bab6fbcf906fe672d0c4ab201af4554",
+  "iv": null,
+  "plaintext": "60bcdb9416bac08d7fd0d780353740a5",
+  "ciphertext": "24f40c4eecd9c49825000fcb4972647a",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES192",
+  "key": "61396c530cc1749a5bab6fbcf906fe672d0c4ab201af4554",
+  "iv": null,
+  "plaintext": "60bcdb9416bac08d7fd0d780353740a5",
+  "ciphertext": "24f40c4eecd9c49825000fcb4972647a",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES256",
+  "key": "cc22da787f375711c76302bef0979d8eddf842829c2b99ef3dd04e23e54cc24b",
+  "iv": null,
+  "plaintext": "ccc62c6b0a09a671d64456818db29a4d",
+  "ciphertext": "df8634ca02b13a125b786e1dce90658b",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES256",
+  "key": "cc22da787f375711c76302bef0979d8eddf842829c2b99ef3dd04e23e54cc24b",
+  "iv": null,
+  "plaintext": "ccc62c6b0a09a671d64456818db29a4d",
+  "ciphertext": "df8634ca02b13a125b786e1dce90658b",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ecb",
+  "variant": "ECB",
+  "cipher": "AES256",
+  "key": "cc22da787f375711c76302bef0979d8eddf842829c2b99ef3dd04e23e54cc24b",
+  "iv": null,
+  "plaintext": "ccc62c6b0a09a671d64456818db29a4d",
+  "ciphertext": "df8634ca02b13a125b786e1dce90658b",
+  "source": "NIST CAVP AES MMT sample vectors via RustCrypto block-modes"
+ },
+ {
+  "module": "ctr",
+  "variant": "CTR128BE",
+  "cipher": "AES128",
+  "key": "94a70c2b30605b628a7b236c449e6d7d",
+  "iv": "8bd9da07491730319fb127d1cf60c52c",
+  "plaintext": "854cba70749eb315ea02a43d492d326232531dad45b18e73c0a8bdef31826c538993372ad25ef9d583c8a73765d2ec19dd1d339ef4ba0a3ae5ec3ae758818a9297ad3d5ab32a94d0d93a62c0f17ddf4b7fbd1b2d56a8ef2f4b515aab7fdb06530a574632c07b1ef05612f295f172144002113d20c07a3a4c287edbbe1c8d1ed1fd30dcb26a78bbf969162f3dce551ae04530dea27d659794fc78e816c2ad0d390cff8d5d3aa02478b9aaaec4da80f37abbcfa582bd5caccf156832345d21d3005f69cfbbca76fe7a41540bee9759aac98597ff49c9818c4e6a4cf8ad7a69d2dd2781cf1c66d282a6c0d9b124cacc2b5817137955fd2a4e6b2e158b5da8c50b18004aec94b4202093e76316b7b2cc6d3020970b80aef7430602bc42d7d4b591ec9968cf0cd8f026a64a41c46d05067f4ccc1c9cc664ae7a45b37815f9107c61c90c856eea326d1139c00033c2dcba9cc0321bdf6a5a0e061c7c116a8c83e7a607da1a9034dec1ae5648e9e17ec10c022ceb6a117b1650785e14ff815b1c283ed0f8911d0bdf659aabfb0591565f0a32c02de7458d501cb713b81980b1da2edf581a02b82400f7e9674551473f6988ce3c9e4452cfc189ff1c341fa38d217450fc92cb24baec7e3d33e473fef582ebe1a7acdbacb239d71a6cea2d28c04a32de265107ddf8a9df985a40c9fe14159d40794476b22fbf8fd724d038151576d2fb94c759c2a1000c9cc5309a711561b3015d9cf63ed19280aa282f07d81a76abc0f915d7e853f8d3d3d74b711a31bb44e9d21bb947bb6813bc894b2e2eff98c4a6753a20eb24a82bf43ee9c398d2602751ea44d0adf21482e03a1c866d600f945cd90efbf09c59c4b4f65c68d3081e2973016ca6a3a97c7ae5137009bda3039877bb94407eeb0083b0c2fabc522dfc8a8a240239f4dd72654186ab4d7e9fdf7dd9ec0851476efde5b2801c738802a7e52e24b03e6c6d37328a1a1597a773b41fe157eb3cd9c9d60e6012e4a79dfdd2af4834e0bf304a9b8acdb2c06ee0446a780eb7752d22ff9f85df554bb35f9d8c3d2d0af7e144642cdf33c97225bcd2207ca8bad34434d5db9f99d520df73a021acfc2a65107313c18989ecc77d8dc32da42696eaeda10498d07eb6df523b0bb345b302441fd0849347ca3d4c19ab9283c113f03a90918253689a081b90c3eb65ccb6675507110d4efda9d1a46455c81b1898e7ff9a71652c5a1202079bc25626eb5f84c42e5e57c13f17754d3a80df29b65fcebb9c1c1063696c1bba758b3f61a6255f987879053e31fdad3d4285ae808dcc66d3b182c0cedb26fa7466e825145f2dfe2360405d39071cd4f8269d905164faa6817884eb8561f6c4e7246af675b9c5be30c924e83655690db10c5385771d9044f8445db13713774e",
+  "ciphertext": "4bff94968d8e00a820941b20eb1da601f293094f3cbc517b48c7dcaa462f0d5ea72f80c761d4b35eaa7067c18a33c89455b1a9051a97918e7163926f4865ca56554fef68ff684d9de8d5096ee87bdb1f9eac590f16462bee9fdd47ac98cef122b982c9e1a5c6b40f910df712a5b85bdb9924ebee363bcc9d719738ff1d095e9f925e4a26c8f1f409881c0959c8555571c1f95c6575f5ba95060caf8630ded278171f6ac97fef96401decf64acfbfd3324563f1dd9a81f0f608d55942b158a6b38a7de6b3aa5f7fe7598312edab66bc498188604ed8aa68953eddff61697780b7b5612c7a8b6d73e88bbcc980c0c13a1dcbb18b87d8a8523815f3e7fcc997295e6ad5e1e0c324fca305af6fa7311e05c78ad73819aebf57e93f21f9ebc3d79dcf5e1302f681e16e0bdb9126ff210c182fd9c96b289076a686d61d1a643a23bf8abec2f13521c211d25eebd5fecde1635093dbb64da90732f6fb67839df20b9665c19aede6a697dd43ca4c667cbd0a52cd48a8907e0f3d6e461378a5a4cea14e1d23fb2b64f90c9ad9bca60eb00f3f018ba5aab53e90a458685fddb64f757f22e7d242f63658a6806770b73075e9326fbf846eadd9bbca5345747f58c9fcb087cce31b68af4657a7607af2154ba6f309391616e416d790f1378e20141cd5be2dbe92d03f66e31b96c8e049f88103d8ece42302a1007fcdc18c0504e2a1b5ebe1527a89f052e54693c7f8855a5fd53e0a85d2160b6782ab53fb81e1e1136b0d9cb4cfc5834caef4fd5932eb7030f753c7b964053a0ece7b1df06bb540735746d4f634f33d323779d3f6c0c0edead109442d86a4146576f3dd7059965370117f8cc778f0cccc1552487e153b74f6da9d6ec87beb6a8f6118fc23cc0608f1bc50795142bb8d9e23338f04b334c2308be83634d1ab5b94df10ef7175a668d3924888f0a3874f17b4340288f28eff2df8ddcb995b0433f2eeafec81b6165ac3eef8586b921d8910336207dc238abc2c3a68c3f527f762fecf2ccfca5af6ca6463c3d55dde8145e96a6af76bf0b42d108e5a4c1bfd47cc17153388f1e4d40b095c0bb48fe1866da11a6eccf26f06102b441900a00001e739066d8b9350d18c3fcfac77c317bc272f88877af416b126d5ace99ac4fcc14652313068c101c1ad90c11f554122c73432c0e54874e8c4d83737dbe2002c7f1422f6efb34b6b34cd6924f2212b04597870e0ab994c4ea1472fad2a03578dc2f7c4ebc5598042c2d84972bc5071f5574083755f01175c2c92193906b7b2f95b8ed0611de4b6dcaee4febda99074eeea80aa4b26f1f05e10f00b404db28fb9fc3954bde33bd4e42e863c8968fc3a64a271e98466e99a7f3d7eead79db9646c9db1e4e7756aeebc9eaf1134656c5294f01c46b83bd2c1",
+  "source": "RustCrypto ctr AES-CTR vector"
+ },
+ {
+  "module": "ctr",
+  "variant": "CTR128BE",
+  "cipher": "AES256",
+  "key": "8101d49a4d1d1d52c1c6185297f4c1cddee53c31814115c2a4a71112b6132f82",
+  "iv": "8d92d61d3d0f0ba3dfd3f22bfc337dde",
+  "plaintext": "bb761c6e674887e239982793324b452efe6a8e7b122de33c04bd4dac9ca91b56113f853c47c60497ff89812a7b2b0ce64e822d94fb75cca2f00f9229cd4f5a1c0ad92f2eacaeab581882e9c2bfaba8d1982b1b0a0115f7f8b784716c4593a96dbe4d2610b9f29cef58d57d76aaea87366fc0b491c872c89248d8ce458df10b0de6e05b2d41e560dbba64aa5eef839bfa0293b9654022d6ec1111cfe9c35d8a7a6f5ef144c6b75343aeb2426408e95fad23ac7526d239ab484743fc2662fcc4ecf586f81d9254041c465fecc77ca2bbb5cdc1b6026b12331ddeac89333b01bb353982cb02588bd3bd3efd47c52c910696d439f643c6e400d8f50e536d854927f9fd3b16d01e7c2da43928b7cf817f8c5970bb0186d5b4c3ff04ac9e0cfc0aafd2158ea282251ed1a5403f13c842b53b7418ec2ab12b167f6cd3f757c5938e882342816c8456bd73244d1e45d8706433a7c1f4726a41cf62f5c505cbd2c6f0f747935c4e3091961f293f8428f8d0c30459c9e1b5c385a2802efa07931e894cef93e1049c21797b76944e916f3a1a58721de29205f1073cb2c0fe87900aa7cf6097fb8defda1372f02346b360c3a1f29d393a2fc45b4d1cfb625a0445ad18bea0c8c9ad389f8110c8b0c47dd74cc6a470f359df7a25c7b0737e8bb1882452bcc744e7ee7cb4371210afb19c913f0052ea38c997ad5db5f960a774a6b8abe227e65c06f8fb9623ac63792d6a1e23da2d330e88b2770de58f148f5a39b9be9c8ee2a5b599bffd9303b730ba559a0090c6e112a514f78675443b73e4772eb86d60c7ac109745cc900cdb90de6e79ee26f2c2679ad4dd48c831e86127764f493aaf9dd30c4b50867228970a9062d9b9d23bb5713efb1e02353f3fadcde7c4b0043fe69b7645a1cd119ee7b64d8e9294289430af64546b6f2efaeccc1cb0140d71c4bd4a1401a91b2cfb294cf9d7fa5344d4cb260c039cdd3ecc674859bd0fd5d4fba8d026750103fc29cbddfb0fd4e5217eaa35b8bd9aacca24820790dd5fd8e9d1da5c1bfde9fcdb156e9d6ffe8a4cd57cdefb5f8a42ba751b30769da268533da704f26f233ec31f0bff2bc8f65bb93f5ad21a232d42eb16dba69f92636d6517c1ebe8b4c755ee2201e42fc47624335ac6a5596c44d1913b28f790e95f2bee3753dae5d3d6d1954c628b4c79fc8a335bca6498a4ab1d9980d6d42b149ebbc1d75ee713c7e4ec12a79127ff6643410b850df1fc2a5d03021142c1837fb303c910c7f9dea9b82cdd1ae39dce9e2363212dcb5f0b584ec9b1cdb168633f5b6f14eb6ac85d32239f438a924194ac86402fde32af6dde7918fdf6014854a86d29d1a1a7155d8792cc1a4753eaea9a4a12bb7437c7efbdacb4df2261bfa0cb3f3f10a88e37fb4705d4bae2b1f7a6",
+  "ciphertext": "b2361265460fbf1226d2e87430312e90046bd1d3de39e86d33db01141eea3ea455fd04c7ef54acf9313fdd07d81690ffd42bfa66812cb1d2caba71118c25dc15ebea4bf423de55e9ddeb18193becf9465c0d47c9914776c58010ae06745a5d571990dabe3b47d002603a38c125330d4f2ae899ee291aa6da149ea25ab95bc466698c81df3a8a69bba2e29a7d8f638284b252bf9fd1ec25cff84ec1bd611347744648fbdced09b91e858e692a64806b3483541e7f561ee9da595c55d27193596edc17076164ed4653d2debbd14e9f277ad03fdd71d15b84c25238d7cb5fedb5cd883bb3872a49c10bd267c3ba74950854182b8be68c3be09dc5f5482b2389b2fa625d36c627fea1ca12f94940fc60c58e91dd93244c7200eb02ec2924a14f0d70cac18c4fa0869005598ce0951c6fb6079c68d090016587942522c56b35d2f9f72ee7b6933bb41411c727c371d66c4ed6557ae393d87a05fed72dc7bc2192e7e916b28f57164fdf095dd3f1e16227ffa7ee822fb946fcc2428bffc5d438bc2337cacb33cc3a83e09e1d16e1e3f0997cd4c5d8ad364225b8a2cfec67669958a138dbb274915d7f20a09d6981d28c607ff7b6560c2e02439596867183d85bda5a682569e0d560f316f9397ab9dac83ce18f5d543935c8b078459dcc61ee71a2f80ca5c7e2fbe4938c1b75c6c6b5084ea70838cee504236ba8a005a71e849a80462202f69632e6f6c294d4dbacd8bde3efc36cb3e740491638308bdd28a1e7e64bbbfdd9c34eecc981b1ee85f429b65b2ffd5ede839281cc5bddb97976cbc82a1f46850639b668511d32c616b2f545444588548c42a7dde20dba4afccc0b9ad598d796f3cbfb77d7d827c57ba158a2a8ca254c69ab09fc2dab68f9b15586bca6944d080737656469fa5839ce230c7ae35336e34326ae43bde7da8dcff31c63ab633d7743a4dda874a91d9ded6d1e91a00d40fc60db2591af3888978a312c8f19cd74fb9865364e8fd8167bc3143d4b4b95d076ce2ddcf5d46d0a85ac477631fbb179c7ea42ecb22f35861381b5eb15888614b5a2d799649b1302a3a617c8754c2b136ba3fe891dfa38570ce061103c5847a036c7c637d9c1166613d082840517aba49c3c018272093506a45f3ff47cefe87d51387d76d66f452a65116e1f741e2a68a35eba4e2030d6f1cd3c0e9be396b56190095c9349234d5aa265bee9263c454c70086313abefe09bbaff28f30b556c494aebaf63aa34858e10b8e4d0d376e94b37e09faaa89b36082a857f648e6d8536d3a19c4eb896587484b4e266239125087d0eb7a3a44c0d63df1ee35ebf270b583e4d5d72bb912fc32bb6968395d1a5f5f1dec66dbdaf6668fc29ec2f8866fdcda64d92f2ceb8bc45ac4c76ba8211a3b73df7e31895a2c648",
+  "source": "RustCrypto ctr AES-CTR vector"
+ },
+ {
+  "module": "ctr",
+  "variant": "CTR32BE",
+  "cipher": "AES128",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "iv": "11111111111111111111111111111111",
+  "plaintext": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "ciphertext": "35d14e6d3e3a279cf01e343e34e7ded36eeadb04f42e2251ab4377f257856dba0ab37657b9c2aa09762e518fc9395d5304e96c34ccd2f0a95cde7321852d90c0",
+  "source": "RustCrypto ctr Ctr32BE counter_incr"
+ },
+ {
+  "module": "ctr",
+  "variant": "CTR32BE",
+  "cipher": "AES128",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "iv": "222222222222222222222222fffffffe",
+  "plaintext": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "ciphertext": "58fc849d1cf53c54c63e1b1d15cb3c8aaa335f72135585e9ff943f4dac77cb63bd1ae8716be69c3b4d886b222b9b4e1e67548ef896a96e2746d8ca6476d8b183",
+  "source": "RustCrypto ctr Ctr32BE counter wrap"
+ },
+ {
+  "module": "ctr",
+  "variant": "CTR32LE",
+  "cipher": "AES128",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "iv": "11111111111111111111111111111191",
+  "plaintext": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "ciphertext": "2a0680b210cad45e886d7ef6dab357c9f18b39aff6930fdb2d9fce34261ff699eb96774669d24b560c9ad028c5c39c4580775a82065256b4787dc91c6942b700",
+  "source": "RustCrypto ctr Ctr32LE (AES-GCM-SIV nonce) counter_incr"
+ },
+ {
+  "module": "ctr",
+  "variant": "CTR64BE",
+  "cipher": "KUZNYECHIK",
+  "key": "8899aabbccddeeff0011223344556677fedcba98765432100123456789abcdef",
+  "iv": "1234567890abcef00000000000000000",
+  "plaintext": "1122334455667700ffeeddccbbaa998800112233445566778899aabbcceeff0a112233445566778899aabbcceeff0a002233445566778899aabbcceeff0a0011",
+  "ciphertext": "f195d8bec10ed1dbd57b5fa240bda1b885eee733f6a13e5df33ce4b33c45dee4a5eae88be6356ed3d5e877f13564a3a5cb91fab1f20cbab6d1c6d15820bdba73",
+  "source": "GOST R 34.13-2015 A.1.2"
+ },
+ {
+  "module": "ctr",
+  "variant": "CTR32BE",
+  "cipher": "MAGMA",
+  "key": "ffeeddccbbaa99887766554433221100f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+  "iv": "1234567800000000",
+  "plaintext": "92def06b3c130a59db54c704f8189d204a98fb2e67a8024c8912409b17b57e41",
+  "ciphertext": "4e98110c97b7b93c3e250d93d6e85d69136d868807b2dbef568eb680ab52a12d",
+  "source": "GOST R 34.13-2015 A.2.2"
+ },
+ {
+  "module": "belt_ctr",
+  "variant": "BELT_CTR",
+  "cipher": null,
+  "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+  "iv": "be32971343fc9a48a02a885f194b09a1",
+  "plaintext": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b",
+  "ciphertext": "52c9af96ff50f64435fc43def56bd797d5b5b1ff79fb41257ab9cdf6e63e81f8f00341473eae409833622de05213773a",
+  "source": "STB 34.101.31-2020 tables A.15-A.16"
+ },
+ {
+  "module": "belt_ctr",
+  "variant": "BELT_CTR",
+  "cipher": null,
+  "key": "92bd9b1ce5d141015445fbc95e4d0ef2682080aa227d642f2687f93490405511",
+  "iv": "7ecda4d01544af8ca58450bf66d2e88a",
+  "plaintext": "df181ed008a20f43dcbbb93650dad34b389cdee5826d40e2d4bd80f49a93f5d212f6333166456f169043cc5f",
+  "ciphertext": "e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c4ff33c657b637c306add4ea779",
+  "source": "STB 34.101.31-2020 tables A.15-A.16"
+ },
+ {
+  "module": "cts",
+  "variant": "CBC_CS3",
+  "cipher": "AES128",
+  "key": "636869636b656e207465726979616b69",
+  "iv": "00000000000000000000000000000000",
+  "plaintext": "4920776f756c64206c696b652074686520",
+  "ciphertext": "c6353568f2bf8cb4d8a580362da7ff7f97",
+  "source": "RFC 3962 appendix B"
+ },
+ {
+  "module": "cts",
+  "variant": "CBC_CS3",
+  "cipher": "AES128",
+  "key": "636869636b656e207465726979616b69",
+  "iv": "00000000000000000000000000000000",
+  "plaintext": "4920776f756c64206c696b65207468652047656e6572616c20476175277320",
+  "ciphertext": "fc00783e0efdb2c1d445d4c8eff7ed2297687268d6ecccc0c07b25e25ecfe5",
+  "source": "RFC 3962 appendix B"
+ },
+ {
+  "module": "cts",
+  "variant": "CBC_CS3",
+  "cipher": "AES128",
+  "key": "636869636b656e207465726979616b69",
+  "iv": "00000000000000000000000000000000",
+  "plaintext": "4920776f756c64206c696b65207468652047656e6572616c2047617527732043",
+  "ciphertext": "39312523a78662d5be7fcbcc98ebf5a897687268d6ecccc0c07b25e25ecfe584",
+  "source": "RFC 3962 appendix B"
+ },
+ {
+  "module": "cts",
+  "variant": "CBC_CS3",
+  "cipher": "AES128",
+  "key": "636869636b656e207465726979616b69",
+  "iv": "00000000000000000000000000000000",
+  "plaintext": "4920776f756c64206c696b65207468652047656e6572616c20476175277320436869636b656e2c20706c656173652c",
+  "ciphertext": "97687268d6ecccc0c07b25e25ecfe584b3fffd940c16a18c1b5549d2f838029e39312523a78662d5be7fcbcc98ebf5",
+  "source": "RFC 3962 appendix B"
+ },
+ {
+  "module": "cts",
+  "variant": "CBC_CS3",
+  "cipher": "AES128",
+  "key": "636869636b656e207465726979616b69",
+  "iv": "00000000000000000000000000000000",
+  "plaintext": "4920776f756c64206c696b65207468652047656e6572616c20476175277320436869636b656e2c20706c656173652c20",
+  "ciphertext": "97687268d6ecccc0c07b25e25ecfe5849dad8bbb96c4cdc03bc103e1a194bbd839312523a78662d5be7fcbcc98ebf5a8",
+  "source": "RFC 3962 appendix B"
+ },
+ {
+  "module": "cts",
+  "variant": "CBC_CS3",
+  "cipher": "AES128",
+  "key": "636869636b656e207465726979616b69",
+  "iv": "00000000000000000000000000000000",
+  "plaintext": "4920776f756c64206c696b65207468652047656e6572616c20476175277320436869636b656e2c20706c656173652c20616e6420776f6e746f6e20736f75702e",
+  "ciphertext": "97687268d6ecccc0c07b25e25ecfe58439312523a78662d5be7fcbcc98ebf5a84807efe836ee89a526730dbc2f7bc8409dad8bbb96c4cdc03bc103e1a194bbd8",
+  "source": "RFC 3962 appendix B"
+ },
+ {
+  "module": "cts",
+  "variant": "ECB_CS2",
+  "cipher": "BELT_BLOCK",
+  "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+  "iv": null,
+  "plaintext": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b",
+  "ciphertext": "69cca1c93557c9e3d66bc3e0fa88fa6e5f23102ef109710775017f73806da9dc46fb2ed2ce771f26dcb5e5d1569f9ab0",
+  "source": "STB 34.101.31-2020 tables A.9-A.10"
+ },
+ {
+  "module": "cts",
+  "variant": "ECB_CS2",
+  "cipher": "BELT_BLOCK",
+  "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+  "iv": null,
+  "plaintext": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b89",
+  "ciphertext": "69cca1c93557c9e3d66bc3e0fa88fa6e36f00cfed6d1ca1498c12798f4beb2075f23102ef109710775017f73806da9",
+  "source": "STB 34.101.31-2020 tables A.9-A.10"
+ },
+ {
+  "module": "cts",
+  "variant": "ECB_CS2",
+  "cipher": "BELT_BLOCK",
+  "key": "92bd9b1ce5d141015445fbc95e4d0ef2682080aa227d642f2687f93490405511",
+  "iv": null,
+  "plaintext": "0dc5300600cab840b38448e5e993f421e55a239f2ab5c5d5fdb6e81b40938e2a54120ca3e6e19c7ad750fc3531daeab7",
+  "ciphertext": "e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c4ff33c657b637c306add4ea7799eb23d31",
+  "source": "STB 34.101.31-2020 tables A.9-A.10"
+ },
+ {
+  "module": "cts",
+  "variant": "ECB_CS2",
+  "cipher": "BELT_BLOCK",
+  "key": "92bd9b1ce5d141015445fbc95e4d0ef2682080aa227d642f2687f93490405511",
+  "iv": null,
+  "plaintext": "0dc5300600cab840b38448e5e993f4215780a6e2b69eafbb258726d7b6718523e55a239f",
+  "ciphertext": "e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c4ff33c657b",
+  "source": "STB 34.101.31-2020 tables A.9-A.10"
+ },
+ {
+  "module": "xts",
+  "variant": "XTS",
+  "cipher": "AES128",
+  "key": "1111111111111111111111111111111122222222222222222222222222222222",
+  "iv": null,
+  "plaintext": "4444444444444444444444444444444444444444444444444444444444444444",
+  "ciphertext": "c454185e6a16936e39334038acef838bfb186fff7480adc4289382ecd6d394f0",
+  "source": "IEEE 1619-2007 vector 2",
+  "tweak": "33333333330000000000000000000000"
+ },
+ {
+  "module": "xts",
+  "variant": "XTS",
+  "cipher": "AES128",
+  "key": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f022222222222222222222222222222222",
+  "iv": null,
+  "plaintext": "4444444444444444444444444444444444444444444444444444444444444444",
+  "ciphertext": "af85336b597afc1a900b2eb21ec949d292df4c047e0b21532186a5971a227a89",
+  "source": "IEEE 1619-2007 vector 3",
+  "tweak": "33333333330000000000000000000000"
+ }
+]

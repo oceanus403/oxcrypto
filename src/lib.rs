@@ -1,5 +1,6 @@
 use pyo3::prelude::*;
 
+mod cipher;
 mod encoding;
 mod errors;
 mod hash;
@@ -14,6 +15,7 @@ mod xof;
 
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    cipher::register(module)?;
     encoding::register(module)?;
     errors::register(module)?;
     hash::register(module)?;

@@ -1,0 +1,15 @@
+from typing import ClassVar, final
+
+@final
+class RC5:
+    RC5_8_12_4: ClassVar[RC5]
+    RC5_16_16_8: ClassVar[RC5]
+    RC5_32_12_16: ClassVar[RC5]
+    RC5_32_16_16: ClassVar[RC5]
+    RC5_64_24_24: ClassVar[RC5]
+
+    @property
+    def block_size(self) -> int: ...
+    @property
+    def key_size(self) -> int: ...
+    def generate_key(self) -> bytes: ...

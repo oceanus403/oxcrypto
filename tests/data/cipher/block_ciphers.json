@@ -1,0 +1,834 @@
+[
+ {
+  "module": "aes",
+  "variant": "AES128",
+  "key": "80000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "0edd33d3c621e546455bd8ba1418bec8",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES128",
+  "key": "40000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "c0cc0c5da5bd63acd44a80774fad5222",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES128",
+  "key": "00200000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "969ffd3b7c35439417e7bde923035d65",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES128",
+  "key": "00000000000000000000000008000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "124ee24ede5551639db8b8b941f6141d",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES192",
+  "key": "800000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "de885dc87f5a92594082d02cc1e1b42c",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES192",
+  "key": "400000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "c749194f94673f9dd2aa1932849630c1",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES192",
+  "key": "002000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "70a9057263254701d12add7d74cd509e",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES192",
+  "key": "000000000000000000000000080000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "e434e472275d1837d3d717f2eecc88c3",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES256",
+  "key": "8000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "e35a6dcb19b201a01ebcfa8aa22b5759",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES256",
+  "key": "4000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "5075c2405b76f22f553488cae47ce90b",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES256",
+  "key": "0020000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "b881eca724a6d43dbc6b96f6f59a0d20",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "aes",
+  "variant": "AES256",
+  "key": "0000000000000000000000000800000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "55b17bd66788ceac366398a31f289ffb",
+  "source": "NIST AESAVS KAT via RustCrypto aes"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA128",
+  "key": "80000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "6c227f749319a3aa7da235a9bba05a2c",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA128",
+  "key": "40000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "f04d51e45e70fb6dee0d16a204fbba16",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA128",
+  "key": "20000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "ed44242e619f8c32eaa2d3641da47ea4",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA128",
+  "key": "10000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "ac640bbbf84cd3b8e8258bf66c210ae2",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA192",
+  "key": "800000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "1b6220d365c2176c1d41a5826520fca1",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA192",
+  "key": "400000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "0f6daeea95cfc8925f23afa932df489b",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA192",
+  "key": "200000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "7330199225ad384f8dd39582d61389bb",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA192",
+  "key": "100000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "2cc5a47d5c62f70634e27ba332d37d53",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA256",
+  "key": "8000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "2136fabda091dfb5171b94b8efbb5d08",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA256",
+  "key": "4000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "6ebc4f33b3eada5dbf25130f3d02cd34",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA256",
+  "key": "2000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "3a7bcdc53a1f02ef20c79cfce107d38b",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "camellia",
+  "variant": "CAMELLIA256",
+  "key": "1000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "88a96052b61c5a621ee9a6316a42ed4a",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "80000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "264e5481eff42a4606abda06c0bfda3d",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "40000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "4a231b3bc727993407ac6ec8350e8524",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "20000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "e03269f9e9fd853c7d8156df14b98d56",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "800000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "9e274ead9b737bb21efcfca548602689",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "400000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "92fc8e510399e46a041bf365e7b3ae82",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "200000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "5e0da386c46ad493dea203fdc6f57d70",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "8000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "a223aa1288463c0e2be38ebd825616c0",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "4000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "eae1d405570174df7df2f9966d509159",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "serpent",
+  "variant": "SERPENT",
+  "key": "2000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "65f37684471e921dc8a30f45b43c4499",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "blowfish",
+  "variant": "BLOWFISH",
+  "key": "0000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "4ef997456198dd78",
+  "source": "Eric Young test set via RustCrypto blowfish"
+ },
+ {
+  "module": "blowfish",
+  "variant": "BLOWFISH",
+  "key": "0131d9619dc1376e",
+  "plaintext": "5cd54ca83def57da",
+  "ciphertext": "b1b8cc0b250f09a0",
+  "source": "Eric Young test set via RustCrypto blowfish"
+ },
+ {
+  "module": "blowfish",
+  "variant": "BLOWFISH",
+  "key": "07a1133e4a0b2686",
+  "plaintext": "0248d43806f67172",
+  "ciphertext": "1730e5778bea1da4",
+  "source": "Eric Young test set via RustCrypto blowfish"
+ },
+ {
+  "module": "blowfish",
+  "variant": "BLOWFISH",
+  "key": "3849674c2602319e",
+  "plaintext": "51454b582ddf440a",
+  "ciphertext": "a25e7856cf2651eb",
+  "source": "Eric Young test set via RustCrypto blowfish"
+ },
+ {
+  "module": "cast5",
+  "variant": "CAST5",
+  "key": "80000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "ef854de5d7d1895b",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "cast5",
+  "variant": "CAST5",
+  "key": "40000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "3e50834a3afdd951",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "cast5",
+  "variant": "CAST5",
+  "key": "20000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "6c5fa655407a380e",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "cast5",
+  "variant": "CAST5",
+  "key": "10000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "b0dfc4e5c9f257bc",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "idea",
+  "variant": "IDEA",
+  "key": "80000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "b1f5f7f87901370f",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "idea",
+  "variant": "IDEA",
+  "key": "40000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "b3927dffb6358626",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "idea",
+  "variant": "IDEA",
+  "key": "20000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "e987e0029fb99785",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "idea",
+  "variant": "IDEA",
+  "key": "10000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "754a03ce08db7daa",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "DES",
+  "key": "8000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "95a8d72813daa94d",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "DES",
+  "key": "4000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "0eec1487dd8c26d5",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "DES",
+  "key": "0020000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "31fe17369b5288c9",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "DES",
+  "key": "0010000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "dfdd3cc64dae1642",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE3",
+  "key": "800000000000000000000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "95a8d72813daa94d",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE3",
+  "key": "400000000000000000000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "0eec1487dd8c26d5",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE3",
+  "key": "002000000000000000000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "31fe17369b5288c9",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE3",
+  "key": "000000000000000000000000080000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "6781b65d74a6b9fb",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE2",
+  "key": "80000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "fafd5084374fce34",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE2",
+  "key": "40000000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "60cc37b7b537a1dc",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE2",
+  "key": "00200000000000000000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "7b1c09d39c205b7b",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "des",
+  "variant": "TDES_EDE2",
+  "key": "00000000000000000000000008000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "6781b65d74a6b9fb",
+  "source": "NESSIE test vectors via RustCrypto block-ciphers"
+ },
+ {
+  "module": "rc2",
+  "variant": "RC2",
+  "key": "0000000000000000",
+  "plaintext": "0000000000000000",
+  "ciphertext": "ebb773f993278eff",
+  "source": "RFC 2268 section 5 via RustCrypto rc2"
+ },
+ {
+  "module": "rc2",
+  "variant": "RC2",
+  "key": "ffffffffffffffff",
+  "plaintext": "ffffffffffffffff",
+  "ciphertext": "278b27e42e2f0d49",
+  "source": "RFC 2268 section 5 via RustCrypto rc2"
+ },
+ {
+  "module": "rc2",
+  "variant": "RC2",
+  "key": "3000000000000000",
+  "plaintext": "1000000000000001",
+  "ciphertext": "30649edf9be7d2c2",
+  "source": "RFC 2268 section 5 via RustCrypto rc2"
+ },
+ {
+  "module": "rc2",
+  "variant": "RC2",
+  "key": "88bca90e90875a7f0f79c384627bafb2",
+  "plaintext": "0000000000000000",
+  "ciphertext": "2269552ab0f85ca6",
+  "source": "RFC 2268 section 5 via RustCrypto rc2"
+ },
+ {
+  "module": "aria",
+  "variant": "ARIA128",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "plaintext": "00112233445566778899aabbccddeeff",
+  "ciphertext": "d718fbd6ab644c739da95f3be6451778",
+  "source": "RFC 5794 appendix A"
+ },
+ {
+  "module": "aria",
+  "variant": "ARIA192",
+  "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+  "plaintext": "00112233445566778899aabbccddeeff",
+  "ciphertext": "26449c1805dbe7aa25a468ce263a9e79",
+  "source": "RFC 5794 appendix A"
+ },
+ {
+  "module": "aria",
+  "variant": "ARIA256",
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "plaintext": "00112233445566778899aabbccddeeff",
+  "ciphertext": "f92bd7c79fb72e2f2b8f80c1972d24fc",
+  "source": "RFC 5794 appendix A"
+ },
+ {
+  "module": "belt_block",
+  "variant": "BELT_BLOCK",
+  "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+  "plaintext": "b194bac80a08f53b366d008e584a5de4",
+  "ciphertext": "69cca1c93557c9e3d66bc3e0fa88fa6e",
+  "source": "STB 34.101.31-2020 table A.1"
+ },
+ {
+  "module": "belt_block",
+  "variant": "BELT_BLOCK",
+  "key": "92bd9b1ce5d141015445fbc95e4d0ef2682080aa227d642f2687f93490405511",
+  "plaintext": "0dc5300600cab840b38448e5e993f421",
+  "ciphertext": "e12bdc1ae28257ec703fccf095ee8df1",
+  "source": "STB 34.101.31-2020 table A.2"
+ },
+ {
+  "module": "cast6",
+  "variant": "CAST6",
+  "key": "2342bb9efa38542c0af75647f29f615d",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "c842a08972b43d20836c91d1b7530f6b",
+  "source": "RFC 2612 appendix A"
+ },
+ {
+  "module": "cast6",
+  "variant": "CAST6",
+  "key": "2342bb9efa38542cbed0ac83940ac298bac77a7717942863",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "1b386c0210dcadcbdd0e41aa08a7a7e8",
+  "source": "RFC 2612 appendix A"
+ },
+ {
+  "module": "cast6",
+  "variant": "CAST6",
+  "key": "2342bb9efa38542cbed0ac83940ac2988d7c47ce264908461cc1b5137ae6b604",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "4f6a2038286897b9c9870136553317fa",
+  "source": "RFC 2612 appendix A"
+ },
+ {
+  "module": "gift",
+  "variant": "GIFT128",
+  "key": "00000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "cd0bd738388ad3f668b15a36ceb6ff92",
+  "source": "GIFT-COFB reference vectors via RustCrypto gift-cipher"
+ },
+ {
+  "module": "gift",
+  "variant": "GIFT128",
+  "key": "fedcba9876543210fedcba9876543210",
+  "plaintext": "fedcba9876543210fedcba9876543210",
+  "ciphertext": "8422241a6dbf5a9346af468409ee0152",
+  "source": "GIFT-COFB reference vectors via RustCrypto gift-cipher"
+ },
+ {
+  "module": "gift",
+  "variant": "GIFT128",
+  "key": "d0f5c59a7700d3e799028fa9f90ad837",
+  "plaintext": "e39c141fa57dba43f08a85b6a91f86c1",
+  "ciphertext": "13ede67cbdcc3dbf400a62d6977265ea",
+  "source": "GIFT-COFB reference vectors via RustCrypto gift-cipher"
+ },
+ {
+  "module": "kuznyechik",
+  "variant": "KUZNYECHIK",
+  "key": "8899aabbccddeeff0011223344556677fedcba98765432100123456789abcdef",
+  "plaintext": "1122334455667700ffeeddccbbaa9988",
+  "ciphertext": "7f679d90bebc24305a468d42b9d4edcd",
+  "source": "GOST R 34.12-2015 appendix A.1"
+ },
+ {
+  "module": "magma",
+  "variant": "MAGMA",
+  "key": "ffeeddccbbaa99887766554433221100f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+  "plaintext": "fedcba9876543210",
+  "ciphertext": "4ee901e5c2d8ca3d",
+  "source": "GOST R 34.12-2015 appendix A.2"
+ },
+ {
+  "module": "rc5",
+  "variant": "RC5_8_12_4",
+  "key": "00010203",
+  "plaintext": "0001",
+  "ciphertext": "212a",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc5",
+  "variant": "RC5_16_16_8",
+  "key": "0001020304050607",
+  "plaintext": "00010203",
+  "ciphertext": "23a8d72e",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc5",
+  "variant": "RC5_32_12_16",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "plaintext": "0001020304050607",
+  "ciphertext": "c8d3b3c486700cfa",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc5",
+  "variant": "RC5_32_16_16",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "plaintext": "0001020304050607",
+  "ciphertext": "3e2e95357027d896",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc5",
+  "variant": "RC5_64_24_24",
+  "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+  "plaintext": "000102030405060708090a0b0c0d0e0f",
+  "ciphertext": "a46772820edbce0235abea32ae7178da",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc6",
+  "variant": "RC6_8_12_4",
+  "key": "00010203",
+  "plaintext": "00010203",
+  "ciphertext": "aefc4612",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc6",
+  "variant": "RC6_16_16_8",
+  "key": "0001020304050607",
+  "plaintext": "0001020304050607",
+  "ciphertext": "2ff0b68eaeffad5b",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc6",
+  "variant": "RC6_32_20_16",
+  "key": "000102030405060708090a0b0c0d0e0f",
+  "plaintext": "000102030405060708090a0b0c0d0e0f",
+  "ciphertext": "3a96f9c7f6755cfe46f00e3dcd5d2a3c",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "rc6",
+  "variant": "RC6_64_24_24",
+  "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+  "plaintext": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "ciphertext": "c002de050bd55e5d36864ab9853338e6dc4a1326c6bdaaeb1bc9e4fd67886617",
+  "source": "draft-krovetz-rc6-rc5-vectors-00"
+ },
+ {
+  "module": "sm4",
+  "variant": "SM4",
+  "key": "0123456789abcdeffedcba9876543210",
+  "plaintext": "0123456789abcdeffedcba9876543210",
+  "ciphertext": "681edf34d206965e86b3e94f536e4246",
+  "source": "GB/T 32907-2016 example 1"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK32_64",
+  "key": "1918111009080100",
+  "plaintext": "6574694c",
+  "ciphertext": "a86842f2",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK48_72",
+  "key": "1211100a0908020100",
+  "plaintext": "20796c6c6172",
+  "ciphertext": "c049a5385adc",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK48_96",
+  "key": "1a19181211100a0908020100",
+  "plaintext": "6d2073696874",
+  "ciphertext": "735e10b6445d",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK64_96",
+  "key": "131211100b0a090803020100",
+  "plaintext": "74614620736e6165",
+  "ciphertext": "9f7952ec4175946c",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK64_128",
+  "key": "1b1a1918131211100b0a090803020100",
+  "plaintext": "3b7265747475432d",
+  "ciphertext": "8c6fa548454e028b",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK96_96",
+  "key": "0d0c0b0a0908050403020100",
+  "plaintext": "65776f68202c656761737520",
+  "ciphertext": "9e4d09ab717862bdde8f79aa",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK96_144",
+  "key": "1514131211100d0c0b0a0908050403020100",
+  "plaintext": "656d6974206e69202c726576",
+  "ciphertext": "2bf31072228a7ae440252ee6",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK128_128",
+  "key": "0f0e0d0c0b0a09080706050403020100",
+  "plaintext": "6c617669757165207469206564616d20",
+  "ciphertext": "a65d9851797832657860fedf5c570d18",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK128_192",
+  "key": "17161514131211100f0e0d0c0b0a09080706050403020100",
+  "plaintext": "726148206665696843206f7420746e65",
+  "ciphertext": "1be4cf3a13135566f9bc185de03c1886",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "speck",
+  "variant": "SPECK128_256",
+  "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+  "plaintext": "65736f6874206e49202e72656e6f6f70",
+  "ciphertext": "4109010405c0f53e4eeeb48d9c188f43",
+  "source": "The Simon and Speck Families of Lightweight Block Ciphers, appendix C"
+ },
+ {
+  "module": "threefish",
+  "variant": "THREEFISH256",
+  "key": "0000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "0000000000000000000000000000000000000000000000000000000000000000",
+  "ciphertext": "84da2a1f8beaee947066ae3e3103f1ad536db1f4a1192495116b9f3ce6133fd8",
+  "source": "Skein 1.3 reference KAT (zero tweak) via Crypto++ TestVectors/threefish.txt"
+ },
+ {
+  "module": "threefish",
+  "variant": "THREEFISH512",
+  "key": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "ciphertext": "b1a2bbc6ef6025bc40eb3822161f36e375d1bb0aee3186fbd19e47c5d479947b7bc2f8586e35f0cff7e7f03084b0b7b1f1ab3961a580a3e97eb41ea14a6d7bbe",
+  "source": "Skein 1.3 reference KAT (zero tweak) via Crypto++ TestVectors/threefish.txt"
+ },
+ {
+  "module": "threefish",
+  "variant": "THREEFISH1024",
+  "key": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "ciphertext": "f05c3d0a3d05b304f785ddc7d1e036015c8aa76e2f217b06c6e1544c0bc1a90df0accb9473c24e0fd54fea68057f43329cb454761d6df5cf7b2e9b3614fbd5a20b2e4760b40603540d82eabc5482c171c832afbe68406bc39500367a592943fa9a5b4a43286ca3c4cf46104b443143d560a4b230488311df4feef7e1dfe8391e",
+  "source": "Skein 1.3 reference KAT (zero tweak) via Crypto++ TestVectors/threefish.txt"
+ },
+ {
+  "module": "twofish",
+  "variant": "TWOFISH",
+  "key": "00000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "9f589f5cf6122c32b6bfec2f2ae8c35a",
+  "source": "Twofish ECB_TBL.TXT iterated KAT"
+ },
+ {
+  "module": "twofish",
+  "variant": "TWOFISH",
+  "key": "00000000000000000000000000000000",
+  "plaintext": "9f589f5cf6122c32b6bfec2f2ae8c35a",
+  "ciphertext": "d491db16e7b1c39e86cb086b789f5419",
+  "source": "Twofish ECB_TBL.TXT iterated KAT"
+ },
+ {
+  "module": "twofish",
+  "variant": "TWOFISH",
+  "key": "000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "efa71f788965bd4453f860178fc19101",
+  "source": "Twofish ECB_TBL.TXT iterated KAT"
+ },
+ {
+  "module": "twofish",
+  "variant": "TWOFISH",
+  "key": "000000000000000000000000000000000000000000000000",
+  "plaintext": "efa71f788965bd4453f860178fc19101",
+  "ciphertext": "88b2b2706b105e36b446bb6d731a1e88",
+  "source": "Twofish ECB_TBL.TXT iterated KAT"
+ },
+ {
+  "module": "twofish",
+  "variant": "TWOFISH",
+  "key": "0000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "00000000000000000000000000000000",
+  "ciphertext": "57ff739d4dc92c1bd7fc01700cc8216f",
+  "source": "Twofish ECB_TBL.TXT iterated KAT"
+ },
+ {
+  "module": "twofish",
+  "variant": "TWOFISH",
+  "key": "0000000000000000000000000000000000000000000000000000000000000000",
+  "plaintext": "57ff739d4dc92c1bd7fc01700cc8216f",
+  "ciphertext": "d43bb7556ea32e46f2a282b7d45b4e0d",
+  "source": "Twofish ECB_TBL.TXT iterated KAT"
+ },
+ {
+  "module": "xtea",
+  "variant": "XTEA",
+  "key": "30313233343536373839303132333435",
+  "plaintext": "4142434445464748",
+  "ciphertext": "ea0c3d7c1c22557f",
+  "source": "asecuritysite.com XTEA example via RustCrypto xtea"
+ }
+]
