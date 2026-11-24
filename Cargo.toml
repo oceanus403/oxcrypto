@@ -15,7 +15,7 @@ aes = { version = "0.9", features = ["zeroize"] }
 ansi-x963-kdf = "0.1"
 argon2 = { version = "0.6", features = ["zeroize"] }
 ascon = "0.5"
-ascon-hash256 = "0.1"
+ascon-hash256 = { version = "0.1", features = ["zeroize"] }
 ascon-xof128 = "0.2"
 bake-kdf = "=0.1.0-rc.1"
 balloon-hash = { version = "0.5", features = ["zeroize"] }
@@ -23,7 +23,7 @@ base16ct = "1.0"
 base32ct = "0.3"
 base64ct = "1.8"
 bash-f = "0.1"
-bash-hash = "0.1"
+bash-hash = { version = "0.1", features = ["zeroize"] }
 bash-prg-hash = "0.1"
 bcrypt = "0.19"
 bcrypt-pbkdf = "0.11"
@@ -38,22 +38,22 @@ cipher = { version = "0.5.2", features = ["zeroize"] }
 cmac = { version = "0.8", features = ["zeroize"] }
 cshake = "0.2"
 digest = { version = "0.11", features = ["oid", "zeroize"] }
-fsb = "0.2"
+fsb = { version = "0.2", features = ["zeroize"] }
 getrandom = "0.4"
-gost94 = "0.11"
-groestl = "0.11"
+gost94 = { version = "0.11", features = ["zeroize"] }
+groestl = { version = "0.11", features = ["zeroize"] }
 hc-256 = { version = "0.6", features = ["zeroize"] }
 hkdf = "0.13"
 hmac = { version = "0.13", features = ["zeroize"] }
-jh = "0.2"
+jh = { version = "0.2", features = ["zeroize"] }
 k12 = "0.5"
 kbkdf = "=0.1.0-rc.1"
 keccak = "0.2"
-kupyna = "0.1"
+kupyna = { version = "0.1", features = ["zeroize"] }
 mcf = "0.6"
 md-5 = { version = "0.11", features = ["zeroize"] }
-md2 = "0.11"
-md4 = "0.11"
+md2 = { version = "0.11", features = ["zeroize"] }
+md4 = { version = "0.11", features = ["zeroize"] }
 one-step-kdf = "=0.1.0-rc.1"
 password-auth = { version = "2.0", default-features = false, features = ["argon2", "pbkdf2", "scrypt"] }
 password-hash = { version = "0.6", features = ["phc"] }
@@ -63,7 +63,7 @@ pw_hash = "0.1"
 pyo3 = { version = "0.30", features = ["extension-module"] }
 rabbit = { version = "0.5", features = ["zeroize"] }
 rc4 = { version = "0.2", features = ["zeroize"] }
-ripemd = "0.2"
+ripemd = { version = "0.2", features = ["zeroize"] }
 salsa20 = { version = "0.11", features = ["zeroize"] }
 scrypt = { version = "0.12", features = ["phc", "mcf", "getrandom", "alloc"] }
 sha-crypt = { version = "0.6", features = ["getrandom"] }
@@ -71,15 +71,15 @@ sha1 = { version = "0.11", features = ["zeroize"] }
 sha1-checked = "0.11.0-rc.0"
 sha2 = { version = "0.11", features = ["zeroize"] }
 sha3 = { version = "0.12", features = ["zeroize"] }
-shabal = "0.5"
+shabal = { version = "0.5", features = ["zeroize"] }
 shake = "0.1"
-skein = "0.2"
-sm3 = "0.5"
-streebog = "0.11"
+skein = { version = "0.2", features = ["zeroize"] }
+sm3 = { version = "0.5", features = ["zeroize"] }
+streebog = { version = "0.11", features = ["zeroize"] }
 subtle = "2.6"
-tiger = "0.3"
+tiger = { version = "0.3", features = ["zeroize"] }
 tuple-hash = "0.6"
 turboshake = "0.7"
-whirlpool = "0.11"
+whirlpool = { version = "0.11", features = ["zeroize"] }
 yescrypt = "0.1"
 zeroize = "1"
