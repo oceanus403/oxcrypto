@@ -9,8 +9,11 @@ from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
 from oxcrypto.mac.pmac import PMAC
 from oxcrypto.mac.retail_mac import RETAIL_MAC
+from oxcrypto.universal_hash.ghash import GHASH
+from oxcrypto.universal_hash.poly1305 import POLY1305
+from oxcrypto.universal_hash.polyval import POLYVAL
 
-SELECTORS = (BELT_MAC, CBC_MAC, CMAC, HMAC, PMAC, RETAIL_MAC)
+SELECTORS = (BELT_MAC, CBC_MAC, CMAC, HMAC, PMAC, RETAIL_MAC, GHASH, POLY1305, POLYVAL)
 VARIANTS = [
     pytest.param(getattr(selector, name), id=f"{selector.__name__}.{name}")
     for selector in SELECTORS
@@ -49,7 +52,8 @@ def test_hmac_accepts_any_key_length():
 def test_invalid_key_length_raises_value_error():
     for algorithm, key in (
         (CMAC.AES128, bytes(15)),
-        (BELT_MAC.BELT_MAC, bytes(16)),
+        (POLY1305.POLY1305, bytes(16)),
+        (GHASH.GHASH, bytes(32)),
     ):
         with pytest.raises(ValueError, match="invalid key length"):
             algorithm.mac(key, b"data")

@@ -9,6 +9,7 @@ mod mac;
 mod password;
 mod random;
 mod stream;
+mod universal_hash;
 mod xof;
 
 #[pymodule]
@@ -22,5 +23,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     password::register(module)?;
     random::register(module)?;
     stream::register(module)?;
+    universal_hash::register(module)?;
     xof::register(module)
 }

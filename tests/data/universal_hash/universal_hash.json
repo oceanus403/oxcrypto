@@ -1,0 +1,128 @@
+[
+ {
+  "algorithm": "POLY1305",
+  "key": "85d6be7857556d337f4452fe42d506a80103808afb0db2fd4abff6af4149f51b",
+  "message": "43727970746f6772617068696320466f72756d2052657365617263682047726f7570",
+  "tag": "a8061dc1305136c6c22b8baf0c0127a9",
+  "source": "RFC 8439 section 2.5.2"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "eea6a7251c1e72916d11c2cb214d3c252539121d8e234e652d651fa4c8cff880",
+  "message": "8e993b9f48681273c29650ba32fc76ce48332ea7164d96a4476fb8c531a1186ac0dfc17c98dce87b4da7f011ec48c97271d2c20f9b928fe2270d6fb863d51738b48eeee314a7cc8ab932164548e526ae90224368517acfeabd6bb3732bc0e9da99832b61ca01b6de56244a9e88d5f9b37973f622a43d14a6599b1f654cb45a74e355a5",
+  "tag": "f3ffc7703f9400e52a7dfb4b3d3305d9",
+  "source": "NaCl (Bernstein, Cryptography in NaCl, section 9)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "52cb4009c614a283e62c1ead8c676cb7c2d0ce6ff4070fe84acaf213c8accd3d",
+  "message": "",
+  "tag": "c2d0ce6ff4070fe84acaf213c8accd3d",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "949aa100fbc622a910efe8f04d33217332e1bf672b603e8bdcc7c68cb93fd354",
+  "message": "7f",
+  "tag": "a3248659340d4636da7044e96efe7e03",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "056960e4441e4a01c9087b596d419f822a4ea7147d899394c5c92899dc3b61ce",
+  "message": "fafb8dbbac2a98ce45d3ef0824a5ad",
+  "tag": "4958a813383c5379035b070ef01294bc",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "8b097db6eed6ee2aecdab0a30fb721893211b8d202ac820b5b4017450036fdfa",
+  "message": "d2a48ac87e3fffadbcc70b8cc8dd40c2",
+  "tag": "8a604d9bb1a43da718b827d24a3e9bdc",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "f2f7fa921fb7c8a280896073638af4ae5e67c836e1266595c53bc7f6b99aa9e3",
+  "message": "b6db28965337638c60823d9ac9270351f0",
+  "tag": "ee316441f7573ca7e90d4861149c937e",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "ad8abd89780d0b44f96328cc56d80828435ebee48d46702cd9f045eedc936d80",
+  "message": "b53aa2898a5acd9304b0244ba925a5cbf78ae9496ad4d7dec251dee2e06ed4",
+  "tag": "a2281f7864d68d8793628aaad2304ed4",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "7fd1282a67638d63a3ae3e081c5be4b91a4f3ff729d440d4d63cfc293ed45bb8",
+  "message": "56c29a16cc6757e4d74d478c3c04080e89a7e1adefa94d4668f3b4b5e2e20d5d",
+  "tag": "e169d38bfd2e4c2cab41380d3a274dc5",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "dddb4f6a8269f0fbed7628092fd6808f76db0584e1ecfcf977475d42ebbbd6d8",
+  "message": "78f0915f0d382f285c08b105423dc342a412b802675167e7e8d233a62207564fa5",
+  "tag": "443076994068a376446fa7064d70a680",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "98c1c5465563789b0496bc1d525cdd91473fb83f83e83599a69d06099dae41f7",
+  "message": "bfa453d5ec153696110041211f7715ce0e1d84f140263b948504adbda742a701de5a057fbc3bdc526166b73e4c3a61d7b7516a7cd707105fe43800ff6137df",
+  "tag": "84068dd753b3ea58dadb8cf9918b8daf",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "088a1bf2df838bbc642bff31801d3dafd62f800be92b650cdff02cac2aa06633",
+  "message": "7da15432e4980aca69b17375245612ece0b695834b36c46615698d93c00a57728a3d5c7d793c4f131f952a7707ff1f3c2d0f5bda9bb4be4cec6754f0b6d3b2d8",
+  "tag": "cc40d8ede959295f7658deb7fea1b1f3",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "0db3e5ea55755fbbe43f2e786dc359d16d93ae9d278c6985f83afd6f0a30b13c",
+  "message": "ffc2494b2b996c4225eb023e6b763c7c557ea50c2b07790fbb7ac3d47d961e483039d1d2098317c9ab4ef7dadb0ba73bdb31d85357c35c56b8900cc3d38d90465e",
+  "tag": "cdeeb51be8b55f815557bdd052619ad6",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "fd628a4f0cebda1aa9337c221bea977ff1ce295e406405112f04614f9baebd17",
+  "message": "4433fa8a5f3d54baf51956f6c2f99140e7cf8e6200ce37bf378b498009ce28ba099f0cf200cc3c85b0853283521821f2e2c79fc2d512c11f98ce31f3c8588db6dea603ccbcd273069f99d4bd64fb3512a96d548eb31b9e7dfb4ba8bd78d25a8ecea70aab",
+  "tag": "71b810f547412ab985063edd3b657a97",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "POLY1305",
+  "key": "ed4c9238c6f41a35b8b87e97aa047a4d4975d771e4e2d901954d9bdc423bc592",
+  "message": "0577385c44946922321012a4f3aa678978dd954161d5f1f209f36e3945faf90289d07187ffe7c4d56d8bd1e52a1527886ff6a61ae451b56025e64ab9b485bc81f308ccd1088ddf9f5863057a31a0bcccd79bea6dbb9507f158b8e940053a58cd7b17ae0ac3f5ac3e3d6676cbc2bb6b84a0408579e6ab0dcffd52584fb9d23b65a9bf7c937e5c2b3f4307a1b4bafabc954cdddced202453292fb0580feb2975f6f3e79f772e819f13ff3f8332a009e9fa1d3308427e36435531ca4c9314681a559f554071bc1ece89cb7b59df0c3fcc07b04f4ce343f2138300da0c87b87c4d6d84d56eff9289f855724a02d2549d7443de800d558f3cc640e93c536d7225773ac885971da1ee81c2d1bab3bff8f7b89200057ebbceecc59a1c8933dede1be68a138064af1381b3c39bdc573edafbbcd8944f5f65e51ce37e234b82c9ab09ada9565431aac17fb7075c3e05514b33e3875bd029a4b50cfb0802702552e7abefd35ec83e58ef2de839e1ed1aed4ead9595f3eb8d077d8b5918d249511c141fbc1117a9b97bc3151edc0592fce79daac79ee4166e9a420b6a77015faca8a3ab6b171d68c40188eedc958efe072b0ca5460994b024a032cc9e6565e5580c73d1966eab0d3fa86b2542a6c8d1ab67f6c9e89a223a622d93e74bb9cfb17301ca3dd9b34574e44fa4d5503132e5783100817e448588289491a9ad980048a3d7eadcc0e2f7438252a92d11675197cd5264856ce536de99f26039594769a84a379c04cb61fd83304782eaefef5c47b22702654c6e18a1b1d049198a525e8f65931d8a686931920c5f36ab89d339bb7f0af32117d763804cc6dd880a3159d7db6769fce09d48be456ba113a6bb739a2376245f796dfc9028797b3d841cc2999e1f389c6b8faefddf0b7c78bf2ce5f4bab8e9d0d7b54002377590de12586ee9947e2453c23997986bed0db2bbaa6cf9ab046f80c2c2e7b44ba1b8b18761089927af97b4fd1dbbce5b7a341668dcf7a819e74975861c059be0962a126ecbc284ccdb45ed2d0ee59fe8d16087e5a3af0be7fd6dd73b644a9f620d72056baabb8c3116a0f607ab8735d1f482d96cccfebce48f448180c855c31ac26a94329ebf5e8177bd24a22438c81ad66b273c8f5417d1c98e39d90573b9a3c0c10a125272468fd484c1aaea47e409ba192f45d70968c7ea7b132048cff04975fcdd9834ed9818f84efebc01d54bc350f9dfc79f7bad9985e69286a7653150741812b92dff8d8b47a4c6bd10d6b087fde02e1c4666c79a4ecaa3dee71946e05f19de5f1418635e054e6b664211a291c63c6a0990b20b8bfcacdf75ec286a21819bc6c2f56f6ab0876110cd51ae5fcf880eb5ddd4d83b15e4b167c82e93751076a6a3543aea2390ad1d8b9a300338b3860f69ab35",
+  "tag": "6a1a702e3b82bbb3d1c4da9ae2b2ca19",
+  "source": "pyca/cryptography 50.0.2 (OpenSSL)"
+ },
+ {
+  "algorithm": "GHASH",
+  "key": "25629347589242761d31f826ba4b757b",
+  "message": "4f4f95668c83dfb6401762bb2d01a262d1a24ddd2721d006bbe45f20d3c9f362",
+  "tag": "bd9b3997046731fb96251b91f9c99d7a",
+  "source": "RFC 8452 Appendix A"
+ },
+ {
+  "algorithm": "GHASH",
+  "key": "66e94bd4ef8a2c3b884cfa59ca342b2e",
+  "message": "0388dace60b6a392f328c2b971b2fe7800000000000000000000000000000080",
+  "tag": "f38cbb1ad69223dcc3457ae5b6b0f885",
+  "source": "McGrew-Viega GCM specification, test case 2"
+ },
+ {
+  "algorithm": "POLYVAL",
+  "key": "25629347589242761d31f826ba4b757b",
+  "message": "4f4f95668c83dfb6401762bb2d01a262d1a24ddd2721d006bbe45f20d3c9f362",
+  "tag": "f7a3b47b846119fae5b7866cf5e5b77e",
+  "source": "RFC 8452 Appendix A"
+ }
+]
