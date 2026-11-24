@@ -18,14 +18,17 @@ These modes do not authenticate data. Use them for interoperability or wrap them
 
 ### Modes
 
-[CBC](/docs/cipher/cbc) · [PCBC](/docs/cipher/pcbc) · [IGE](/docs/cipher/ige) · [CFB](/docs/cipher/cfb) · [CFB-8](/docs/cipher/cfb8) · [OFB](/docs/cipher/ofb) · [CTR](/docs/cipher/ctr) · [BelT-CTR](/docs/cipher/belt_ctr) · [CTS](/docs/cipher/cts) · [XTS](/docs/cipher/xts) · [FF1](/docs/cipher/ff1) · [Hazmat and ECB](/docs/cipher/hazmat)
+[CBC](/docs/cipher/cbc) · [PCBC](/docs/cipher/pcbc) · [IGE](/docs/cipher/ige) · [CFB](/docs/cipher/cfb) · [CFB-8](/docs/cipher/cfb8) · [OFB](/docs/cipher/ofb) · [CTR](/docs/cipher/ctr) · [BelT-CTR](/docs/cipher/belt_ctr) · [Hazmat and ECB](/docs/cipher/hazmat)
 
 ### Ciphers
 
-[AES](/docs/cipher/aes) · [ARIA](/docs/cipher/aria) · [BelT block cipher](/docs/cipher/belt_block) · [Camellia](/docs/cipher/camellia) · [CAST6](/docs/cipher/cast6) · [GIFT-128](/docs/cipher/gift) · [Kuznyechik](/docs/cipher/kuznyechik) · [Magma](/docs/cipher/magma) · [RC5](/docs/cipher/rc5) · [RC6](/docs/cipher/rc6) · [Serpent](/docs/cipher/serpent) · [SM4](/docs/cipher/sm4) · [Speck](/docs/cipher/speck) · [Threefish](/docs/cipher/threefish) · [Twofish](/docs/cipher/twofish)
+[AES](/docs/cipher/aes) · [ARIA](/docs/cipher/aria) · [BelT block cipher](/docs/cipher/belt_block) · [Camellia](/docs/cipher/camellia) · [CAST6](/docs/cipher/cast6) · [GIFT-128](/docs/cipher/gift) · [Kuznyechik](/docs/cipher/kuznyechik) · [Magma](/docs/cipher/magma) · [RC5](/docs/cipher/rc5) · [Serpent](/docs/cipher/serpent) · [SM4](/docs/cipher/sm4) · [Speck](/docs/cipher/speck) · [Threefish](/docs/cipher/threefish) · [Twofish](/docs/cipher/twofish)
 
 ### Legacy compatibility
 
 [Blowfish](/docs/cipher/blowfish) · [CAST5](/docs/cipher/cast5) · [DES and Triple DES](/docs/cipher/des) · [IDEA](/docs/cipher/idea) · [RC2](/docs/cipher/rc2) · [XTEA](/docs/cipher/xtea)
 
-Kalyna, LEA and SEED are not provided: RustCrypto has no maintained Kalyna crate, and the `lea` and `seed` crates do not meet the maintenance and MSRV checks.
+### Zeroization
+
+With oxcrypto's build, the upstream crates zeroize expanded key schedules and mode state (IV, counter and buffered keystream or blocks) when a selector call or context ends, and oxcrypto zeroizes its own copies of padded blocks and outputs. This covers memory owned by Rust only. The `bytes` keys, plaintexts and ciphertexts you pass in or receive are Python objects: oxcrypto cannot wipe them, Python may copy them, and freed memory may still hold them. Values in CPU registers, on the stack of upstream code and in swap are not covered.
+
