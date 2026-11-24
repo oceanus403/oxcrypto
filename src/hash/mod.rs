@@ -1,6 +1,7 @@
 use pyo3::prelude::*;
 use pyo3::types::PyModule;
 
+mod blake2;
 mod blake3;
 mod keccak;
 mod sha1;
@@ -10,6 +11,7 @@ mod template;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let hash = PyModule::new(module.py(), "hash")?;
+    hash.add_class::<blake2::Blake2>()?;
     hash.add_class::<blake3::Blake3>()?;
     hash.add_class::<keccak::Keccak>()?;
     hash.add_class::<sha1::Sha1>()?;

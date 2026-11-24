@@ -190,6 +190,7 @@ name = "oxcrypto"
 version = "0.1.0"
 dependencies = [
  "argon2",
+ "blake2",
  "blake3",
  "digest",
  "pyo3",
