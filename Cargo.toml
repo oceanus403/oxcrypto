@@ -68,6 +68,7 @@ crypto_box = { version = "0.9.1", features = ["chacha20", "salsa20", "seal"] }
 crypto_secretbox = { version = "0.1.1", features = ["chacha20", "salsa20"] }
 cshake = "0.2"
 ctr = { version = "0.10", features = ["zeroize"] }
+curve25519-dalek = "5.0"
 deoxys = { version = "0.2", features = ["zeroize"] }
 des = { version = "0.9", features = ["zeroize"] }
 dhkem = { version = "0.1.1", features = ["getrandom", "x25519"] }
@@ -75,6 +76,8 @@ digest = { version = "0.11", features = ["oid", "zeroize"] }
 dsa = { version = "0.7", features = ["hazmat"] }
 ecb = { version = "0.2", features = ["zeroize"] }
 ecdsa = { version = "0.17", features = ["algorithm", "der", "getrandom", "pem", "pkcs8"] }
+ed25519-dalek = { version = "3.0", features = ["digest"] }
+ed448-goldilocks = "=0.14.0-pre.15"
 elliptic-curve = { version = "0.14.3", features = ["ecdh", "pem", "pkcs8", "sec1"] }
 fn-dsa = "0.4"
 frodo-kem = { version = "0.1", default-features = false, features = ["efrodo", "frodo"] }
@@ -173,6 +176,7 @@ vsss-rs = "6.0.1"
 whirlpool = { version = "0.11", features = ["zeroize"] }
 x-wing = { version = "0.1.1", features = ["getrandom", "zeroize"] }
 x25519-dalek = { version = "3", default-features = false, features = ["static_secrets", "zeroize"] }
+x448 = "=0.14.0-pre.12"
 xaes-256-gcm = { version = "0.1", features = ["zeroize"] }
 xmss = "=0.1.0-pre.0"
 xoodyak = "0.8"

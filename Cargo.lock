@@ -1204,6 +1204,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed25519"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+dependencies = [
+ "signature 3.0.0",
+]
+
+[[package]]
+name = "ed25519-dalek"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+dependencies = [
+ "curve25519-dalek 5.0.0",
+ "ed25519",
+ "sha2 0.11.1",
+ "signature 3.0.0",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "ed448"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ae112a25f86ae3598d4e8533ed1e65149cec6eb21918e7a6f4c06dddec370263"
+dependencies = [
+ "pkcs8",
+ "signature 3.0.0",
+]
+
+[[package]]
 name = "ed448-goldilocks"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1212,6 +1245,22 @@ dependencies = [
  "fiat-crypto 0.1.20",
  "hex",
  "rand_core 0.6.4",
+ "subtle",
+]
+
+[[package]]
+name = "ed448-goldilocks"
+version = "0.14.0-pre.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b805154de2e68f59874ec217ca36790dcffe500cd872c60fe509d28d0814a74d"
+dependencies = [
+ "ed448",
+ "elliptic-curve",
+ "hash2curve",
+ "rand_core 0.10.1",
+ "serdect 0.4.3",
+ "shake",
+ "signature 3.0.0",
  "subtle",
 ]
 
@@ -1411,7 +1460,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c2ffd8cace22c7980504c254d8947e7cc2b9d41238ce4c57b59cf9784e8e327"
 dependencies = [
  "document-features",
- "ed448-goldilocks",
+ "ed448-goldilocks 0.9.0",
  "frost-core",
  "frost-rerandomized",
  "rand_core 0.6.4",
@@ -2401,6 +2450,7 @@ dependencies = [
  "crypto_secretbox",
  "cshake",
  "ctr",
+ "curve25519-dalek 5.0.0",
  "deoxys",
  "des",
  "dhkem",
@@ -2408,6 +2458,8 @@ dependencies = [
  "dsa",
  "ecb",
  "ecdsa",
+ "ed25519-dalek",
+ "ed448-goldilocks 0.14.0-pre.15",
  "elliptic-curve",
  "fn-dsa",
  "frodo-kem",
@@ -2507,6 +2559,7 @@ dependencies = [
  "whirlpool",
  "x-wing",
  "x25519-dalek",
+ "x448",
  "xaes-256-gcm",
  "xmss",
  "xoodyak",
@@ -3913,6 +3966,16 @@ checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
 dependencies = [
  "curve25519-dalek 5.0.0",
  "rand_core 0.10.1",
+ "zeroize",
+]
+
+[[package]]
+name = "x448"
+version = "0.14.0-pre.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1c166d06b9fa4328c890d46bda797269fb6aeca96393aeaad0e74b4b11550e06"
+dependencies = [
+ "ed448-goldilocks 0.14.0-pre.15",
  "zeroize",
 ]
 
