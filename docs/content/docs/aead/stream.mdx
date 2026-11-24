@@ -32,8 +32,8 @@ Encryptors and decryptors are single use. After `encrypt_last` or
 | --- | --- |
 | Construction | Hoang, Reyhanitabar, Rogaway and Vizár, "Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance" (CRYPTO 2015). Not standardized. |
 | Crate | `aead-stream 0.6.0` |
-| Maturity | Stable release. No audit. |
+| Maturity | Stable release. No published audit. |
 | MSRV | Builds with Rust 1.88. |
-| Zeroization | The wrapped AEAD wipes its own state as described on its page; the STREAM counter and nonce prefix are not secret. |
+| Zeroization | The wrapped AEAD crate wipes its own state as described on its page. The STREAM counter and nonce prefix are not secret. |
 | Experimental | No |
 | Test vectors | None published; segments are checked against the one-shot AEAD with the derived nonce. |

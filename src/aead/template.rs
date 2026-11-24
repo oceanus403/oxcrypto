@@ -280,7 +280,7 @@ macro_rules! aead_family {
             }
         }
 
-        /// A key bound to one algorithm. The key is zeroized on drop.
+        /// A key bound to one algorithm, held in `zeroize::Zeroizing`.
         #[::pyo3::pyclass(name = $key_name, module = $python_module, frozen)]
         pub(super) struct $key {
             algorithm: $name,

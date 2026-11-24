@@ -22,8 +22,8 @@ Nonce reuse only reveals whether two messages were equal.
 | --- | --- |
 | Standard | RFC 8452 (Informational, IRTF CFRG). |
 | Crate | `aes-gcm-siv 0.12.1` |
-| Maturity | Stable release. No audit of this crate; its AES dependency was covered by the aes-gcm audit. |
+| Maturity | Stable release. No published audit (`aes-gcm-siv` says none has been performed). |
 | MSRV | Builds with Rust 1.88. |
-| Zeroization | The key-generating AES key, the per-message derived keys and the POLYVAL state are wiped (`aes-gcm-siv`, `aes`, `polyval` `zeroize`). |
+| Zeroization | `aes-gcm-siv`, `aes` and `polyval` with `zeroize` are written to wipe the key-generating AES key, the per-message derived keys and the POLYVAL state. oxcrypto has not verified this independently. |
 | Experimental | No |
 | Test vectors | Wycheproof aes_gcm_siv_test.json |

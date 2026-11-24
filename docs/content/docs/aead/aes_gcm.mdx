@@ -22,8 +22,8 @@ Never reuse a nonce with the same key: reuse reveals the authentication key.
 | --- | --- |
 | Standard | NIST SP 800-38D (Recommendation, final). |
 | Crate | `aes-gcm 0.11.1` |
-| Maturity | Stable release. NCC Group audit of an earlier release (0.8), no significant findings. |
+| Maturity | Stable release. No published audit of 0.11; NCC Group published an [audit of `aes-gcm` 0.8](https://web.archive.org/web/20200606025324/https://research.nccgroup.com/2020/02/26/public-report-rustcrypto-aes-gcm-and-chacha20poly1305-implementation-review/) in 2020. |
 | MSRV | Builds with Rust 1.88. |
-| Zeroization | AES round keys (`aes` `zeroize`), the GHASH key and state (`ghash`, `polyval`) and the counter state are wiped on drop. |
+| Zeroization | `aes` and `ghash`/`polyval` with `zeroize` are written to wipe the AES round keys and the GHASH key and state on drop, and `ctr` to wipe the counter state. oxcrypto has not verified this independently. |
 | Experimental | No |
 | Test vectors | Wycheproof aes_gcm_test.json |

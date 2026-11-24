@@ -24,8 +24,8 @@ On x86-64, `xoodyak` 0.8.5 always uses SSSE3 instructions and does not check the
 | --- | --- |
 | Standard | NIST Lightweight Cryptography finalist; NIST selected Ascon instead, so Xoodyak is not standardized. |
 | Crate | `xoodyak 0.8.5` |
-| Maturity | Stable release. No audit. |
+| Maturity | Stable release. No published audit. |
 | MSRV | Builds with Rust 1.88. |
-| Zeroization | The key (held by oxcrypto in `Zeroizing`) and the Xoodoo permutation state are wiped; `xoodyak` always wipes its state on drop. |
+| Zeroization | oxcrypto holds the key in `zeroize::Zeroizing`. `xoodyak` is written to wipe the Xoodoo permutation state on drop. oxcrypto has not verified this independently. |
 | Experimental | Yes |
 | Test vectors | NIST LWC finalist KAT LWC_AEAD_KAT_128_128.txt (non-empty plaintexts) |

@@ -26,8 +26,10 @@ except InvalidTag:
 
 The selector methods take the raw key bytes as the first argument
 (`AES_GCM.AES256.encrypt(key_bytes, nonce, data)`). Key objects come from
-`generate()` or `from_bytes()`, export with `to_bytes()`, compare in constant
-time, are zeroized when freed and cannot be pickled or copied. Never reuse a
+`generate()` or `from_bytes()`, export with `to_bytes()`, compare with
+`subtle::ConstantTimeEq` (written to run in constant time), hold their bytes in
+`zeroize::Zeroizing` (written to wipe them when freed) and cannot be pickled or
+copied. oxcrypto has not verified either property independently. Never reuse a
 nonce with the same key unless the algorithm is nonce-misuse resistant.
 
 ## Algorithms
@@ -37,18 +39,21 @@ nonce with the same key unless the algorithm is nonce-misuse resistant.
 - [ChaCha20-Poly1305](./chacha20poly1305.mdx) Encrypt with ChaCha20-Poly1305, XChaCha20-Poly1305 or their reduced-round forms.
 - [Deoxys](./deoxys.mdx) Encrypt with Deoxys-I or the nonce-misuse-resistant Deoxys-II.
 - [belt-dwp](./belt_dwp.mdx) Encrypt with the Belarusian belt-dwp authenticated encryption mode.
-- [XAES-256-GCM](./xaes_256_gcm.mdx) Encrypt with AES-256-GCM using a 192-bit nonce that is safe to pick at random.
+- [XAES-256-GCM](./xaes_256_gcm.mdx) Encrypt with AES-256-GCM using a 192-bit nonce that is can be chosen at random.
 - [Ascon-AEAD128](./ascon_aead128.mdx) Encrypt with Ascon-AEAD128 from NIST SP 800-232.
 - [Xoodyak](./xoodyak.mdx) Encrypt with the Xoodyak lightweight AEAD.
 - [STREAM](./stream.mdx) Encrypt a sequence of segments with any of the algorithms above.
 
 ## Zeroization
 
-For each algorithm on this page, the Rust cipher objects wipe their keys,
-expanded round keys, authenticator keys (GHASH, POLYVAL and Poly1305) and permutation state when dropped. oxcrypto wipes its own copies of
-keys, of plaintexts and of the buffer of a failed decryption, and a failed
-decryption never returns partial plaintext. Some short-lived stack temporaries
-inside upstream crates, such as a padded partial block, are not wiped.
+The upstream crates for each algorithm on this page, with their `zeroize`
+features on, are written to wipe their keys, expanded round keys, authenticator
+keys (GHASH, POLYVAL and Poly1305) and permutation state when dropped. oxcrypto
+read their source but has not verified this independently. oxcrypto keeps its
+own copies of keys, plaintexts and the buffer of a failed decryption in
+`zeroize::Zeroizing`, and a failed decryption returns no partial plaintext.
+Some short-lived stack temporaries inside upstream crates, such as a padded
+partial block, are not wiped.
 
 Zeroization stops at the Python boundary. Key bytes passed to the selector
 methods or returned by `to_bytes()`, plaintexts and decryption results are

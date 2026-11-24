@@ -23,8 +23,8 @@ exposed.
 | --- | --- |
 | Standard | NIST SP 800-232 (final, August 2025). |
 | Crate | `ascon-aead 0.6.1` with the `zeroize` feature |
-| Maturity | Stable release. No audit. |
+| Maturity | Stable release. No published audit. |
 | MSRV | Builds with Rust 1.88. |
-| Zeroization | The stored key words and the permutation state are wiped (`ascon-aead`, `ascon-core` `zeroize`). |
+| Zeroization | `ascon-aead` and `ascon-core` with `zeroize` are written to wipe the stored key words and the permutation state. oxcrypto has not verified this independently. |
 | Experimental | No |
 | Test vectors | Wycheproof ascon_sp800_232_aead128_test.json |
