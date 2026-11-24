@@ -64,6 +64,7 @@ deoxys = { version = "0.2", features = ["zeroize"] }
 des = { version = "0.9", features = ["zeroize"] }
 dhkem = { version = "0.1.1", features = ["getrandom", "x25519"] }
 digest = { version = "0.11", features = ["oid", "zeroize"] }
+dsa = { version = "0.7", features = ["hazmat"] }
 ecb = { version = "0.2", features = ["zeroize"] }
 frodo-kem = { version = "0.1", default-features = false, features = ["efrodo", "frodo"] }
 fsb = { version = "0.2", features = ["zeroize"] }
@@ -98,6 +99,8 @@ password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
 pcbc = { version = "0.2", features = ["zeroize"] }
 pem-rfc7468 = "1.0"
+pkcs1 = { version = "0.8", features = ["pem"] }
+pkcs8 = { version = "0.11", features = ["getrandom", "pem"] }
 pmac = { version = "0.8", features = ["zeroize"] }
 poly1305 = { version = "0.9", features = ["zeroize"] }
 polyval = { version = "0.7", features = ["zeroize"] }
@@ -109,6 +112,7 @@ rc4 = { version = "0.2", features = ["zeroize"] }
 rc5 = { version = "0.1", features = ["zeroize"] }
 retail-mac = { version = "0.1", features = ["zeroize"] }
 ripemd = { version = "0.2", features = ["zeroize"] }
+rsa = { version = "0.10", features = ["pkcs1v15", "pkcs5"] }
 salsa20 = { version = "0.11", features = ["zeroize"] }
 scrypt = { version = "0.12", features = ["phc", "mcf", "getrandom", "alloc"] }
 serpent = { version = "0.6", features = ["zeroize"] }
