@@ -1,0 +1,22 @@
+[
+  {
+    "algorithm": "SHA1",
+    "message_hex": "616263",
+    "digest_hex": "a9993e364706816aba3e25717850c26c9cd0d89d"
+  },
+  {
+    "algorithm": "SHA1",
+    "message_hex": "6162636462636465636465666465666765666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071",
+    "digest_hex": "84983e441c3bd26ebaae4aa1f95129e5e54670f1"
+  },
+  {
+    "algorithm": "SHA1",
+    "message_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+    "digest_hex": "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12"
+  },
+  {
+    "algorithm": "SHA1",
+    "message_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920636f67",
+    "digest_hex": "de9f2c7fd25e1b3afad3e85a0bd17d9b100db4b3"
+  }
+]
