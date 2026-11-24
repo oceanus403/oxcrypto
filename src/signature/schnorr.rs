@@ -58,7 +58,7 @@ impl Schnorr {
     module = "oxcrypto.signature.schnorr",
     frozen
 )]
-pub(super) struct SchnorrPrivateKey(SigningKey);
+pub(crate) struct SchnorrPrivateKey(pub(crate) SigningKey);
 
 #[pymethods]
 impl SchnorrPrivateKey {
@@ -118,7 +118,7 @@ impl SchnorrPrivateKey {
     eq
 )]
 #[derive(PartialEq)]
-pub(super) struct SchnorrPublicKey(VerifyingKey);
+pub(crate) struct SchnorrPublicKey(pub(crate) VerifyingKey);
 
 #[pymethods]
 impl SchnorrPublicKey {

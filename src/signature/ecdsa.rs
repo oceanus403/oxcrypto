@@ -305,7 +305,13 @@ ecdsa_curves! {
 
 /// An ECDSA private key. Its scalar is zeroized on drop by the `ecdsa` crate.
 #[pyclass(name = "ECDSAPrivateKey", module = "oxcrypto.signature.ecdsa", frozen)]
-pub(super) struct EcdsaPrivateKey(Secret);
+pub(crate) struct EcdsaPrivateKey(Secret);
+
+impl EcdsaPrivateKey {
+    pub(crate) fn secp256k1(key: SigningKey<k256::Secp256k1>) -> Self {
+        Self(Secret::Secp256k1(key))
+    }
+}
 
 #[pymethods]
 impl EcdsaPrivateKey {
@@ -396,7 +402,13 @@ impl EcdsaPrivateKey {
     eq
 )]
 #[derive(PartialEq)]
-pub(super) struct EcdsaPublicKey(Public);
+pub(crate) struct EcdsaPublicKey(Public);
+
+impl EcdsaPublicKey {
+    pub(crate) fn secp256k1(key: VerifyingKey<k256::Secp256k1>) -> Self {
+        Self(Public::Secp256k1(key))
+    }
+}
 
 #[pymethods]
 impl EcdsaPublicKey {
