@@ -35,11 +35,12 @@ implementation computes `$2a$` like `$2b$`, so such records do not verify.
 bcrypt was published by Niels Provos and David Mazières (USENIX 1999) and
 is the OpenBSD password scheme, a de facto standard without RFC or NIST
 status. The implementation is the `bcrypt` crate 0.19.3 (no declared MSRV,
-builds on Rust 1.88), a stable release without an independent audit, using
+builds on Rust 1.88), a stable release with no published audit, using
 the RustCrypto `blowfish` crate. Tests use vectors from Openwall
 crypt_blowfish 1.3 and pyca/bcrypt.
 
-The crate wipes its copy of the password, and oxcrypto enables `blowfish`
-zeroization so the expanded Blowfish key schedule is wiped when it is
-dropped. Values on the stack, such as the 24-byte output block, are not
-wiped.
+The `bcrypt` crate is written to wipe its copy of the password, and oxcrypto
+enables `blowfish` zeroization, with which the `blowfish` crate is written to
+wipe the expanded key schedule when it is dropped. oxcrypto has not verified
+this independently. Values on the stack, such as the 24-byte output block, are
+not wiped.

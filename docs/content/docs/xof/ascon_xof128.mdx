@@ -15,6 +15,6 @@ bytes (2048 bits); a longer string raises `ValueError`. Different strings give
 unrelated outputs, and an empty string is still separated from Ascon-XOF128.
 
 Both functions are standardized in NIST SP 800-232 (final, August 2025). They
-come from the RustCrypto `ascon-xof128` crate 0.2.1, a stable release without
-an independent audit. The Ascon-CXOF128 tests use the official `ascon-c`
+come from the RustCrypto `ascon-xof128` crate 0.2.1, a stable release with
+no published audit. The Ascon-CXOF128 tests use the official `ascon-c`
 `LWC_CXOF_KAT_128_512.txt` known-answer vectors.

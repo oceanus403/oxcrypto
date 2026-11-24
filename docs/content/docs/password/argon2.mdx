@@ -41,6 +41,6 @@ assert ARGON2.ARGON2ID.verify(b"example password", encoded, secret=b"server-side
   and read back by `verify`.
 
 Argon2 is specified in RFC 9106 (Informational, IRTF CFRG). The implementation
-is the RustCrypto `argon2` crate 0.6.0, a stable release without an
-independent audit. Tests use the RFC 9106 section 5 vectors, which include a
+is the RustCrypto `argon2` crate 0.6.0, a stable release with no
+published audit. Tests use the RFC 9106 section 5 vectors, which include a
 secret and associated data, and the reference implementation's PHC strings.

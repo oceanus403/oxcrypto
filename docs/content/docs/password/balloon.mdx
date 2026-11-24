@@ -35,6 +35,6 @@ assert algorithm.verify(b"example password", encoded, digest="sha3-512")
 Balloon hashing is from Boneh, Corrigan-Gibbs and Schechter, "Balloon Hashing"
 (ASIACRYPT 2016), an academic design without RFC or NIST status. The
 implementation is the RustCrypto `balloon-hash` crate 0.5.0, a stable release
-without an independent audit, with `sha2` 0.11 and `sha3` 0.12. SHA-256 tests
+with no published audit, with `sha2` 0.11 and `sha3` 0.12. SHA-256 tests
 use the crate's own vectors; no published vectors exist for the other digests,
 so their tests check output size, digest separation and round trips.

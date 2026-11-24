@@ -28,7 +28,7 @@ assert reader.read(16) + reader.read(16) == SHAKE.SHAKE256.digest(b"hello", 32)
   `update` calls continue from the same state.
 - `XofReader.read(n)` returns the next `n` output bytes.
 
-Both objects are safe to share between threads but are not meant for
+Both objects can be shared between threads but are not meant for
 concurrent use.
 
 ## Algorithms

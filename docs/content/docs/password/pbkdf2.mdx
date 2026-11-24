@@ -39,6 +39,6 @@ assert PBKDF2.PBKDF2_SHA256.verify(b"passphrase", encoded)
 PBKDF2 is specified in RFC 8018 (Informational) and NIST SP 800-132. The
 implementation is the RustCrypto `pbkdf2` crate 0.13.0 with `hmac` 0.13
 (`SimpleHmac` for SHA-3, whose hashers have no eager block core), `sha1` 0.11,
-`sha2` 0.11 and `sha3` 0.12; all are stable releases without an independent
+`sha2` 0.11 and `sha3` 0.12; all are stable releases with no published
 audit. Tests use the RFC 6070 SHA-1 vector and Python `hashlib.pbkdf2_hmac`
 outputs for the other digests.

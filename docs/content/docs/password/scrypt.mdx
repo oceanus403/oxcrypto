@@ -25,6 +25,6 @@ assert algorithm.verify(b"passphrase", encoded)
 ```
 
 scrypt is specified in RFC 7914 (Informational). The implementation is the
-RustCrypto `scrypt` crate 0.12.0, a stable release without an independent
+RustCrypto `scrypt` crate 0.12.0, a stable release with no published
 audit. Tests use the RFC 7914 section 12 vectors and the `$7$` record from the
 crate's own MCF tests.

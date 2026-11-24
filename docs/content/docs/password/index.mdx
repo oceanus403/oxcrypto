@@ -22,12 +22,14 @@ shows the methods and record format available for each selector.
 
 ## Zeroization
 
-oxcrypto only wipes buffers that Rust owns. The `bytes` you pass as a password,
+oxcrypto can only wipe buffers that Rust owns. The `bytes` you pass as a password,
 secret or salt, and the `bytes` or `str` it returns, are Python objects. They are
 not wiped, and Python may copy them. This is not a guarantee that a password is
 erased from process memory.
 
-Rust-side status per crate:
+Rust-side status per crate, from reading each crate's source. The table
+describes what the code is written to do; oxcrypto has not verified it
+independently.
 
 | Crate | Wiped | Not wiped | Status |
 | --- | --- | --- | --- |
