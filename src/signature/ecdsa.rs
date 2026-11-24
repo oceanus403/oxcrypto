@@ -22,7 +22,7 @@ macro_rules! ecdsa_curves {
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
         #[derive(Clone, Copy, PartialEq)]
-        pub(super) enum Ecdsa {
+        pub(crate) enum Ecdsa {
             $($variant),+
         }
 
@@ -36,13 +36,19 @@ macro_rules! ecdsa_curves {
         }
 
         impl Secret {
-            fn curve(&self) -> Ecdsa {
+            pub(crate) fn curve(&self) -> Ecdsa {
                 match self {
                     $(Self::$variant(_) => Ecdsa::$variant),+
                 }
             }
 
-            fn public(&self) -> Public {
+            pub(crate) fn secret_bytes(&self) -> Zeroizing<Vec<u8>> {
+                match self {
+                    $(Self::$variant(key) => Zeroizing::new(Zeroizing::new(key.to_bytes()).to_vec())),+
+                }
+            }
+
+            pub(crate) fn public(&self) -> Public {
                 match self {
                     $(Self::$variant(key) => Public::$variant(*key.verifying_key())),+
                 }
@@ -72,7 +78,7 @@ macro_rules! ecdsa_curves {
                 }
             }
 
-            fn sign(
+            pub(crate) fn sign(
                 &self,
                 hash: HashKind,
                 data: &[u8],
@@ -106,13 +112,13 @@ macro_rules! ecdsa_curves {
         }
 
         impl Public {
-            fn curve(&self) -> Ecdsa {
+            pub(crate) fn curve(&self) -> Ecdsa {
                 match self {
                     $(Self::$variant(_) => Ecdsa::$variant),+
                 }
             }
 
-            fn to_bytes(&self, compressed: bool) -> Vec<u8> {
+            pub(crate) fn to_bytes(&self, compressed: bool) -> Vec<u8> {
                 match self {
                     $(Self::$variant(key) => key.to_sec1_point(compressed).as_bytes().to_vec()),+
                 }
@@ -124,7 +130,7 @@ macro_rules! ecdsa_curves {
                 }
             }
 
-            fn verify(
+            pub(crate) fn verify(
                 &self,
                 hash: HashKind,
                 signature: &[u8],
@@ -152,7 +158,7 @@ macro_rules! ecdsa_curves {
         #[pymethods]
         impl Ecdsa {
             /// Generate a private key from the operating system CSPRNG.
-            fn generate(&self) -> EcdsaPrivateKey {
+            pub(crate) fn generate(&self) -> EcdsaPrivateKey {
                 EcdsaPrivateKey(match self {
                     $(Self::$variant => Secret::$variant(SigningKey::<$curve>::generate())),+
                 })
@@ -160,7 +166,7 @@ macro_rules! ecdsa_curves {
 
             /// Load a private key from its big-endian scalar bytes.
             #[pyo3(signature = (data, /))]
-            fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdsaPrivateKey> {
+            pub(crate) fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdsaPrivateKey> {
                 Ok(EcdsaPrivateKey(match self {
                     $(Self::$variant => {
                         if data.len() != FieldBytes::<$curve>::default().len() {
@@ -175,7 +181,7 @@ macro_rules! ecdsa_curves {
 
             /// Load a public key from a compressed or uncompressed SEC1 point.
             #[pyo3(signature = (data, /))]
-            fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdsaPublicKey> {
+            pub(crate) fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdsaPublicKey> {
                 Ok(EcdsaPublicKey(match self {
                     $(Self::$variant => Public::$variant(
                         VerifyingKey::<$curve>::from_sec1_bytes(data).map_err(invalid("invalid public key"))?,

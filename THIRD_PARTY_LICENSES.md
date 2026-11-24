@@ -8,6 +8,7 @@ for redistribution; the full upstream SPDX expression is kept in each wheel's
 ## Apache License 2.0
 
 Used by:
+- [coset 0.4.2](https://github.com/google/coset)
 - [flagset 0.4.7](https://github.com/enarx/flagset)
 
 ```text
@@ -219,6 +220,9 @@ Used by:
 ## Apache License 2.0
 
 Used by:
+- [ciborium-io 0.2.2](https://github.com/enarx/ciborium)
+- [ciborium-ll 0.2.2](https://github.com/enarx/ciborium)
+- [ciborium 0.2.2](https://github.com/enarx/ciborium)
 - [self_cell 0.10.3](https://github.com/Voultapher/self_cell)
 - [self_cell 1.3.0](https://github.com/Voultapher/self_cell)
 
@@ -6001,7 +6005,6 @@ SOFTWARE.
 ## MIT License
 
 Used by:
-- [oxcrypto 0.1.0](https://crates.io/crates/oxcrypto)
 - [age-core 0.11.0](https://github.com/str4d/rage)
 - [age 0.11.5](https://github.com/str4d/rage)
 - [bech32 0.9.1](https://github.com/rust-bitcoin/rust-bech32)
@@ -6050,6 +6053,34 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
+- [half 2.7.1](https://github.com/VoidStarKat/half-rs)
+
+```text
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+## MIT License
+
+Used by:
 - [bs58 0.5.1](https://github.com/Nullus157/bs58-rs)
 
 ```text
@@ -6073,6 +6104,33 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+```
+
+## MIT License
+
+Used by:
+- [oxcrypto 0.1.0](https://crates.io/crates/oxcrypto)
+
+```text
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
@@ -6117,6 +6175,7 @@ Used by:
 - [elliptic-curve-tools 0.3.0](https://github.com/mikelodder7/elliptic-curve-tools)
 - [find-crate 0.6.3](https://github.com/taiki-e/find-crate)
 - [group 0.14.0](https://github.com/zkcrypto/group)
+- [itoa 1.0.19](https://github.com/dtolnay/itoa)
 - [lazy_static 1.5.1](https://github.com/rust-lang-nursery/lazy-static.rs)
 - [minimal-lexical 0.2.1](https://github.com/Alexhuszagh/minimal-lexical)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
@@ -6132,6 +6191,7 @@ Used by:
 - [serde_bytes 0.11.19](https://github.com/serde-rs/bytes)
 - [serde_core 1.0.229](https://github.com/serde-rs/serde)
 - [serde_derive 1.0.229](https://github.com/serde-rs/serde)
+- [serde_json 1.0.154](https://github.com/serde-rs/json)
 - [syn 2.0.119](https://github.com/dtolnay/syn)
 - [syn 3.0.10](https://github.com/dtolnay/syn)
 - [thiserror-impl 1.0.69](https://github.com/dtolnay/thiserror)
@@ -6144,6 +6204,7 @@ Used by:
 - [voprf 0.6.0-pre.2](https://github.com/facebook/voprf/)
 - [vsss-rs 6.0.1](https://github.com/mikelodder7/vsss-rs)
 - [xmss 0.1.0-pre.0](https://github.com/RustCrypto/signatures)
+- [zmij 1.0.23](https://github.com/dtolnay/zmij)
 
 ```text
 Permission is hereby granted, free of charge, to any

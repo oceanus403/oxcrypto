@@ -25,7 +25,11 @@ impl Variant {
         }
     }
 
-    fn private_key(self, secret: &[u8], public: Option<Vec<u8>>) -> PyResult<PrivateKey> {
+    pub(crate) fn private_key(
+        self,
+        secret: &[u8],
+        public: Option<Vec<u8>>,
+    ) -> PyResult<PrivateKey> {
         let key = SigningKey::try_from(secret)
             .map_err(|_| PyValueError::new_err("Ed25519 private keys are 32 bytes"))?;
         if public.is_some_and(|public| public != key.verifying_key().as_bytes()) {
@@ -49,7 +53,7 @@ impl Variant {
 #[pymethods]
 impl Variant {
     /// Generate a private key from the operating system CSPRNG.
-    fn generate(&self) -> PyResult<PrivateKey> {
+    pub(crate) fn generate(&self) -> PyResult<PrivateKey> {
         let mut seed = Zeroizing::new([0u8; 32]);
         getrandom::fill(seed.as_mut()).map_err(|error| PyOSError::new_err(error.to_string()))?;
         Ok(PrivateKey {
@@ -142,7 +146,7 @@ impl PrivateKey {
         self.variant
     }
 
-    fn public_key(&self) -> PublicKey {
+    pub(crate) fn public_key(&self) -> PublicKey {
         PublicKey {
             variant: self.variant,
             key: self.key.verifying_key(),
@@ -151,7 +155,7 @@ impl PrivateKey {
 
     /// Sign `message`; ED25519PH accepts an optional context of up to 255 bytes.
     #[pyo3(signature = (message, /, *, context = None))]
-    fn sign<'py>(
+    pub(crate) fn sign<'py>(
         &self,
         py: Python<'py>,
         message: &[u8],
@@ -225,7 +229,7 @@ impl PublicKey {
 
     /// Return whether `signature` is valid for `message` (RFC 8032 cofactorless check).
     #[pyo3(signature = (signature, message, /, *, context = None))]
-    fn verify(
+    pub(crate) fn verify(
         &self,
         py: Python<'_>,
         signature: &[u8],

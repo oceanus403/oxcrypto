@@ -22,27 +22,33 @@ macro_rules! ecdh_curves {
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
         #[derive(Clone, Copy, PartialEq)]
-        pub(super) enum Ecdh {
+        pub(crate) enum Ecdh {
             $($variant),+
         }
 
-        enum Secret {
+        pub(crate) enum Secret {
             $($variant(SecretKey<$curve>)),+
         }
 
         #[derive(PartialEq)]
-        enum Public {
+        pub(crate) enum Public {
             $($variant(PublicKey<$curve>)),+
         }
 
         impl Secret {
-            fn curve(&self) -> Ecdh {
+            pub(crate) fn curve(&self) -> Ecdh {
                 match self {
                     $(Self::$variant(_) => Ecdh::$variant),+
                 }
             }
 
-            fn public(&self) -> Public {
+            pub(crate) fn secret_bytes(&self) -> Zeroizing<Vec<u8>> {
+                match self {
+                    $(Self::$variant(key) => Zeroizing::new(Zeroizing::new(key.to_bytes()).to_vec())),+
+                }
+            }
+
+            pub(crate) fn public(&self) -> Public {
                 match self {
                     $(Self::$variant(key) => Public::$variant(key.public_key())),+
                 }
@@ -72,7 +78,7 @@ macro_rules! ecdh_curves {
                 }
             }
 
-            fn exchange(&self, peer: &Public) -> PyResult<Zeroizing<Vec<u8>>> {
+            pub(crate) fn exchange(&self, peer: &Public) -> PyResult<Zeroizing<Vec<u8>>> {
                 match (self, peer) {
                     $((Self::$variant(key), Public::$variant(peer)) => {
                         let scalar = Zeroizing::new(key.to_nonzero_scalar());
@@ -86,13 +92,13 @@ macro_rules! ecdh_curves {
         }
 
         impl Public {
-            fn curve(&self) -> Ecdh {
+            pub(crate) fn curve(&self) -> Ecdh {
                 match self {
                     $(Self::$variant(_) => Ecdh::$variant),+
                 }
             }
 
-            fn to_bytes(&self, compressed: bool) -> Vec<u8> {
+            pub(crate) fn to_bytes(&self, compressed: bool) -> Vec<u8> {
                 match self {
                     $(Self::$variant(key) => key.to_sec1_point(compressed).as_bytes().to_vec()),+
                 }
@@ -108,7 +114,7 @@ macro_rules! ecdh_curves {
         #[pymethods]
         impl Ecdh {
             /// Generate a private key from the operating system CSPRNG.
-            fn generate(&self) -> EcdhPrivateKey {
+            pub(crate) fn generate(&self) -> EcdhPrivateKey {
                 EcdhPrivateKey(match self {
                     $(Self::$variant => Secret::$variant(SecretKey::<$curve>::generate())),+
                 })
@@ -116,7 +122,7 @@ macro_rules! ecdh_curves {
 
             /// Load a private key from its big-endian scalar bytes.
             #[pyo3(signature = (data, /))]
-            fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdhPrivateKey> {
+            pub(crate) fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdhPrivateKey> {
                 Ok(EcdhPrivateKey(match self {
                     $(Self::$variant => {
                         if data.len() != FieldBytes::<$curve>::default().len() {
@@ -131,7 +137,7 @@ macro_rules! ecdh_curves {
 
             /// Load a public key from a compressed or uncompressed SEC1 point.
             #[pyo3(signature = (data, /))]
-            fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdhPublicKey> {
+            pub(crate) fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdhPublicKey> {
                 Ok(EcdhPublicKey(match self {
                     $(Self::$variant => Public::$variant(
                         PublicKey::<$curve>::from_sec1_bytes(data).map_err(invalid("invalid public key"))?,
@@ -194,7 +200,7 @@ ecdh_curves! {
 
 /// An ECDH private key. Its scalar is zeroized on drop by the `elliptic-curve` crate.
 #[pyclass(name = "ECDHPrivateKey", module = "oxcrypto.exchange.ecdh", frozen)]
-pub(super) struct EcdhPrivateKey(Secret);
+pub(crate) struct EcdhPrivateKey(pub(crate) Secret);
 
 #[pymethods]
 impl EcdhPrivateKey {
@@ -260,7 +266,7 @@ impl EcdhPrivateKey {
 /// An ECDH public key.
 #[pyclass(name = "ECDHPublicKey", module = "oxcrypto.exchange.ecdh", frozen, eq)]
 #[derive(PartialEq)]
-pub(super) struct EcdhPublicKey(Public);
+pub(crate) struct EcdhPublicKey(pub(crate) Public);
 
 #[pymethods]
 impl EcdhPublicKey {

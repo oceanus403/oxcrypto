@@ -1,0 +1,5 @@
+{
+  "title": "JOSE",
+  "pagesIndex": "index",
+  "pages": ["jws", "jwe", "jwk", "jwt"]
+}

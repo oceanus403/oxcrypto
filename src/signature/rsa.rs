@@ -304,7 +304,7 @@ macro_rules! rsa_selector {
 
 pub(crate) use rsa_selector;
 
-enum Padding {
+pub(crate) enum Padding {
     Pkcs1v15,
     Pss,
 }
@@ -378,7 +378,7 @@ fn check_salt(key: &PrivateKey, salt: usize) -> PyResult<()> {
     }
 }
 
-fn sign_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
+pub(crate) fn sign_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
     key: &PrivateKey,
     padding: &Padding,
     salt: usize,
@@ -390,7 +390,7 @@ fn sign_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
     }
 }
 
-fn verify_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
+pub(crate) fn verify_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
     key: &PublicKey,
     padding: &Padding,
     salt: usize,

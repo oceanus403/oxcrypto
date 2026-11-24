@@ -10,12 +10,12 @@ use crate::signature::pkcs8::{self, X25519 as OID};
 /// X25519 Diffie-Hellman key agreement (RFC 7748).
 #[pyclass(name = "X25519", module = "oxcrypto.exchange.x25519", frozen, eq)]
 #[derive(Clone, Copy, PartialEq)]
-pub(super) enum Variant {
+pub(crate) enum Variant {
     #[pyo3(name = "X25519")]
     X25519,
 }
 
-fn private_key(secret: &[u8], public: Option<Vec<u8>>) -> PyResult<PrivateKey> {
+pub(crate) fn private_key(secret: &[u8], public: Option<Vec<u8>>) -> PyResult<PrivateKey> {
     let secret = Zeroizing::new(
         <[u8; 32]>::try_from(secret)
             .map_err(|_| PyValueError::new_err("X25519 private keys are 32 bytes"))?,
@@ -29,7 +29,7 @@ fn private_key(secret: &[u8], public: Option<Vec<u8>>) -> PyResult<PrivateKey> {
     Ok(PrivateKey { key })
 }
 
-fn public_key(public: &[u8]) -> PyResult<PublicKey> {
+pub(crate) fn public_key(public: &[u8]) -> PyResult<PublicKey> {
     let public = <[u8; 32]>::try_from(public)
         .map_err(|_| PyValueError::new_err("X25519 public keys are 32 bytes"))?;
     Ok(PublicKey {
@@ -40,7 +40,7 @@ fn public_key(public: &[u8]) -> PyResult<PublicKey> {
 #[pymethods]
 impl Variant {
     /// Generate a private key from the operating system CSPRNG.
-    fn generate(&self) -> PyResult<PrivateKey> {
+    pub(crate) fn generate(&self) -> PyResult<PrivateKey> {
         let mut secret = Zeroizing::new([0u8; 32]);
         getrandom::fill(secret.as_mut()).map_err(|error| PyOSError::new_err(error.to_string()))?;
         private_key(secret.as_ref(), None)
@@ -106,6 +106,16 @@ pub(crate) struct PrivateKey {
     pub(crate) key: StaticSecret,
 }
 
+impl PrivateKey {
+    pub(crate) fn shared(&self, peer: &PublicKey) -> PyResult<x25519_dalek::SharedSecret> {
+        let shared = self.key.diffie_hellman(&peer.key);
+        if !shared.was_contributory() {
+            return Err(PyValueError::new_err("X25519 shared secret is all zero"));
+        }
+        Ok(shared)
+    }
+}
+
 #[pymethods]
 impl PrivateKey {
     #[getter]
@@ -113,7 +123,7 @@ impl PrivateKey {
         Variant::X25519
     }
 
-    fn public_key(&self) -> PublicKey {
+    pub(crate) fn public_key(&self) -> PublicKey {
         PublicKey {
             key: Point::from(&self.key),
         }
@@ -122,11 +132,7 @@ impl PrivateKey {
     /// Return the shared secret with `peer`; raises `ValueError` if it is all zero.
     #[pyo3(signature = (peer, /))]
     fn exchange<'py>(&self, py: Python<'py>, peer: &PublicKey) -> PyResult<Bound<'py, PyBytes>> {
-        let shared = self.key.diffie_hellman(&peer.key);
-        if !shared.was_contributory() {
-            return Err(PyValueError::new_err("X25519 shared secret is all zero"));
-        }
-        Ok(PyBytes::new(py, shared.as_bytes()))
+        Ok(PyBytes::new(py, self.shared(peer)?.as_bytes()))
     }
 
     /// Return the 32-byte scalar as given, before clamping.

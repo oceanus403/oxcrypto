@@ -1,0 +1,26 @@
+---
+title: COSE_Key
+description: Load and dump oxcrypto keys as COSE_Key CBOR maps.
+---
+
+```python
+from oxcrypto.cose.key import COSE_KEY
+from oxcrypto.signature.ecdsa import ECDSA
+
+key = ECDSA.P256.generate()
+data = COSE_KEY.ECDSA.dump(key.public_key())
+public = COSE_KEY.ECDSA.load_public(data)
+```
+
+| Selector | `kty` / `crv` | Key objects |
+| --- | --- | --- |
+| `SYMMETRIC` | 4 | `bytes` |
+| `ECDSA`, `ECDH` | EC2 (2), P-256 / P-384 / P-521 | ECDSA or ECDH keys |
+| `ED25519`, `ED448` | OKP (1), Ed25519 / Ed448 | Ed25519 or Ed448 keys |
+| `X25519`, `X448` | OKP (1), X25519 / X448 | X25519 or X448 keys |
+
+`dump` writes an untagged map with integer labels (`kty` 1, `crv` -1, `x` -2,
+`y` -3, `d` -4, `k` -1 for symmetric keys). `load_public` also accepts a
+private COSE_Key and ignores `d`. A map whose `kty` or `crv` differs from the
+selector raises `ValueError`. Compressed EC2 points (`y` as a boolean) are
+rejected with `ValueError`.

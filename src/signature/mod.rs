@@ -6,7 +6,7 @@ mod bls;
 pub(crate) mod dsa;
 pub(crate) mod ecdsa;
 pub(crate) mod ed25519;
-mod ed448;
+pub(crate) mod ed448;
 mod fn_dsa;
 mod ml_dsa;
 pub(crate) mod pkcs8;

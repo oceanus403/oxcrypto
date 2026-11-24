@@ -2,9 +2,9 @@ use pyo3::prelude::*;
 use pyo3::types::PyModule;
 
 mod bign;
-mod ecdh;
+pub(crate) mod ecdh;
 pub(crate) mod x25519;
-mod x448;
+pub(crate) mod x448;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let exchange = PyModule::new(module.py(), "exchange")?;

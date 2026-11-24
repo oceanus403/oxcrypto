@@ -1,0 +1,1 @@
+"""JOSE: JWS, JWE, JWK and JWT (RFC 7515-7519, RFC 8037)."""

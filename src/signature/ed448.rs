@@ -10,7 +10,7 @@ use super::pkcs8::{self, ED448 as OID};
 /// Ed448 signatures (RFC 8032).
 #[pyclass(name = "ED448", module = "oxcrypto.signature.ed448", frozen, eq)]
 #[derive(Clone, Copy, PartialEq)]
-pub(super) enum Variant {
+pub(crate) enum Variant {
     #[pyo3(name = "ED448")]
     Pure,
     #[pyo3(name = "ED448PH")]
@@ -25,7 +25,11 @@ impl Variant {
         }
     }
 
-    fn private_key(self, secret: &[u8], public: Option<Vec<u8>>) -> PyResult<PrivateKey> {
+    pub(crate) fn private_key(
+        self,
+        secret: &[u8],
+        public: Option<Vec<u8>>,
+    ) -> PyResult<PrivateKey> {
         let key = SigningKey::try_from(secret)
             .map_err(|_| PyValueError::new_err("Ed448 private keys are 57 bytes"))?;
         if public.is_some_and(|public| public != key.verifying_key().as_bytes()) {
@@ -36,7 +40,7 @@ impl Variant {
         Ok(PrivateKey { variant: self, key })
     }
 
-    fn public_key(self, public: &[u8]) -> PyResult<PublicKey> {
+    pub(crate) fn public_key(self, public: &[u8]) -> PyResult<PublicKey> {
         let key = <&[u8; 57]>::try_from(public)
             .ok()
             .filter(|public| has_canonical_sign_byte(*public))
@@ -49,7 +53,7 @@ impl Variant {
 #[pymethods]
 impl Variant {
     /// Generate a private key from the operating system CSPRNG.
-    fn generate(&self) -> PyResult<PrivateKey> {
+    pub(crate) fn generate(&self) -> PyResult<PrivateKey> {
         let mut seed = Zeroizing::new([0u8; 57]);
         getrandom::fill(seed.as_mut()).map_err(|error| PyOSError::new_err(error.to_string()))?;
         self.private_key(seed.as_ref(), None)
@@ -123,9 +127,9 @@ const _: () = {
 
 /// An Ed448 private key.
 #[pyclass(name = "Ed448PrivateKey", module = "oxcrypto.signature.ed448", frozen)]
-pub(super) struct PrivateKey {
-    variant: Variant,
-    key: SigningKey,
+pub(crate) struct PrivateKey {
+    pub(crate) variant: Variant,
+    pub(crate) key: SigningKey,
 }
 
 #[pymethods]
@@ -135,7 +139,7 @@ impl PrivateKey {
         self.variant
     }
 
-    fn public_key(&self) -> PublicKey {
+    pub(crate) fn public_key(&self) -> PublicKey {
         PublicKey {
             variant: self.variant,
             key: self.key.verifying_key(),
@@ -144,7 +148,7 @@ impl PrivateKey {
 
     /// Sign `message`; takes an optional context of up to 255 bytes.
     #[pyo3(signature = (message, /, *, context = None))]
-    fn sign<'py>(
+    pub(crate) fn sign<'py>(
         &self,
         py: Python<'py>,
         message: &[u8],
@@ -197,9 +201,9 @@ impl PrivateKey {
 
 /// An Ed448 public key.
 #[pyclass(name = "Ed448PublicKey", module = "oxcrypto.signature.ed448", frozen)]
-pub(super) struct PublicKey {
-    variant: Variant,
-    key: VerifyingKey,
+pub(crate) struct PublicKey {
+    pub(crate) variant: Variant,
+    pub(crate) key: VerifyingKey,
 }
 
 #[pymethods]
@@ -211,7 +215,7 @@ impl PublicKey {
 
     /// Return whether `signature` is valid for `message` (RFC 8032).
     #[pyo3(signature = (signature, message, /, *, context = None))]
-    fn verify(
+    pub(crate) fn verify(
         &self,
         py: Python<'_>,
         signature: &[u8],

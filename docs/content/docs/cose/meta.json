@@ -1,0 +1,5 @@
+{
+  "title": "COSE",
+  "pagesIndex": "index",
+  "pages": ["sign", "mac", "encrypt", "key"]
+}
