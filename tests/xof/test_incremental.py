@@ -1,3 +1,5 @@
+import threading
+
 import pytest
 from oxcrypto.xof import XofHasher, XofReader
 from oxcrypto.xof.ascon_xof128 import ASCON_CXOF128, ASCON_XOF128
@@ -87,3 +89,18 @@ def test_invalid_arguments():
         SHAKE.SHAKE128.new(customization=b"")
     with pytest.raises(ValueError):
         BASH_PRG_HASH.BASH_PRG128_1.new(header=bytes(3))
+
+
+def test_concurrent_reads_do_not_deadlock():
+    reader = SHAKE.SHAKE128.new().finalize()
+    threads = [
+        threading.Thread(
+            target=lambda: [reader.read(1 << 16) for _ in range(200)], daemon=True
+        )
+        for _ in range(4)
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=30)
+    assert not any(thread.is_alive() for thread in threads)

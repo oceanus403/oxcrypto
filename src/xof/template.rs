@@ -118,7 +118,12 @@ impl Reader {
     /// Return the next length bytes of output.
     #[pyo3(signature = (length, /))]
     fn read<'py>(&self, py: Python<'py>, length: isize) -> PyResult<Bound<'py, PyBytes>> {
-        read_into(py, lock(&self.reader).as_mut(), length)
+        let length = output_length(length)?;
+        // Lock without the GIL so a waiting reader cannot block the holder.
+        PyBytes::new_with(py, length, |output| {
+            py.detach(|| lock(&self.reader).read(output));
+            Ok(())
+        })
     }
 }
 
