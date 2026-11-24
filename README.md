@@ -20,21 +20,25 @@ baseline, together under one strongly typed Python API.
 
 ## Why oxcrypto
 
-- **One consistent API.** Every algorithm is selected from a frozen enum, such
-  as `SHA2.SHA256` or `ARGON2.ARGON2ID`. Data arguments are positional bytes
-  and options are keyword-only. Invalid parameters raise `ValueError`.
-- **Upstream implementations.** Each algorithm comes from a maintained Rust
-  crate. Its docs page names the standard, the crate version and the crate's
-  maturity.
-- **Explicit security status.** Legacy, experimental and hazardous primitives
-  are labelled as such. Low-level permutations live in `oxcrypto.hazmat`.
-- **Careful secret handling.** Generated keys and salts come from the
-  operating system CSPRNG. Rust-owned secret state is zeroized on drop, and
-  heavy operations release the GIL. Python `bytes` passed across the boundary
-  are not wiped; see [CONTRIBUTING.md](CONTRIBUTING.md#api-contracts).
-- **Transparent dependencies.** `cargo-deny` checks every crate's license,
-  advisories and source. Each wheel's SPDX `License-Expression` covers the
-  crates compiled into it.
+- **One API across families.** Every algorithm is selected from a frozen enum,
+  such as `SHA2.SHA256` or `ARGON2.ARGON2ID`. Data arguments are positional
+  bytes, options are keyword-only, and invalid parameters raise `ValueError`.
+  The same conventions apply to hashes, XOFs, ciphers and password hashes.
+- **Breadth from one package.** Hashes, XOFs, stream ciphers, password
+  hashing, random generation, encodings and permutations ship in one native
+  extension, and more families are in progress.
+- **No in-house cryptography.** Every algorithm wraps a published Rust crate,
+  mostly from RustCrypto. Its docs page names the crate, its exact version,
+  its maturity and the standard it implements.
+- **Labels on every algorithm.** Algorithms are marked legacy, experimental
+  or hazmat where that applies. Algorithms that are not available yet are
+  listed as blocked or deferred, with the reason.
+- **Published test vectors.** Tests use vectors from the standards,
+  reference implementations or upstream crates, stored as JSON under
+  `tests/data`.
+- **License metadata per distribution.** Each wheel's SPDX
+  `License-Expression` lists the licenses of the crates compiled into it, and
+  the wheel ships their notices.
 
 ## Capabilities
 
@@ -45,7 +49,7 @@ baseline, together under one strongly typed Python API.
 | [Stream ciphers](docs/content/docs/stream/index.mdx) | ChaCha8/12/20, XChaCha8/12/20, ChaCha20 (original), Salsa20/8, /12, /20, XSalsa8/12/20, HC-256, Rabbit; legacy: RC4 |
 | [Password hashing](docs/content/docs/password/index.mdx) | Argon2d/i/id, scrypt, yescrypt, Balloon, PBKDF2, SHA-crypt, bcrypt-pbkdf |
 | [Random generation](docs/content/docs/random/index.mdx) | Operating system CSPRNG, seeded ChaCha8/12/20 generators |
-| [Encodings](docs/content/docs/encoding/index.mdx) | Constant-time Base16, Base32 and Base64, RFC 7468 PEM |
+| [Encodings](docs/content/docs/encoding/index.mdx) | Base16, Base32 and Base64 (`base16ct`, `base32ct`, `base64ct`), RFC 7468 PEM |
 | [Permutations](docs/content/docs/hazmat/index.mdx) (hazmat) | Keccak-f and Keccak-p, Ascon, bash-f |
 
 The table lists only what is on `main`. MACs, KDFs, block ciphers, AEADs,
@@ -97,9 +101,17 @@ growing in waves:
 3. PAKEs, OPRFs, HPKE, NaCl compatibility, threshold signatures, OTP
 4. X.509 and CMS, SSH keys, JOSE, COSE, PASETO, age, OpenPGP, Noise
 
-Where no upstream crate meets the zeroization requirements, the algorithm is
-tracked as **blocked** on an upstream fix and is not patched in this
-repository.
+Where no upstream crate meets the rules in
+[CONTRIBUTING.md](CONTRIBUTING.md#api-contracts), for example for wiping
+secret state, the algorithm is listed as **blocked** on an upstream fix. It is
+not patched in this repository.
+
+## Security
+
+Neither oxcrypto nor this way of combining the crates has had an independent
+security audit. Correctness and side-channel behavior depend on the upstream
+crates; check each crate's own audit status before relying on it.
+Python `bytes` passed to or returned by oxcrypto are not wiped from memory.
 
 ## Development
 
