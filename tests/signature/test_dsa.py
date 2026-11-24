@@ -1,0 +1,147 @@
+import copy
+import hashlib
+import json
+import pickle
+from pathlib import Path
+
+import pytest
+from oxcrypto.signature.dsa import DSA, DSAPrivateKey, DSAPublicKey
+
+# Vectors: Wycheproof (C2SP/wycheproof testvectors_v1) dsa_*_test.json, DER signatures;
+# deterministic signing from RFC 6979 appendices A.2.1 and A.2.2 as transcribed in the
+# RustCrypto dsa 0.7.0 tests/deterministic.rs.
+
+DATA = json.loads(
+    (Path(__file__).resolve().parents[1] / "data" / "signature" / "dsa.json").read_text(
+        encoding="utf-8"
+    )
+)
+HASHES = {
+    "SHA1": hashlib.sha1,
+    "SHA224": hashlib.sha224,
+    "SHA256": hashlib.sha256,
+    "SHA384": hashlib.sha384,
+    "SHA512": hashlib.sha512,
+    "SHA512_224": lambda data: hashlib.new("sha512_224", data),
+    "SHA512_256": lambda data: hashlib.new("sha512_256", data),
+    "SHA3_224": hashlib.sha3_224,
+    "SHA3_256": hashlib.sha3_256,
+    "SHA3_384": hashlib.sha3_384,
+    "SHA3_512": hashlib.sha3_512,
+}
+
+
+@pytest.fixture(scope="module")
+def key():
+    return DSA.load_private_der(
+        bytes.fromhex(DATA["sign"]["tests"][-1]["private_key_pkcs8_hex"])
+    )
+
+
+@pytest.mark.parametrize(
+    "group", DATA["verify"], ids=lambda g: f"{g['variant']}-{g['source'][-30:]}"
+)
+def test_wycheproof_verify(group):
+    algorithm = getattr(DSA, group["variant"])
+    public_key = DSA.load_public_der(bytes.fromhex(group["public_key_der_hex"]))
+    for test in group["tests"]:
+        message = bytes.fromhex(test["msg_hex"])
+        signature = bytes.fromhex(test["sig_hex"])
+        expected = test["result"] == "valid"
+        assert algorithm.verify(public_key, signature, message) is expected, test[
+            "tc_id"
+        ]
+        prehash = HASHES[group["variant"]](message).digest()
+        assert algorithm.verify_prehash(public_key, signature, prehash) is expected
+
+
+@pytest.mark.parametrize("test", DATA["sign"]["tests"], ids=lambda t: t["variant"])
+def test_rfc6979(test):
+    algorithm = getattr(DSA, test["variant"])
+    private_key = DSA.load_private_der(bytes.fromhex(test["private_key_pkcs8_hex"]))
+    message = bytes.fromhex(test["msg_hex"])
+    signature = bytes.fromhex(test["sig_hex"])
+    assert algorithm.sign(private_key, message) == signature
+    prehash = HASHES[test["variant"]](message).digest()
+    assert algorithm.sign_prehash(private_key, prehash) == signature
+    assert algorithm.verify(private_key.public_key(), signature, message)
+
+
+@pytest.mark.parametrize("variant", list(HASHES))
+def test_round_trip(key, variant):
+    algorithm = getattr(DSA, variant)
+    public_key = key.public_key()
+    signature = algorithm.sign(key, b"message")
+    assert signature == algorithm.sign(key, b"message")
+    assert algorithm.verify(public_key, signature, b"message")
+    assert not algorithm.verify(public_key, signature, b"other")
+    assert not algorithm.verify(public_key, b"", b"message")
+    assert not algorithm.verify(public_key, signature + b"\0", b"message")
+    prehash = HASHES[variant](b"message").digest()
+    assert algorithm.sign_prehash(key, prehash) == signature
+    with pytest.raises(ValueError):
+        algorithm.sign_prehash(key, prehash[:-1])
+    with pytest.raises(ValueError):
+        algorithm.verify_prehash(public_key, signature, prehash + b"\0")
+
+
+def test_generate():
+    key = DSA.generate(l=2048, n=224)
+    signature = DSA.SHA224.sign(key, b"message")
+    assert DSA.SHA224.verify(key.public_key(), signature, b"message")
+    for l, n in ((1024, 160), (2048, 160), (3072, 224), (4096, 256), (-1, 256)):
+        with pytest.raises(ValueError):
+            DSA.generate(l=l, n=n)
+    with pytest.raises(TypeError):
+        DSA.generate(l="2048")
+
+
+def test_serialization(key):
+    public_key = key.public_key()
+    assert DSA.load_private_der(key.to_der()) == key
+    assert DSA.load_private_pem(key.to_pem()) == key
+    assert key.to_pem().startswith(b"-----BEGIN PRIVATE KEY-----\n")
+    assert DSA.load_public_der(public_key.to_der()) == public_key
+    assert DSA.load_public_pem(public_key.to_pem()) == public_key
+    assert public_key.to_pem().startswith(b"-----BEGIN PUBLIC KEY-----\n")
+    encrypted = key.to_pem(password=b"pw")
+    assert encrypted.startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----\n")
+    assert DSA.load_private_pem(encrypted, password=b"pw") == key
+    assert DSA.load_private_der(key.to_der(password=b"pw"), password=b"pw") == key
+    with pytest.raises(ValueError):
+        DSA.load_private_pem(encrypted, password=b"wrong")
+    for bad in ("pkcs1", "sec1"):
+        with pytest.raises(ValueError):
+            key.to_der(format=bad)
+        with pytest.raises(ValueError):
+            DSA.load_private_der(key.to_der(), format=bad)
+    with pytest.raises(ValueError):
+        public_key.to_der(format="pkcs1")
+    with pytest.raises(ValueError):
+        DSA.load_public_der(key.to_der())
+    with pytest.raises(ValueError):
+        DSA.load_private_der(b"\x30\x00")
+
+
+def test_key_objects(key):
+    public_key = key.public_key()
+    assert isinstance(key, DSAPrivateKey)
+    assert isinstance(public_key, DSAPublicKey)
+    other = DSA.load_private_der(
+        bytes.fromhex(DATA["sign"]["tests"][0]["private_key_pkcs8_hex"])
+    )
+    assert key != other
+    assert public_key != other.public_key()
+    with pytest.raises(TypeError):
+        hash(key)
+    for value in (key, public_key):
+        with pytest.raises(TypeError):
+            copy.copy(value)
+        with pytest.raises(TypeError):
+            pickle.dumps(value)
+    for bad in ("text", bytearray(b"m"), None):
+        with pytest.raises(TypeError):
+            DSA.SHA256.sign(key, bad)
+    with pytest.raises(TypeError):
+        DSA.SHA256.sign(public_key, b"m")
+    assert DSA.SHA256 != DSA.SHA224
