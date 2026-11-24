@@ -12,5 +12,113 @@
     "output": "367a329dafea871c7802ec67f905ae13c57695dc2c6663c61035f59a18f8e7db11edc0e12e91ea60eb6b32df06dd7f002fbafabb6e13ec1cc20d995547600db0",
     "source": "RFC 9861, Appendix B",
     "options": {}
+  },
+  {
+    "variant": "TURBOSHAKE128",
+    "input": "ffffff",
+    "output": "bf323f940494e88ee1c540fe660be8a0c93f43d15ec006998462fa994eed5dab",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 1
+    }
+  },
+  {
+    "variant": "TURBOSHAKE128",
+    "input": "ff",
+    "output": "8ec9c66465ed0d4a6c35d13506718d687a25cb05c74cca1e42501abd83874a67",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 6
+    }
+  },
+  {
+    "variant": "TURBOSHAKE128",
+    "input": "ffffff",
+    "output": "b658576001cad9b1e5f399a9f77723bba05458042d68206f7252682dba3663ed",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 7
+    }
+  },
+  {
+    "variant": "TURBOSHAKE128",
+    "input": "ffffffffffffff",
+    "output": "8deeaa1aec47ccee569f659c21dfa8e112db3cee37b18178b2acd805b799cc37",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 11
+    }
+  },
+  {
+    "variant": "TURBOSHAKE128",
+    "input": "ff",
+    "output": "553122e2135e363c3292bed2c6421fa232bab03daa07c7d6636603286506325b",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 48
+    }
+  },
+  {
+    "variant": "TURBOSHAKE128",
+    "input": "ffffff",
+    "output": "16274cc656d44cefd422395d0f9053bda6d28e122aba15c765e5ad0e6eaf26f9",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 127
+    }
+  },
+  {
+    "variant": "TURBOSHAKE256",
+    "input": "ffffff",
+    "output": "d21c6fbbf587fa2282f29aea620175fb0257413af78a0b1b2a87419ce031d933ae7a4d383327a8a17641a34f8a1d1003ad7da6b72dba84bb62fef28f62f12424",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 1
+    }
+  },
+  {
+    "variant": "TURBOSHAKE256",
+    "input": "ff",
+    "output": "738d7b4e37d18b7f22ad1b5313e357e3dd7d07056a26a303c433fa3533455280f4f5a7d4f700efb437fe6d281405e07be32a0a972e22e63adc1b090daefe004b",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 6
+    }
+  },
+  {
+    "variant": "TURBOSHAKE256",
+    "input": "ffffff",
+    "output": "18b3b5b7061c2e67c1753a00e6ad7ed7ba1c906cf93efb7092eaf27fbeebb755ae6e292493c110e48d260028492b8e09b5500612b8f2578985ded5357d00ec67",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 7
+    }
+  },
+  {
+    "variant": "TURBOSHAKE256",
+    "input": "ffffffffffffff",
+    "output": "bb36764951ec97e9d85f7ee9a67a7718fc005cf42556be79ce12c0bde50e5736d6632b0d0dfb202d1bbb8ffe3dd74cb00834fa756cb03471bab13a1e2c16b3c0",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 11
+    }
+  },
+  {
+    "variant": "TURBOSHAKE256",
+    "input": "ff",
+    "output": "f3fe12873d34bcbb2e608779d6b70e7f86bec7e90bf113cbd4fdd0c4e2f4625e148dd7ee1a52776cf77f240514d9ccfc3b5ddab8ee255e39ee389072962c111a",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 48
+    }
+  },
+  {
+    "variant": "TURBOSHAKE256",
+    "input": "ffffff",
+    "output": "abe569c1f77ec340f02705e7d37c9ab7e155516e4a6a150021d70b6fac0bb40c069f9a9828a0d575cd99f9bae435ab1acf7ed9110ba97ce0388d074bac768776",
+    "source": "RFC 9861, Appendix A",
+    "options": {
+      "domain_separation": 127
+    }
   }
 ]

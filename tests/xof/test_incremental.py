@@ -19,6 +19,7 @@ OPTIONS = {
     BASH_PRG_HASH: {"header": bytes(4)},
     CSHAKE: {"customization": b"app", "function_name": b"fn"},
     K12: {"customization": b"app"},
+    TURBOSHAKE: {"domain_separation": 0x06},
 }
 DATA = bytes(range(256)) * 3
 
