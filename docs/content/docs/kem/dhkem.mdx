@@ -19,7 +19,9 @@ The shared secret is the RFC 9180 `ExtractAndExpand` output over the
 Diffie-Hellman value and `enc || pkR`, so it matches the `shared_secret` of
 HPKE `Encap`/`Decap`. The ciphertext is the ephemeral public key `enc`.
 Private keys serialize clamped, as RFC 9180 section 7.1.2 requires. A
-ciphertext that gives an all-zero X25519 output raises `ValueError`.
+ciphertext that gives an all-zero X25519 output raises `ValueError`, and so does
+loading a low-order public key, because every encapsulation to it would give an
+all-zero output (RFC 9180 section 7.1.4).
 
 - Standard: RFC 9180 (February 2022). Only X25519 is available; see
   [not yet available](./index.mdx#not-yet-available).

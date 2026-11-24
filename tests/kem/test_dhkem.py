@@ -22,3 +22,14 @@ class DhKemTests(unittest.TestCase):
         key = DHKEM.X25519_HKDF_SHA256.generate()
         with self.assertRaises(ValueError):
             key.decapsulate(bytes(32))
+
+    def test_rejects_low_order_public_key(self):
+        for point in (
+            bytes(32),
+            (1).to_bytes(32, "little"),
+            bytes.fromhex(
+                "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800"
+            ),
+        ):
+            with self.assertRaises(ValueError):
+                DHKEM.X25519_HKDF_SHA256.load_public_key(point)

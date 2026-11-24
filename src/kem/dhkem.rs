@@ -1,5 +1,5 @@
 use dhkem::{Expander, X25519DecapsulationKey, X25519EncapsulationKey, X25519Kem};
-use kem::{Decapsulator, Encapsulate, Generate, KeyExport, KeyInit, TryDecapsulate, TryKeyInit};
+use kem::{Decapsulator, Encapsulate, Generate, KeyExport, KeyInit, TryDecapsulate};
 use sha2::Sha256;
 use zeroize::Zeroizing;
 
@@ -67,9 +67,13 @@ impl Backend for X25519 {
     }
 
     fn load_public(&self, data: &[u8]) -> Option<Box<dyn Public>> {
-        Some(Box::new(PublicKey(
-            X25519EncapsulationKey::new_from_slice(data).ok()?,
-        )))
+        let point = x25519_dalek::PublicKey::from(<[u8; 32]>::try_from(data).ok()?);
+        // RFC 9180 §7.1.4: a low-order key makes every DH output all-zero, so
+        // `encapsulate` would derive the shared secret from public values only.
+        x25519_dalek::StaticSecret::from([1; 32])
+            .diffie_hellman(&point)
+            .was_contributory()
+            .then(|| Box::new(PublicKey(X25519EncapsulationKey::from(point))) as Box<dyn Public>)
     }
 }
 
