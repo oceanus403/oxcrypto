@@ -1,6 +1,7 @@
 use digest::common::{BlockSizeUser, Key, KeySizeUser};
 use digest::{FixedOutput, KeyInit, MacMarker, Output, OutputSizeUser, Update};
 use universal_hash::UniversalHash;
+use zeroize::Zeroizing;
 
 /// Finishes a universal hash over the trailing partial block.
 pub(super) trait Finish: UniversalHash + Clone {
@@ -10,20 +11,22 @@ pub(super) trait Finish: UniversalHash + Clone {
 /// Adapts a universal hash to the byte-oriented `digest::Mac` interface by
 /// buffering the trailing partial block until finalization.
 #[derive(Clone)]
-pub(super) struct OneTime<U> {
+pub(super) struct OneTime<U: BlockSizeUser> {
     hash: U,
-    pending: Vec<u8>,
+    pending: Zeroizing<universal_hash::Block<U>>,
+    len: usize,
 }
 
-impl<U: KeySizeUser> KeySizeUser for OneTime<U> {
+impl<U: KeySizeUser + BlockSizeUser> KeySizeUser for OneTime<U> {
     type KeySize = U::KeySize;
 }
 
-impl<U: KeyInit> KeyInit for OneTime<U> {
+impl<U: KeyInit + BlockSizeUser> KeyInit for OneTime<U> {
     fn new(key: &Key<Self>) -> Self {
         Self {
             hash: U::new(key),
-            pending: Vec::new(),
+            pending: Zeroizing::default(),
+            len: 0,
         }
     }
 }
@@ -32,29 +35,31 @@ impl<U: BlockSizeUser> OutputSizeUser for OneTime<U> {
     type OutputSize = U::BlockSize;
 }
 
-impl<U> MacMarker for OneTime<U> {}
+impl<U: BlockSizeUser> MacMarker for OneTime<U> {}
 
 impl<U: Finish> Update for OneTime<U> {
     fn update(&mut self, mut data: &[u8]) {
         let block_size = U::block_size();
-        if !self.pending.is_empty() {
-            let take = (block_size - self.pending.len()).min(data.len());
-            self.pending.extend_from_slice(&data[..take]);
+        if self.len > 0 {
+            let take = (block_size - self.len).min(data.len());
+            self.pending[self.len..self.len + take].copy_from_slice(&data[..take]);
+            self.len += take;
             data = &data[take..];
-            if self.pending.len() < block_size {
+            if self.len < block_size {
                 return;
             }
-            self.hash.update_padded(&self.pending);
-            self.pending.clear();
+            self.hash.update_padded(&self.pending[..]);
+            self.len = 0;
         }
         let full = data.len() - data.len() % block_size;
         self.hash.update_padded(&data[..full]);
-        self.pending.extend_from_slice(&data[full..]);
+        self.len = data.len() - full;
+        self.pending[..self.len].copy_from_slice(&data[full..]);
     }
 }
 
 impl<U: Finish> FixedOutput for OneTime<U> {
     fn finalize_into(self, out: &mut Output<Self>) {
-        *out = self.hash.finish(&self.pending);
+        *out = self.hash.finish(&self.pending[..self.len]);
     }
 }
