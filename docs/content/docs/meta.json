@@ -1,3 +1,3 @@
 {
-  "pages": ["index", "hashes", "xof", "stream", "password", "oprf", "vrf", "random", "encoding", "hazmat", "signature", "exchange", "otp", "hd", "encryption", "kem", "aead", "cipher", "keywrap", "kdf", "mac", "universal_hash", "pake", "nacl", "hpke", "threshold", "secret_sharing", "age", "openpgp", "noise"]
+  "pages": ["index", "hashes", "xof", "stream", "password", "oprf", "vrf", "random", "encoding", "hazmat", "signature", "ssh", "exchange", "otp", "hd", "encryption", "kem", "aead", "cipher", "keywrap", "kdf", "mac", "universal_hash", "pake", "nacl", "hpke", "threshold", "secret_sharing", "age", "openpgp", "noise"]
 }

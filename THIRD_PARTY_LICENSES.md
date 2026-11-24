@@ -4022,6 +4022,8 @@ Used by:
 - [sha-crypt 0.6.0](https://github.com/RustCrypto/password-hashes)
 - [sm3 0.5.0](https://github.com/RustCrypto/hashes)
 - [spki 0.8.1](https://github.com/RustCrypto/formats)
+- [ssh-encoding 0.3.0](https://github.com/RustCrypto/SSH)
+- [ssh-key 0.7.0-rc.12](https://github.com/RustCrypto/SSH)
 
 ```text
 Copyright (c) 2021-2026 The RustCrypto Project Developers
@@ -4443,6 +4445,7 @@ Used by:
 - [cpubits 0.1.1](https://github.com/RustCrypto/utils)
 - [jh 0.2.0](https://github.com/RustCrypto/hashes)
 - [skein 0.2.0](https://github.com/RustCrypto/hashes)
+- [ssh-cipher 0.3.0](https://github.com/RustCrypto/SSH)
 
 ```text
 Copyright (c) 2023-2026 The RustCrypto Project Developers

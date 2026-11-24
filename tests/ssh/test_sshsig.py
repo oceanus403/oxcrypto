@@ -1,0 +1,115 @@
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+from oxcrypto.signature.ecdsa import ECDSA
+from oxcrypto.signature.ed25519 import ED25519
+from oxcrypto.signature.rsa import RSA
+from oxcrypto.ssh.openssh import OPENSSH
+from oxcrypto.ssh.sshsig import SSHSIG
+
+# Signatures made with OpenSSH 8.9p1 `ssh-keygen -Y sign` (SHA-512).
+DATA = json.loads(
+    (Path(__file__).parents[1] / "data" / "ssh" / "openssh.json").read_text()
+)
+SIGS = DATA["sshsig"]
+MESSAGE = SIGS["message"].encode()
+O = OPENSSH.OPENSSH
+SSH_KEYGEN = shutil.which("ssh-keygen")
+
+
+def public(name):
+    return O.load_public_key(DATA["keys"][name]["public"].encode())
+
+
+@pytest.mark.parametrize("name", SIGS["signatures"])
+def test_vectors(name):
+    signature = SIGS["signatures"][name].encode()
+    key = public(name)
+    assert SSHSIG.SHA512.verify(key, signature, MESSAGE, namespace="file") is True
+    assert SSHSIG.SHA256.verify(key, signature, MESSAGE, namespace="file") is False
+    assert SSHSIG.SHA512.verify(key, signature, MESSAGE, namespace="git") is False
+    assert (
+        SSHSIG.SHA512.verify(key, signature, MESSAGE + b"x", namespace="file") is False
+    )
+    assert (
+        SSHSIG.SHA512.verify(public("ecdsa384"), signature, MESSAGE, namespace="file")
+        is False
+    )
+    assert (
+        SSHSIG.SHA512.verify(key, signature[:-40], MESSAGE, namespace="file") is False
+    )
+
+
+@pytest.mark.parametrize("variant", [SSHSIG.SHA256, SSHSIG.SHA512])
+@pytest.mark.parametrize(
+    "generate",
+    [
+        ED25519.ED25519.generate,
+        ECDSA.P256.generate,
+        ECDSA.P521.generate,
+        lambda: RSA.PKCS1V15_SHA256.generate(bits=2048),
+    ],
+)
+def test_round_trip(variant, generate):
+    private = generate()
+    signature = variant.sign(private, b"data", namespace="file")
+    assert signature.startswith(b"-----BEGIN SSH SIGNATURE-----\n")
+    assert variant.verify(private.public_key(), signature, b"data", namespace="file")
+    assert not variant.verify(
+        private.public_key(), signature, b"datA", namespace="file"
+    )
+
+
+def test_errors():
+    private = ED25519.ED25519.generate()
+    with pytest.raises(ValueError, match="namespace"):
+        SSHSIG.SHA512.sign(private, b"m", namespace="")
+    with pytest.raises(ValueError, match="namespace"):
+        SSHSIG.SHA512.verify(private.public_key(), b"", b"m", namespace="")
+    with pytest.raises(TypeError):
+        SSHSIG.SHA512.sign(private.public_key(), b"m", namespace="file")
+    with pytest.raises(TypeError):
+        SSHSIG.SHA512.verify(private, b"", b"m", namespace="file")
+    with pytest.raises(ValueError, match="ED25519PH"):
+        SSHSIG.SHA512.sign(ED25519.ED25519PH.generate(), b"m", namespace="file")
+    dsa = O.load_private_key(DATA["keys"]["dsa"]["private"].encode())
+    with pytest.raises(ValueError, match="DSA"):
+        SSHSIG.SHA512.sign(dsa, b"m", namespace="file")
+
+
+@pytest.mark.skipif(SSH_KEYGEN is None, reason="ssh-keygen not installed")
+@pytest.mark.parametrize(
+    "generate",
+    [
+        ED25519.ED25519.generate,
+        ECDSA.P384.generate,
+        lambda: RSA.PKCS1V15_SHA256.generate(bits=2048),
+    ],
+)
+def test_ssh_keygen_verifies(tmp_path, generate):
+    private = generate()
+    signers = tmp_path / "allowed_signers"
+    signers.write_bytes(b"me " + O.encode_public_key(private.public_key()) + b"\n")
+    sig = tmp_path / "sig"
+    sig.write_bytes(SSHSIG.SHA512.sign(private, b"data", namespace="file"))
+    subprocess.run(
+        [
+            SSH_KEYGEN,
+            "-Y",
+            "verify",
+            "-f",
+            signers,
+            "-I",
+            "me",
+            "-n",
+            "file",
+            "-s",
+            sig,
+        ],
+        input=b"data",
+        check=True,
+        capture_output=True,
+    )

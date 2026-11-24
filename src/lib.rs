@@ -24,6 +24,7 @@ mod password;
 mod random;
 mod secret_sharing;
 mod signature;
+mod ssh;
 mod stream;
 mod threshold;
 mod universal_hash;
@@ -55,6 +56,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     random::register(module)?;
     secret_sharing::register(module)?;
     signature::register(module)?;
+    ssh::register(module)?;
     stream::register(module)?;
     threshold::register(module)?;
     universal_hash::register(module)?;

@@ -37,7 +37,7 @@ bash-f = "0.1"
 bash-hash = { version = "0.1", features = ["zeroize"] }
 bash-prg-hash = "0.1"
 bcrypt = "0.19"
-bcrypt-pbkdf = "0.11"
+bcrypt-pbkdf = { version = "0.11", features = ["zeroize"] }
 belt-block = { version = "0.2", features = ["zeroize"] }
 belt-ctr = { version = "0.2", features = ["zeroize"] }
 belt-dwp = { version = "0.1", features = ["zeroize"] }
@@ -169,6 +169,7 @@ sm4 = { version = "0.6", features = ["zeroize"] }
 sntrup-kem = { version = "=0.1.0-rc.0", features = ["kem"] }
 speck-cipher = { version = "0.1", features = ["zeroize"] }
 spki = "0.8"
+ssh-key = { version = "=0.7.0-rc.12", default-features = false, features = ["crypto", "dsa", "encryption", "std"] }
 streebog = { version = "0.11", features = ["zeroize"] }
 subtle = "2.6"
 threefish = { version = "0.6", features = ["zeroize"] }
