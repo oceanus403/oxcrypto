@@ -4,6 +4,7 @@ use pyo3::types::PyModule;
 mod aes_gcm;
 mod aes_gcm_siv;
 mod aes_siv;
+mod ascon_aead128;
 mod belt_dwp;
 mod chacha20poly1305;
 mod deoxys;
@@ -14,6 +15,8 @@ mod xoodyak;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let aead = PyModule::new(module.py(), "aead")?;
+    aead.add_class::<ascon_aead128::AsconAead128Family>()?;
+    aead.add_class::<ascon_aead128::AsconAead128Key>()?;
     aead.add_class::<aes_gcm::AesGcm>()?;
     aead.add_class::<aes_gcm::AesGcmKey>()?;
     aead.add_class::<aes_gcm_siv::AesGcmSiv>()?;

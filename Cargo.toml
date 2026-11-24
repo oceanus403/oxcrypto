@@ -13,6 +13,7 @@ crate-type = ["cdylib"]
 [dependencies]
 aead = { version = "0.6", features = ["alloc"] }
 aead-stream = "0.6"
+ascon-aead = { version = "0.6", features = ["zeroize"] }
 aes = { version = "0.9", features = ["zeroize"] }
 aes-gcm = { version = "0.11", features = ["zeroize"] }
 aes-gcm-siv = { version = "0.12", features = ["zeroize"] }

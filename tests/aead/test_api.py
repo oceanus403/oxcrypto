@@ -7,6 +7,7 @@ from oxcrypto import InvalidTag
 from oxcrypto.aead.aes_gcm import AES_GCM
 from oxcrypto.aead.aes_gcm_siv import AES_GCM_SIV
 from oxcrypto.aead.aes_siv import AES_SIV
+from oxcrypto.aead.ascon_aead128 import ASCON_AEAD128
 from oxcrypto.aead.belt_dwp import BELT_DWP
 from oxcrypto.aead.chacha20poly1305 import CHACHA20_POLY1305
 from oxcrypto.aead.deoxys import DEOXYS
@@ -49,6 +50,7 @@ CASES = [
     (BELT_DWP.BELT_DWP, 16, 8),
     (XAES_256_GCM.XAES_256_GCM, 24, 16),
     (XOODYAK.XOODYAK, 16, 16),
+    (ASCON_AEAD128.ASCON_AEAD128, 16, 16),
 ]
 
 
