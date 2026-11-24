@@ -93,8 +93,9 @@ where
     Prf::OutputSize: ArraySize + Mul<U8>,
     <Prf::OutputSize as Mul<U8>>::Output: Unsigned,
 {
-    // shortcut: kbkdf 0.1.0-rc.1 fixes the output size at compile time, so only these
-    // sizes are instantiated; widen once upstream accepts a runtime length.
+    // shortcut: kbkdf 0.1.0-rc.1 fixes the output size at compile time, so only these sizes
+    // are instantiated; widen once upstream accepts a runtime length (blocked upstream:
+    // https://github.com/RustCrypto/KDFs).
     let Some(length @ (16 | 24 | 32 | 48 | 64)) = length.0 else {
         return Err(PyValueError::new_err(
             "length must be one of 16, 24, 32, 48 or 64",
@@ -120,8 +121,9 @@ where
             Prf::output_size()
         )));
     }
-    // kbkdf 0.1.0-rc.1 leaves [L] out of A(0) in double-pipeline mode, so pass the
-    // encoded fixed input as the label to match SP 800-108.
+    // shortcut: kbkdf 0.1.0-rc.1 leaves [L] out of A(0) in double-pipeline mode, so pass the
+    // encoded fixed input as the label to match SP 800-108; drop once upstream is fixed
+    // (blocked upstream: https://github.com/RustCrypto/KDFs).
     let fixed;
     let l = (length as u32 * 8).to_be_bytes();
     let (label, context, use_l, use_separator) = if let Mode::DoublePipeline = mode {
