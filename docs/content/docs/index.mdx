@@ -1,0 +1,27 @@
+---
+title: oxcrypto
+description: Rust-based cryptographic primitives for Python.
+---
+
+## Install from source
+
+Run these commands from the repository root with uv, Python 3.10 or newer, and Rust 1.88 or newer.
+
+```sh
+uv sync --locked
+```
+
+## Compute a digest
+
+```python
+from oxcrypto.hash.sha2 import SHA2
+
+digest = SHA2.SHA256.digest(b"hello")
+print(digest.hex())
+```
+
+## API reference
+
+- [Hashes](./hashes/index.mdx)
+- [Extendable-output functions](./xof/index.mdx)
+- [Password hashing](./password/index.mdx)

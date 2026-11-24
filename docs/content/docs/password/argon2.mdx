@@ -1,0 +1,19 @@
+---
+title: Argon2
+description: Create and verify Argon2 password hashes.
+---
+
+```python
+from oxcrypto.password.argon2 import ARGON2
+
+algorithm = ARGON2.ARGON2ID
+encoded = algorithm.hash(b"example password")
+assert algorithm.verify(b"example password", encoded)
+```
+
+`hash` generates a random salt and returns a PHC string. `verify` reads the salt
+and cost parameters from that string and returns a boolean.
+
+The module exposes `ARGON2D`, `ARGON2I`, and `ARGON2ID` on `ARGON2`.
+For raw key derivation, call `derive(password, salt=..., params=..., length=...)`.
+The `Parameters()` defaults are 65,536 KiB of memory, 3 passes, and 4 lanes.

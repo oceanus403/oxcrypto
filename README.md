@@ -33,3 +33,5 @@ uv run --locked --only-group dev ruff format --check .
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 ```
+
+[Run the documentation site locally](docs/README.md).

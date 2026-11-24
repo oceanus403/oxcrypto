@@ -1,0 +1,9 @@
+{
+  "title": "Hashes",
+  "pagesIndex": "index",
+  "pages": [
+    "sha2", "sha3", "blake2", "blake3", "ascon_hash256", "keccak",
+    "(protocol)",
+    "(legacy)"
+  ]
+}

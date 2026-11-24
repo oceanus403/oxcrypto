@@ -1,0 +1,11 @@
+---
+title: Extendable-output functions
+description: Generate a digest with a length chosen by the caller.
+---
+
+Choose an algorithm and pass the output length in bytes. Use `digest` for one
+byte string or `digest_chunks` for an iterable of byte chunks.
+
+## Algorithms
+
+- [SHAKE](./shake.mdx) provides SHAKE128 and SHAKE256.

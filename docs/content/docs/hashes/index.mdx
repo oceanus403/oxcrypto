@@ -1,0 +1,48 @@
+---
+title: Hashes
+description: Hash a byte string, stream a file, or find the digest named by a protocol.
+---
+
+## Hash bytes
+
+Select a variant, then call `digest(data)`. Use `.hex()` when you need to display or store the digest as text.
+
+```python
+from oxcrypto.hash.sha2 import SHA2
+
+print(SHA2.SHA256.digest(b"hello").hex())
+```
+
+See [SHA-2](/docs/hashes/sha2) for the available SHA-2 variants.
+
+## Hash a file in chunks
+
+Pass an iterable of bytes to `digest_chunks(chunks)`. It hashes the joined byte sequence while reading the file one chunk at a time.
+
+```python
+from pathlib import Path
+from oxcrypto.hash.blake3 import BLAKE3
+
+def file_digest(path: Path) -> bytes:
+    with path.open("rb") as stream:
+        chunks = iter(lambda: stream.read(64 * 1024), b"")
+        return BLAKE3.BLAKE3.digest_chunks(chunks)
+```
+
+## Match an existing digest
+
+Choose the exact algorithm and variant specified by the file format or protocol. For example, Ethereum specifies [Keccak-256](/docs/hashes/keccak). A SHA-3 protocol can specify [SHA3-256](/docs/hashes/sha3). Each reference page shows the import, available variants, and runnable code.
+
+### Hash families
+
+[SHA-2](/docs/hashes/sha2) · [SHA-3](/docs/hashes/sha3) · [BLAKE2](/docs/hashes/blake2) · [BLAKE3](/docs/hashes/blake3) · [Ascon-Hash256](/docs/hashes/ascon_hash256) · [Keccak](/docs/hashes/keccak)
+
+### Format and protocol compatibility
+
+[Bash](/docs/hashes/bash_hash) · [BelT](/docs/hashes/belt_hash) · [FSB](/docs/hashes/fsb) · [GOST94](/docs/hashes/gost94) · [Grøstl](/docs/hashes/groestl) · [JH](/docs/hashes/jh) · [Kupyna](/docs/hashes/kupyna) · [RIPEMD](/docs/hashes/ripemd) · [Shabal](/docs/hashes/shabal) · [Skein](/docs/hashes/skein) · [SM3](/docs/hashes/sm3) · [Streebog](/docs/hashes/streebog) · [Tiger](/docs/hashes/tiger) · [Whirlpool](/docs/hashes/whirlpool)
+
+### Legacy compatibility
+
+[MD2](/docs/hashes/md2) · [MD4](/docs/hashes/md4) · [MD5](/docs/hashes/md5) · [SHA-1](/docs/hashes/sha1) · [Collision-checked SHA-1](/docs/hashes/sha1_checked)
+
+For a caller-selected output length, see [SHAKE](/docs/xof/shake). For passwords, see [Argon2](/docs/password/argon2).

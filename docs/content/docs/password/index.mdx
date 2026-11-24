@@ -1,0 +1,12 @@
+---
+title: Password hashing
+description: Store and verify password hashes or derive key bytes.
+---
+
+Use `hash` to create a salted PHC string and `verify` to check a password
+against that string. Use `derive` when you need key bytes with explicit
+parameters and salt.
+
+## Algorithms
+
+- [Argon2](./argon2.mdx) provides Argon2d, Argon2i, and Argon2id.

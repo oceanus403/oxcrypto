@@ -1,0 +1,4 @@
+{
+  "title": "Legacy compatibility",
+  "pages": ["md2", "md4", "md5", "sha1", "sha1_checked"]
+}
