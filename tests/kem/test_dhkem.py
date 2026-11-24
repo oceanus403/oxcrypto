@@ -1,0 +1,24 @@
+import unittest
+
+from oxcrypto.kem.dhkem import DHKEM, DhKemPrivateKey, DhKemPublicKey
+
+from .vectors import check_key_contract, check_vectors
+
+# Vectors: RFC 9180 Appendix A.1.1, A.1.2, A.2.1 and A.2.2 (DHKEM(X25519, HKDF-SHA256),
+# modes without sender authentication).
+
+
+class DhKemTests(unittest.TestCase):
+    def test_vectors(self):
+        check_vectors(self, DHKEM, "dhkem.json")
+
+    def test_key_contract(self):
+        algorithm = DHKEM.X25519_HKDF_SHA256
+        check_key_contract(
+            self, algorithm, DhKemPrivateKey, DhKemPublicKey, (32, 32, 32, 32)
+        )
+
+    def test_rejects_all_zero_shared_secret(self):
+        key = DHKEM.X25519_HKDF_SHA256.generate()
+        with self.assertRaises(ValueError):
+            key.decapsulate(bytes(32))

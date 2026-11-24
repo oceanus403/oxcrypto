@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "X25519_HKDF_SHA256",
+    "source": "RFC 9180 Appendix A.1.1; serialized form clamped per RFC 9180 section 7.1.2",
+    "private_key_hex": "4612c550263fc8ad58375df3f557aac531d26850903e55a9f23f21d8534e8ac8",
+    "serialized_private_key_hex": "4012c550263fc8ad58375df3f557aac531d26850903e55a9f23f21d8534e8a48",
+    "public_key_hex": "3948cfe0ad1ddb695d780e59077195da6c56506b027329794ab02bca80815c4d",
+    "ciphertext_hex": "37fda3567bdbd628e88668c3c8d7e97d1d1253b6d4ea6d44c150f741f1bf4431",
+    "shared_secret_hex": "fe0e18c9f024ce43799ae393c7e8fe8fce9d218875e8227b0187c04e7d2ea1fc"
+  },
+  {
+    "variant": "X25519_HKDF_SHA256",
+    "source": "RFC 9180 Appendix A.1.2; serialized form clamped per RFC 9180 section 7.1.2",
+    "private_key_hex": "c5eb01eb457fe6c6f57577c5413b931550a162c71a03ac8d196babbd4e5ce0fd",
+    "serialized_private_key_hex": "c0eb01eb457fe6c6f57577c5413b931550a162c71a03ac8d196babbd4e5ce07d",
+    "public_key_hex": "9fed7e8c17387560e92cc6462a68049657246a09bfa8ade7aefe589672016366",
+    "ciphertext_hex": "0ad0950d9fb9588e59690b74f1237ecdf1d775cd60be2eca57af5a4b0471c91b",
+    "shared_secret_hex": "727699f009ffe3c076315019c69648366b69171439bd7dd0807743bde76986cd"
+  },
+  {
+    "variant": "X25519_HKDF_SHA256",
+    "source": "RFC 9180 Appendix A.2.1; serialized form clamped per RFC 9180 section 7.1.2",
+    "private_key_hex": "8057991eef8f1f1af18f4a9491d16a1ce333f695d4db8e38da75975c4478e0fb",
+    "serialized_private_key_hex": "8057991eef8f1f1af18f4a9491d16a1ce333f695d4db8e38da75975c4478e07b",
+    "public_key_hex": "4310ee97d88cc1f088a5576c77ab0cf5c3ac797f3d95139c6c84b5429c59662a",
+    "ciphertext_hex": "1afa08d3dec047a643885163f1180476fa7ddb54c6a8029ea33f95796bf2ac4a",
+    "shared_secret_hex": "0bbe78490412b4bbea4812666f7916932b828bba79942424abb65244930d69a7"
+  },
+  {
+    "variant": "X25519_HKDF_SHA256",
+    "source": "RFC 9180 Appendix A.2.2; serialized form clamped per RFC 9180 section 7.1.2",
+    "private_key_hex": "77d114e0212be51cb1d76fa99dd41cfd4d0166b08caa09074430a6c59ef17879",
+    "serialized_private_key_hex": "70d114e0212be51cb1d76fa99dd41cfd4d0166b08caa09074430a6c59ef17879",
+    "public_key_hex": "13640af826b722fc04feaa4de2f28fbd5ecc03623b317834e7ff4120dbe73062",
+    "ciphertext_hex": "2261299c3f40a9afc133b969a97f05e95be2c514e54f3de26cbe5644ac735b04",
+    "shared_secret_hex": "4be079c5e77779d0215b3f689595d59e3e9b0455d55662d1f3666ec606e50ea7"
+  }
+]
