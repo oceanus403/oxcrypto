@@ -43,7 +43,7 @@ decapsulation and key loading release the GIL.
 | [ML-KEM](./ml_kem.mdx) | `ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024` | FIPS 203 | Standard |
 | [X-Wing](./x_wing.mdx) | `X_WING` | draft-connolly-cfrg-xwing-kem | Experimental (Internet-Draft) |
 | [DHKEM](./dhkem.mdx) | `X25519_HKDF_SHA256` | RFC 9180 | Standard |
-| [HQC](./hqc_kem.mdx) | `HQC_128`, `HQC_192`, `HQC_256` | NIST selection, FIPS draft pending | Experimental (pre-release crate) |
+| [HQC](./hqc_kem.mdx) | `HQC_128`, `HQC_192`, `HQC_256` | NIST selection | Experimental (pre-release crate) |
 | [FrodoKEM](./frodo_kem.mdx) | `FRODOKEM_*`, `EFRODOKEM_*` | ISO/IEC 18033-2 amendment draft | Experimental |
 | [sntrup](./sntrup_kem.mdx) | `SNTRUP653` … `SNTRUP1277` | draft-josefsson-ntruprime-streamlined | Experimental (pre-release crate) |
 
@@ -70,4 +70,3 @@ Zeroization does not cover:
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are
 gone from process memory.
-

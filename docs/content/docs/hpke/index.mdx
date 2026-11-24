@@ -99,12 +99,7 @@ mismatched KEMs raise `ValueError`; non-`bytes` inputs raise `TypeError`.
 RFC 9180 is an Informational RFC from the IRTF CFRG. Experimental suites may
 not interoperate with later versions of their drafts.
 
-- DHKEM(X448, HKDF-SHA512) and ML-KEM-512 are deferred: `hpke` 0.15.1 does not
-  implement them.
-- `EXPORT_ONLY` with SHAKE or TurboSHAKE KDFs is blocked (upstream: [rozbb/rust-hpke](https://github.com/rozbb/rust-hpke)):
-  `hpke` 0.15.1 panics in its one-stage key schedule because the export-only
-  nonce size overflows the key schedule buffer, so `CipherSuite` raises
-  `ValueError`.
+- `CipherSuite` raises `ValueError` when `EXPORT_ONLY` is paired with a SHAKE or TurboSHAKE KDF.
 
 ## Maturity
 

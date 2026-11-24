@@ -30,14 +30,6 @@ CSPRNG, are never shown in `repr`, and cannot be copied or pickled.
 `crypto_box` 0.9.1 and `crypto_secretbox` 0.1.1 are stable releases with no
 published audit.
 
-- XChaCha20-Poly1305 sealed boxes are deferred: `crypto_box` 0.9.1 implements
-  sealed boxes for XSalsa20-Poly1305 only.
-- crypto_kx is blocked (upstream: [RustCrypto/nacl-compat](https://github.com/RustCrypto/nacl-compat)):
-  `crypto_kx` 0.2.1 returns the client and server `rx` and `tx` keys swapped
-  relative to libsodium and does not zeroize its keys or session keys.
-- crypto_secretstream is blocked (upstream: [RustCrypto/nacl-compat](https://github.com/RustCrypto/nacl-compat)):
-  `crypto_secretstream` 0.2.0 keeps the stream key, nonce and counter in its
-  `Stream` object without zeroizing them.
 
 ## Low-order public keys
 

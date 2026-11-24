@@ -80,9 +80,7 @@ written to run in constant time; oxcrypto has not verified this independently.
 - The `rsa` private key drop handler zeroizes the private exponent and the
   primes. `rsa` 0.10 does not zeroize its cached CRT values, so oxcrypto drops
   them when a key is generated or loaded, and blind signing uses the slower
-  non-CRT path. CRT is blocked (upstream:
-  [RustCrypto/RSA#794](https://github.com/RustCrypto/RSA/issues/794)): `rsa`
-  0.10 does not zeroize the cached CRT coefficient and Montgomery parameters.
+  non-CRT path.
 - `blind-rsa-signatures` stores the blinding inverse in a plain `Vec<u8>`.
   oxcrypto wipes it when the blinding is finalized or dropped, and keeps its
   copy of the message in a buffer that is wiped on drop. Private-key DER and

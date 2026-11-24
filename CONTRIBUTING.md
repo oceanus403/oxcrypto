@@ -24,11 +24,6 @@ one consistent Python API. These contracts apply to every algorithm family.
   `cargo about generate --locked --fail about.hbs -o THIRD_PARTY_LICENSES.md`.
 - Dependencies used only for testing, such as `libcrux-*` for differential
   tests, go in `[dev-dependencies]` and are never linked into wheels.
-- When a crate does not meet the contracts below, for example because it does
-  not zeroize retained secret state, fix it upstream instead of vendoring or
-  patching it here. Ship the unaffected parts and list the rest on the docs
-  page as **blocked** (with the upstream issue) or **deferred** (with the
-  reason).
 
 ## Layout
 

@@ -18,19 +18,13 @@ secret. Use the [password hashing](../password/index.mdx) family for passwords.
 - [bake-kdf and belt-keyrep](./bake_kdf.mdx) Belarusian KDF and key transformation from STB 34.101.66 and STB 34.101.31.
 - [KBKDF](./kbkdf.mdx) Key-based KDF from NIST SP 800-108 in counter, feedback and double-pipeline modes with HMAC or CMAC-AES.
 
-`concat-kdf` is not exposed separately. It implements the same SP 800-56C
-one-step construction as [One-step KDF](./one_step_kdf.mdx), and oxcrypto uses
-`one-step-kdf` for it.
-
 ## Zeroization
 
 Every KDF crate here currently leaves some intermediate blocks unwiped. Each
-algorithm page lists its gap, which is **blocked** until upstream releases a
-fix. oxcrypto enables the `zeroize` feature of the hash, HMAC,
+algorithm page identifies the affected intermediate values. oxcrypto enables the `zeroize` feature of the hash, HMAC,
 CMAC and AES crates, which are written to wipe their states on drop; oxcrypto has
 not verified this independently.
 
 Zeroization stops at the Python boundary. The Python `bytes` you pass in (secrets,
 salts, keys) and the derived keys returned are immutable and are not wiped, and
 Python may keep copies of them.
-

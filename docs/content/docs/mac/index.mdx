@@ -32,12 +32,11 @@ restarts from the keyed initial state. States cannot be pickled. See
 
 ## Algorithms
 
-- [HMAC](./hmac.mdx) over the hashes in `oxcrypto.hash`, except those blocked below.
+- [HMAC](./hmac.mdx) RFC 2104 HMAC with named hash variants.
 - [CMAC](./cmac.mdx) NIST SP 800-38B CMAC, including GOST R 34.13-2015 Kuznyechik and Magma.
 - [PMAC](./pmac.mdx) Parallelizable MAC over 64-, 128- and 256-bit block ciphers.
 - [CBC-MAC](./cbc_mac.mdx) ISO/IEC 9797-1 MAC algorithm 1.
 - [Retail MAC](./retail_mac.mdx) ISO/IEC 9797-1 MAC algorithm 3.
-- [belt-mac](./belt_mac.mdx) STB 34.101.31-2020, blocked upstream.
 
 For Poly1305, GHASH and POLYVAL see [universal hashes](../universal_hash/index.mdx).
 
@@ -65,9 +64,3 @@ finalization and does not wipe them:
 | CBC-MAC, Retail MAC | key schedules, chaining state: wiped | none |
 
 The copies in column (b) are a known limitation.
-
-HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and collision-checked SHA-1,
-and belt-mac, are **blocked (upstream: RustCrypto/MACs)**.
-Upstream's `SimpleHmac`, which those hashes need, keeps the `K ⊕ opad` block in
-the state and never wipes it. `belt-mac` keeps `r = E_K(0)` the same way. The
-same patch fixes both.

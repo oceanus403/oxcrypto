@@ -39,12 +39,10 @@ and `CMAC_AES256`. HMAC accepts a key of any length; CMAC requires an AES key of
 
 `length` must be 16, 24, 32, 48 or 64 bytes; any other value raises
 `ValueError`. The upstream crate fixes the output size at compile time, so
-oxcrypto builds one instance per supported size. More sizes are **blocked**
-(upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs)) until the crate accepts a runtime length.
+oxcrypto builds one instance per supported size.
 
 In double-pipeline mode, `kbkdf` 0.1.0-rc.1 leaves `[L]` out of `A(0)`. oxcrypto
-passes the encoded fixed input as the label so the output matches SP 800-108;
-the fix is **blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs)).
+passes the encoded fixed input as the label so the output matches SP 800-108.
 
 | | |
 | --- | --- |
@@ -53,4 +51,4 @@ the fix is **blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypt
 | Maturity | Pre-release, no published audit |
 | MSRV | Rust 1.85, builds with the project MSRV 1.88 |
 | Experimental | No. The algorithm is standardized; the crate API may change before 0.1.0. |
-| Zeroization | **Blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs) and [RustCrypto/MACs](https://github.com/RustCrypto/MACs)). `kbkdf` keeps `A(i)` and `K(i-1)` unwiped, and HMAC keeps its padded key block and inner hash. The `cmac` and `aes` crates are written to wipe their states on drop; oxcrypto has not verified this independently. |
+| Zeroization | `kbkdf` keeps `A(i)` and `K(i-1)` unwiped, and HMAC keeps its padded key block and inner hash. The `cmac` and `aes` crates are written to wipe their states on drop; oxcrypto has not verified this independently. |

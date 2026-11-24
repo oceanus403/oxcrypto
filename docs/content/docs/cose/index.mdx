@@ -46,10 +46,9 @@ their failure cases.
 COSE adds no long-lived key objects. AEAD and MAC keys are Python `bytes`
 and are not wiped. Decrypted plaintext is held in a wiped buffer until the
 returned `bytes` are created, and private COSE_Key members are encoded from
-borrowed buffers. Not covered: the CBOR values `coset` and `ciborium` build
-while parsing a private COSE_Key, and stack copies made by the AES, ChaCha20,
-HMAC, RSA and curve crates.
+borrowed buffers. Private COSE_Key parsing wipes the decoded CBOR byte and text values managed
+by oxcrypto. Stack copies made by the AES, ChaCha20, HMAC, RSA and curve
+crates remain outside that coverage.
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are
 gone from process memory.
-

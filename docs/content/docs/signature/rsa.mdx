@@ -48,25 +48,4 @@ draft-irtf-cfrg-rsa-guidance. oxcrypto has not measured timing
 independently. The `rsa` README tracks remaining work in
 [RustCrypto/RSA#711](https://github.com/RustCrypto/RSA/issues/711).
 
-## Limitations
-
-- PSS with an MGF1 hash that differs from the message hash is blocked
-  (upstream: `rsa` 0.10 `Pss` uses one digest for both). Wycheproof's mixed
-  MGF1 groups are not run.
-- The `rsa` decoder rejects keys whose larger prime is wider than half the
-  modulus, and multi-prime keys.
-- Keys with the `id-RSASSA-PSS` algorithm identifier (without parameters) load
-  as ordinary RSA keys. oxcrypto does not restrict them to PSS signatures.
-- Private-key operations do not use CRT (see
-  [Zeroization](./index.mdx#zeroization)), which makes them several times
-  slower.
-
-| | |
-| --- | --- |
-| Standard | RFC 8017 (PKCS #1 v2.2); FIPS 186-5 section 5 |
-| Crate | `rsa` 0.10.0 (RustCrypto, MIT OR Apache-2.0), stable |
-| Dependencies | `crypto-bigint` 0.7, `crypto-primes` 0.7, `pkcs1` 0.8, `pkcs8` 0.11, `pkcs5` 0.8 |
-| Audit | An [audit by Include Security](https://public.opentech.fund/documents/1907_OTF_DeltaChat_RPGP_RustRSA_GB_Report_v1.pdf) covered an older release; the `rsa` README notes that the code has diverged significantly since then |
-| MSRV | 1.87, builds with the project MSRV 1.88 |
-| Experimental | No |
-| Test vectors | Wycheproof `rsa_signature_*`, `rsa_pss_*` and `rsa_pkcs1_2048_sig_gen` |
+RSA-PSS uses the selected digest for both message hashing and MGF1.

@@ -23,8 +23,7 @@ ciphertext that gives an all-zero X25519 output raises `ValueError`, and so does
 loading a low-order public key, because every encapsulation to it would give an
 all-zero output (RFC 9180 section 7.1.4).
 
-- Standard: RFC 9180 (February 2022). Only X25519 is available; see
-  [not yet available](./index.mdx#not-yet-available).
+- Standard: RFC 9180 (February 2022), DHKEM(X25519, HKDF-SHA256).
 - Crate: RustCrypto [`dhkem`](https://crates.io/crates/dhkem) 0.1.1 with
   `x25519-dalek` 3.0.0 and `hkdf`/`sha2`, stable releases, no published audit.
   Builds with Rust 1.88.

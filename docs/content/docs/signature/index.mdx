@@ -75,9 +75,7 @@ are freed.
 the Montgomery parameters of `p` that it references). oxcrypto therefore drops
 the CRT values right after a key is generated or loaded, so the key object
 keeps only state that `rsa` zeroizes, and private-key operations use the
-slower non-CRT path. CRT is blocked (upstream:
-[RustCrypto/RSA#794](https://github.com/RustCrypto/RSA/issues/794)) until a
-release zeroizes these values.
+non-CRT path.
 
 Zeroization does not cover:
 
@@ -103,4 +101,3 @@ Zeroization does not cover:
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are
 gone from process memory.
-

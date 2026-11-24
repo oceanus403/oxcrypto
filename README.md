@@ -36,54 +36,6 @@ under one consistent, strongly typed Python API.
 > side-channel behavior depend on the upstream crates named on each docs page.
 > Python `bytes` passed to or returned by oxcrypto are not wiped from memory.
 
-## Why oxcrypto
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### One API for every family
-
-Hashes, ciphers, AEADs, MACs, KDFs, password hashes, signatures, key
-exchange and KEMs share the same shape: pick a variant from a frozen
-selector such as `SHA2.SHA256` or `ECDSA.P256`, then call its methods.
-Data is positional `bytes`, options are keyword-only, and every module ships
-type stubs.
-
-</td>
-<td width="50%" valign="top">
-
-### Breadth in one package
-
-Alongside the common algorithms: post-quantum KEMs (ML-KEM, HQC, FrodoKEM,
-X-Wing), national standards (GOST, SM3/SM4, BelT and bign, Kupyna), RFC 9380
-hash-to-curve and raw permutations, all in one native extension with no
-OpenSSL dependency.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### State as explicit objects
-
-Incremental hashers and MACs are objects you can fork with `copy()` or
-`reset()`, stream ciphers expose `seek` and `position`, and single-use
-objects such as AEAD streams raise instead of silently reusing a nonce.
-
-</td>
-<td width="50%" valign="top">
-
-### Rust underneath
-
-The algorithms run in Rust code from established crates, not in Python or
-hand-written C bindings. Expensive operations release the GIL, so Python
-threads can run them in parallel.
-
-</td>
-</tr>
-</table>
-
 ## Capabilities
 
 | Family | Algorithms |
@@ -102,14 +54,12 @@ threads can run them in parallel.
 | [HPKE](docs/content/docs/hpke/index.mdx) and [NaCl](docs/content/docs/nacl/index.mdx) | RFC 9180 HPKE in all four modes; `crypto_box`, `crypto_secretbox`, sealed boxes |
 | Protocols | [OPAQUE-3DH](docs/content/docs/pake/index.mdx), [OPRF, VOPRF and POPRF](docs/content/docs/oprf/index.mdx), [FROST](docs/content/docs/threshold/index.mdx), [Shamir, Feldman and Pedersen secret sharing](docs/content/docs/secret_sharing/index.mdx), [HOTP and TOTP](docs/content/docs/otp/index.mdx); experimental [ECVRF-ristretto255](docs/content/docs/vrf/index.mdx) |
 | [Random](docs/content/docs/random/index.mdx), [encodings](docs/content/docs/encoding/index.mdx), [hazmat](docs/content/docs/hazmat/index.mdx) | OS CSPRNG, seeded ChaCha; Base16/32/64, PEM; Keccak, Ascon and bash-f permutations, hash-to-curve, ristretto255 and decaf448 groups |
-
-Each family page lists the variants, parameters and limitations, and any
-algorithm that is not available yet with the reason.
+| Certificates and signed messages | [X.509 and CMS](docs/content/docs/pki/index.mdx), [OpenSSH](docs/content/docs/ssh/index.mdx) |
+| Token formats | [JOSE](docs/content/docs/jose/index.mdx), [COSE](docs/content/docs/cose/index.mdx), [PASETO](docs/content/docs/paseto/index.mdx) |
+| File encryption formats | [age](docs/content/docs/age/index.mdx) |
+| [Hierarchical keys](docs/content/docs/hd/index.mdx) | BIP-39 mnemonics and BIP-32 extended keys |
 
 ## Installation
-
-> [!NOTE]
-> oxcrypto is not yet published on PyPI.
 
 Build it from source with [uv](https://docs.astral.sh/uv/), Python 3.10+ and
 Rust 1.88+:
@@ -154,10 +104,6 @@ assert decapsulator.decapsulate(ciphertext) == shared
 
 > [!IMPORTANT]
 > oxcrypto is pre-release. Its API may change before 1.0.
-
-Coverage is
-expanding to PAKEs, OPRFs, HPKE, threshold signatures, post-quantum
-signatures and certificate and message formats.
 
 ## License
 

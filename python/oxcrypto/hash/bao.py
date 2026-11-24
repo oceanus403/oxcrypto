@@ -10,7 +10,7 @@
 > [!IMPORTANT]
 > `finalize` can be called once. After it, `update` and `finalize` raise `ValueError` until `reset`. Encoders can be shared between threads but are not meant for concurrent use.
 
-- Encoding into and decoding from Python file objects, chunk-by-chunk decoding and seeking within an encoding are deferred: the `bao` decoders read from a Rust `std::io::Read` source, which needs a Python file adapter.
+
 """
 
 from .._native import hash as _hash

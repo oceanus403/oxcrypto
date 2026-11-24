@@ -30,4 +30,4 @@ for legacy protocols.
 | Maturity | Stable release, no published audit |
 | MSRV | Rust 1.85, builds with the project MSRV 1.88 |
 | Experimental | No. HMAC over hashes other than SHA-1, SHA-2 and SHA-3 is not covered by NIST approval. |
-| Zeroization | **Blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs) and [RustCrypto/MACs](https://github.com/RustCrypto/MACs)). `hkdf` keeps the previous `T(i)` blocks, and `hmac` keeps the padded key block and the inner hash, without wiping them. |
+| Zeroization | `hkdf` keeps the previous `T(i)` blocks, and `hmac` keeps the padded key block and the inner hash, without wiping them. |

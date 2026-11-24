@@ -62,11 +62,3 @@ in their raw encoding.
   a pre-release with no published audit. It builds with Rust 1.88.
 - Tests: neither NIST ACVP nor the crate publish XMSS vectors. The tests cover
   round trips, index advance, exhaustion and rejection of bad input.
-- XMSS^MT height-40 sets are blocked (upstream:
-  [RustCrypto/signatures#1453](https://github.com/RustCrypto/signatures/issues/1453),
-  fix proposed in [#1462](https://github.com/RustCrypto/signatures/pull/1462)):
-  an exhausted key keeps signing.
-- The 21 XMSS^MT sets with raw OIDs 0x01 to 0x15, which include every
-  `XMSSMT_SHA2_*_256` and `XMSSMT_SHA2_*_512` set, are blocked (upstream:
-  [RustCrypto/signatures#1442](https://github.com/RustCrypto/signatures/issues/1442)):
-  `xmss` cannot reload their keys.
