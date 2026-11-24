@@ -41,8 +41,10 @@ time; oxcrypto has not verified this independently.
 
 Tests use the STB 34.101.45 Table B.1 key pair and the PKCS#8 document from the
 `bignp256` test suite. No published known-answer vector for BIGN
-Diffie-Hellman was found, so the shared secret is checked for agreement
-between both parties.
+Diffie-Hellman was found, so the shared secret is checked against the
+generator (the exchange with the public key of scalar 1 returns the
+x-coordinate of the Table B.1 public key) and for agreement between both
+parties.
 
 BIGN-256 signatures are blocked; see [Signatures](../signature/index.mdx#not-yet-available).
 See [Key exchange](./index.mdx) for zeroization notes.

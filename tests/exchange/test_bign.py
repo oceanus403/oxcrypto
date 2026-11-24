@@ -6,7 +6,7 @@ from oxcrypto.exchange.bign import BIGN, BIGNPrivateKey, BIGNPublicKey
 
 # STB 34.101.45 Table B.1 key pair and the PKCS#8 document from the bignp256 tests.
 # No published BIGN Diffie-Hellman known-answer vector was found, so exchange is
-# checked for agreement between both parties.
+# checked against the generator (d * G is Q) and for agreement between both parties.
 D = bytes.fromhex("1f66b5b84b7339674533f0329c74f21834281fed0732429e0c79235fc273e269")
 Q = bytes.fromhex(
     "bd1a5650179d79e03fcee49d4c2bd5ddf54ce46d0cf11e4ff87bf7a890857fd0"
@@ -23,6 +23,8 @@ class BIGNTests(unittest.TestCase):
         self.assertEqual(key.public_key().to_bytes(), Q)
         self.assertEqual(key.to_der(), PKCS8)
         self.assertEqual(BIGN.P256.load_private_key_der(PKCS8), key)
+        one = BIGN.P256.private_key_from_bytes(b"\x01" + bytes(31))
+        self.assertEqual(key.exchange(one.public_key()), Q[:32])
 
     def test_exchange_and_serialization(self):
         alice, bob = BIGN.P256.generate(), BIGN.P256.generate()
