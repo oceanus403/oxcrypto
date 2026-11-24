@@ -4,6 +4,8 @@ import unittest
 from oxcrypto.exchange.bign import BIGN
 from oxcrypto.exchange.ecdh import ECDH
 from oxcrypto.signature.ecdsa import ECDSA
+from oxcrypto.signature.ed448 import ED448
+from oxcrypto.signature.ed25519 import ED25519
 
 # Hand-built RFC 8018 EncryptedPrivateKeyInfo documents with a dummy ciphertext:
 # the KDF parameters must be rejected before any key derivation runs.
@@ -75,6 +77,13 @@ LOADERS = {
     "BIGN.load_private_key_pem": lambda d: BIGN.P256.load_private_key_pem(
         pem(d), password=b"pw"
     ),
+    "ED25519.load_private_der": lambda d: ED25519.ED25519.load_private_der(
+        d, password=b"pw"
+    ),
+    "ED25519.load_private_pem": lambda d: ED25519.ED25519.load_private_pem(
+        pem(d), password=b"pw"
+    ),
+    "ED448.load_private_der": lambda d: ED448.ED448.load_private_der(d, password=b"pw"),
 }
 
 
@@ -106,9 +115,10 @@ class PBES2LimitTests(unittest.TestCase):
             for kdf in (scrypt(2, 1, 1), pbkdf2(1)):
                 with (
                     self.subTest(loader=name, kdf=kdf.hex()),
-                    self.assertRaisesRegex(ValueError, "invalid or wrong-curve"),
+                    self.assertRaises(ValueError) as error,
                 ):
                     load(document(kdf))
+                self.assertNotRegex(str(error.exception), "scrypt|PBKDF2")
 
 
 if __name__ == "__main__":
