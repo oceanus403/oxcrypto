@@ -3662,7 +3662,7 @@ dependencies = [
  "base32",
  "constant_time_eq",
  "hmac",
- "rand",
+ "rand 0.10.4",
  "serde",
  "sha1",
  "sha2 0.11.1",
