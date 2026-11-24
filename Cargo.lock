@@ -235,6 +235,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "kupyna"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a8552d0116a202b5a4760c8bdb345db2121eefeb2730f7db04114167cae68a07"
+dependencies = [
+ "digest",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -287,6 +296,7 @@ dependencies = [
  "gost94",
  "groestl",
  "jh",
+ "kupyna",
  "md-5",
  "md2",
  "md4",
