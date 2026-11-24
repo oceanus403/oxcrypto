@@ -14,6 +14,7 @@ crate-type = ["cdylib"]
 aes = { version = "0.9", features = ["zeroize"] }
 ansi-x963-kdf = "0.1"
 argon2 = { version = "0.6", features = ["zeroize"] }
+aria = { version = "0.2", features = ["zeroize"] }
 ascon = "0.5"
 ascon-hash256 = { version = "0.1", features = ["zeroize"] }
 ascon-xof128 = "0.2"
@@ -27,29 +28,41 @@ bash-hash = { version = "0.1", features = ["zeroize"] }
 bash-prg-hash = "0.1"
 bcrypt = "0.19"
 bcrypt-pbkdf = "0.11"
+belt-block = { version = "0.2", features = ["zeroize"] }
 belt-hash = { version = "0.2", features = ["zeroize"] }
+belt-mac = { version = "0.2", features = ["zeroize"] }
 blake2 = { version = "0.11", features = ["zeroize"] }
 blake2b_simd = "1.0.5"
 blake2s_simd = "1.0.5"
 blake3 = { version = "1.8", features = ["traits-preview", "zeroize"] }
 blowfish = { version = "0.10", features = ["zeroize"] }
+camellia = { version = "0.2", features = ["zeroize"] }
+cast5 = { version = "0.12", features = ["zeroize"] }
+cast6 = { version = "0.2", features = ["zeroize"] }
+cbc-mac = { version = "0.2", features = ["zeroize"] }
 chacha20 = { version = "0.10.2", features = ["legacy", "rng", "xchacha", "zeroize"] }
 cipher = { version = "0.5.2", features = ["zeroize"] }
 cmac = { version = "0.8", features = ["zeroize"] }
 cshake = "0.2"
+des = { version = "0.9", features = ["zeroize"] }
 digest = { version = "0.11", features = ["oid", "zeroize"] }
 fsb = { version = "0.2", features = ["zeroize"] }
 getrandom = "0.4"
+ghash = { version = "0.6", features = ["zeroize"] }
+gift-cipher = { version = "0.1", features = ["zeroize"] }
 gost94 = { version = "0.11", features = ["zeroize"] }
 groestl = { version = "0.11", features = ["zeroize"] }
 hc-256 = { version = "0.6", features = ["zeroize"] }
 hkdf = "0.13"
 hmac = { version = "0.13", features = ["zeroize"] }
+idea = { version = "0.6", features = ["zeroize"] }
 jh = { version = "0.2", features = ["zeroize"] }
 k12 = "0.5"
 kbkdf = "=0.1.0-rc.1"
 keccak = "0.2"
 kupyna = { version = "0.1", features = ["zeroize"] }
+kuznyechik = { version = "0.9", features = ["zeroize"] }
+magma = { version = "0.10", features = ["zeroize"] }
 mcf = "0.6"
 md-5 = { version = "0.11", features = ["zeroize"] }
 md2 = { version = "0.11", features = ["zeroize"] }
@@ -59,27 +72,40 @@ password-auth = { version = "2.0", default-features = false, features = ["argon2
 password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
 pem-rfc7468 = "1.0"
+pmac = { version = "0.8", features = ["zeroize"] }
+poly1305 = { version = "0.9", features = ["zeroize"] }
+polyval = { version = "0.7", features = ["zeroize"] }
 pw_hash = "0.1"
 pyo3 = { version = "0.30", features = ["extension-module"] }
 rabbit = { version = "0.5", features = ["zeroize"] }
+rc2 = { version = "0.9", features = ["zeroize"] }
 rc4 = { version = "0.2", features = ["zeroize"] }
+rc5 = { version = "0.1", features = ["zeroize"] }
+retail-mac = { version = "0.1", features = ["zeroize"] }
 ripemd = { version = "0.2", features = ["zeroize"] }
 salsa20 = { version = "0.11", features = ["zeroize"] }
 scrypt = { version = "0.12", features = ["phc", "mcf", "getrandom", "alloc"] }
+serpent = { version = "0.6", features = ["zeroize"] }
 sha-crypt = { version = "0.6", features = ["getrandom"] }
 sha1 = { version = "0.11", features = ["zeroize"] }
-sha1-checked = "0.11.0-rc.0"
+sha1-checked = { version = "0.11.0-rc.0", features = ["zeroize"] }
 sha2 = { version = "0.11", features = ["zeroize"] }
 sha3 = { version = "0.12", features = ["zeroize"] }
 shabal = { version = "0.5", features = ["zeroize"] }
 shake = "0.1"
 skein = { version = "0.2", features = ["zeroize"] }
 sm3 = { version = "0.5", features = ["zeroize"] }
+sm4 = { version = "0.6", features = ["zeroize"] }
+speck-cipher = { version = "0.1", features = ["zeroize"] }
 streebog = { version = "0.11", features = ["zeroize"] }
 subtle = "2.6"
+threefish = { version = "0.6", features = ["zeroize"] }
 tiger = { version = "0.3", features = ["zeroize"] }
 tuple-hash = "0.6"
 turboshake = "0.7"
+twofish = { version = "0.8", features = ["zeroize"] }
+universal-hash = "0.6"
 whirlpool = { version = "0.11", features = ["zeroize"] }
 yescrypt = "0.1"
 zeroize = "1"
+

@@ -37,6 +37,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "aria"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9bec52899928da457033f0a6ea707bd11a16f5642ef91ddfcd809cd30f824536"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "arrayvec"
 version = "0.7.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -179,6 +188,9 @@ name = "belt-block"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0304188fd8684b910d24cae451c724cd5140a037c407e696247e94bb57b06434"
+dependencies = [
+ "cipher",
+]
 
 [[package]]
 name = "belt-hash"
@@ -187,6 +199,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "84605d8024cc6794dc339947b933532675297372feef3ce1f45feeaa8da35fb8"
 dependencies = [
  "belt-block",
+ "digest 0.11.3",
+]
+
+[[package]]
+name = "belt-mac"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b925daf494f7fee5501e18d4323bb0ee3951aac6596964e249551e3dac880a7"
+dependencies = [
+ "belt-block",
+ "cipher",
  "digest 0.11.3",
 ]
 
@@ -268,6 +291,43 @@ name = "byteorder"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+
+[[package]]
+name = "camellia"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d3ed33f9863ee76491bbe0d7e16a225c694d8525287e320dc7fbe71ee212254c"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
+name = "cast5"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ed80521f830bbce4d3a4857d6f2b91a8339bf0b65711fe189ab6f8d7a2f629e"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
+name = "cast6"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6196963fa0e98083ddfd59354a17a640dc2dd2b1cbf1af945a728c8d1460e209"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
+name = "cbc-mac"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fcc6611d09245ca98bffcd8371f1448da6fe962968aaeb5ead9a864af1dc7a09"
+dependencies = [
+ "cipher",
+ "digest 0.11.3",
+]
 
 [[package]]
 name = "cc"
@@ -424,6 +484,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "des"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "916a94e407b54f9034d71dd748234cd1e516ced6284009906ae246f177eafe5a"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -495,6 +564,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "ghash"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2eecf2d5dc9b66b732b97707a0210906b1d30523eb773193ab777c0c84b3e8d5"
+dependencies = [
+ "polyval",
+ "zeroize",
+]
+
+[[package]]
+name = "gift-cipher"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "56dc3d591368c3987976bc499e987faf2e63c9e5b3905aa6ae270dd8eb86d711"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "gost94"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -559,6 +647,15 @@ checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
 dependencies = [
  "typenum",
  "zeroize",
+]
+
+[[package]]
+name = "idea"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00a418f3a2a1cb2065869bf620a2fab8d8a9d931ce7c06003e1faf0f2e4f0227"
+dependencies = [
+ "cipher",
 ]
 
 [[package]]
@@ -631,10 +728,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "kuznyechik"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "003764d77f5f2e2a57a4d17dc6547e0595f14a3c289283c9eeaf7170d3a4ff83"
+dependencies = [
+ "cfg-if",
+ "cipher",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+[[package]]
+name = "magma"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84fcdd6a71a6af65297be074d9d26cda7a2e98b86294ee0de0732b00c2063a61"
+dependencies = [
+ "cipher",
+]
 
 [[package]]
 name = "mcf"
@@ -704,6 +820,7 @@ dependencies = [
  "aes",
  "ansi-x963-kdf",
  "argon2",
+ "aria",
  "ascon",
  "ascon-hash256",
  "ascon-xof128",
@@ -717,29 +834,41 @@ dependencies = [
  "bash-prg-hash",
  "bcrypt",
  "bcrypt-pbkdf",
+ "belt-block",
  "belt-hash",
+ "belt-mac",
  "blake2",
  "blake2b_simd",
  "blake2s_simd",
  "blake3",
  "blowfish",
+ "camellia",
+ "cast5",
+ "cast6",
+ "cbc-mac",
  "chacha20",
  "cipher",
  "cmac",
  "cshake",
+ "des",
  "digest 0.11.3",
  "fsb",
  "getrandom",
+ "ghash",
+ "gift-cipher",
  "gost94",
  "groestl",
  "hc-256",
  "hkdf",
  "hmac",
+ "idea",
  "jh",
  "k12",
  "kbkdf",
  "keccak 0.2.2",
  "kupyna",
+ "kuznyechik",
+ "magma",
  "mcf",
  "md-5",
  "md2",
@@ -749,13 +878,20 @@ dependencies = [
  "password-hash",
  "pbkdf2",
  "pem-rfc7468",
+ "pmac",
+ "poly1305",
+ "polyval",
  "pw_hash",
  "pyo3",
  "rabbit",
+ "rc2",
  "rc4",
+ "rc5",
+ "retail-mac",
  "ripemd",
  "salsa20",
  "scrypt",
+ "serpent",
  "sha-crypt",
  "sha1",
  "sha1-checked",
@@ -765,11 +901,16 @@ dependencies = [
  "shake",
  "skein",
  "sm3",
+ "sm4",
+ "speck-cipher",
  "streebog",
  "subtle",
+ "threefish",
  "tiger",
  "tuple-hash",
  "turboshake",
+ "twofish",
+ "universal-hash",
  "whirlpool",
  "yescrypt",
  "zeroize",
@@ -829,6 +970,40 @@ dependencies = [
  "base64ct",
  "ctutils",
  "getrandom",
+]
+
+[[package]]
+name = "pmac"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "24ceb90ade0c891295d683cc9c70a798ebdba27b574e7f80b703d40d8b2e9123"
+dependencies = [
+ "cipher",
+ "dbl",
+ "digest 0.11.3",
+]
+
+[[package]]
+name = "poly1305"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e2d0073b297041425c7c3df6eb4792d598a15323fe63346852b092eca02904c"
+dependencies = [
+ "cpufeatures 0.3.1",
+ "universal-hash",
+ "zeroize",
+]
+
+[[package]]
+name = "polyval"
+version = "0.7.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0fa31d631f2b2cb2a544d0aa321ce847a94764d701ca2becc411138b93d49cd"
+dependencies = [
+ "cpubits",
+ "cpufeatures 0.3.1",
+ "universal-hash",
+ "zeroize",
 ]
 
 [[package]]
@@ -969,12 +1144,40 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 
 [[package]]
+name = "rc2"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ceda21af1ae61033b63175653a1af86cae399d79cd03ca80ba347eb3a6c4a7fe"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "rc4"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "840038b674daa9f7a7957440d937951d15c0143c056e631e529141fd780e0c92"
 dependencies = [
  "cipher",
+]
+
+[[package]]
+name = "rc5"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc60c8a02c3364acb0deb07338718fff1463db5b765b9c8734dc6925d13d69f3"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
+name = "retail-mac"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "398138ca42c8d308207c1beed9473447be86805b72efd1f7e56b5c196664e64b"
+dependencies = [
+ "cipher",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -1018,6 +1221,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "serpent"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "940b28a5f6693dd27b89c8a36c496814f50b66f22a1a83950f52c2029676c59c"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "sha-crypt"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1049,6 +1261,7 @@ checksum = "791ea67ee2842fadd3df7482d5dcd572968573f7c2359adf2328b8d4c271de49"
 dependencies = [
  "digest 0.11.3",
  "sha1",
+ "zeroize",
 ]
 
 [[package]]
@@ -1138,6 +1351,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "sm4"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ff2d621883cdeeaee6759d39f4bc8cd314b29db72b6ac3d6714b31422512ee11"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
+name = "speck-cipher"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eda7efdab3e820a9170ee4b8ef02e7121913d0815b52357b695241f515d0c9d1"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "sponge-cursor"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1195,6 +1426,7 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d01bb3253ac4d5c6c7dbb6f4f66a8178a24deefe0067357ace6482db2f3ccc6e"
 dependencies = [
+ "cipher",
  "zeroize",
 ]
 
@@ -1230,6 +1462,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "twofish"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0218ef702a91e18ba84dd516edf8df33a9f9fb4431d6ada13e6f9502c3bcb6fc"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1240,6 +1481,16 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "universal-hash"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4987bdc12753382e0bec4a65c50738ffaabc998b9cdd1f952fb5f39b0048a96"
+dependencies = [
+ "crypto-common 0.2.2",
+ "ctutils",
+]
 
 [[package]]
 name = "version_check"
