@@ -28,8 +28,8 @@ uv build
 ## Lint and format checks
 
 ```sh
-uvx ruff@0.16.8 check .
-uvx ruff@0.16.8 format --check .
+uv run --locked --only-group dev ruff check .
+uv run --locked --only-group dev ruff format --check .
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 ```

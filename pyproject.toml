@@ -24,6 +24,9 @@ cache-keys = [
 ]
 
 [dependency-groups]
+dev = [
+    "ruff==0.16.8",
+]
 test = [
     "pytest>=9.2.0",
     "pytest-xdist>=3.8.0",

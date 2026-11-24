@@ -15,8 +15,8 @@ jobs:
           version: "0.13.6"
           python-version: "3.14"
       - run: uv python install
-      - run: uvx ruff@0.16.8 check .
-      - run: uvx ruff@0.16.8 format --check .
+      - run: uv run --locked --only-group dev ruff check .
+      - run: uv run --locked --only-group dev ruff format --check .
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
       - run: cargo +stable fmt --check
       - run: cargo +stable clippy --locked --all-targets -- -D warnings
