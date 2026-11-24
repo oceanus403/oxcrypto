@@ -1,6 +1,7 @@
 use pyo3::prelude::*;
 use pyo3::types::PyModule;
 
+mod belt_hash;
 mod blake2;
 mod blake3;
 mod groestl;
@@ -22,6 +23,7 @@ mod whirlpool;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let hash = PyModule::new(module.py(), "hash")?;
+    hash.add_class::<belt_hash::BeltHashFamily>()?;
     hash.add_class::<blake2::Blake2>()?;
     hash.add_class::<blake3::Blake3>()?;
     hash.add_class::<groestl::Groestl>()?;

@@ -11,6 +11,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 argon2 = "0.6"
+belt-hash = "0.2"
 blake2 = "0.11"
 blake3 = { version = "1.8", features = ["traits-preview"] }
 digest = "0.11"
