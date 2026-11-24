@@ -1,0 +1,116 @@
+[
+  {
+    "variant": "UPPER",
+    "raw": "",
+    "encoded": "",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "66",
+    "encoded": "66",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f",
+    "encoded": "666F",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f",
+    "encoded": "666F6F",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f62",
+    "encoded": "666F6F62",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f6261",
+    "encoded": "666F6F6261",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f626172",
+    "encoded": "666F6F626172",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "00",
+    "encoded": "00",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "00",
+    "encoded": "00",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "2a2a2a",
+    "encoded": "2a2a2a",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "2a2a2a",
+    "encoded": "2A2A2A",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "01020304",
+    "encoded": "01020304",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "01020304",
+    "encoded": "01020304",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "adadadadad",
+    "encoded": "adadadadad",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "adadadadad",
+    "encoded": "ADADADADAD",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "ffffffffff",
+    "encoded": "ffffffffff",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "ffffffffff",
+    "encoded": "FFFFFFFFFF",
+    "source": "RustCrypto formats base16ct 1.0.0 tests/lib.rs"
+  }
+]

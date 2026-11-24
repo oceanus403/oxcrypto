@@ -1,0 +1,188 @@
+[
+  {
+    "variant": "UPPER",
+    "raw": "",
+    "encoded": "",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "66",
+    "encoded": "MY======",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f",
+    "encoded": "MZXQ====",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f",
+    "encoded": "MZXW6===",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f62",
+    "encoded": "MZXW6YQ=",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f6261",
+    "encoded": "MZXW6YTB",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "666f6f626172",
+    "encoded": "MZXW6YTBOI======",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "00",
+    "encoded": "aa======",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "010203050911214181",
+    "encoded": "aebagbijcequdai=",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "2007",
+    "encoded": "eadq====",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "123456",
+    "encoded": "ci2fm===",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "123456789a",
+    "encoded": "ci2fm6e2",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER",
+    "raw": "123456789abc",
+    "encoded": "ci2fm6e2xq======",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER_UNPADDED",
+    "raw": "00",
+    "encoded": "aa",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER_UNPADDED",
+    "raw": "010203050911214181",
+    "encoded": "aebagbijcequdai",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER_UNPADDED",
+    "raw": "2007",
+    "encoded": "eadq",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER_UNPADDED",
+    "raw": "123456",
+    "encoded": "ci2fm",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER_UNPADDED",
+    "raw": "123456789a",
+    "encoded": "ci2fm6e2",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "LOWER_UNPADDED",
+    "raw": "123456789abc",
+    "encoded": "ci2fm6e2xq",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "00",
+    "encoded": "AA======",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "010203050911214181",
+    "encoded": "AEBAGBIJCEQUDAI=",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "2007",
+    "encoded": "EADQ====",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "123456",
+    "encoded": "CI2FM===",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "123456789a",
+    "encoded": "CI2FM6E2",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER",
+    "raw": "123456789abc",
+    "encoded": "CI2FM6E2XQ======",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER_UNPADDED",
+    "raw": "00",
+    "encoded": "AA",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER_UNPADDED",
+    "raw": "010203050911214181",
+    "encoded": "AEBAGBIJCEQUDAI",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER_UNPADDED",
+    "raw": "2007",
+    "encoded": "EADQ",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER_UNPADDED",
+    "raw": "123456",
+    "encoded": "CI2FM",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER_UNPADDED",
+    "raw": "123456789a",
+    "encoded": "CI2FM6E2",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  },
+  {
+    "variant": "UPPER_UNPADDED",
+    "raw": "123456789abc",
+    "encoded": "CI2FM6E2XQ",
+    "source": "RustCrypto formats base32ct 0.3.1 tests/vectors.rs"
+  }
+]

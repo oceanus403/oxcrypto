@@ -1,0 +1,566 @@
+[
+  {
+    "variant": "STANDARD",
+    "raw": "",
+    "encoded": "",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "",
+    "encoded": "",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "66",
+    "encoded": "Zg==",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "66",
+    "encoded": "Zg",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "666f",
+    "encoded": "Zm8=",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "666f",
+    "encoded": "Zm8",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "666f6f",
+    "encoded": "Zm9v",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "666f6f",
+    "encoded": "Zm9v",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "666f6f62",
+    "encoded": "Zm9vYg==",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "666f6f62",
+    "encoded": "Zm9vYg",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "666f6f6261",
+    "encoded": "Zm9vYmE=",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "666f6f6261",
+    "encoded": "Zm9vYmE",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "666f6f626172",
+    "encoded": "Zm9vYmFy",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "666f6f626172",
+    "encoded": "Zm9vYmFy",
+    "source": "RFC 4648 section 10"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "00",
+    "encoded": "AA==",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "2a2a2a",
+    "encoded": "Kioq",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "01020304",
+    "encoded": "AQIDBA==",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "adadadadad",
+    "encoded": "ra2tra0=",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "ffeffeffeffe",
+    "encoded": "/+/+/+/+",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "ffffffffff",
+    "encoded": "//////8=",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": "QME/vQVMciqjwvIRc8Bp6kl9NSlrzCRl9vnQQQh716k=",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD",
+    "raw": "00108310518720928b30d38f41149351559761969b71d79f8218a39259a7a29aabb2dbafc31cb3fbf000",
+    "encoded": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "00",
+    "encoded": "AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "2a2a2a",
+    "encoded": "Kioq",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "01020304",
+    "encoded": "AQIDBA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "adadadadad",
+    "encoded": "ra2tra0",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "ffeffeffeffe",
+    "encoded": "/+/+/+/+",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "ffffffffff",
+    "encoded": "//////8",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": "QME/vQVMciqjwvIRc8Bp6kl9NSlrzCRl9vnQQQh716k",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "STANDARD_UNPADDED",
+    "raw": "00108310518720928b30d38f41149351559761969b71d79f8218a39259a7a29aabb2dbafc31cb3fbf000",
+    "encoded": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/standard.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "00",
+    "encoded": "AA==",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "2a2a2a",
+    "encoded": "Kioq",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "01020304",
+    "encoded": "AQIDBA==",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "adadadadad",
+    "encoded": "ra2tra0=",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "ffeffeffeffe",
+    "encoded": "_-_-_-_-",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "ffffffffff",
+    "encoded": "______8=",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": "QME_vQVMciqjwvIRc8Bp6kl9NSlrzCRl9vnQQQh716k=",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE",
+    "raw": "00108310518720928b30d38f41149351559761969b71d79f8218a39259a7a29aabb2dbafc31cb3fbf000",
+    "encoded": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "00",
+    "encoded": "AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "2a2a2a",
+    "encoded": "Kioq",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "01020304",
+    "encoded": "AQIDBA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "adadadadad",
+    "encoded": "ra2tra0",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "ffeffeffeffe",
+    "encoded": "_-_-_-_-",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "ffffffffff",
+    "encoded": "______8",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": "QME_vQVMciqjwvIRc8Bp6kl9NSlrzCRl9vnQQQh716k",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "URL_SAFE_UNPADDED",
+    "raw": "00108310518720928b30d38f41149351559761969b71d79f8218a39259a7a29aabb2dbafc31cb3fbf000",
+    "encoded": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/url.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "00",
+    "encoded": "..",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "2a2a2a",
+    "encoded": "Igmo",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "01020304",
+    "encoded": ".OGB/.",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "adadadadad",
+    "encoded": "pY0rpYy",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "ffeffeffeffe",
+    "encoded": "98989898",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "ffffffffff",
+    "encoded": "9999996",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": "OKC9tOTKagohutGPa6/n4ij7LQjpxAPj7tlOOOf5z4i",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "BCRYPT",
+    "raw": "00108310518720928b30d38f41149351559761969b71d79f8218a39259a7a29aabb2dbafc31cb3fbf000",
+    "encoded": "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx89..",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/bcrypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "00",
+    "encoded": "..",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "2a2a2a",
+    "encoded": "8Wce",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "01020304",
+    "encoded": ".E61/.",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "adadadadad",
+    "encoded": "fOqhfOo",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "ffeffeffeffe",
+    "encoded": "zyzyzyzy",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "ffffffffff",
+    "encoded": "zzzzzzw",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": "EA2zjEJAQWeXkj6FQw/duYZxBGZfn0FZxjbEEEVvpuY",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "CRYPT",
+    "raw": "00108310518720928b30d38f41149351559761969b71d79f8218a39259a7a29aabb2dbafc31cb3fbf000",
+    "encoded": "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnyz..",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/crypt.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "00",
+    "encoded": "AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "2a2a2a",
+    "encoded": "Kioq",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "01020304",
+    "encoded": "AQIDBA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "adadadadad",
+    "encoded": "ra2tra0",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "ffeffeffeffe",
+    "encoded": "/./././.",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "ffffffffff",
+    "encoded": "//////8",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": "QME/vQVMciqjwvIRc8Bp6kl9NSlrzCRl9vnQQQh716k",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "PBKDF2",
+    "raw": "00108310518720928b30d38f41149351559761969b71d79f8218a39259a7a29aabb2dbafc31cb3fbf000",
+    "encoded": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz./AA",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/pbkdf2.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "",
+    "encoded": "",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55",
+    "encoded": "J/",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55aa",
+    "encoded": "Jd8",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55aa55",
+    "encoded": "JdOJ",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55aa55aa",
+    "encoded": "JdOJe0",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55aa55aa55",
+    "encoded": "JdOJeK3",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55aa55aa55aa",
+    "encoded": "JdOJeKZe",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55aa55af",
+    "encoded": "JdOJj0",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "55aa55aa5f",
+    "encoded": "JdOJey3",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "00",
+    "encoded": "..",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "2a2a2a",
+    "encoded": "ecW8",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "01020304",
+    "encoded": "/6k.2.",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "adadadadad",
+    "encoded": "hqOfhq8",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "ffeffeffeffe",
+    "encoded": "zzizzziz",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "ffffffffff",
+    "encoded": "zzzzzzD",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "40c13fbd054c722aa3c2f21173c069ea497d35296bcc2465f6f9d041087bd7a9",
+    "encoded": ".3wDxK.Hmdmc09T2n/QOebITpYmOAHGNqbDo/VkSLb8",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  },
+  {
+    "variant": "SHA_CRYPT",
+    "raw": "40200c44611c48a22c4ce33c50244d54655d58a66d5ce77d60288e64699e68aaae6cebbe702ccffe0f00",
+    "encoded": "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnyz..",
+    "source": "RustCrypto formats base64ct 1.8.3 tests/shacrypt.rs"
+  }
+]

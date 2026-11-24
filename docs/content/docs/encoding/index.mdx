@@ -1,0 +1,14 @@
+---
+title: Encodings
+description: Encode bytes as text and decode text in constant time.
+---
+
+Choose an alphabet and call `encode` or `decode`. Both take and return `bytes`.
+Decoding runs in constant time with respect to the encoded data, so it is safe for
+keys and other secrets. Invalid input raises `ValueError`.
+
+## Encodings
+
+- [Base16](./base16.mdx) Encode bytes as lower or upper hex.
+- [Base32](./base32.mdx) Encode bytes with the RFC 4648 Base32 alphabet.
+- [Base64](./base64.mdx) Encode bytes with standard, URL-safe or password-hash Base64 alphabets.

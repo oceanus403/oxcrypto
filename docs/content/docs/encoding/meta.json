@@ -1,0 +1,5 @@
+{
+  "title": "Encoding",
+  "pagesIndex": "index",
+  "pages": ["base16", "base32", "base64"]
+}

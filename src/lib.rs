@@ -1,5 +1,6 @@
 use pyo3::prelude::*;
 
+mod encoding;
 mod errors;
 mod hash;
 mod password;
@@ -9,6 +10,7 @@ mod xof;
 
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    encoding::register(module)?;
     errors::register(module)?;
     hash::register(module)?;
     password::register(module)?;
