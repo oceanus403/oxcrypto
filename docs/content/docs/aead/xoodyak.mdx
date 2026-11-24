@@ -18,6 +18,8 @@ Variants: `XOODYAK`.
 
 Keys, nonces and tags are 16 bytes. Empty plaintexts are rejected with `ValueError`: xoodyak 0.8.5 skips the encryption block for empty input, so its output would not match the NIST LWC reference. STREAM is not useful with empty segments for the same reason.
 
+On x86-64, `xoodyak` 0.8.5 always uses SSSE3 instructions and does not check the CPU at run time. oxcrypto checks for SSSE3 first and raises `RuntimeError` on a CPU without it (pre-2006 processors and some emulators) instead of letting the process crash. Other architectures use the portable code.
+
 | | |
 | --- | --- |
 | Standard | NIST Lightweight Cryptography finalist; NIST selected Ascon instead, so Xoodyak is not standardized. |
