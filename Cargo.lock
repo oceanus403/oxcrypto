@@ -328,6 +328,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "bignp256"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e9ecac8f234f56a45196f6d76499665eb4aea3c2a3b2e9814a79311cba4d0cdd"
+dependencies = [
+ "belt-hash",
+ "der",
+ "digest 0.11.3",
+ "elliptic-curve",
+ "hkdf",
+ "hmac",
+ "primefield",
+ "primeorder",
+ "rand_core",
+ "sec1",
+]
+
+[[package]]
 name = "bindgen"
 version = "0.72.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1636,6 +1654,7 @@ dependencies = [
  "belt-dwp",
  "belt-hash",
  "belt-kwp",
+ "bignp256",
  "blake2",
  "blake2b_simd",
  "blake2s_simd",

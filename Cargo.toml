@@ -49,6 +49,7 @@ block-padding = "0.4"
 blowfish = { version = "0.10", features = ["zeroize"] }
 bp256 = { version = "0.14", features = ["arithmetic", "ecdsa", "pem"] }
 bp384 = { version = "0.14", features = ["arithmetic", "ecdsa", "pem"] }
+bignp256 = { version = "0.14", default-features = false, features = ["ecdh", "getrandom", "pem"] }
 camellia = { version = "0.2", features = ["zeroize"] }
 cast5 = { version = "0.12", features = ["zeroize"] }
 cast6 = { version = "0.2", features = ["zeroize"] }
