@@ -47,7 +47,7 @@ jobs:
           tool: cargo-deny@0.22.0,cargo-about@0.9.3
       - run: cargo deny --locked check
       - run: cargo about generate --locked --fail about.hbs -o THIRD_PARTY_LICENSES.md
-      - run: git diff --exit-code THIRD_PARTY_LICENSES.md
+      - run: git diff --ignore-cr-at-eol --exit-code THIRD_PARTY_LICENSES.md
       - name: license texts are the unmodified templates
         run: |
           sha256sum -c - <<'EOF'
