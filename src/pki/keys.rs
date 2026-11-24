@@ -70,6 +70,10 @@ impl Hash {
         }
     }
 
+    fn from_oid(oid: ObjectIdentifier) -> Option<Self> {
+        Self::ALL.into_iter().find(|hash| hash.oid() == oid)
+    }
+
     fn selector<'py>(self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
         class(py, "oxcrypto.hash.sha2", "SHA2")?.getattr(self.name())
     }
@@ -284,6 +288,31 @@ pub(super) fn verify(
     result.extract()
 }
 
+/// Hashes `data` with the SHA-2 digest algorithm `oid`.
+pub(super) fn digest(oid: ObjectIdentifier, data: &[u8]) -> Option<Vec<u8>> {
+    use sha2::Digest;
+    Some(match Hash::from_oid(oid)? {
+        Hash::Sha256 => sha2::Sha256::digest(data).to_vec(),
+        Hash::Sha384 => sha2::Sha384::digest(data).to_vec(),
+        Hash::Sha512 => sha2::Sha512::digest(data).to_vec(),
+    })
+}
+
+/// Resolves a CMS `rsaEncryption` signature algorithm (RFC 3370) to the PKCS #1 v1.5 algorithm of
+/// the SignerInfo digest algorithm.
+pub(super) fn cms_signature_algorithm(
+    signature: &AlgorithmIdentifierOwned,
+    digest: ObjectIdentifier,
+) -> AlgorithmIdentifierOwned {
+    match Hash::from_oid(digest) {
+        Some(hash) if signature.oid == rfc5912::RSA_ENCRYPTION => AlgorithmIdentifierOwned {
+            oid: hash.rsa_oid(),
+            parameters: Some(Any::null()),
+        },
+        _ => signature.clone(),
+    }
+}
+
 /// Wraps an `oxcrypto.signature` private key as an X.509 and CMS signer.
 pub(super) struct Signer<'py> {
     key: Bound<'py, PyAny>,
@@ -421,6 +450,20 @@ impl<'py> Signer<'py> {
             key: key.clone(),
             scheme,
             spki: spki::Document::try_from(der).expect("SubjectPublicKeyInfo was decoded above"),
+        }
+    }
+
+    /// The CMS digest algorithm for this signer: the signature hash, SHA-512 for Ed25519
+    /// (RFC 8419) and ML-DSA (RFC 9882).
+    pub(super) fn digest_algorithm(&self) -> PyResult<ObjectIdentifier> {
+        match self.scheme {
+            Scheme::RsaPkcs1(hash) | Scheme::RsaPss(hash, _) | Scheme::Ecdsa(hash) => {
+                Ok(hash.oid())
+            }
+            Scheme::Ed25519 | Scheme::MlDsa(_) => Ok(rfc5912::ID_SHA_512),
+            Scheme::Ed448 => Err(PyValueError::new_err(
+                "CMS Ed448 requires the id-shake256-len digest (RFC 8419), which is not supported",
+            )),
         }
     }
 
