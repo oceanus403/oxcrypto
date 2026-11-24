@@ -1,3 +1,4 @@
+import base64
 import copy
 import hashlib
 import json
@@ -184,6 +185,54 @@ def test_narrow_generator(key):
     public = tlv(0x81, b"\0" + y)
     with pytest.raises(ValueError):
         DSA.load_private_der(tlv(0x30, integer(1) + narrow + private + public))
+
+
+PBKDF2 = bytes.fromhex("06092a864886f70d01050c")
+HMAC_SHA256 = bytes.fromhex("300c06082a864886f70d02090500")
+
+
+def with_kdf(encrypted, kdf):
+    """Replace the PBES2 key derivation function of an encrypted PKCS#8 key."""
+    algorithm, data = elements(encrypted)
+    pbes2, parameters = elements(algorithm)
+    _, scheme = elements(parameters)
+    return tlv(0x30, tlv(0x30, pbes2 + tlv(0x30, kdf + scheme)) + data)
+
+
+def scrypt(encrypted, n, r, p):
+    algorithm, _ = elements(encrypted)
+    kdf = elements(elements(algorithm)[1])[0]
+    oid, parameters = elements(kdf)
+    salt = elements(parameters)[0]
+    body = salt + integer(n) + integer(r) + integer(p)
+    return with_kdf(encrypted, tlv(0x30, oid + tlv(0x30, body)))
+
+
+def pbkdf2(encrypted, iterations):
+    body = tlv(0x04, b"salt" * 4) + integer(iterations) + HMAC_SHA256
+    return with_kdf(encrypted, tlv(0x30, PBKDF2 + tlv(0x30, body)))
+
+
+def test_encrypted_key_derivation_limits(key):
+    encrypted = key.to_der(password=b"pw")
+    algorithm, _ = elements(encrypted)
+    kdf = elements(elements(algorithm)[1])[0]
+    _, n, r, p = (
+        int.from_bytes(contents(v), "big") for v in elements(elements(kdf)[1])
+    )
+    assert DSA.load_private_der(scrypt(encrypted, n, r, p), password=b"pw") == key
+    for n, r, p in ((0, 8, 1), (1, 8, 1), (3, 8, 1), (2**21, 8, 1), (2, 2**15, 2**15)):
+        with pytest.raises(ValueError, match="scrypt N must be"):
+            DSA.load_private_der(scrypt(encrypted, n, r, p), password=b"pw")
+    with pytest.raises(ValueError, match="PBKDF2 iteration count"):
+        DSA.load_private_der(pbkdf2(encrypted, 10_000_001), password=b"pw")
+    with pytest.raises(ValueError, match="decryption|crypto|PKCS"):
+        DSA.load_private_der(pbkdf2(encrypted, 1000), password=b"pw")
+    body = base64.b64encode(scrypt(encrypted, 0, 8, 1))
+    lines = b"\n".join(body[i : i + 64] for i in range(0, len(body), 64))
+    pem = b"-----BEGIN ENCRYPTED PRIVATE KEY-----\n%s\n-----END ENCRYPTED PRIVATE KEY-----\n"
+    with pytest.raises(ValueError, match="scrypt N must be"):
+        DSA.load_private_pem(pem % lines, password=b"pw")
 
 
 def test_key_objects(key):

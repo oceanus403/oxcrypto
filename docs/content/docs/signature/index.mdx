@@ -15,6 +15,9 @@ Keys come from `generate()` or the selector's `load_private_der`,
 with `to_der()` and `to_pem()`, which take a keyword-only `format`. PKCS#8
 private keys accept a keyword-only `password`, which encrypts them with PBES2
 (scrypt and AES-256-CBC, the `pkcs8` crate's default).
+Before deriving a key, imports reject scrypt parameters outside `N` a power
+of two from 2 to 2\*\*20 and `r * p` below 2\*\*30, and PBKDF2 iteration
+counts above 10,000,000, with `ValueError`.
 
 Invalid parameters, malformed keys and wrong passwords raise `ValueError`.
 Inputs that are not `bytes`, `int` or the expected key type raise

@@ -1,6 +1,9 @@
 use std::fmt::Display;
 
-use pkcs8::{EncodePrivateKey, LineEnding};
+use pkcs8::der::pem::PemLabel;
+use pkcs8::pkcs5::EncryptionScheme;
+use pkcs8::pkcs5::pbes2::Kdf;
+use pkcs8::{EncodePrivateKey, EncryptedPrivateKeyInfoRef, LineEnding, SecretDocument};
 use pyo3::exceptions::{PyOSError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyInt};
@@ -145,10 +148,43 @@ pub(crate) fn from_pkcs8_der<K: pkcs8::DecodePrivateKey>(
     password: Option<&[u8]>,
 ) -> PyResult<K> {
     match password {
-        Some(password) => K::from_pkcs8_encrypted_der(data, non_empty(password)?),
-        None => K::from_pkcs8_der(data),
+        Some(password) => decrypt(data, non_empty(password)?),
+        None => K::from_pkcs8_der(data).map_err(value_error),
     }
-    .map_err(value_error)
+}
+
+const MAX_SCRYPT_COST: u64 = 1 << 20;
+const MAX_PBKDF2_ITERATIONS: u32 = 10_000_000;
+
+/// Bound the work a crafted key can demand before deriving its key: `scrypt` panics on `N` = 0.
+fn check_kdf(scheme: &EncryptionScheme) -> PyResult<()> {
+    let EncryptionScheme::Pbes2(parameters) = scheme else {
+        return Ok(());
+    };
+    match &parameters.kdf {
+        Kdf::Pbkdf2(kdf) if kdf.iteration_count > MAX_PBKDF2_ITERATIONS => {
+            Err(PyValueError::new_err(format!(
+                "PBKDF2 iteration count must be at most {MAX_PBKDF2_ITERATIONS}"
+            )))
+        }
+        Kdf::Scrypt(kdf)
+            if !(2..=MAX_SCRYPT_COST).contains(&kdf.cost_parameter)
+                || !kdf.cost_parameter.is_power_of_two()
+                || u32::from(kdf.block_size) * u32::from(kdf.parallelization) >= 1 << 30 =>
+        {
+            Err(PyValueError::new_err(
+                "scrypt N must be a power of two from 2 to 2**20 and r * p below 2**30",
+            ))
+        }
+        _ => Ok(()),
+    }
+}
+
+fn decrypt<K: pkcs8::DecodePrivateKey>(der: &[u8], password: &[u8]) -> PyResult<K> {
+    let info = EncryptedPrivateKeyInfoRef::try_from(der).map_err(value_error)?;
+    check_kdf(&info.encryption_algorithm)?;
+    let document = info.decrypt(password).map_err(value_error)?;
+    K::from_pkcs8_der(document.as_bytes()).map_err(value_error)
 }
 
 pub(crate) fn from_pkcs8_pem<K: pkcs8::DecodePrivateKey>(
@@ -157,10 +193,14 @@ pub(crate) fn from_pkcs8_pem<K: pkcs8::DecodePrivateKey>(
 ) -> PyResult<K> {
     let text = pem_text(data)?;
     match password {
-        Some(password) => K::from_pkcs8_encrypted_pem(text, non_empty(password)?),
-        None => K::from_pkcs8_pem(text),
+        Some(password) => {
+            let password = non_empty(password)?;
+            let (label, document) = SecretDocument::from_pem(text).map_err(value_error)?;
+            EncryptedPrivateKeyInfoRef::validate_pem_label(label).map_err(value_error)?;
+            decrypt(document.as_bytes(), password)
+        }
+        None => K::from_pkcs8_pem(text).map_err(value_error),
     }
-    .map_err(value_error)
 }
 
 /// Compare two private keys in constant time through their PKCS#8 encodings.
