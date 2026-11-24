@@ -35,6 +35,7 @@ Rust-side status per crate:
 | `balloon-hash` 0.5.0 | Memory blocks | Stack temporaries | Done |
 | `bcrypt` 0.19.3 | Password copy, Blowfish key schedule | Stack block and output arrays | deferred (stack temporaries) |
 | `pbkdf2` 0.13.0 | HMAC state | Final PRF block on the stack | deferred (upstream declined stack wiping: [RustCrypto/meta#38](https://github.com/RustCrypto/meta/issues/38)) |
+| `hmac` 0.13.0 `SimpleHmac` (PBKDF2 over SHA-3) | Inner digest state | Outer pad key | blocked (upstream: [RustCrypto/MACs](https://github.com/RustCrypto/MACs), patch prepared) |
 | `scrypt` 0.12.0 | Nothing | `B`, `V`, `T` buffers | blocked (upstream: [RustCrypto/password-hashes#938](https://github.com/RustCrypto/password-hashes/issues/938), patch prepared) |
 | `yescrypt` 0.1.0 | Nothing | `V`, `B`, `XY` buffers | blocked (upstream: [RustCrypto/password-hashes](https://github.com/RustCrypto/password-hashes), patch prepared) |
 | `pw_hash` 0.1.3 | Nothing | Password copies, MD5 and DES state | deferred (legacy, verify-only) |
