@@ -21,6 +21,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
 
 [[package]]
+name = "ascon"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f5a0543d9a0a29ecb1d2046beb7547e97941de03228a3f31e15addfc78836049"
+
+[[package]]
+name = "ascon-hash256"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6a8cf2de4b7ef5c2905be32f5131622fae577842d82fd109069b0c1e4ca26a32"
+dependencies = [
+ "ascon",
+ "digest",
+]
+
+[[package]]
 name = "base64ct"
 version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -288,6 +304,7 @@ name = "oxcrypto"
 version = "0.1.0"
 dependencies = [
  "argon2",
+ "ascon-hash256",
  "belt-hash",
  "blake2",
  "blake3",
