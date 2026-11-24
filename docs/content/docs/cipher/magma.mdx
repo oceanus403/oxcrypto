@@ -17,6 +17,8 @@ Variants: `MAGMA.MAGMA`, `MAGMA.GOST89_CRYPTOPRO_A`, `MAGMA.GOST89_CRYPTOPRO_B`,
 
 Standard: GOST R 34.12-2015 (Magma, RFC 8891) and GOST 28147-89 with the RFC 4357 CryptoPro S-boxes.
 
+All variants use the big-endian key and block byte order of GOST R 34.12-2015. Classic GOST 28147-89 implementations such as RFC 4357 and OpenSSL's GOST engine use little-endian order, so `GOST89_CRYPTOPRO_*` ciphertext does not interoperate with them unless you reverse the byte order of each key word and block half.
+
 
 
 Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.

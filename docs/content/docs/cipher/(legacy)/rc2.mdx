@@ -19,6 +19,6 @@ Variants: `RC2.RC2`.
 
 Standard: RFC 2268. The effective key length equals the key length in bits.
 
-Accepts keys of 1 to 128 bytes.
+Accepts keys of 1 to 128 bytes; `key_size` and `generate_key()` use 32 bytes.
 
 Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
