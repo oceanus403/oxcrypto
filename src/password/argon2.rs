@@ -121,3 +121,68 @@ impl Argon2Variant {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use argon2::{AssociatedData, ParamsBuilder};
+
+    use super::*;
+
+    fn from_hex(hex: &str) -> Vec<u8> {
+        (0..hex.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    #[test]
+    fn rfc9106_vectors() {
+        let mut vectors = include_str!("../../tests/data/password/argon2_rfc9106.txt")
+            .lines()
+            .skip(1);
+        let costs: Vec<u32> = vectors
+            .next()
+            .unwrap()
+            .split_whitespace()
+            .map(|field| field.parse().unwrap())
+            .collect();
+        let [version, memory, time, parallelism, length] = costs.try_into().unwrap();
+        let password = from_hex(vectors.next().unwrap());
+        let salt = from_hex(vectors.next().unwrap());
+        let secret = from_hex(vectors.next().unwrap());
+        let data = from_hex(vectors.next().unwrap());
+        let params = ParamsBuilder::new()
+            .m_cost(memory)
+            .t_cost(time)
+            .p_cost(parallelism)
+            .output_len(length as usize)
+            .data(AssociatedData::new(&data).unwrap())
+            .build()
+            .unwrap();
+
+        for (variant, vector) in [
+            Argon2Variant::Argon2d,
+            Argon2Variant::Argon2i,
+            Argon2Variant::Argon2id,
+        ]
+        .into_iter()
+        .zip(vectors)
+        {
+            let algorithm = variant.algorithm();
+            let (name, tag) = vector.split_once(' ').unwrap();
+            assert_eq!(algorithm.ident().as_str(), name);
+            let hasher = Argon2::new_with_secret(
+                &secret,
+                algorithm,
+                version.try_into().unwrap(),
+                params.clone(),
+            )
+            .unwrap();
+            let mut output = vec![0; length as usize];
+            hasher
+                .hash_password_into(&password, &salt, &mut output)
+                .unwrap();
+            assert_eq!(output, from_hex(tag), "{name}");
+        }
+    }
+}

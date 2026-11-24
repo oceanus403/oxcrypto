@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/P-H-C/phc-winner-argon2/tree/20190702",
+  "password": "password",
+  "salt": "somesalt",
+  "parameters": {"memory_cost": 256, "time_cost": 2, "parallelism": 2},
+  "hashes": {
+    "ARGON2D": "$argon2d$v=19$m=256,t=2,p=2$c29tZXNhbHQ$e2nJLXw4iarRKB28i678Esw3yA8cdeM+8sLUDCjrxXM",
+    "ARGON2I": "$argon2i$v=19$m=256,t=2,p=2$c29tZXNhbHQ$T/XOJ2mh1/TIpJHfCdQan76Q5esCFVoT5MAeIM1Oq2E",
+    "ARGON2ID": "$argon2id$v=19$m=256,t=2,p=2$c29tZXNhbHQ$bQk8UB/VmZZF4Oo79iDXuL5/0ttZwg2f/5U52iv1cDc"
+  }
+}
