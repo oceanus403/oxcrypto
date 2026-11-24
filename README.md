@@ -14,7 +14,7 @@ algorithm.digest(b"hello")
 algorithm.digest_chunks(chunks)
 ```
 
-SHA-2 is the first family. Later families follow the same pattern.
+The hash API supports SHA-2, SHA-3, and Keccak. The XOF API supports SHAKE.
 
 ## Build and test
 
