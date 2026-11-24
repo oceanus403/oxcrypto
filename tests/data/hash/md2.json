@@ -1,0 +1,17 @@
+[
+  {
+    "algorithm": "MD2",
+    "message_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+    "digest_hex": "03d85a0d629d2c442e987525319fc471"
+  },
+  {
+    "algorithm": "MD2",
+    "message_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920636f67",
+    "digest_hex": "6b890c9292668cdbbfda00a4ebf31f05"
+  },
+  {
+    "algorithm": "MD2",
+    "message_hex": "",
+    "digest_hex": "8350e5a3e24c153df2275c9f80692773"
+  }
+]
