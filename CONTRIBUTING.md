@@ -8,15 +8,14 @@ one consistent Python API. These contracts apply to every algorithm family.
 - One logical change per commit, in [Conventional Commits](https://www.conventionalcommits.org)
   form (`feat:`, `fix:`, `test:`, `docs:`, `build:`, `ci:`, `chore:`). The
   `commit-msg` hook enforces this; run `bun install --frozen-lockfile` once.
-- One branch and pull request per workstream, named `devin/<timestamp>-<slug>`.
+- One pull request per feature or fix.
 
 ## Choosing an implementation
 
-- Use a maintained upstream crate. Do not implement cryptographic algorithms in
-  this repository.
-- Before adding a crate, record in the pull request and on the algorithm's docs
-  page: the standard and its status (FIPS, NIST SP, RFC, draft, or none), the
-  crate version, its maturity (stable, pre-release, audited or not), and known
+- Use a maintained upstream crate. Cryptographic algorithms are not
+  implemented in this repository.
+- Each algorithm's docs page names the standard and its status (FIPS, NIST SP,
+  RFC, draft or none), the crate and its version, its maturity and any known
   limitations.
 - Pin pre-release crates to an exact version (`=0.x.y-rc.z`). Algorithms that
   are drafts or not standardized are documented as **experimental**.
@@ -25,14 +24,11 @@ one consistent Python API. These contracts apply to every algorithm family.
   `cargo about generate --locked --fail about.hbs -o THIRD_PARTY_LICENSES.md`.
 - Dependencies used only for testing, such as `libcrux-*` for differential
   tests, go in `[dev-dependencies]` and are never linked into wheels.
-- Upstream first. When a crate falls short (for example it does not zeroize
-  secrets), look for another compliant upstream crate, then contribute the fix
-  upstream. Do not vendor or patch crates here, and do not add security
-  exceptions. An older RustCrypto trait generation is a cost to report, not a
-  reason to exclude a crate.
-- Ship the parts that are unaffected (for example unkeyed modes). Mark the rest
-  on its docs page as **blocked** (with the upstream issue or PR) or
-  **deferred** (with the reason), never as out of scope.
+- When a crate does not meet the contracts below, for example because it does
+  not zeroize retained secret state, fix it upstream instead of vendoring or
+  patching it here. Ship the unaffected parts and list the rest on the docs
+  page as **blocked** (with the upstream issue) or **deferred** (with the
+  reason).
 
 ## Layout
 
@@ -85,7 +81,8 @@ a `template.rs` or `support.rs`, as in `src/hash/` and `src/password/`.
   crate source, not just its `zeroize` feature.
 - Zeroization stops at the Python boundary. Python `bytes` passed in or
   returned (keys, passwords, plaintext, derived keys) are immutable and are
-  not wiped, and Python may copy them. Docs must not promise more than that.
+  not wiped, and Python may copy them. Temporary copies that upstream code
+  makes on the stack during a call are documented as a limitation.
 
 ### Stateful objects
 
