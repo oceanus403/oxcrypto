@@ -80,8 +80,9 @@ impl HashSpec {
         for chunk in chunks {
             self.state.update(chunk?.as_ref());
         }
+        let state = &self.state;
         PyBytes::new_with(py, self.digest_size, |out| {
-            self.state.finish(out);
+            py.detach(|| state.finish(out));
             Ok(())
         })
     }
@@ -223,7 +224,7 @@ impl Hasher {
     /// Return the digest of the data so far without changing the state.
     fn digest<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {
         PyBytes::new_with(py, self.digest_size, |out| {
-            self.lock().finish(out);
+            py.detach(|| self.lock().finish(out));
             Ok(())
         })
     }
