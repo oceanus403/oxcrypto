@@ -1,0 +1,15 @@
+---
+title: scrypt
+description: Create memory-hard password records or derive key bytes with scrypt.
+---
+
+```python
+from secrets import token_bytes
+
+from oxcrypto.password.scrypt import SCRYPT
+
+algorithm = SCRYPT.SCRYPT
+key = algorithm.derive(b"passphrase", salt=token_bytes(16), log_n=17, r=8, p=1, length=32)
+```
+
+The raw KDF takes `log_n` (log₂ of the CPU and memory cost), `r` (block size), and `p` (parallelization). For password storage, use `hash` and `verify` with PHC strings.

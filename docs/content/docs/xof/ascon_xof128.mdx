@@ -1,0 +1,11 @@
+---
+title: Ascon-XOF128
+description: Generate digest bytes with the Ascon XOF from NIST SP 800-232.
+---
+
+```python
+from oxcrypto.xof.ascon_xof128 import ASCON_XOF128
+
+algorithm = ASCON_XOF128.ASCON_XOF128
+output = algorithm.digest(b"message", 32)
+```

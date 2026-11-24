@@ -1,0 +1,15 @@
+---
+title: PBKDF2
+description: Derive keys or store password records with HMAC-SHA-256 or HMAC-SHA-512.
+---
+
+```python
+from secrets import token_bytes
+
+from oxcrypto.password.pbkdf2 import PBKDF2
+
+algorithm = PBKDF2.PBKDF2_SHA256
+key = algorithm.derive(b"passphrase", salt=token_bytes(16), rounds=600_000, length=32)
+```
+
+Both variants also support `hash(password)` and `verify(password, encoded)` for PHC password records. For key derivation, keep the selected variant, salt, and rounds with the encrypted data.

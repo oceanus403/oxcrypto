@@ -1,0 +1,14 @@
+---
+title: SHA-crypt
+description: Read and create Unix password records in the SHA-256 or SHA-512 crypt formats.
+---
+
+```python
+from oxcrypto.password.sha_crypt import SHA_CRYPT
+
+algorithm = SHA_CRYPT.SHA512_CRYPT
+encoded = algorithm.hash(b"example password")
+assert algorithm.verify(b"example password", encoded)
+```
+
+`SHA256_CRYPT` uses the Unix `$5$` format and `SHA512_CRYPT` uses `$6$`.

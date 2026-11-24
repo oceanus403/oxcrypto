@@ -1,0 +1,14 @@
+---
+title: yescrypt
+description: Read and create yescrypt password records or derive key bytes in read-write mode.
+---
+
+```python
+from oxcrypto.password.yescrypt import YESCRYPT
+
+algorithm = YESCRYPT.YESCRYPT
+encoded = algorithm.hash(b"example password")
+assert algorithm.verify(b"example password", encoded)
+```
+
+Password records use the Unix `$y$` format. The raw KDF accepts `salt`, `n` (cost), `r` (block size), `p` (parallelization), and `length` (output bytes).

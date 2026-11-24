@@ -1,0 +1,14 @@
+---
+title: Balloon
+description: Create and verify Balloon or Balloon-M password records with SHA-256.
+---
+
+```python
+from oxcrypto.password.balloon import BALLOON
+
+algorithm = BALLOON.BALLOON_M
+encoded = algorithm.hash(b"example password")
+assert algorithm.verify(b"example password", encoded)
+```
+
+Both variants return a 32-byte result from `derive(password, salt=..., space_cost=..., time_cost=..., parallelism=...)`. Space cost counts SHA-256 blocks. Set parallelism to 1 for `BALLOON.BALLOON`.

@@ -1,0 +1,13 @@
+---
+title: TurboSHAKE
+description: Generate digest bytes with TurboSHAKE128 or TurboSHAKE256.
+---
+
+```python
+from oxcrypto.xof.turboshake import TURBOSHAKE
+
+algorithm = TURBOSHAKE.TURBOSHAKE256
+output = algorithm.digest(b"message", 32)
+```
+
+Both variants use the default domain separator `0x1f` from RFC 9861.

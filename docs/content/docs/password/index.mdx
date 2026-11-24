@@ -3,10 +3,16 @@ title: Password hashing
 description: Store and verify password hashes or derive key bytes.
 ---
 
-Use `hash` to create a salted PHC string and `verify` to check a password
-against that string. Use `derive` when you need key bytes with explicit
-parameters and salt.
+Use `hash` to create a salted password record and `verify` to check a
+password against it. Use `derive` for raw key bytes. The algorithm page
+shows the methods and record format available for each selector.
 
 ## Algorithms
 
 - [Argon2](./argon2.mdx) provides Argon2d, Argon2i, and Argon2id.
+- [Balloon](./balloon.mdx) Create and verify Balloon or Balloon-M password records with SHA-256.
+- [bcrypt-pbkdf](./bcrypt_pbkdf.mdx) Derive key bytes for formats such as OpenSSH encrypted private keys.
+- [PBKDF2](./pbkdf2.mdx) Derive keys or store password records with HMAC-SHA-256 or HMAC-SHA-512.
+- [scrypt](./scrypt.mdx) Create memory-hard password records or derive key bytes with scrypt.
+- [SHA-crypt](./sha_crypt.mdx) Read and create Unix password records in the SHA-256 or SHA-512 crypt formats.
+- [yescrypt](./yescrypt.mdx) Read and create yescrypt password records or derive key bytes in read-write mode.
