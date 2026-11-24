@@ -4,6 +4,7 @@ mod errors;
 mod hash;
 mod password;
 mod random;
+mod stream;
 mod xof;
 
 #[pymodule]
@@ -12,5 +13,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash::register(module)?;
     password::register(module)?;
     random::register(module)?;
+    stream::register(module)?;
     xof::register(module)
 }

@@ -21,13 +21,15 @@ bcrypt-pbkdf = "0.11"
 belt-hash = "0.2"
 blake2 = "0.11"
 blake3 = { version = "1.8", features = ["traits-preview"] }
-chacha20 = { version = "0.10", default-features = false, features = ["rng", "zeroize"] }
+chacha20 = { version = "0.10.2", features = ["legacy", "rng", "xchacha", "zeroize"] }
+cipher = { version = "0.5.2", features = ["zeroize"] }
 cshake = "0.2"
 digest = "0.11"
 fsb = "0.2"
 getrandom = "0.4"
 gost94 = "0.11"
 groestl = "0.11"
+hc-256 = { version = "0.6", features = ["zeroize"] }
 jh = "0.2"
 k12 = "0.5"
 kupyna = "0.1"
@@ -38,7 +40,10 @@ md4 = "0.11"
 password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
 pyo3 = { version = "0.30", features = ["extension-module"] }
+rabbit = { version = "0.5", features = ["zeroize"] }
+rc4 = { version = "0.2", features = ["zeroize"] }
 ripemd = "0.2"
+salsa20 = { version = "0.11", features = ["zeroize"] }
 scrypt = { version = "0.12", features = ["phc", "getrandom", "alloc"] }
 sha-crypt = { version = "0.6", features = ["getrandom"] }
 sha1 = "0.11"
