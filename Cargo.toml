@@ -15,6 +15,7 @@ belt-hash = "0.2"
 blake2 = "0.11"
 blake3 = { version = "1.8", features = ["traits-preview"] }
 digest = "0.11"
+fsb = "0.2"
 gost94 = "0.11"
 groestl = "0.11"
 jh = "0.2"
