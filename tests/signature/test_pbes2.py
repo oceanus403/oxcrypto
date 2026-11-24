@@ -88,6 +88,7 @@ class PBES2LimitTests(unittest.TestCase):
             "scrypt N=2**63": (scrypt(2**63), "scrypt"),
             "scrypt r*p=2**30": (scrypt(2, 2**15, 2**15), "scrypt"),
             "scrypt 128*r*N=2**31": (scrypt(2**10, 2**14), "scrypt"),
+            "scrypt 128*r*p=2**36": (scrypt(2, 2**14, 2**15), "scrypt"),
             "PBKDF2 10000001": (pbkdf2(10_000_001), "PBKDF2"),
             "PBKDF2 2**32-1": (pbkdf2(2**32 - 1), "PBKDF2"),
         }

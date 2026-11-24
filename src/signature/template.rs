@@ -213,11 +213,12 @@ pub(crate) fn check_pbes2(der: &[u8]) -> PyResult<()> {
                 || !n.is_power_of_two()
                 || n > MAX_SCRYPT_N
                 || rp >= 1 << 30
-                || 128 * u64::from(kdf.block_size) * n > MAX_SCRYPT_MEMORY
+                || 128 * u64::from(kdf.block_size) * (n + u64::from(kdf.parallelization))
+                    > MAX_SCRYPT_MEMORY
             {
                 Err(PyValueError::new_err(
                     "scrypt parameters must have N a power of two in [2, 2**20], \
-                     r * p < 2**30 and 128 * r * N <= 2**30",
+                     r * p < 2**30 and 128 * r * (N + p) <= 2**30",
                 ))
             } else {
                 Ok(())

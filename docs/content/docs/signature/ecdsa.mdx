@@ -60,7 +60,7 @@ both forms are accepted on input.
 When loading an encrypted PKCS#8 key, oxcrypto checks the key-derivation
 parameters stored in the document before deriving any key, and raises
 `ValueError` if scrypt has `N` below 2, not a power of two or above `2**20`,
-`r * p >= 2**30` or needs more than 1 GiB (`128 * r * N > 2**30`), or if
+`r * p >= 2**30` or needs more than 1 GiB (`128 * r * (N + p) > 2**30`), or if
 PBKDF2 has more than 10,000,000 iterations. The `pkcs5` crate itself panics on
 `N = 0` and accepts far larger costs, so a crafted key could otherwise abort
 or stall the process.
