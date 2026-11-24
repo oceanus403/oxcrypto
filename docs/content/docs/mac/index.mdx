@@ -64,12 +64,10 @@ finalization and does not wipe them:
 | PMAC | key schedule, `L` cache, `L⁻¹`, offset, tag: wiped | one leftover multiple of `L` in `new` |
 | CBC-MAC, Retail MAC | key schedules, chaining state: wiped | none |
 
-The copies in column (b) are a known limitation. A patch to
-[RustCrypto/MACs](https://github.com/RustCrypto/MACs) that wipes them is
-prepared, and oxcrypto will pick it up once it is released.
+The copies in column (b) are a known limitation.
 
 HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and collision-checked SHA-1,
-and belt-mac, are **blocked (upstream: RustCrypto/MACs, patch prepared)**.
+and belt-mac, are **blocked (upstream: RustCrypto/MACs)**.
 Upstream's `SimpleHmac`, which those hashes need, keeps the `K ⊕ opad` block in
 the state and never wipes it. `belt-mac` keeps `r = E_K(0)` the same way. The
 same patch fixes both.

@@ -12,10 +12,11 @@ if LEGACY_CRYPT.MD5_CRYPT.verify(b"U*U*U*U*", stored):
     stored = ARGON2.ARGON2ID.hash(b"U*U*U*U*")
 ```
 
-These formats are legacy and insecure: they are fast to brute-force and DES
-crypt uses only the first 8 bytes of the password. They are verify-only, for
-migrating old records to a current scheme such as
-[Argon2](./argon2.mdx) on the next successful login.
+> [!WARNING]
+> These formats are legacy and insecure: they are fast to brute-force and DES
+> crypt uses only the first 8 bytes of the password. They are verify-only, for
+> migrating old records to a current scheme such as
+> [Argon2](./argon2.mdx) on the next successful login.
 
 - `MD5_CRYPT` reads `$1$` records (Poul-Henning Kamp's FreeBSD md5-crypt).
 - `DES_CRYPT` reads 13-character traditional Unix `crypt(3)` records.
@@ -30,13 +31,6 @@ maintained fork of `pwhash` 1.0.0 ported to the current RustCrypto `md-5`,
 `sha2`, `hmac` and `blowfish` releases. It is a single-maintainer pre-1.0
 crate with no published audit, so treat it as experimental. Tests use
 John the Ripper 1.7.9 vectors as collected in passlib 1.7.4.
-
-The original `pwhash` 1.0.0 (last release 2021) also builds and passes the
-license policy, but it would add duplicate older crates (`blowfish` 0.7,
-`cipher` 0.2, `digest` 0.9, `block-buffer` 0.9, `hmac` 0.10, `md-5` 0.9,
-`sha2` 0.9, `rand_core` 0.6, `getrandom` 0.2, `cpufeatures` 0.2) for the
-same code. `pw_hash` adds none. Other surveyed crates cover fewer formats:
-`md5crypt` (md5-crypt only), `unix-crypt` 0.1.0 and `crypt3_rs` 0.1.1.
 
 `pw_hash` does not zeroize: its password copies, MD5 and DES state and
 intermediate buffers are not wiped.

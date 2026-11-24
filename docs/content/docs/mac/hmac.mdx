@@ -18,8 +18,7 @@ HMAC over MD2, MD4, MD5 and SHA-1 exists for interoperability with legacy
 protocols.
 
 HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and collision-checked SHA-1 is
-**blocked (upstream: [RustCrypto/MACs](https://github.com/RustCrypto/MACs),
-patch prepared)**. These hashes need the crate's `SimpleHmac`, which keeps the
+**blocked (upstream: [RustCrypto/MACs](https://github.com/RustCrypto/MACs))**. These hashes need the crate's `SimpleHmac`, which keeps the
 `K ⊕ opad` block for the lifetime of the state and never wipes it. See
 [Zeroization](./index.mdx#zeroization).
 

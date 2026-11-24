@@ -25,8 +25,8 @@ one-step construction as [One-step KDF](./one_step_kdf.mdx), and oxcrypto uses
 ## Zeroization
 
 Every KDF crate here currently leaves some intermediate blocks unwiped. Each
-algorithm page lists its gap, which is **blocked** until the prepared upstream
-patches are released. oxcrypto enables the `zeroize` feature of the hash, HMAC,
+algorithm page lists its gap, which is **blocked** until upstream releases a
+fix. oxcrypto enables the `zeroize` feature of the hash, HMAC,
 CMAC and AES crates, which are written to wipe their states on drop; oxcrypto has
 not verified this independently.
 

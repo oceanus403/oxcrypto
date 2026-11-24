@@ -13,7 +13,8 @@ block = bytes(cipher.block_size)
 assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
 ```
 
-<Callout type="warn">Legacy: CAST5 has 64-bit blocks. Use it only to read or produce data for existing formats.</Callout>
+> [!WARNING]
+> Legacy: CAST5 has 64-bit blocks. Use it only to read or produce data for existing formats.
 
 Variants: `CAST5.CAST5`.
 

@@ -33,14 +33,11 @@ Zeroization does not cover:
   objects. oxcrypto does not wipe them, and Python may copy them or leave them
   in freed memory.
 - Short-lived copies `elliptic-curve` makes on the stack during
-  `diffie_hellman`: the projective and affine shared point. An upstream patch
-  is prepared for RustCrypto/traits.
+  `diffie_hellman`: the projective and affine shared point.
 - The scalar copy `bignp256` makes on the stack while encoding a BIGN-256
-  private key as PKCS#8 (`to_der`/`to_pem`). An upstream patch is prepared for
-  RustCrypto/elliptic-curves.
+  private key as PKCS#8 (`to_der`/`to_pem`).
 - The PBES2 key that `pkcs5` derives from `password` while encrypting or
-  decrypting a PKCS#8 document; `pkcs5` 0.8.1 does not wipe it. An upstream
-  patch is prepared for RustCrypto/formats.
+  decrypting a PKCS#8 document; `pkcs5` 0.8.1 does not wipe it.
 - Copies left behind when Rust moves a key into the object.
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are

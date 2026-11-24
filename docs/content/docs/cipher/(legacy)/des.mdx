@@ -13,7 +13,8 @@ block = bytes(cipher.block_size)
 assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
 ```
 
-<Callout type="warn">Legacy: DES and Triple DES has 56-bit DES keys and 64-bit blocks. Use it only to read or produce data for existing formats.</Callout>
+> [!WARNING]
+> Legacy: DES and Triple DES has 56-bit DES keys and 64-bit blocks. Use it only to read or produce data for existing formats.
 
 Variants: `DES.DES`, `DES.TDES_EDE2`, `DES.TDES_EDE3`, `DES.TDES_EEE2`, `DES.TDES_EEE3`.
 

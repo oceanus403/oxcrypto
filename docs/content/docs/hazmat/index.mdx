@@ -3,10 +3,11 @@ title: Permutations
 description: Apply raw sponge permutations to state bytes.
 ---
 
-`oxcrypto.hazmat.permutation` exposes the permutations inside sponge
-constructions. They are not hashes, ciphers or MACs: they give no security on
-their own, and building a mode on top needs protocol expertise. Use them for
-interoperability, testing, and research.
+> [!WARNING]
+> `oxcrypto.hazmat.permutation` exposes the permutations inside sponge
+> constructions. They are not hashes, ciphers or MACs: they give no security on
+> their own, and building a mode on top needs protocol expertise. Use them for
+> interoperability, testing, and research.
 
 `permute` takes the full state as `bytes` and returns the new state; the input
 is not modified. A state of the wrong length raises `ValueError`. Where a

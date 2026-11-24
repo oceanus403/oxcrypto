@@ -19,8 +19,9 @@ Private keys serialize as the 32-byte seed. Decapsulation raises `ValueError`
 when the X25519 share is non-contributory (the X25519 output is all zeros);
 this uses the upstream `DecapsulationKeyRejectNonContrib` type.
 
-**Experimental.** X-Wing is specified by draft-connolly-cfrg-xwing-kem, an
-Internet-Draft that may still change.
+> [!WARNING]
+> **Experimental.** X-Wing is specified by draft-connolly-cfrg-xwing-kem, an
+> Internet-Draft that may still change.
 
 - Crate: RustCrypto [`x-wing`](https://crates.io/crates/x-wing) 0.1.1, stable
   release, no published audit. Builds with Rust 1.88.

@@ -37,8 +37,7 @@ Retained state: the X25519 `StaticSecret`. `x25519-dalek` wipes it on drop
 when its `zeroize` feature is on. `dhkem`'s own `zeroize` feature does not
 enable it, so oxcrypto enables `x25519-dalek/zeroize` directly. The gap is
 tracked upstream in
-[RustCrypto/KEMs#395](https://github.com/RustCrypto/KEMs/issues/395) (patch
-prepared).
+[RustCrypto/KEMs#395](https://github.com/RustCrypto/KEMs/issues/395).
 
 Short-lived copies not wiped by the upstream crate: the ephemeral X25519
 secret during encapsulation and the HKDF state; oxcrypto wipes the raw

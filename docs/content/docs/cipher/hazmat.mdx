@@ -13,6 +13,7 @@ assert encrypt_block(key, block, cipher=AES.AES128).hex() == "69c4e0d86a7b0430d8
 assert ECB.ECB.encrypt(key, block, cipher=AES.AES128)[:16] == encrypt_block(key, block, cipher=AES.AES128)
 ```
 
-<Callout type="warn">These functions encrypt one block or every block independently. Equal plaintext blocks give equal ciphertext blocks. Use them only to build or interoperate with a protocol.</Callout>
+> [!WARNING]
+> These functions encrypt one block or every block independently. Equal plaintext blocks give equal ciphertext blocks. Use them only to build or interoperate with a protocol.
 
 `encrypt_block` and `decrypt_block` take exactly one block. `ECB.ECB` takes the same `padding=` options as CBC and has `encryptor` and `decryptor` contexts.

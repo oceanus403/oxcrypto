@@ -22,9 +22,10 @@ assert private_key.decapsulate(ciphertext) == shared_secret
 
 Private keys serialize in the full NTRU Prime secret-key encoding.
 
-**Experimental.** Streamlined NTRU Prime is specified by
-draft-josefsson-ntruprime-streamlined, an Internet-Draft. sntrup761 is used in
-OpenSSH's `sntrup761x25519-sha512` key exchange.
+> [!WARNING]
+> **Experimental.** Streamlined NTRU Prime is specified by
+> draft-josefsson-ntruprime-streamlined, an Internet-Draft. sntrup761 is used in
+> OpenSSH's `sntrup761x25519-sha512` key exchange.
 
 - Crate: RustCrypto [`sntrup-kem`](https://crates.io/crates/sntrup-kem)
   0.1.0-rc.0, pre-release, no published audit. Builds with Rust 1.88.

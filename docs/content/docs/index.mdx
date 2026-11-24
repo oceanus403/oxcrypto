@@ -44,17 +44,18 @@ print(digest.hex())
 - [Key derivation](./kdf/index.mdx)
 - [Block ciphers](./cipher/index.mdx)
 - [Key wrapping](./keywrap/index.mdx)
+- [Authenticated encryption](./aead/index.mdx)
+- [NaCl](./nacl/index.mdx)
+- [HPKE](./hpke/index.mdx)
 - [Hash to curve](./hazmat/hash_to_curve.mdx)
 - [Prime-order groups](./hazmat/index.mdx#groups)
 
 ## Security
 
-oxcrypto has not had an independent security audit. Correctness and
-side-channel behavior depend on the upstream crates named on each page. Python
-`bytes` passed to or returned by oxcrypto are not wiped from memory.
-- [Authenticated encryption](./aead/index.mdx)
-- [NaCl](./nacl/index.mdx)
-- [HPKE](./hpke/index.mdx)
+> [!CAUTION]
+> oxcrypto has not had an independent security audit. Correctness and
+> side-channel behavior depend on the upstream crates named on each page.
+> Python `bytes` passed to or returned by oxcrypto are not wiped from memory.
 
 ## License
 
