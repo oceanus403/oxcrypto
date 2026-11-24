@@ -4,7 +4,6 @@ from oxcrypto.mac import MacState
 
 @final
 class HMAC:
-    ASCON_HASH256: ClassVar[HMAC]
     BASH_HASH256: ClassVar[HMAC]
     BASH_HASH384: ClassVar[HMAC]
     BASH_HASH512: ClassVar[HMAC]

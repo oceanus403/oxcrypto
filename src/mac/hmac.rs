@@ -5,7 +5,6 @@ use super::template::mac_family;
 mac_family! {
     /// HMAC from RFC 2104 and FIPS 198-1 over the block-level hashes in `oxcrypto.hash`.
     HmacFamily, "HMAC", "oxcrypto.mac.hmac" {
-        AsconHash256 => Hmac<ascon_hash256::AsconHash256>,
         BashHash256 => Hmac<bash_hash::BashHash256>,
         BashHash384 => Hmac<bash_hash::BashHash384>,
         BashHash512 => Hmac<bash_hash::BashHash512>,
