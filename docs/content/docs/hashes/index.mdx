@@ -58,7 +58,7 @@ subkey = BLAKE3.BLAKE3.digest(b"input key material", derive_key_context="example
 
 ## Secret handling
 
-Keys passed to `digest`, `digest_chunks` or `new` are Python `bytes` objects owned by the interpreter. oxcrypto cannot erase them, the digest it returns (a MAC tag or a BLAKE3 derived key), or copies Python makes elsewhere. On the Rust side, a keyed BLAKE2 or BLAKE3 `Hasher` and every `copy()` of it wipe their state when dropped: the key block, chaining values, buffered input and counters, plus the temporary state used to produce each digest. Stack temporaries and CPU registers inside the upstream compression functions are not wiped. Treat this as defence in depth, not a guarantee that no copy of a key remains in process memory.
+Keys passed to `digest`, `digest_chunks` or `new` are Python `bytes` objects owned by the interpreter. oxcrypto cannot erase them, the digest it returns (a MAC tag or a BLAKE3 derived key), or copies Python makes elsewhere. On the Rust side, oxcrypto enables the `zeroize` support of the `blake2`, `digest` and `blake3` crates, which are written to clear the key block, chaining values, buffered input and counters when a keyed `Hasher`, each `copy()` of it, or the temporary state used to produce a digest is dropped. oxcrypto has not verified this independently and there is no published audit. Stack temporaries and CPU registers inside the upstream compression functions are not cleared, and other copies of a key can remain in process memory.
 
 ## Match an existing digest
 
