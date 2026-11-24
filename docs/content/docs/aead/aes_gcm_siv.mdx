@@ -24,5 +24,6 @@ Nonce reuse only reveals whether two messages were equal.
 | Crate | `aes-gcm-siv 0.12.1` |
 | Maturity | Stable release. No audit of this crate; its AES dependency was covered by the aes-gcm audit. |
 | MSRV | Builds with Rust 1.88. |
+| Zeroization | The key-generating AES key, the per-message derived keys and the POLYVAL state are wiped (`aes-gcm-siv`, `aes`, `polyval` `zeroize`). |
 | Experimental | No |
 | Test vectors | Wycheproof aes_gcm_siv_test.json |

@@ -34,5 +34,6 @@ Encryptors and decryptors are single use. After `encrypt_last` or
 | Crate | `aead-stream 0.6.0` |
 | Maturity | Stable release. No audit. |
 | MSRV | Builds with Rust 1.88. |
+| Zeroization | The wrapped AEAD wipes its own state as described on its page; the STREAM counter and nonce prefix are not secret. |
 | Experimental | No |
 | Test vectors | None published; segments are checked against the one-shot AEAD with the derived nonce. |

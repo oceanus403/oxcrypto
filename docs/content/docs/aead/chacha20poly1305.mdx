@@ -24,5 +24,6 @@ ChaCha variants use a 12-byte nonce. XChaCha variants use a 24-byte nonce, which
 | Crate | `chacha20poly1305 0.11.0` |
 | Maturity | Stable release. NCC Group audit of an earlier release (0.7), no significant findings. |
 | MSRV | Builds with Rust 1.88. |
+| Zeroization | The stored key, the ChaCha state and the one-time Poly1305 key and state are wiped (`chacha20poly1305`, `chacha20`, `poly1305` `zeroize`). |
 | Experimental | Reduced-round variants (CHACHA8, CHACHA12, XCHACHA8, XCHACHA12) |
 | Test vectors | Wycheproof chacha20_poly1305_test.json and xchacha20_poly1305_test.json; reduced-round variants are round-trip tested only |

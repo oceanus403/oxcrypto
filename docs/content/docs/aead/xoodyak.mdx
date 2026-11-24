@@ -24,5 +24,6 @@ Keys, nonces and tags are 16 bytes. Empty plaintexts are rejected with `ValueErr
 | Crate | `xoodyak 0.8.5` |
 | Maturity | Stable release. No audit. |
 | MSRV | Builds with Rust 1.88. |
+| Zeroization | The key (held by oxcrypto in `Zeroizing`) and the Xoodoo permutation state are wiped; `xoodyak` always wipes its state on drop. |
 | Experimental | Yes |
 | Test vectors | NIST LWC finalist KAT LWC_AEAD_KAT_128_128.txt (non-empty plaintexts) |

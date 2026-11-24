@@ -24,5 +24,6 @@ Keys are 32 bytes and the nonce is 24 bytes.
 | Crate | `xaes-256-gcm 0.1.0` |
 | Maturity | Stable release. No audit. |
 | MSRV | Builds with Rust 1.88. |
+| Zeroization | The derived key `K1`, the AES round keys and the per-message AES-GCM state are wiped (`xaes-256-gcm`, `aes-gcm` `zeroize`). |
 | Experimental | No |
 | Test vectors | xaes-256-gcm crate vectors (from the C2SP specification) |
