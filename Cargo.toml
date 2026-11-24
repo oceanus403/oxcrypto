@@ -12,9 +12,14 @@ crate-type = ["cdylib"]
 
 [dependencies]
 argon2 = "0.6"
+ascon = "0.5"
 ascon-hash256 = "0.1"
 ascon-xof128 = "0.2"
 balloon-hash = "0.5"
+base16ct = "1.0"
+base32ct = "0.3"
+base64ct = "1.8"
+bash-f = "0.1"
 bash-hash = "0.1"
 bash-prg-hash = "0.1"
 bcrypt-pbkdf = "0.11"
@@ -32,6 +37,7 @@ groestl = "0.11"
 hc-256 = { version = "0.6", features = ["zeroize"] }
 jh = "0.2"
 k12 = "0.5"
+keccak = "0.2"
 kupyna = "0.1"
 mcf = "0.6"
 md-5 = "0.11"
@@ -39,6 +45,7 @@ md2 = "0.11"
 md4 = "0.11"
 password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
+pem-rfc7468 = "1.0"
 pyo3 = { version = "0.30", features = ["extension-module"] }
 rabbit = { version = "0.5", features = ["zeroize"] }
 rc4 = { version = "0.2", features = ["zeroize"] }

@@ -65,6 +65,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "base16ct"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
+
+[[package]]
+name = "base32ct"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e27957ac55e90ce032f6736755cd74cea202e97e19f22e8ba2d0bc0413f99ec9"
+
+[[package]]
 name = "base64ct"
 version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -499,9 +511,14 @@ name = "oxcrypto"
 version = "0.1.0"
 dependencies = [
  "argon2",
+ "ascon",
  "ascon-hash256",
  "ascon-xof128",
  "balloon-hash",
+ "base16ct",
+ "base32ct",
+ "base64ct",
+ "bash-f",
  "bash-hash",
  "bash-prg-hash",
  "bcrypt-pbkdf",
@@ -519,6 +536,7 @@ dependencies = [
  "hc-256",
  "jh",
  "k12",
+ "keccak",
  "kupyna",
  "mcf",
  "md-5",
@@ -526,6 +544,7 @@ dependencies = [
  "md4",
  "password-hash",
  "pbkdf2",
+ "pem-rfc7468",
  "pyo3",
  "rabbit",
  "rc4",
@@ -570,6 +589,15 @@ dependencies = [
  "mcf",
  "password-hash",
  "sha2",
+]
+
+[[package]]
+name = "pem-rfc7468"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6305423e0e7738146434843d1694d621cce767262b2a86910beab705e4493d9"
+dependencies = [
+ "base64ct",
 ]
 
 [[package]]
