@@ -21,3 +21,25 @@ are not `bytes` or `int` raise `TypeError`.
 - [HC-256](./hc_256.mdx) The eSTREAM software-portfolio cipher.
 - [Rabbit](./rabbit.mdx) RFC 4503, with or without IV setup.
 - [RC4](./rc4.mdx) Legacy cipher for interoperability only.
+
+## Zeroization
+
+A cipher object owns its Rust cipher state: the key schedule or internal
+state, the counter and any buffered keystream. This state is overwritten with
+zeros when the object is freed. Every wrapped upstream type must implement
+`ZeroizeOnDrop`, which is checked when oxcrypto is compiled.
+
+Zeroization does not cover:
+
+- Keys, nonces and data passed in as Python `bytes`, or the returned `bytes`,
+  including decrypted plaintext. Python owns these objects. oxcrypto does not
+  wipe them, and Python may copy them or leave them in freed memory.
+- Short-lived copies the upstream crates make on the stack or in CPU registers
+  during setup and keystream generation. Examples are the XChaCha and XSalsa20
+  subkey, the HC-256 initialization buffer, Rabbit key-setup temporaries and
+  single keystream blocks.
+- Copies left behind when Rust moves the cipher state into the object.
+
+Treat zeroization as defense in depth. It does not guarantee that secrets are
+gone from process memory.
+
