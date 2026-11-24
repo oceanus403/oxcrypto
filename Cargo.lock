@@ -645,6 +645,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bs58"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bf88ba1141d185c399bee5288d850d63b8369520c1eafc32a0430b5b6c287bf4"
+dependencies = [
+ "tinyvec",
+]
+
+[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -853,6 +862,54 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
 dependencies = [
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "coins-bip32"
+version = "0.17.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "31c4749610cee30c0ee56863a59a88cfb22eb6164d2c9cc5c9fc69edfedafe7b"
+dependencies = [
+ "bs58",
+ "coins-core",
+ "digest 0.11.3",
+ "hmac 0.13.0",
+ "k256",
+ "primeorder",
+ "serde",
+ "sha2 0.11.1",
+ "subtle",
+ "thiserror 1.0.69",
+ "zeroize",
+]
+
+[[package]]
+name = "coins-bip39"
+version = "0.17.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7182df9dd078498a643ab10a6c7f84ead5584b136614f57af5a1d8ecedc1bdd0"
+dependencies = [
+ "coins-bip32",
+ "hmac 0.13.0",
+ "pbkdf2 0.13.0",
+ "rand 0.10.4",
+ "sha2 0.11.1",
+ "subtle",
+ "thiserror 1.0.69",
+ "unicode-normalization",
+ "zeroize",
+]
+
+[[package]]
+name = "coins-core"
+version = "0.17.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91ceb7d87350259e6532a1d5ada71863f2f9014e0c4dfa180f0edc2b3c5439cd"
+dependencies = [
+ "digest 0.11.3",
+ "hybrid-array 0.4.15",
+ "ripemd",
+ "sha2 0.11.1",
 ]
 
 [[package]]
@@ -2799,6 +2856,8 @@ dependencies = [
  "chacha20poly1305 0.11.0",
  "cipher 0.5.2",
  "cmac",
+ "coins-bip32",
+ "coins-bip39",
  "crypto_box",
  "crypto_secretbox",
  "cshake",
@@ -4231,6 +4290,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "tinyvec"
+version = "1.13.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+
+[[package]]
 name = "tls_codec"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4352,6 +4417,15 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "unicode-normalization"
+version = "0.1.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
+dependencies = [
+ "tinyvec",
+]
 
 [[package]]
 name = "unicode-segmentation"
