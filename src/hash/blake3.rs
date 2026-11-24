@@ -30,7 +30,9 @@ impl HashState for Blake3State {
     }
 
     fn finish(&self, out: &mut [u8]) {
-        self.hasher.finalize_xof().fill(out);
+        let mut reader = self.hasher.finalize_xof();
+        reader.fill(out);
+        reader.zeroize();
     }
 
     fn fork(&self) -> Box<dyn HashState> {
