@@ -3,6 +3,7 @@ use pyo3::types::PyModule;
 
 mod blake2;
 mod blake3;
+mod groestl;
 mod keccak;
 mod md2;
 mod md4;
@@ -21,6 +22,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let hash = PyModule::new(module.py(), "hash")?;
     hash.add_class::<blake2::Blake2>()?;
     hash.add_class::<blake3::Blake3>()?;
+    hash.add_class::<groestl::Groestl>()?;
     hash.add_class::<keccak::Keccak>()?;
     hash.add_class::<md2::Md2>()?;
     hash.add_class::<md4::Md4>()?;

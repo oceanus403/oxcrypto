@@ -149,6 +149,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "groestl"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b8762529e867a729da92d94774a0564b1299f90a0e87d23a09e2ab95d08e123"
+dependencies = [
+ "digest",
+]
+
+[[package]]
 name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -221,6 +230,7 @@ dependencies = [
  "blake2",
  "blake3",
  "digest",
+ "groestl",
  "md-5",
  "md2",
  "md4",
