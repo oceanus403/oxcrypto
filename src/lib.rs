@@ -5,6 +5,7 @@ mod cipher;
 mod encoding;
 mod encryption;
 mod errors;
+mod exchange;
 mod hash;
 mod hazmat;
 mod kdf;
@@ -25,6 +26,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     encoding::register(module)?;
     encryption::register(module)?;
     errors::register(module)?;
+    exchange::register(module)?;
     hash::register(module)?;
     hazmat::register(module)?;
     kdf::register(module)?;
