@@ -3,6 +3,7 @@ use hkdf::{GenericHkdf, HmacImpl};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
+use zeroize::Zeroize;
 
 use super::support;
 
@@ -11,8 +12,10 @@ fn extract<'py, H: HmacImpl>(
     ikm: &[u8],
     salt: Option<&[u8]>,
 ) -> Bound<'py, PyBytes> {
-    let prk = py.detach(|| GenericHkdf::<H>::extract(salt, ikm).0);
-    PyBytes::new(py, &prk)
+    let mut prk = py.detach(|| GenericHkdf::<H>::extract(salt, ikm).0);
+    let output = PyBytes::new(py, &prk);
+    prk.as_mut_slice().zeroize();
+    output
 }
 
 fn output_length<H: HmacImpl>(length: support::Int) -> PyResult<usize> {

@@ -11,6 +11,7 @@ use kbkdf::{Counter, DoublePipeline, Feedback, Kbkdf as _, Params, sealed::R};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
+use zeroize::Zeroize;
 
 use super::support;
 
@@ -41,7 +42,7 @@ where
     <N as Mul<U8>>::Output: Unsigned,
     Bits: R,
 {
-    let key = match mode {
+    let mut key = match mode {
         Mode::Counter => Counter::<Prf, Output<N>, Bits>::default().derive(params),
         Mode::Feedback(iv) => {
             // The IV length is checked against the PRF output size before dispatch.
@@ -51,6 +52,7 @@ where
         Mode::DoublePipeline => DoublePipeline::<Prf, Output<N>, Bits>::default().derive(params),
     }?;
     output.copy_from_slice(&key);
+    key.as_mut_slice().zeroize();
     Ok(())
 }
 
