@@ -1,6 +1,6 @@
 ---
 title: PBKDF2
-description: Derive keys or store password records with HMAC-SHA-256 or HMAC-SHA-512.
+description: Derive keys or store password records with HMAC over SHA-1, SHA-2 or SHA-3.
 ---
 
 ```python
@@ -12,4 +12,33 @@ algorithm = PBKDF2.PBKDF2_SHA256
 key = algorithm.derive(b"passphrase", salt=token_bytes(16), rounds=600_000, length=32)
 ```
 
-Both variants also support `hash(password)` and `verify(password, encoded)` for PHC password records. For key derivation, keep the selected variant, salt, and rounds with the encrypted data.
+`derive` is available for every variant:
+
+| Variant | PRF | `hash` / `verify` |
+| --- | --- | --- |
+| `PBKDF2_SHA1` | HMAC-SHA-1 (legacy) | no |
+| `PBKDF2_SHA224`, `PBKDF2_SHA384` | HMAC-SHA-224, HMAC-SHA-384 | no |
+| `PBKDF2_SHA256` | HMAC-SHA-256 | yes (`$pbkdf2-sha256$`) |
+| `PBKDF2_SHA512` | HMAC-SHA-512 | yes (`$pbkdf2-sha512$`) |
+| `PBKDF2_SHA512_224`, `PBKDF2_SHA512_256` | HMAC-SHA-512/224, HMAC-SHA-512/256 | no |
+| `PBKDF2_SHA3_224` … `PBKDF2_SHA3_512` | HMAC-SHA3-224 … HMAC-SHA3-512 | no |
+
+The `pbkdf2` crate defines PHC records only for SHA-256 and SHA-512, so `hash`
+raises `ValueError` for the other variants and `verify` returns `False`. For
+key derivation, keep the selected variant, salt, and rounds with the encrypted
+data.
+
+`hash` takes a keyword-only `rounds` (at least 1,000). The default is the
+crate's recommendation: 600,000 for SHA-256 and 210,000 for SHA-512.
+
+```python
+encoded = PBKDF2.PBKDF2_SHA256.hash(b"passphrase", rounds=1_000_000)
+assert PBKDF2.PBKDF2_SHA256.verify(b"passphrase", encoded)
+```
+
+PBKDF2 is specified in RFC 8018 (Informational) and NIST SP 800-132. The
+implementation is the RustCrypto `pbkdf2` crate 0.13.0 with `hmac` 0.13
+(`SimpleHmac` for SHA-3, whose hashers have no eager block core), `sha1` 0.11,
+`sha2` 0.11 and `sha3` 0.12; all are stable releases without an independent
+audit. Tests use the RFC 6070 SHA-1 vector and Python `hashlib.pbkdf2_hmac`
+outputs for the other digests.

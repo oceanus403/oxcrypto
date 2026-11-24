@@ -20,5 +20,104 @@
       "rounds": 2,
       "length": 64
     }
+  },
+  {
+    "variant": "PBKDF2_SHA1",
+    "password": "password",
+    "salt": "salt",
+    "output": "4b007901b765489abead49d926f721d065a429c1",
+    "source": "RFC 6070 section 2",
+    "options": {
+      "rounds": 4096,
+      "length": 20
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA224",
+    "password": "password",
+    "salt": "salt",
+    "output": "93200ffa96c5776d38fa10abdf8f5bfc0054b9718513df472d2331d2d1e66a3f97b510224f700ce72581ffb10a1c99ec99a8cc1b951851a71f30d9265fccf912",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA384",
+    "password": "password",
+    "salt": "salt",
+    "output": "54f775c6d790f21930459162fc535dbf04a939185127016a04176a0730c6f1f4fb48832ad1261baadd2cedd50814b1c806ad1bbf43ebdc9d047904bf7ceafe1e",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA512_224",
+    "password": "password",
+    "salt": "salt",
+    "output": "b8878ac5e4509c165c1b508961fa3c3afcef3f37b7b081874e718d8daea670147a7b33584f131f9fa445241e4404a3ce1b2555478d5648dd5fc161f230cabb7a",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA512_256",
+    "password": "password",
+    "salt": "salt",
+    "output": "fcfd108c99cc888ec0af9f184885aff5f02d19a956afad9ccea4d56a482b851bec1af5635d574bc1bf1a5c16e252c0edc6b0a361fe92dc8c4998936f24f27894",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA3_224",
+    "password": "password",
+    "salt": "salt",
+    "output": "7979d7e05025f5b056e995939694ad55c644f43f1f748895c4ca881177e246578ec1abe6b65f15ec854a33b9c0e7e6a8580a8735ea5d02096a87c2485581506f",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA3_256",
+    "password": "password",
+    "salt": "salt",
+    "output": "4c915baedd1773383e77fcfe38114ca7514010adec24b47290ec170208423f76f876ee35e753a3f7db245273aef5d8ba6908e3e58b29a8c729f5d0fba30196c7",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA3_384",
+    "password": "password",
+    "salt": "salt",
+    "output": "0a163df94a9e97f05fb5bf609c4b02854299dc46099e115fad31c00656b317b88e1029d68aef38d974c521f933553781093b9411f6bd5e9fd493f443daa8976d",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
+  },
+  {
+    "variant": "PBKDF2_SHA3_512",
+    "password": "password",
+    "salt": "salt",
+    "output": "d6824ab17801706ad465f3196eb80dde20378696ab1fd6c68345c35825657a76954a1b24c7bc6589def0fe3eafae8b657c590bf0f065620b32d4d5450c8d2ee1",
+    "source": "Independent Python hashlib.pbkdf2_hmac reference",
+    "options": {
+      "rounds": 2,
+      "length": 64
+    }
   }
 ]

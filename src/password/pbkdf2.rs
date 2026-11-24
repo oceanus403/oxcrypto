@@ -1,35 +1,66 @@
 use password_hash::{PasswordVerifier, phc::PasswordHash};
-use pbkdf2::{Algorithm, Params, Pbkdf2, pbkdf2_hmac};
+use pbkdf2::hmac::SimpleHmac;
+use pbkdf2::{Algorithm, Params, Pbkdf2, pbkdf2, pbkdf2_hmac};
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
-use sha2::{Sha256, Sha512};
+use sha1::Sha1;
+use sha2::{Sha224, Sha256, Sha384, Sha512, Sha512_224, Sha512_256};
+use sha3::{Sha3_224, Sha3_256, Sha3_384, Sha3_512};
 
 use super::support;
 
-/// PBKDF2 with HMAC-SHA-256 or HMAC-SHA-512.
+/// PBKDF2 with HMAC over SHA-1, SHA-2 or SHA-3.
 #[pyclass(name = "PBKDF2", module = "oxcrypto.password.pbkdf2", frozen, eq)]
 #[derive(PartialEq)]
 pub(super) enum Variant {
+    #[pyo3(name = "PBKDF2_SHA1")]
+    Sha1,
+    #[pyo3(name = "PBKDF2_SHA224")]
+    Sha224,
     #[pyo3(name = "PBKDF2_SHA256")]
     Sha256,
+    #[pyo3(name = "PBKDF2_SHA384")]
+    Sha384,
     #[pyo3(name = "PBKDF2_SHA512")]
     Sha512,
+    #[pyo3(name = "PBKDF2_SHA512_224")]
+    Sha512_224,
+    #[pyo3(name = "PBKDF2_SHA512_256")]
+    Sha512_256,
+    #[pyo3(name = "PBKDF2_SHA3_224")]
+    Sha3_224,
+    #[pyo3(name = "PBKDF2_SHA3_256")]
+    Sha3_256,
+    #[pyo3(name = "PBKDF2_SHA3_384")]
+    Sha3_384,
+    #[pyo3(name = "PBKDF2_SHA3_512")]
+    Sha3_512,
 }
 
 #[pymethods]
 impl Variant {
-    /// Hash a password with a random salt and return an encoded string.
-    fn hash(&self, password: &Bound<'_, PyBytes>) -> PyResult<String> {
-        support::hash(
-            password,
-            Pbkdf2::new(self.algorithm(), Params::recommended_for(self.algorithm())),
-        )
+    /// Hash a password with a random salt and return a PHC string.
+    ///
+    /// The PHC format is only defined for PBKDF2_SHA256 and PBKDF2_SHA512.
+    #[pyo3(signature = (password, *, rounds=None))]
+    fn hash(&self, password: &Bound<'_, PyBytes>, rounds: Option<u32>) -> PyResult<String> {
+        let algorithm = self.algorithm().ok_or_else(|| {
+            PyValueError::new_err(
+                "PHC records are only defined for PBKDF2_SHA256 and PBKDF2_SHA512",
+            )
+        })?;
+        let params = match rounds {
+            Some(rounds) => Params::new(rounds).map_err(support::value_error)?,
+            None => Params::recommended_for(algorithm),
+        };
+        support::hash(password, Pbkdf2::new(algorithm, params))
     }
 
     /// Verify a password using the salt and cost parameters in the encoded string.
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         let hash = PasswordHash::new(encoded).map_err(support::value_error)?;
-        if hash.algorithm.as_str() != self.algorithm().to_str() {
+        if Some(hash.algorithm.as_str()) != self.algorithm().map(Algorithm::to_str) {
             return Ok(false);
         }
         support::verify(password, |bytes| {
@@ -47,20 +78,39 @@ impl Variant {
         length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
         support::derive(password, salt, length, |password, salt, output| {
+            let rounds = rounds.get();
             match self {
-                Self::Sha256 => pbkdf2_hmac::<Sha256>(password, salt, rounds.get(), output),
-                Self::Sha512 => pbkdf2_hmac::<Sha512>(password, salt, rounds.get(), output),
+                Self::Sha1 => pbkdf2_hmac::<Sha1>(password, salt, rounds, output),
+                Self::Sha224 => pbkdf2_hmac::<Sha224>(password, salt, rounds, output),
+                Self::Sha256 => pbkdf2_hmac::<Sha256>(password, salt, rounds, output),
+                Self::Sha384 => pbkdf2_hmac::<Sha384>(password, salt, rounds, output),
+                Self::Sha512 => pbkdf2_hmac::<Sha512>(password, salt, rounds, output),
+                Self::Sha512_224 => pbkdf2_hmac::<Sha512_224>(password, salt, rounds, output),
+                Self::Sha512_256 => pbkdf2_hmac::<Sha512_256>(password, salt, rounds, output),
+                Self::Sha3_224 => {
+                    return pbkdf2::<SimpleHmac<Sha3_224>>(password, salt, rounds, output);
+                }
+                Self::Sha3_256 => {
+                    return pbkdf2::<SimpleHmac<Sha3_256>>(password, salt, rounds, output);
+                }
+                Self::Sha3_384 => {
+                    return pbkdf2::<SimpleHmac<Sha3_384>>(password, salt, rounds, output);
+                }
+                Self::Sha3_512 => {
+                    return pbkdf2::<SimpleHmac<Sha3_512>>(password, salt, rounds, output);
+                }
             }
-            Ok::<(), std::convert::Infallible>(())
+            Ok(())
         })
     }
 }
 
 impl Variant {
-    fn algorithm(&self) -> Algorithm {
+    fn algorithm(&self) -> Option<Algorithm> {
         match self {
-            Self::Sha256 => Algorithm::Pbkdf2Sha256,
-            Self::Sha512 => Algorithm::Pbkdf2Sha512,
+            Self::Sha256 => Some(Algorithm::Pbkdf2Sha256),
+            Self::Sha512 => Some(Algorithm::Pbkdf2Sha512),
+            _ => None,
         }
     }
 }
