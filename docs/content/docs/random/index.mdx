@@ -13,8 +13,10 @@ generator only when the same seed must reproduce the same output.
 
 ## Zeroization
 
-oxcrypto zeroizes only memory that Rust owns. The ChaCha state and its
-temporary Rust buffers are overwritten when the generator is freed.
+Zeroization applies only to memory that Rust owns. The `chacha20` crate is
+written to overwrite the generator state when it is freed, and oxcrypto
+overwrites its own temporary Rust buffers. oxcrypto has not verified the
+upstream behavior independently, and `chacha20` has no published audit.
 
 - Python objects are never wiped. That includes the seeds you pass in as
   `bytes` and every `bytes` result. They stay in memory until Python reuses
