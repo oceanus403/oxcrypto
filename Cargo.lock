@@ -207,6 +207,7 @@ dependencies = [
  "pyo3",
  "ripemd",
  "sha1",
+ "sha1-checked",
  "sha2",
  "sha3",
  "shake",
@@ -338,6 +339,16 @@ dependencies = [
  "cfg-if",
  "cpufeatures",
  "digest",
+]
+
+[[package]]
+name = "sha1-checked"
+version = "0.11.0-rc.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "791ea67ee2842fadd3df7482d5dcd572968573f7c2359adf2328b8d4c271de49"
+dependencies = [
+ "digest",
+ "sha1",
 ]
 
 [[package]]

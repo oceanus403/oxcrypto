@@ -7,6 +7,7 @@ mod keccak;
 mod md5;
 mod ripemd;
 mod sha1;
+mod sha1_checked;
 mod sha2;
 mod sha3;
 mod template;
@@ -19,6 +20,8 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash.add_class::<md5::Md5>()?;
     hash.add_class::<ripemd::Ripemd>()?;
     hash.add_class::<sha1::Sha1>()?;
+    hash.add_class::<sha1_checked::Sha1Checked>()?;
+    hash.add_class::<template::CollisionResult>()?;
     hash.add_class::<sha2::Sha2>()?;
     hash.add_class::<sha3::Sha3>()?;
     module.add_submodule(&hash)
