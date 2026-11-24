@@ -30,6 +30,9 @@ Zeroization does not cover:
 - Short-lived copies `elliptic-curve` makes on the stack during
   `diffie_hellman`: the projective and affine shared point. An upstream patch
   is prepared for RustCrypto/traits.
+- The PBES2 key that `pkcs5` derives from `password` while encrypting or
+  decrypting a PKCS#8 document; `pkcs5` 0.8.1 does not wipe it. An upstream
+  patch is prepared for RustCrypto/formats.
 - Copies left behind when Rust moves a key into the object.
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are
