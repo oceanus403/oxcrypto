@@ -49,6 +49,18 @@ def test_hmac_accepts_any_key_length():
         HMAC.SHA256.verify(key, b"data", HMAC.SHA256.mac(key, b"data"))
 
 
+def test_hmac_without_zeroized_state_is_not_exposed():
+    for name in (
+        "BLAKE2B512",
+        "BLAKE3",
+        "KECCAK256",
+        "SHA3_256",
+        "SKEIN512_512",
+        "SHA1_CHECKED",
+    ):
+        assert not hasattr(HMAC, name)
+
+
 def test_invalid_key_length_raises_value_error():
     for algorithm, key in (
         (CMAC.AES128, bytes(15)),
