@@ -10,6 +10,7 @@ name = "_native"
 crate-type = ["cdylib"]
 
 [dependencies]
+argon2 = "0.6"
 digest = "0.11"
 pyo3 = { version = "0.28.2", features = ["extension-module"] }
 sha2 = "0.11"
