@@ -1,0 +1,19 @@
+from typing import ClassVar, final
+
+@final
+class ONE_STEP_KDF:
+    SHA1: ClassVar[ONE_STEP_KDF]
+    SHA224: ClassVar[ONE_STEP_KDF]
+    SHA256: ClassVar[ONE_STEP_KDF]
+    SHA384: ClassVar[ONE_STEP_KDF]
+    SHA3_224: ClassVar[ONE_STEP_KDF]
+    SHA3_256: ClassVar[ONE_STEP_KDF]
+    SHA3_384: ClassVar[ONE_STEP_KDF]
+    SHA3_512: ClassVar[ONE_STEP_KDF]
+    SHA512: ClassVar[ONE_STEP_KDF]
+    SHA512_224: ClassVar[ONE_STEP_KDF]
+    SHA512_256: ClassVar[ONE_STEP_KDF]
+
+    def derive(
+        self, secret: bytes, /, *, other_info: bytes = b"", length: int
+    ) -> bytes: ...

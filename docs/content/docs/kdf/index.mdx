@@ -13,6 +13,8 @@ secret. Use the [password hashing](../password/index.mdx) family for passwords.
 ## Algorithms
 
 - [HKDF](./hkdf.mdx) Extract-and-expand KDF (RFC 5869) over every fixed-output hash in `oxcrypto.hash`.
+- [ANSI X9.63 KDF](./ansi_x963_kdf.mdx) Hash-based KDF from ANSI X9.63 and SEC 1 with SHA-1, SHA-2 or SHA-3.
+- [One-step KDF](./one_step_kdf.mdx) Hash-based one-step KDF from NIST SP 800-56C with SHA-1, SHA-2 or SHA-3.
 
 KBKDF (NIST SP 800-108) is not available yet: the RustCrypto `kbkdf` crate
 fixes the output length at compile time, so it cannot take a `length` argument.
