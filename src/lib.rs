@@ -14,6 +14,7 @@ mod kem;
 mod keywrap;
 mod mac;
 mod nacl;
+mod otp;
 mod pake;
 mod password;
 mod random;
@@ -38,6 +39,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     keywrap::register(module)?;
     mac::register(module)?;
     nacl::register(module)?;
+    otp::register(module)?;
     pake::register(module)?;
     password::register(module)?;
     random::register(module)?;
