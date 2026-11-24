@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "SHA256_CRYPT",
+    "password": "Hello world!",
+    "encoded": "$5$saltstring$5B8vYYiY.CVt1RlTTf8KbXBH3hsxY/GNooZaBBGWEc5",
+    "source": "Ulrich Drepper's SHA-crypt specification"
+  },
+  {
+    "variant": "SHA512_CRYPT",
+    "password": "Hello world!",
+    "encoded": "$6$saltstring$svn8UoSVapNtMuq1ukKS4tPQd8iKwSMHWjl/O817G3uBnIFNjnQJuesI68u4OTLiBFdcbYEdFCoEOfaS35inz1",
+    "source": "Ulrich Drepper's SHA-crypt specification"
+  }
+]

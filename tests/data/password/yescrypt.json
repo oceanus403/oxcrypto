@@ -1,0 +1,15 @@
+[
+  {
+    "variant": "YESCRYPT",
+    "password": "",
+    "salt": "",
+    "output": "0cd5af76eb241df8119a9a122ae36920bcc7f414b9c0d58f45008060dade46b0c80922bdcc16a3ab5d201d4c6140c671be1f75272ca904739d5ad1ff672b0c21",
+    "source": "Openwall yescrypt TESTS-OK via RustCrypto/yescrypt",
+    "options": {
+      "n": 4,
+      "r": 1,
+      "p": 1,
+      "length": 64
+    }
+  }
+]

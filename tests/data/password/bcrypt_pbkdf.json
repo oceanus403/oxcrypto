@@ -1,0 +1,13 @@
+[
+  {
+    "variant": "BCRYPT_PBKDF",
+    "password": "password",
+    "salt": "salt",
+    "output": "5bbf0cc293587f1c3635555c27796598d47e579071bf427e9d8fbe842aba34d9",
+    "source": "OpenBSD bcrypt_pbkdf test vectors",
+    "options": {
+      "rounds": 4,
+      "length": 32
+    }
+  }
+]

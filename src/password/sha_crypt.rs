@@ -1,0 +1,48 @@
+use mcf::PasswordHashRef;
+use password_hash::PasswordVerifier;
+use pyo3::prelude::*;
+use pyo3::types::PyBytes;
+use sha_crypt::{Algorithm, Params, ShaCrypt};
+
+use super::support;
+
+/// SHA-crypt for compatible Unix password records.
+#[pyclass(name = "SHA_CRYPT", module = "oxcrypto.password.sha_crypt", frozen, eq)]
+#[derive(PartialEq)]
+pub(super) enum Variant {
+    #[pyo3(name = "SHA256_CRYPT")]
+    Sha256,
+    #[pyo3(name = "SHA512_CRYPT")]
+    Sha512,
+}
+
+#[pymethods]
+impl Variant {
+    /// Hash a password with a random salt and return an encoded string.
+    fn hash(&self, password: &Bound<'_, PyBytes>) -> PyResult<String> {
+        support::hash(
+            password,
+            ShaCrypt::new(self.algorithm(), Params::RECOMMENDED),
+        )
+    }
+
+    /// Verify a password using the salt and cost parameters in the encoded string.
+    fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
+        let hash = PasswordHashRef::new(encoded).map_err(support::value_error)?;
+        if hash.id() != self.algorithm().to_str() {
+            return Ok(false);
+        }
+        support::verify(password, |bytes| {
+            ShaCrypt::default().verify_password(bytes, hash)
+        })
+    }
+}
+
+impl Variant {
+    fn algorithm(&self) -> Algorithm {
+        match self {
+            Self::Sha256 => Algorithm::Sha256Crypt,
+            Self::Sha512 => Algorithm::Sha512Crypt,
+        }
+    }
+}

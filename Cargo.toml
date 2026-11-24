@@ -13,8 +13,10 @@ crate-type = ["cdylib"]
 argon2 = "0.6"
 ascon-hash256 = "0.1"
 ascon-xof128 = "0.2"
+balloon-hash = "0.5"
 bash-hash = "0.1"
 bash-prg-hash = "0.1"
+bcrypt-pbkdf = "0.11"
 belt-hash = "0.2"
 blake2 = "0.11"
 blake3 = { version = "1.8", features = ["traits-preview"] }
@@ -26,11 +28,16 @@ groestl = "0.11"
 jh = "0.2"
 k12 = "0.5"
 kupyna = "0.1"
+mcf = "0.6"
 md-5 = "0.11"
 md2 = "0.11"
 md4 = "0.11"
+password-hash = { version = "0.6", features = ["phc"] }
+pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
 pyo3 = { version = "0.30", features = ["extension-module"] }
 ripemd = "0.2"
+scrypt = { version = "0.12", features = ["phc", "getrandom", "alloc"] }
+sha-crypt = { version = "0.6", features = ["getrandom"] }
 sha1 = "0.11"
 sha1-checked = "0.11.0-rc.0"
 sha2 = "0.11"
@@ -43,3 +50,4 @@ streebog = "0.11"
 tiger = "0.3"
 turboshake = "0.7"
 whirlpool = "0.11"
+yescrypt = "0.1"

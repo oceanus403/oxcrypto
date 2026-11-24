@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "BALLOON",
+    "password": "hunter42",
+    "salt": "examplesalt",
+    "output": "716043dff777b44aa7b88dcbab12c078abecfac9d289c5b5195967aa63440dfb",
+    "source": "RustCrypto/balloon-hash tests/balloon.rs",
+    "options": {
+      "space_cost": 1024,
+      "time_cost": 3,
+      "parallelism": 1
+    }
+  },
+  {
+    "variant": "BALLOON_M",
+    "password": "hunter42",
+    "salt": "examplesalt",
+    "output": "1832bd8e5cbeba1cb174a13838095e7e66508e9bf04c40178990adbc8ba9eb6f",
+    "source": "RustCrypto/balloon-hash tests/balloon_m.rs",
+    "options": {
+      "space_cost": 1024,
+      "time_cost": 3,
+      "parallelism": 4
+    }
+  }
+]
