@@ -16,8 +16,9 @@ algorithm.digest_chunks([b"he", b"llo"])
 
 The hash API supports SHA-2, SHA-3, Keccak, SHA-1, BLAKE3, BLAKE2, MD5, RIPEMD, collision-checked SHA-1, Whirlpool, MD4, SM3, MD2, Tiger, Grøstl, Shabal, Streebog, BelT, GOST R 34.11-94, Skein, JH, FSB, Kupyna, Ascon-Hash256, and Bash hash.
 
-See [XOFs](docs/content/docs/xof/index.mdx) and
-[password hashing](docs/content/docs/password/index.mdx) for the supported algorithms.
+See [XOFs](docs/content/docs/xof/index.mdx),
+[password hashing](docs/content/docs/password/index.mdx), and
+[random generation](docs/content/docs/random/index.mdx) for the supported algorithms.
 
 ## Build and test
 

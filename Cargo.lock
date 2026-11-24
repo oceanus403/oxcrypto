@@ -486,6 +486,7 @@ dependencies = [
  "cshake",
  "digest",
  "fsb",
+ "getrandom",
  "gost94",
  "groestl",
  "jh",

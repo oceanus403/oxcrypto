@@ -1,0 +1,3 @@
+import builtins
+
+def bytes(n: int, /) -> builtins.bytes: ...
