@@ -2021,6 +2021,8 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 - [oxcrypto 0.1.0](https://crates.io/crates/oxcrypto)
+- [blake2b_simd 1.0.5](https://github.com/oconnor663/blake2_simd)
+- [blake2s_simd 1.0.5](https://github.com/oconnor663/blake2_simd)
 
 ```text
 MIT License

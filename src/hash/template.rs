@@ -1,7 +1,9 @@
 use std::sync::{Mutex, MutexGuard};
 
 use digest::Digest;
+use digest::block_api::{Buffer, BufferKindUser, TruncSide, VariableOutputCore};
 use digest::const_oid::{AssociatedOid, ObjectIdentifier};
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyAnyMethods, PyBytes, PyBytesMethods};
 
@@ -56,6 +58,19 @@ impl HashSpec {
         }
     }
 
+    pub(super) fn from_state(
+        state: impl HashState + 'static,
+        digest_size: usize,
+        block_size: usize,
+    ) -> Self {
+        Self {
+            state: Box::new(state),
+            digest_size,
+            block_size,
+            oid: None,
+        }
+    }
+
     /// Hash `chunks` with a fresh state.
     pub(super) fn digest<'py, B: AsRef<[u8]>>(
         mut self,
@@ -66,6 +81,85 @@ impl HashSpec {
             self.state.update(chunk?.as_ref());
         }
         Ok(PyBytes::new(py, &self.state.finish()))
+    }
+}
+
+/// A block-level variable-output core with an output size chosen at runtime.
+#[derive(Clone)]
+pub(super) struct RtVariable<C: VariableOutputCore> {
+    pub core: C,
+    pub buffer: Buffer<C>,
+    pub size: usize,
+}
+
+impl<C: VariableOutputCore + Clone + Send + Sync + 'static> RtVariable<C>
+where
+    Buffer<C>: Clone + Send + Sync,
+{
+    pub(super) fn spec(core: C, size: usize) -> HashSpec {
+        let state = Self {
+            core,
+            buffer: Default::default(),
+            size,
+        };
+        HashSpec::from_state(state, size, C::block_size())
+    }
+}
+
+impl<C: VariableOutputCore + Clone + Send + Sync + 'static> HashState for RtVariable<C>
+where
+    Buffer<C>: Clone + Send + Sync,
+    C: BufferKindUser,
+{
+    fn update(&mut self, data: &[u8]) {
+        let Self { core, buffer, .. } = self;
+        buffer.digest_blocks(data, |blocks| core.update_blocks(blocks));
+    }
+
+    fn finish(&self) -> Vec<u8> {
+        let Self {
+            mut core,
+            mut buffer,
+            size,
+        } = self.clone();
+        let mut full = digest::Output::<C>::default();
+        core.finalize_variable_core(&mut buffer, &mut full);
+        // Same truncation as digest's compile-time `CtOutWrapper`.
+        match C::TRUNC_SIDE {
+            TruncSide::Left => full[..size].to_vec(),
+            TruncSide::Right => full[full.len() - size..].to_vec(),
+        }
+    }
+
+    fn fork(&self) -> Box<dyn HashState> {
+        Box::new(self.clone())
+    }
+}
+
+/// Reject `digest_size` for a fixed-size variant and return its size.
+pub(super) fn fixed_size(digest_size: Option<isize>, size: usize) -> PyResult<usize> {
+    match digest_size {
+        None => Ok(size),
+        Some(_) => Err(PyValueError::new_err(
+            "digest_size is only accepted by variable-length variants",
+        )),
+    }
+}
+
+/// Validate a caller-selected `digest_size` in `1..=max`.
+pub(super) fn variable_size(
+    digest_size: Option<isize>,
+    default: usize,
+    max: usize,
+) -> PyResult<usize> {
+    match digest_size {
+        None => Ok(default),
+        Some(size) => usize::try_from(size)
+            .ok()
+            .filter(|size| (1..=max).contains(size))
+            .ok_or_else(|| {
+                PyValueError::new_err(format!("digest_size must be between 1 and {max}"))
+            }),
     }
 }
 
