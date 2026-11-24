@@ -1,7 +1,7 @@
 use std::fmt::Display;
 
 use argon2::password_hash::{self, PasswordHasher, PasswordVerifier, phc::PasswordHash};
-use argon2::{Algorithm, Argon2, Params, Version};
+use argon2::{Algorithm, Argon2, AssociatedData, Params, ParamsBuilder, Version};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
@@ -52,6 +52,21 @@ pub(super) enum Argon2Variant {
 }
 
 impl Argon2Variant {
+    fn hasher<'key>(
+        &self,
+        secret: Option<&'key Bound<'_, PyBytes>>,
+        version: Version,
+        params: Params,
+    ) -> PyResult<Argon2<'key>> {
+        match secret {
+            Some(secret) => {
+                Argon2::new_with_secret(secret.as_bytes(), self.algorithm(), version, params)
+                    .map_err(value_error)
+            }
+            None => Ok(Argon2::new(self.algorithm(), version, params)),
+        }
+    }
+
     fn algorithm(&self) -> Algorithm {
         match self {
             Self::Argon2d => Algorithm::Argon2d,
@@ -64,9 +79,33 @@ impl Argon2Variant {
 #[pymethods]
 impl Argon2Variant {
     /// Hash a password with a random salt and return a PHC string.
-    fn hash(&self, password: &Bound<'_, PyBytes>) -> PyResult<String> {
-        let params = Params::new(MEMORY_COST, TIME_COST, PARALLELISM, None).map_err(value_error)?;
-        let hasher = Argon2::new(self.algorithm(), Version::V0x13, params);
+    #[pyo3(signature = (password, *, params=None, version=19, secret=None, associated_data=None))]
+    fn hash(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        params: Option<&Parameters>,
+        version: u32,
+        secret: Option<&Bound<'_, PyBytes>>,
+        associated_data: Option<&Bound<'_, PyBytes>>,
+    ) -> PyResult<String> {
+        let mut builder = ParamsBuilder::new();
+        if let Some(params) = params {
+            builder
+                .m_cost(params.memory_cost)
+                .t_cost(params.time_cost)
+                .p_cost(params.parallelism);
+        } else {
+            builder
+                .m_cost(MEMORY_COST)
+                .t_cost(TIME_COST)
+                .p_cost(PARALLELISM);
+        }
+        if let Some(data) = associated_data {
+            builder.data(AssociatedData::new(data.as_bytes()).map_err(value_error)?);
+        }
+        let costs = builder.build().map_err(value_error)?;
+        let version = Version::try_from(version).map_err(value_error)?;
+        let hasher = self.hasher(secret, version, costs)?;
         let bytes = password.as_bytes();
         password
             .py()
@@ -75,19 +114,23 @@ impl Argon2Variant {
             .map_err(value_error)
     }
 
-    /// Verify a password using the salt and parameters in its PHC string.
-    fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
+    /// Verify a password using the version, salt, and parameters in its PHC string.
+    #[pyo3(signature = (password, encoded, *, secret=None))]
+    fn verify(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        encoded: &str,
+        secret: Option<&Bound<'_, PyBytes>>,
+    ) -> PyResult<bool> {
         let hash = PasswordHash::new(encoded).map_err(value_error)?;
         if hash.algorithm != self.algorithm().ident() {
             return Ok(false);
         }
-        if hash.version != Some(Version::V0x13.into()) {
-            return Err(PyValueError::new_err("expected Argon2 version 19"));
-        }
+        let hasher = self.hasher(secret, Version::default(), Params::default())?;
         let bytes = password.as_bytes();
         match password
             .py()
-            .detach(|| Argon2::default().verify_password(bytes, &hash))
+            .detach(|| hasher.verify_password(bytes, &hash))
         {
             Ok(()) => Ok(true),
             Err(password_hash::Error::PasswordInvalid) => Ok(false),
@@ -124,8 +167,6 @@ impl Argon2Variant {
 
 #[cfg(test)]
 mod tests {
-    use argon2::{AssociatedData, ParamsBuilder};
-
     use super::*;
 
     fn from_hex(hex: &str) -> Vec<u8> {
