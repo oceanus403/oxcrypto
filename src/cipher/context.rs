@@ -146,6 +146,16 @@ impl Padding {
     }
 }
 
+/// Grows `buffer` without leaving an unzeroized copy of its contents behind.
+fn reserve(buffer: &mut Zeroizing<Vec<u8>>, additional: usize) {
+    if buffer.capacity() - buffer.len() < additional {
+        let capacity = (buffer.len() + additional).max(buffer.capacity() * 2);
+        let mut grown = Zeroizing::new(Vec::with_capacity(capacity));
+        grown.extend_from_slice(buffer);
+        *buffer = grown;
+    }
+}
+
 enum Engine {
     Block {
         mode: Box<dyn Blocks>,
@@ -165,6 +175,7 @@ impl Engine {
                 decrypt,
                 buffer,
             } => {
+                reserve(buffer, data.len());
                 buffer.extend_from_slice(data);
                 let block_size = mode.block_size();
                 let mut ready = buffer.len() / block_size * block_size;
@@ -216,6 +227,7 @@ impl Engine {
             output.truncate(length);
         } else {
             let position = output.len();
+            reserve(&mut output, block_size - position);
             output.resize(block_size, 0);
             padding.pad(&mut output, position);
             mode.process(&mut output);
@@ -247,7 +259,9 @@ impl CipherContext {
             let mut output = output?;
             let last = engine.finalize();
             *state = None;
-            output.extend_from_slice(&last?);
+            let last = last?;
+            reserve(&mut output, last.len());
+            output.extend_from_slice(&last);
             Ok(output)
         })?;
         Ok(PyBytes::new(py, &output))
