@@ -21,6 +21,23 @@ jobs:
       - run: cargo +stable fmt --check
       - run: cargo +stable clippy --locked --all-targets -- -D warnings
 
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-deny@0.22.0,cargo-about@0.9.3
+      - run: cargo deny --locked check
+      - run: cargo about generate --locked --fail about.hbs -o THIRD_PARTY_LICENSES.md
+      - run: git diff --exit-code THIRD_PARTY_LICENSES.md
+      - name: license texts are the unmodified templates
+        run: |
+          sha256sum -c - <<'EOF'
+          b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5  LICENSE-MIT
+          cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE-APACHE
+          EOF
+
   test:
     runs-on: ubuntu-latest
     strategy:
@@ -41,4 +58,6 @@ jobs:
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - run: uv lock --check
       - run: uv build
+      - run: uv run --no-project scripts/licenses.py finalize dist
+      - run: uv run --no-project scripts/licenses.py check dist
       - run: uv run --locked --isolated --only-group test --with dist/*.whl pytest -n 2 tests
