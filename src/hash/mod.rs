@@ -15,6 +15,7 @@ mod sha2;
 mod sha3;
 mod shabal;
 mod sm3;
+mod streebog;
 mod template;
 mod tiger;
 mod whirlpool;
@@ -36,6 +37,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash.add_class::<sha3::Sha3>()?;
     hash.add_class::<shabal::Shabal>()?;
     hash.add_class::<sm3::Sm3>()?;
+    hash.add_class::<streebog::Streebog>()?;
     hash.add_class::<tiger::TigerFamily>()?;
     hash.add_class::<whirlpool::Whirlpool>()?;
     module.add_submodule(&hash)
