@@ -1,4 +1,5 @@
 use password_hash::PasswordVerifier;
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use yescrypt::{Mode, Params, Yescrypt};
@@ -16,8 +17,17 @@ pub(super) enum Variant {
 #[pymethods]
 impl Variant {
     /// Hash a password with a random salt and return an encoded string.
-    fn hash(&self, password: &Bound<'_, PyBytes>) -> PyResult<String> {
-        support::hash(password, Yescrypt::default())
+    #[pyo3(signature = (password, *, n=4096, r=32, p=1, mode="rw"))]
+    fn hash(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        n: u64,
+        r: u32,
+        p: u32,
+        mode: &str,
+    ) -> PyResult<String> {
+        let params = params(mode, n, r, p)?;
+        support::hash(password, Yescrypt::from(params))
     }
 
     /// Verify a password using the salt and cost parameters in the encoded string.
@@ -28,7 +38,8 @@ impl Variant {
     }
 
     /// Derive raw bytes using an explicit salt and cost parameters.
-    #[pyo3(signature = (password, *, salt, n, r, p, length))]
+    #[pyo3(signature = (password, *, salt, n, r, p, length, mode="rw"))]
+    #[allow(clippy::too_many_arguments)]
     fn derive<'py>(
         &self,
         password: &Bound<'py, PyBytes>,
@@ -37,10 +48,29 @@ impl Variant {
         r: u32,
         p: u32,
         length: usize,
+        mode: &str,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let params = Params::new(Mode::Rw, n, r, p).map_err(support::value_error)?;
+        let params = params(mode, n, r, p)?;
         support::derive(password, salt, length, |password, salt, output| {
             yescrypt::yescrypt(password, salt, &params, output)
         })
     }
+}
+
+fn params(mode: &str, n: u64, r: u32, p: u32) -> PyResult<Params> {
+    // yescrypt 0.1.0 divides by `p` in read-write mode before validating it.
+    if p == 0 {
+        return Err(PyValueError::new_err("p must be at least 1"));
+    }
+    let mode = match mode {
+        "classic" => Mode::Classic,
+        "worm" => Mode::Worm,
+        "rw" => Mode::Rw,
+        _ => {
+            return Err(PyValueError::new_err(
+                "mode must be \"classic\", \"worm\" or \"rw\"",
+            ));
+        }
+    };
+    Params::new(mode, n, r, p).map_err(support::value_error)
 }

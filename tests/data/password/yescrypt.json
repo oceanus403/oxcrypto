@@ -11,5 +11,33 @@
       "p": 1,
       "length": 64
     }
+  },
+  {
+    "variant": "YESCRYPT",
+    "password": "",
+    "salt": "",
+    "output": "efad0c23314cb572bc3cfb1543da42f8a8b073004c866b64ab5055a4f09fa5f571142ebfe7e05a3b92c432f31dea95ad5f9c854b6456462f4bd0f732b7cdc549",
+    "source": "Openwall yescrypt TESTS-OK via RustCrypto/yescrypt",
+    "options": {
+      "n": 4,
+      "r": 1,
+      "p": 1,
+      "length": 64,
+      "mode": "classic"
+    }
+  },
+  {
+    "variant": "YESCRYPT",
+    "password": "",
+    "salt": "",
+    "output": "85dda48c9ec9de2f7f1ae8b4dfeda51f8b6d56f3081be1a7c0833ba2719a36ab02885dae36557d342686b17ba75f2c217792de0970ab1d07a9c750936d31426f",
+    "source": "Openwall yescrypt TESTS-OK via RustCrypto/yescrypt",
+    "options": {
+      "n": 4,
+      "r": 1,
+      "p": 1,
+      "length": 64,
+      "mode": "worm"
+    }
   }
 ]
