@@ -26,7 +26,11 @@ With uv, Python 3.10+, and Rust 1.88+:
 ```sh
 uv run --locked --group test pytest -n 2 tests
 uv build
+uv run --no-project scripts/licenses.py finalize dist
 ```
+
+`finalize` sets each wheel's `License-Expression` to cover the Rust crates it
+links and marks that field as `Dynamic` in the sdist (PEP 639, PEP 643).
 
 ## Lint and format checks
 
@@ -41,3 +45,18 @@ Run `bun install --frozen-lockfile` from the repository root to set up the Git
 hooks. The hooks check staged source files and enforce Conventional Commits.
 
 [Run the documentation site locally](docs/README.md).
+
+## License
+
+oxcrypto is licensed under either of [Apache License, Version 2.0](LICENSE-APACHE)
+or [MIT license](LICENSE-MIT), at your option.
+
+Wheels also contain the third-party Rust crates listed in
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). Regenerate it after
+dependency changes:
+
+```sh
+cargo about generate --locked --fail about.hbs -o THIRD_PARTY_LICENSES.md
+cargo deny --locked check
+```
+
