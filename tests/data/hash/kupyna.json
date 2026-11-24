@@ -63,5 +63,11 @@
     "algorithm": "KUPYNA512",
     "message_hex": "",
     "digest_hex": "656b2f4cd71462388b64a37043ea55dbe445d452aecd46c3298343314ef04019bcfa3f04265a9857f91be91fce197096187ceda78c9c1c021c294a0689198538"
+  },
+  {
+    "algorithm": "KUPYNA",
+    "message_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "digest_size": 6,
+    "digest_hex": "2f6631239875"
   }
 ]

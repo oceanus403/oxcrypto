@@ -38,10 +38,10 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash.add_class::<blake3::Blake3>()?;
     hash.add_class::<fsb::Fsb>()?;
     hash.add_class::<gost94::Gost94Family>()?;
-    hash.add_class::<groestl::Groestl>()?;
+    hash.add_class::<groestl::GroestlFamily>()?;
     hash.add_class::<jh::Jh>()?;
     hash.add_class::<keccak::Keccak>()?;
-    hash.add_class::<kupyna::Kupyna>()?;
+    hash.add_class::<kupyna::KupynaFamily>()?;
     hash.add_class::<md2::Md2>()?;
     hash.add_class::<md4::Md4>()?;
     hash.add_class::<md5::Md5>()?;
