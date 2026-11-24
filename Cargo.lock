@@ -203,17 +203,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "belt-mac"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b925daf494f7fee5501e18d4323bb0ee3951aac6596964e249551e3dac880a7"
-dependencies = [
- "belt-block",
- "cipher",
- "digest 0.11.3",
-]
-
-[[package]]
 name = "blake2"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -836,7 +825,6 @@ dependencies = [
  "bcrypt-pbkdf",
  "belt-block",
  "belt-hash",
- "belt-mac",
  "blake2",
  "blake2b_simd",
  "blake2s_simd",

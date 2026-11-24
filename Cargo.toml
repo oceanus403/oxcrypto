@@ -30,7 +30,6 @@ bcrypt = "0.19"
 bcrypt-pbkdf = "0.11"
 belt-block = { version = "0.2", features = ["zeroize"] }
 belt-hash = { version = "0.2", features = ["zeroize"] }
-belt-mac = { version = "0.2", features = ["zeroize"] }
 blake2 = { version = "0.11", features = ["zeroize"] }
 blake2b_simd = "1.0.5"
 blake2s_simd = "1.0.5"

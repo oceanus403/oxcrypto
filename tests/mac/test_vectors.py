@@ -2,7 +2,7 @@
 
 Each vector records its source: RFC 2104, RFC 4231 and R 50.1.113-2016 (HMAC);
 NIST SP 800-38B, NIST CAVP and GOST R 34.13-2015 (CMAC); Wycheproof full-length
-tags (HMAC, CMAC); RustCrypto/MACs PMAC data; STB 34.101.31-2020 (belt-mac).
+tags (HMAC, CMAC); RustCrypto/MACs PMAC data.
 CBC-MAC, Retail MAC and CMAC over Camellia, SM4 and DES are cross-checked against
 pyca/cryptography (OpenSSL).
 """
@@ -12,7 +12,6 @@ from pathlib import Path
 
 import oxcrypto
 import pytest
-from oxcrypto.mac.belt_mac import BELT_MAC
 from oxcrypto.mac.cbc_mac import CBC_MAC
 from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
@@ -21,7 +20,6 @@ from oxcrypto.mac.retail_mac import RETAIL_MAC
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "mac"
 SELECTORS = {
-    "belt_mac": BELT_MAC,
     "cbc_mac": CBC_MAC,
     "cmac": CMAC,
     "hmac": HMAC,

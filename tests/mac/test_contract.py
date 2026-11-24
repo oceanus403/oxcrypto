@@ -3,7 +3,6 @@ import pickle
 import oxcrypto
 import pytest
 from oxcrypto.mac import MacState
-from oxcrypto.mac.belt_mac import BELT_MAC
 from oxcrypto.mac.cbc_mac import CBC_MAC
 from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
@@ -13,7 +12,7 @@ from oxcrypto.universal_hash.ghash import GHASH
 from oxcrypto.universal_hash.poly1305 import POLY1305
 from oxcrypto.universal_hash.polyval import POLYVAL
 
-SELECTORS = (BELT_MAC, CBC_MAC, CMAC, HMAC, PMAC, RETAIL_MAC, GHASH, POLY1305, POLYVAL)
+SELECTORS = (CBC_MAC, CMAC, HMAC, PMAC, RETAIL_MAC, GHASH, POLY1305, POLYVAL)
 VARIANTS = [
     pytest.param(getattr(selector, name), id=f"{selector.__name__}.{name}")
     for selector in SELECTORS

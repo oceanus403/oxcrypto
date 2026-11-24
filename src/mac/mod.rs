@@ -1,7 +1,6 @@
 use pyo3::prelude::*;
 use pyo3::types::PyModule;
 
-mod belt_mac;
 mod cbc_mac;
 mod cmac;
 mod hmac;
@@ -12,7 +11,6 @@ pub(crate) mod template;
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let mac = PyModule::new(module.py(), "mac")?;
     mac.add_class::<template::MacState>()?;
-    mac.add_class::<belt_mac::BeltMac>()?;
     mac.add_class::<cbc_mac::CbcMac>()?;
     mac.add_class::<cmac::Cmac>()?;
     mac.add_class::<hmac::HmacFamily>()?;
