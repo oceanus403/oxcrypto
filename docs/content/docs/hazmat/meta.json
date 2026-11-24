@@ -1,5 +1,5 @@
 {
   "title": "Hazmat",
   "pagesIndex": "index",
-  "pages": ["keccak", "ascon", "bash_f", "hash_to_curve"]
+  "pages": ["keccak", "ascon", "bash_f", "hash_to_curve", "ristretto255", "decaf448"]
 }

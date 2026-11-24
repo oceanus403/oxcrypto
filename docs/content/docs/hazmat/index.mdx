@@ -25,3 +25,12 @@ applies the last `rounds` rounds and defaults to the full permutation.
 implementers.
 
 - [Hash to curve](./hash_to_curve.mdx) RFC 9380 hash-to-curve and encode-to-curve for P-256, P-384, P-521 and secp256k1.
+
+## Groups
+
+`oxcrypto.hazmat.group` exposes the RFC 9496 prime-order groups as operations
+on encoded elements and scalars. They are building blocks for protocols such
+as OPRFs and PAKEs, not a signature or key-exchange scheme on their own.
+
+- [ristretto255](./ristretto255.mdx) The prime-order group built on Curve25519.
+- [decaf448](./decaf448.mdx) The prime-order group built on Ed448-Goldilocks.
