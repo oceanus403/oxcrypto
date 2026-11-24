@@ -48,7 +48,7 @@ def test_hmac_accepts_any_key_length():
         HMAC.SHA256.verify(key, b"data", HMAC.SHA256.mac(key, b"data"))
 
 
-def test_blocked_hmac_variants_are_not_exposed():
+def test_hmac_selector_excludes_incompatible_hashes():
     for name in (
         "ASCON_HASH256",
         "BLAKE2B512",

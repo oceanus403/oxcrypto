@@ -113,9 +113,7 @@ impl Variant {
 
 fn check_context(variant: Variant, context: Option<&[u8]>) -> PyResult<()> {
     match (variant, context) {
-        (Variant::Pure, Some(_)) => Err(PyValueError::new_err(
-            "ED25519 takes no context; Ed25519ctx is blocked upstream",
-        )),
+        (Variant::Pure, Some(_)) => Err(PyValueError::new_err("context requires ED25519PH")),
         (_, Some(context)) if context.len() > 255 => {
             Err(PyValueError::new_err("context must be at most 255 bytes"))
         }

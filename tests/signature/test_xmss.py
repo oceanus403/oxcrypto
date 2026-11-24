@@ -98,9 +98,7 @@ def test_multi_tree_exhaustion():
         last.sign(b"m")
 
 
-def test_blocked_parameter_sets():
-    # Height-40 XMSS^MT (RustCrypto/signatures#1453) and raw OIDs 0x01-0x15
-    # (RustCrypto/signatures#1442) are not exposed.
+def test_selector_excludes_unsafe_parameter_sets():
     for name in ("XMSSMT_SHAKE256_40_2_256", "XMSSMT_SHA2_20_2_256"):
         assert not hasattr(XMSS, name)
 
