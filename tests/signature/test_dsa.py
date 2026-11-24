@@ -123,6 +123,51 @@ def test_serialization(key):
         DSA.load_private_der(b"\x30\x00")
 
 
+def tlv(tag, body):
+    size = len(body)
+    if size < 0x80:
+        return bytes([tag, size]) + body
+    length = size.to_bytes((size.bit_length() + 7) // 8, "big")
+    return bytes([tag, 0x80 | len(length)]) + length + body
+
+
+def contents(der):
+    head = 2 + (der[1] & 0x7F if der[1] & 0x80 else 0)
+    return der[head:]
+
+
+def elements(der):
+    """Split a DER SEQUENCE into its encoded elements."""
+    body, out = contents(der), []
+    while body:
+        head = 2 + (body[1] & 0x7F if body[1] & 0x80 else 0)
+        size = int.from_bytes(body[2:head], "big") if body[1] & 0x80 else body[1]
+        out.append(body[: head + size])
+        body = body[head + size :]
+    return out
+
+
+def test_rejects_narrow_public_value(key):
+    algorithm, _ = elements(key.public_key().to_der())
+    spki = tlv(0x30, algorithm + tlv(0x03, b"\0" + tlv(0x02, b"\x04")))
+    with pytest.raises(ValueError):
+        DSA.load_public_der(spki)
+
+
+def test_rejects_mismatched_public_value(key):
+    _, algorithm, private = elements(key.to_der())
+    _, y = elements(key.public_key().to_der())
+    g = elements(elements(algorithm)[1])[2]
+
+    def pkcs8(public):
+        public_key = tlv(0x81, b"\0" + public)
+        return tlv(0x30, tlv(0x02, b"\x01") + algorithm + private + public_key)
+
+    assert DSA.load_private_der(pkcs8(contents(y)[1:])) == key
+    with pytest.raises(ValueError):
+        DSA.load_private_der(pkcs8(g))
+
+
 def test_key_objects(key):
     public_key = key.public_key()
     assert isinstance(key, DSAPrivateKey)

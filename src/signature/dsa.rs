@@ -1,9 +1,12 @@
 use digest::Digest;
 use dsa::signature::SignatureEncoding;
 use dsa::signature::hazmat::PrehashVerifier;
-use dsa::{Components, KeySize, Signature, SigningKey, VerifyingKey};
+use dsa::{BoxedUint, Components, KeySize, Signature, SigningKey, VerifyingKey};
 use getrandom::SysRng;
-use pkcs8::{DecodePublicKey, EncodePublicKey, LineEnding};
+use pkcs8::der::asn1::UintRef;
+use pkcs8::der::{Decode, Document};
+use pkcs8::spki::SubjectPublicKeyInfoRef;
+use pkcs8::{EncodePublicKey, LineEnding};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyInt};
@@ -130,15 +133,52 @@ impl Dsa {
     }
 }
 
-fn sign_prehash<'py, D: Digest + digest::common::BlockSizeUser>(
+fn signed<'py>(
     py: Python<'py>,
-    key: &SigningKey,
-    prehash: &[u8],
+    signature: Result<Signature, dsa::signature::Error>,
 ) -> PyResult<Bound<'py, PyBytes>> {
-    let signature = py
-        .detach(|| key.sign_prehashed_rfc6979::<D>(prehash))
+    Ok(PyBytes::new(
+        py,
+        &signature.map_err(value_error)?.to_bytes(),
+    ))
+}
+
+/// Pairwise consistency test: `dsa` accepts a PKCS#8 public value that does not match `x`.
+fn consistent(key: SigningKey) -> PyResult<DsaPrivateKey> {
+    let prehash = [0; 32];
+    let matches = key
+        .sign_prehashed_rfc6979::<sha2::Sha256>(&prehash)
+        .is_ok_and(|signature| {
+            key.verifying_key()
+                .verify_prehash(&prehash, &signature)
+                .is_ok()
+        });
+    if matches {
+        Ok(DsaPrivateKey(key))
+    } else {
+        Err(PyValueError::new_err(
+            "public key does not match the private key",
+        ))
+    }
+}
+
+/// `dsa` 0.7 panics on a `y` encoded narrower than `p`, so widen it before validating.
+fn decode_public(der: &[u8]) -> PyResult<VerifyingKey> {
+    let malformed = || PyValueError::new_err("SPKI cryptographic key data malformed");
+    let spki = SubjectPublicKeyInfoRef::from_der(der).map_err(value_error)?;
+    spki.algorithm
+        .assert_algorithm_oid(dsa::OID)
         .map_err(value_error)?;
-    Ok(PyBytes::new(py, &signature.to_bytes()))
+    let components: Components = spki
+        .algorithm
+        .parameters_any()
+        .and_then(|parameters| Ok(parameters.decode_as()?))
+        .map_err(value_error)?;
+    let y = spki.subject_public_key.as_bytes().ok_or_else(malformed)?;
+    let y = UintRef::from_der(y).map_err(value_error)?;
+    let y = BoxedUint::from_be_slice(y.as_bytes(), components.p().bits_precision())
+        .map_err(|_| malformed())?;
+    VerifyingKey::from_components(components, y).map_err(|_| malformed())
 }
 
 fn verify_prehash(key: &VerifyingKey, signature: &[u8], prehash: &[u8]) -> bool {
@@ -189,8 +229,7 @@ impl Dsa {
         password: Option<&[u8]>,
     ) -> PyResult<DsaPrivateKey> {
         check_format(format, PKCS8)?;
-        py.detach(|| support::from_pkcs8_der(data, password))
-            .map(DsaPrivateKey)
+        py.detach(|| support::from_pkcs8_der(data, password).and_then(consistent))
     }
 
     /// Load a PEM PKCS#8 private key, decrypting it when `password` is given.
@@ -203,8 +242,7 @@ impl Dsa {
         password: Option<&[u8]>,
     ) -> PyResult<DsaPrivateKey> {
         check_format(format, PKCS8)?;
-        py.detach(|| support::from_pkcs8_pem(data, password))
-            .map(DsaPrivateKey)
+        py.detach(|| support::from_pkcs8_pem(data, password).and_then(consistent))
     }
 
     /// Load a DER SubjectPublicKeyInfo public key.
@@ -212,9 +250,7 @@ impl Dsa {
     #[pyo3(signature = (data, /, *, format = "spki"))]
     fn load_public_der(data: &[u8], format: &str) -> PyResult<DsaPublicKey> {
         check_format(format, SPKI)?;
-        VerifyingKey::from_public_key_der(data)
-            .map(DsaPublicKey)
-            .map_err(value_error)
+        decode_public(data).map(DsaPublicKey)
     }
 
     /// Load a PEM SubjectPublicKeyInfo public key.
@@ -222,9 +258,12 @@ impl Dsa {
     #[pyo3(signature = (data, /, *, format = "spki"))]
     fn load_public_pem(data: &[u8], format: &str) -> PyResult<DsaPublicKey> {
         check_format(format, SPKI)?;
-        VerifyingKey::from_public_key_pem(support::pem_text(data)?)
-            .map(DsaPublicKey)
-            .map_err(value_error)
+        let (label, document) =
+            Document::from_pem(support::pem_text(data)?).map_err(value_error)?;
+        if label != "PUBLIC KEY" {
+            return Err(PyValueError::new_err(r#"PEM label must be "PUBLIC KEY""#));
+        }
+        decode_public(document.as_bytes()).map(DsaPublicKey)
     }
 
     /// Hash `message` and sign it deterministically (RFC 6979). Returns a DER signature.
@@ -235,7 +274,10 @@ impl Dsa {
         private_key: &Bound<'py, DsaPrivateKey>,
         message: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        with_digest!(self.hash(), D => sign_prehash::<D>(py, &private_key.get().0, &D::digest(message)))
+        let key = &private_key.get().0;
+        with_digest!(self.hash(), D => {
+            signed(py, py.detach(|| key.sign_prehashed_rfc6979::<D>(&D::digest(message))))
+        })
     }
 
     /// Sign a digest computed with this variant's hash (RFC 6979).
@@ -248,7 +290,8 @@ impl Dsa {
     ) -> PyResult<Bound<'py, PyBytes>> {
         with_digest!(self.hash(), D => {
             support::check_digest::<D>(digest)?;
-            sign_prehash::<D>(py, &private_key.get().0, digest)
+            let key = &private_key.get().0;
+            signed(py, py.detach(|| key.sign_prehashed_rfc6979::<D>(digest)))
         })
     }
 
