@@ -14,7 +14,7 @@ algorithm.digest(b"hello")
 algorithm.digest_chunks(chunks)
 ```
 
-The hash API supports SHA-2, SHA-3, and Keccak. The XOF API supports SHAKE.
+The hash API supports SHA-2, SHA-3, and Keccak. The XOF API supports SHAKE. The password API supports Argon2.
 
 ## Build and test
 
