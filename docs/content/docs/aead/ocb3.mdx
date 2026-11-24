@@ -1,0 +1,28 @@
+---
+title: AES-OCB3
+description: Encrypt with OCB3 over AES-128, AES-192 or AES-256.
+---
+
+```python
+import os
+
+from oxcrypto.aead.ocb3 import AES_OCB3
+
+key = AES_OCB3.AES128.generate(tag_length=16)
+nonce = os.urandom(12)
+sealed = key.encrypt(nonce, b"message", associated_data=b"header")
+plaintext = key.decrypt(nonce, sealed, associated_data=b"header")
+```
+
+Variants: `AES128`, `AES192`, `AES256`.
+
+Pass `tag_length` of 8, 12 or 16 bytes (default 16). The nonce is 12 bytes.
+
+| | |
+| --- | --- |
+| Standard | RFC 7253 (Informational, IRTF CFRG). |
+| Crate | `ocb3 0.2.0` |
+| Maturity | Stable release. No audit. |
+| MSRV | Builds with Rust 1.88. |
+| Experimental | No |
+| Test vectors | RFC 7253 Appendix A |

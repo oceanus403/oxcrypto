@@ -1,0 +1,28 @@
+---
+title: AES-GCM
+description: Encrypt with AES-128, AES-192 or AES-256 in Galois/Counter Mode.
+---
+
+```python
+import os
+
+from oxcrypto.aead.aes_gcm import AES_GCM
+
+key = AES_GCM.AES256.generate()
+nonce = os.urandom(12)
+sealed = key.encrypt(nonce, b"message", associated_data=b"header")
+plaintext = key.decrypt(nonce, sealed, associated_data=b"header")
+```
+
+Variants: `AES128`, `AES192`, `AES256`.
+
+Never reuse a nonce with the same key: reuse reveals the authentication key.
+
+| | |
+| --- | --- |
+| Standard | NIST SP 800-38D (Recommendation, final). |
+| Crate | `aes-gcm 0.11.1` |
+| Maturity | Stable release. NCC Group audit of an earlier release (0.8), no significant findings. |
+| MSRV | Builds with Rust 1.88. |
+| Experimental | No |
+| Test vectors | Wycheproof aes_gcm_test.json |

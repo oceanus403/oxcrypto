@@ -1,0 +1,28 @@
+---
+title: EAX
+description: Encrypt with the EAX mode over AES-128, AES-192 or AES-256.
+---
+
+```python
+import os
+
+from oxcrypto.aead.eax import EAX
+
+key = EAX.AES128.generate(tag_length=16)
+nonce = os.urandom(16)
+sealed = key.encrypt(nonce, b"message", associated_data=b"header")
+plaintext = key.decrypt(nonce, sealed, associated_data=b"header")
+```
+
+Variants: `AES128`, `AES192`, `AES256`.
+
+Pass `tag_length` of 4 to 16 bytes (default 16). The nonce is 16 bytes.
+
+| | |
+| --- | --- |
+| Standard | Bellare, Rogaway and Wagner, EAX mode (2004); ANSI C12.22. Not a NIST recommendation. |
+| Crate | `eax 0.6.1` |
+| Maturity | Stable release. No published audit. |
+| MSRV | Builds with Rust 1.88. |
+| Experimental | No |
+| Test vectors | Wycheproof aes_eax_test.json |

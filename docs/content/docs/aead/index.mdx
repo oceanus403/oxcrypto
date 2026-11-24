@@ -1,0 +1,52 @@
+---
+title: Authenticated encryption
+description: Encrypt and authenticate data with associated data (AEAD).
+---
+
+Choose an algorithm, then encrypt with a key, a nonce and the plaintext.
+`encrypt` returns the ciphertext followed by the tag (AES-SIV puts the tag
+first), and `decrypt` raises `oxcrypto.InvalidTag` when the ciphertext, tag,
+nonce or associated data do not match. `encrypt_detached` returns
+`(ciphertext, tag)` and `decrypt_detached` takes them separately.
+
+```python
+import os
+
+from oxcrypto import InvalidTag
+from oxcrypto.aead.aes_gcm import AES_GCM
+
+key = AES_GCM.AES256.generate()
+nonce = os.urandom(12)
+sealed = key.encrypt(nonce, b"message", associated_data=b"header")
+try:
+    key.decrypt(nonce, sealed, associated_data=b"header")
+except InvalidTag:
+    ...
+```
+
+The selector methods take the raw key bytes as the first argument
+(`AES_GCM.AES256.encrypt(key_bytes, nonce, data)`). Key objects come from
+`generate()` or `from_bytes()`, export with `to_bytes()`, compare in constant
+time, are zeroized when freed and cannot be pickled or copied. Never reuse a
+nonce with the same key unless the algorithm is nonce-misuse resistant.
+
+## Algorithms
+
+- [AES-GCM](./aes_gcm.mdx) Encrypt with AES-128, AES-192 or AES-256 in Galois/Counter Mode.
+- [AES-GCM-SIV](./aes_gcm_siv.mdx) Nonce-misuse-resistant AES-GCM-SIV with AES-128 or AES-256.
+- [AES-SIV](./aes_siv.mdx) Deterministic, nonce-misuse-resistant AES-SIV with CMAC or PMAC.
+- [AES-CCM](./ccm.mdx) Counter with CBC-MAC for every tag and nonce size.
+- [AES-OCB3](./ocb3.mdx) Encrypt with OCB3 over AES-128, AES-192 or AES-256.
+- [EAX](./eax.mdx) Encrypt with the EAX mode over AES-128, AES-192 or AES-256.
+- [ChaCha20-Poly1305](./chacha20poly1305.mdx) Encrypt with ChaCha20-Poly1305, XChaCha20-Poly1305 or their reduced-round forms.
+- [Deoxys](./deoxys.mdx) Encrypt with Deoxys-I or the nonce-misuse-resistant Deoxys-II.
+- [belt-dwp](./belt_dwp.mdx) Encrypt with the Belarusian belt-dwp authenticated encryption mode.
+- [XAES-256-GCM](./xaes_256_gcm.mdx) Encrypt with AES-256-GCM using a 192-bit nonce that is safe to pick at random.
+- [AEGIS](./aegis.mdx) Encrypt with AEGIS-128L, AEGIS-256 and their multi-lane X variants.
+- [Xoodyak](./xoodyak.mdx) Encrypt with the Xoodyak lightweight AEAD.
+- [STREAM](./stream.mdx) Encrypt a sequence of segments with any of the algorithms above.
+
+## Not included
+
+- MGM: the published `mgm` releases (0.4.6, 0.5.0-pre.1) use older `aead` and `cipher` APIs that cannot be combined with `aead` 0.6.
+- Ascon-AEAD128: `ascon-aead128` 0.1.1 does not build against the released `ascon` 0.5.0.

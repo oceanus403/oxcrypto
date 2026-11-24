@@ -1,0 +1,28 @@
+---
+title: Xoodyak
+description: Encrypt with the Xoodyak lightweight AEAD.
+---
+
+```python
+import os
+
+from oxcrypto.aead.xoodyak import XOODYAK
+
+key = XOODYAK.XOODYAK.generate()
+nonce = os.urandom(16)
+sealed = key.encrypt(nonce, b"message", associated_data=b"header")
+plaintext = key.decrypt(nonce, sealed, associated_data=b"header")
+```
+
+Variants: `XOODYAK`.
+
+Keys, nonces and tags are 16 bytes. Empty plaintexts are rejected with `ValueError`: xoodyak 0.8.5 skips the encryption block for empty input, so its output would not match the NIST LWC reference. STREAM is not useful with empty segments for the same reason.
+
+| | |
+| --- | --- |
+| Standard | NIST Lightweight Cryptography finalist; NIST selected Ascon instead, so Xoodyak is not standardized. |
+| Crate | `xoodyak 0.8.5` |
+| Maturity | Stable release. No audit. |
+| MSRV | Builds with Rust 1.88. |
+| Experimental | Yes |
+| Test vectors | NIST LWC finalist KAT LWC_AEAD_KAT_128_128.txt (non-empty plaintexts) |
