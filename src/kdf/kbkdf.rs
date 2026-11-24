@@ -84,8 +84,8 @@ fn derive<'py, Prf>(
     key: &[u8],
     label: &[u8],
     context: &[u8],
-    length: support::Int,
-    counter_bits: support::Int,
+    length: u128,
+    counter_bits: u128,
     use_counter: bool,
     use_l: bool,
     use_separator: bool,
@@ -98,12 +98,12 @@ where
     // shortcut: kbkdf 0.1.0-rc.1 fixes the output size at compile time, so only these sizes
     // are instantiated; widen once upstream accepts a runtime length (blocked upstream:
     // https://github.com/RustCrypto/KDFs).
-    let Some(length @ (16 | 24 | 32 | 48 | 64)) = length.0 else {
+    let length @ (16 | 24 | 32 | 48 | 64) = length else {
         return Err(PyValueError::new_err(
             "length must be one of 16, 24, 32, 48 or 64",
         ));
     };
-    let Some(counter_bits @ (8 | 16 | 24 | 32)) = counter_bits.0 else {
+    let counter_bits @ (8 | 16 | 24 | 32) = counter_bits else {
         return Err(PyValueError::new_err(
             "counter_bits must be one of 8, 16, 24 or 32",
         ));
@@ -179,7 +179,7 @@ macro_rules! kbkdf {
             /// Counter mode: `PRF(key, [i]_r || label || 0x00 || context || [L]_32)`.
             #[pyo3(signature = (
                 key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
-                counter_bits = support::Int(Some(32)), use_l = true, use_separator = true
+                counter_bits = 32, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
             fn counter<'py>(
@@ -188,8 +188,8 @@ macro_rules! kbkdf {
                 key: &[u8],
                 label: &[u8],
                 context: &[u8],
-                length: support::Int,
-                counter_bits: support::Int,
+                #[pyo3(from_py_with = $crate::int::extract)] length: u128,
+                #[pyo3(from_py_with = $crate::int::extract)] counter_bits: u128,
                 use_l: bool,
                 use_separator: bool,
             ) -> PyResult<Bound<'py, PyBytes>> {
@@ -204,7 +204,7 @@ macro_rules! kbkdf {
             /// Feedback mode: `K(i) = PRF(key, K(i-1) || [i]_r || fixed input)`, with `K(0) = iv`.
             #[pyo3(signature = (
                 key, /, *, label = b"" as &[u8], context = b"" as &[u8], length, iv = None,
-                counter_bits = support::Int(Some(32)), use_counter = true, use_l = true, use_separator = true
+                counter_bits = 32, use_counter = true, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
             fn feedback<'py>(
@@ -213,9 +213,9 @@ macro_rules! kbkdf {
                 key: &[u8],
                 label: &[u8],
                 context: &[u8],
-                length: support::Int,
+                #[pyo3(from_py_with = $crate::int::extract)] length: u128,
                 iv: Option<&[u8]>,
-                counter_bits: support::Int,
+                #[pyo3(from_py_with = $crate::int::extract)] counter_bits: u128,
                 use_counter: bool,
                 use_l: bool,
                 use_separator: bool,
@@ -231,7 +231,7 @@ macro_rules! kbkdf {
             /// Double-pipeline mode: `K(i) = PRF(key, A(i) || [i]_r || fixed input)`.
             #[pyo3(signature = (
                 key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
-                counter_bits = support::Int(Some(32)), use_counter = true, use_l = true, use_separator = true
+                counter_bits = 32, use_counter = true, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
             fn double_pipeline<'py>(
@@ -240,8 +240,8 @@ macro_rules! kbkdf {
                 key: &[u8],
                 label: &[u8],
                 context: &[u8],
-                length: support::Int,
-                counter_bits: support::Int,
+                #[pyo3(from_py_with = $crate::int::extract)] length: u128,
+                #[pyo3(from_py_with = $crate::int::extract)] counter_bits: u128,
                 use_counter: bool,
                 use_l: bool,
                 use_separator: bool,

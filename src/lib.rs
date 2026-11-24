@@ -9,6 +9,7 @@ mod exchange;
 mod hash;
 mod hazmat;
 mod hpke;
+mod int;
 mod kdf;
 mod kem;
 mod keywrap;

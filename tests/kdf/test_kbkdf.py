@@ -166,8 +166,11 @@ def test_cmac_lengths_share_prefix(prf, mode):
 @pytest.mark.parametrize("mode", MODES)
 def test_length_validation(mode):
     derive = getattr(KBKDF.HMAC_SHA256, mode)
-    for length in (-1, 0, 8, 20, 40, 65, 128, 2**64, 2**128):
+    for length in (0, 8, 20, 40, 65, 128, 2**64):
         with pytest.raises(ValueError, match="16, 24, 32, 48 or 64"):
+            derive(b"key", length=length)
+    for length in (-1, 2**128):
+        with pytest.raises(ValueError, match="length"):
             derive(b"key", length=length)
     for counter_bits in (-8, 0, 12, 64, 2**128):
         with pytest.raises(ValueError, match="counter_bits"):
