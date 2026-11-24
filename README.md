@@ -1,74 +1,125 @@
 # oxcrypto
 
-Rust-based cryptographic infrastructure for Python, powered by RustCrypto.
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
+[![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange)](Cargo.toml)
+[![Status: pre-release](https://img.shields.io/badge/status-pre--release-lightgrey)](#project-status)
 
-Import a family module and select an algorithm by name. Fixed-output hashes
-take bytes and return digest bytes. XOFs take an output length in bytes.
-The password API provides password storage and key derivation. Stream ciphers
-take a key, a nonce and data.
+Rust-native cryptographic infrastructure for Python.
+
+oxcrypto does not implement cryptography itself. It brings established Rust
+implementations, with [RustCrypto](https://github.com/RustCrypto) as the
+baseline, together under one strongly typed Python API.
+
+[Documentation](docs/content/docs/index.mdx) ·
+[Capabilities](#capabilities) ·
+[Installation](#installation) ·
+[Usage](#usage) ·
+[Project status](#project-status) ·
+[Contributing](CONTRIBUTING.md)
+
+## Why oxcrypto
+
+- **One consistent API.** Every algorithm is selected from a frozen enum, such
+  as `SHA2.SHA256` or `ARGON2.ARGON2ID`. Data arguments are positional bytes
+  and options are keyword-only. Invalid parameters raise `ValueError`.
+- **Upstream implementations.** Each algorithm comes from a maintained Rust
+  crate. Its docs page names the standard, the crate version and the crate's
+  maturity.
+- **Explicit security status.** Legacy, experimental and hazardous primitives
+  are labelled as such. Low-level permutations live in `oxcrypto.hazmat`.
+- **Careful secret handling.** Generated keys and salts come from the
+  operating system CSPRNG. Rust-owned secret state is zeroized on drop, and
+  heavy operations release the GIL. Python `bytes` passed across the boundary
+  are not wiped; see [CONTRIBUTING.md](CONTRIBUTING.md#api-contracts).
+- **Transparent dependencies.** `cargo-deny` checks every crate's license,
+  advisories and source. Each wheel's SPDX `License-Expression` covers the
+  crates compiled into it.
+
+## Capabilities
+
+| Family | Algorithms |
+|---|---|
+| [Hashes](docs/content/docs/hashes/index.mdx) | SHA-2, SHA-3, Keccak, BLAKE2, BLAKE3, SM3, Streebog, BelT, Bash, Ascon-Hash256, Kupyna, Grøstl, Skein, JH, Shabal, Whirlpool, Tiger, FSB, RIPEMD; legacy: SHA-1, collision-checked SHA-1, MD5, MD4, MD2, GOST R 34.11-94 |
+| [Extendable-output functions](docs/content/docs/xof/index.mdx) | SHAKE, cSHAKE, TurboSHAKE, KangarooTwelve, Ascon-XOF128, Bash programmable hash |
+| [Stream ciphers](docs/content/docs/stream/index.mdx) | ChaCha8/12/20, XChaCha8/12/20, ChaCha20 (original), Salsa20/8, /12, /20, XSalsa8/12/20, HC-256, Rabbit; legacy: RC4 |
+| [Password hashing](docs/content/docs/password/index.mdx) | Argon2d/i/id, scrypt, yescrypt, Balloon, PBKDF2, SHA-crypt, bcrypt-pbkdf |
+| [Random generation](docs/content/docs/random/index.mdx) | Operating system CSPRNG, seeded ChaCha8/12/20 generators |
+| [Encodings](docs/content/docs/encoding/index.mdx) | Constant-time Base16, Base32 and Base64, RFC 7468 PEM |
+| [Permutations](docs/content/docs/hazmat/index.mdx) (hazmat) | Keccak-f and Keccak-p, Ascon, bash-f |
+
+The table lists only what is on `main`. MACs, KDFs, block ciphers, AEADs,
+signatures, key exchange, post-quantum KEMs and higher-level protocols are in
+progress; see [Project status](#project-status).
+
+## Installation
+
+oxcrypto is not yet published to PyPI. Build it from source with
+[uv](https://docs.astral.sh/uv/), Python 3.10 or newer and Rust 1.88 or newer:
+
+```sh
+git clone https://github.com/oceanus403/oxcrypto
+cd oxcrypto
+uv sync --locked
+```
+
+## Usage
 
 ```python
+from oxcrypto import random
 from oxcrypto.hash.sha2 import SHA2
+from oxcrypto.password.argon2 import ARGON2
+from oxcrypto.stream.chacha20 import CHACHA
+from oxcrypto.xof.shake import SHAKE
 
-algorithm = SHA2.SHA256
-algorithm.digest(b"hello")
-algorithm.digest_chunks([b"he", b"llo"])
+SHA2.SHA256.digest(b"hello")
+SHAKE.SHAKE256.digest(b"hello", length=64)
+
+record = ARGON2.ARGON2ID.hash(b"correct horse")
+assert ARGON2.ARGON2ID.verify(b"correct horse", record)
+
+key, nonce = random.bytes(32), random.bytes(12)
+ciphertext = CHACHA.CHACHA20.apply_keystream(key, nonce, b"attack at dawn")
 ```
 
-The hash API supports SHA-2, SHA-3, Keccak, SHA-1, BLAKE3, BLAKE2, MD5, RIPEMD, collision-checked SHA-1, Whirlpool, MD4, SM3, MD2, Tiger, Grøstl, Shabal, Streebog, BelT, GOST R 34.11-94, Skein, JH, FSB, Kupyna, Ascon-Hash256, and Bash hash.
+Each family page in the [documentation](docs/content/docs/index.mdx) lists
+the variants, parameters and limitations of every algorithm.
 
-The stream API supports ChaCha8/12/20, XChaCha8/12/20, the original ChaCha20, Salsa20/8, Salsa20/12, Salsa20, XSalsa8/12/20, HC-256, Rabbit, and RC4 (legacy).
+## Project status
 
-The encoding API supports constant-time Base16, Base32, and Base64 (standard,
-URL-safe, bcrypt, SHA-crypt, crypt, and PBKDF2 alphabets), and RFC 7468 PEM.
-The hazmat permutation API supports Keccak-f and Keccak-p, Ascon, and bash-f.
+oxcrypto is pre-release, and its API may change before 1.0. Coverage is
+growing in waves:
 
-See [XOFs](docs/content/docs/xof/index.mdx),
-[password hashing](docs/content/docs/password/index.mdx),
-[random generation](docs/content/docs/random/index.mdx),
-[stream ciphers](docs/content/docs/stream/index.mdx),
-[encodings](docs/content/docs/encoding/index.mdx), and
-[permutations](docs/content/docs/hazmat/index.mdx) for the supported algorithms.
+1. Hashes and XOFs in depth, MACs and universal hashes, KDFs, block ciphers
+   and modes, key wrap, AEADs, random generation
+2. Elliptic-curve, Edwards and RSA signatures and key exchange, post-quantum
+   KEMs and signatures
+3. PAKEs, OPRFs, HPKE, NaCl compatibility, threshold signatures, OTP
+4. X.509 and CMS, SSH keys, JOSE, COSE, PASETO, age, OpenPGP, Noise
 
-## Build and test
+Where no upstream crate meets the zeroization requirements, the algorithm is
+tracked as **blocked** on an upstream fix and is not patched in this
+repository.
 
-With uv, Python 3.10+, and Rust 1.88+:
-
-```sh
-uv run --locked --group test pytest -n 2 tests
-uv build
-uv run --no-project scripts/licenses.py finalize dist
-```
-
-`finalize` sets each wheel's `License-Expression` to cover the Rust crates it
-links and marks that field as `Dynamic` in the sdist (PEP 639, PEP 643).
-
-## Lint and format checks
+## Development
 
 ```sh
-uv run --locked --only-group dev ruff check .
-uv run --locked --only-group dev ruff format --check .
-cargo fmt --check
+bun install --frozen-lockfile                     # Git hooks: Conventional Commits, formatting
+uv run --locked --group test pytest -n 4 tests    # Tests
+uv run --locked --only-group dev ruff check .     # Python lint
 cargo clippy --locked --all-targets -- -D warnings
+cargo deny --locked check                         # Licenses, advisories, sources
 ```
 
-Run `bun install --frozen-lockfile` from the repository root to set up the Git
-hooks. The hooks check staged source files and enforce Conventional Commits.
-
-[Run the documentation site locally](docs/README.md). See
-[CONTRIBUTING.md](CONTRIBUTING.md) for API contracts and conventions.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the API contracts and the full list of
+checks. To run the documentation site locally, see [docs/README.md](docs/README.md).
 
 ## License
 
-oxcrypto is licensed under either of [Apache License, Version 2.0](LICENSE-APACHE)
-or [MIT license](LICENSE-MIT), at your option.
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or
+the [MIT license](LICENSE-MIT), at your option.
 
-Wheels also contain the third-party Rust crates listed in
-[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). Regenerate it after
-dependency changes:
-
-```sh
-cargo about generate --locked --fail about.hbs -o THIRD_PARTY_LICENSES.md
-cargo deny --locked check
-```
-
+Wheels also include third-party Rust crates. Their notices are in
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), and
+`scripts/licenses.py finalize` writes the matching SPDX `License-Expression`
+into each wheel (PEP 639, PEP 643).
