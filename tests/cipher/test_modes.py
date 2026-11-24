@@ -199,8 +199,10 @@ class StateTests(unittest.TestCase):
         context = CTR.CTR32BE.encryptor(KEY, cipher=AES.AES128, iv=bytes(16))
         with self.assertRaises(ValueError):
             context.seek(16 << 32)
-        with self.assertRaises(OverflowError):
+        with self.assertRaises(ValueError):
             context.seek(-1)
+        with self.assertRaises(ValueError):
+            context.seek(1 << 64)
 
     def test_counter_size_must_fit_block(self):
         self.assertEqual(
