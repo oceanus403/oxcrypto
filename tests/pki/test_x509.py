@@ -133,7 +133,7 @@ def test_errors():
         lambda: self_signed(key, serial_number=2**160),
         lambda: self_signed(key, ca=False, path_length=1),
         lambda: self_signed(key, not_valid_before=LATER, not_valid_after=NOW),
-        lambda: self_signed(key, not_valid_after=dt.datetime(2036, 1, 1)),  # noqa: DTZ001
+        lambda: self_signed(key, not_valid_after=dt.datetime(2036, 1, 1)),
         lambda: self_signed(key, algorithm=SHA2.SHA256),
         lambda: self_signed(RSA.generate(bits=2048), RSA.PKCS1V15_SHA1),
         lambda: self_signed(ECDSA.P256.generate(), SHA2.SHA224),
