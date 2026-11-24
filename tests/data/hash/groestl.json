@@ -1,0 +1,442 @@
+[
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "",
+    "digest_hex": "f2e180fb5947be964cd584e22e496242c6a329c577fc4ce8c36d34c3"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "cc",
+    "digest_hex": "62e367662adf9317154f877fd740c23fc2356080b477dac847be2eb2"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "eed7422227613b6f53c9",
+    "digest_hex": "923f09c888b27addcdd7e3bef2484a1cc4409a856c7d1ce45ce59f35"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "eaeed5cdffd89dece455f1",
+    "digest_hex": "37cdefe18e45a3b0c4e68c402806e51b20928161b85f8100da7728c5"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "5be43c90f22902e4fe8ed2d3",
+    "digest_hex": "a4cc64de5a7cea4a53bfd7f7f15bc59693c6ceda3f9f7f11d71041fd"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "2b6db7ced8665ebe9deb080295218426bdaa7c6da9add2088932cdffbaa1c14129bccdd70f369efb149285858d2b1d155d14de2fdb680a8b027284055182a0cae275234cc9c92863c1b4ab66f304cf0621cd54565f5bff461d3b461bd40df28198e3732501b4860eadd503d26d6e69338f4e0456e9e9baf3d827ae685fb1d817",
+    "digest_hex": "33ead6e58f47469e8c391e3b9b8309ad581e6acb3ab7e7350ff5135d"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "a746273228122f381c3b46e4f1",
+    "digest_hex": "b789136ded8ff81d9251f41d98d678a9a12f0b576a85329a85369b41"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "3c5871cd619c69a63b540eb5a625",
+    "digest_hex": "40062ee602229ef01568e2ba57d4cb326b66e8615a0b717d2ce3490d"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "fa22874bcc068879e8ef11a69f0722",
+    "digest_hex": "54d799fdcfd20b77d4cc14eea06e6913e4359ac5ff939252024a6449"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "52a608ab21ccdd8a4457a57ede782176",
+    "digest_hex": "3e195cefed38f5af28e330c69bd257dd46baa4aa4c3a7e9dcb4ed33b"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "41fb",
+    "digest_hex": "2cd7e4b0f938053442afbf0d5c5f2e50a07f16c252ebf04da2b5cf8a"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "1f877c",
+    "digest_hex": "1dc3ef787d0d92a2e7b66e28a5bbc14a0f533e3946f3eeecedc001f9"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "9f2fcc7c90de090d6b87cd7e9718c1ea6cb21118fc2d5de9f97e5db6ac1e9c10",
+    "digest_hex": "8f00466c1149a6927ebb1c08aec62c36ebd76008c26e877adce79f7e"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "c1ecfdfc",
+    "digest_hex": "f58e0b2d0ca78de9c71b6b485f4e4911f67b547700adce09601c30a7"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "d8faba1f5194c4db5f176fabfff856924ef627a37cd08cf55608bba8f1e324d7c7f157298eabc4dce7d89ce5162499f9",
+    "digest_hex": "ec87b0a8654693fd08d82d3a2dde1805f11602ea7ef024c17f4103a7"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "21f134ac57",
+    "digest_hex": "a686ff84e136e28c8533dc40ae59e4849d621a12bbd5a8deab059882"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "c6f50bb74e29",
+    "digest_hex": "60196e0aa139ee723131421598990ca13bf74e8aa60ada1d2e11edbb"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "e926ae8b0af6e53176dbffcc2a6b88c6bd765f939d3d178a9bde9ef3aa131c61e31c1e42cdfaf4b4dcde579a37e150efbef5555b4c1cb40439d835a724e2fae7",
+    "digest_hex": "2bfcc41d9044a4619da5f5c84adb8a6715bc65f54a586c3e6a7b6a50"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "119713cc83eeef",
+    "digest_hex": "b7f0c4eb9abb4f5f3a59f67404d27f37333602c970c6a5862eb43cb3"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "4a4f202484512526",
+    "digest_hex": "3ba6fa43b12760343316ff84150f70d4215ae520f10e652e2c1a70f8"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "1f66ab4185ed9b6375",
+    "digest_hex": "f53f24d5fbabd243eca663e3c466465ac9aa44e54aa9b7f599246a31"
+  },
+  {
+    "algorithm": "GROESTL224",
+    "message_hex": "6efcbcaf451c129dbe00b9cef0c3749d3ee9d41c7bd500ade40cdc65dedbbbadb885a5b14b32a0c0d087825201e303288a733842fa7e599c0c514e078f05c821c7a4498b01c40032e9f1872a1c925fa17ce253e8935e4c3c71282242cb716b2089ccc1",
+    "digest_hex": "f2025c138340df43722b11e1154c065b43cbe077cd639a5f6260cda3"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "",
+    "digest_hex": "1a52d11d550039be16107f9c58db9ebcc417f16f736adb2502567119f0083467"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "cc",
+    "digest_hex": "15e2671f0eaf66c0de3093ab7b1e39dc68f945d7002fc5dfd52d60527e7228d1"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "eed7422227613b6f53c9",
+    "digest_hex": "80cadacd1255d1683bb6ffb7c5fe8e88048bc40b4b6b1718c35e21b57fbe9ce7"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "eaeed5cdffd89dece455f1",
+    "digest_hex": "76cec88bb9d48d78ae6b8f82978a6077301c892ddd307d1a3f9e2ae1cdd7a292"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "5be43c90f22902e4fe8ed2d3",
+    "digest_hex": "32f868669da5165f5b7acf81da9895d2ce44229064275e8fcc1504585fdbe22f"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "2b6db7ced8665ebe9deb080295218426bdaa7c6da9add2088932cdffbaa1c14129bccdd70f369efb149285858d2b1d155d14de2fdb680a8b027284055182a0cae275234cc9c92863c1b4ab66f304cf0621cd54565f5bff461d3b461bd40df28198e3732501b4860eadd503d26d6e69338f4e0456e9e9baf3d827ae685fb1d817",
+    "digest_hex": "b8a871928fcc39ab286e5a768b0ae61ddbd765fbc55c2dd2f3d10477d362a08f"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "a746273228122f381c3b46e4f1",
+    "digest_hex": "7bc9ece3080afc7787d62318b97360c0911b5848eed942cd874da47df43acfba"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "3c5871cd619c69a63b540eb5a625",
+    "digest_hex": "cf8aabfe63504f2b2b1bc9ea3b15a0c84a6f86be66202cb1e517433473dff3bf"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "fa22874bcc068879e8ef11a69f0722",
+    "digest_hex": "01bc4ca8e6009df18003c76b64858186699dcf8a436dc48d5f72d6b592f23d8b"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "52a608ab21ccdd8a4457a57ede782176",
+    "digest_hex": "604abe432c627d185e163904298327214e11ff8b7bebcafcb62bc71212589b4f"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "41fb",
+    "digest_hex": "846f1c22fc62b770de1782ef33414aa5baa44b690ebfb7d1bdcca8d2ac59c929"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "1f877c",
+    "digest_hex": "05fe7de2d8ce1770df766739f788037d0cf2ca7c2b7620835cc34f45b3fcf919"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "9f2fcc7c90de090d6b87cd7e9718c1ea6cb21118fc2d5de9f97e5db6ac1e9c10",
+    "digest_hex": "03742380f81141b9e66b5bdba56f107ff59f66e86d1b7ebc9349d24e9ece594a"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "c1ecfdfc",
+    "digest_hex": "b5efd33ac395b5b003d7fbdde66197ae4ee6da86946f808f0f1f867f77c53fc8"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "d8faba1f5194c4db5f176fabfff856924ef627a37cd08cf55608bba8f1e324d7c7f157298eabc4dce7d89ce5162499f9",
+    "digest_hex": "a4fc820ade474688d90be3c0765dad696af2d5b76ff450a34621d2e8c7fb61a2"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "21f134ac57",
+    "digest_hex": "ad5daa1673e9a9e476a843b12d39de4992ec9aa15fcf33ae094ba5aae6764742"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "c6f50bb74e29",
+    "digest_hex": "dc545e6b3b1a1a8b15fefaa2799ff90fba664bd2a0466cdc327381af41760bf8"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "e926ae8b0af6e53176dbffcc2a6b88c6bd765f939d3d178a9bde9ef3aa131c61e31c1e42cdfaf4b4dcde579a37e150efbef5555b4c1cb40439d835a724e2fae7",
+    "digest_hex": "5adebbfdf6fd6178892b39a97a32b29fb605f97e1e5c3bbcf624a0e9cd72d145"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "119713cc83eeef",
+    "digest_hex": "878c893000731295d3e1dab2dbf97cfcdc142c70a74ee7a2c96e84d5b3c873ac"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "4a4f202484512526",
+    "digest_hex": "b9a9049619ffa74d3393530dddd00b7eb0e25074afff5a0a6ecf80841b80282b"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "1f66ab4185ed9b6375",
+    "digest_hex": "96525b717c3503abbdee13637a44e6c9dd14b056a976776920b90ee29eaec5ac"
+  },
+  {
+    "algorithm": "GROESTL256",
+    "message_hex": "6efcbcaf451c129dbe00b9cef0c3749d3ee9d41c7bd500ade40cdc65dedbbbadb885a5b14b32a0c0d087825201e303288a733842fa7e599c0c514e078f05c821c7a4498b01c40032e9f1872a1c925fa17ce253e8935e4c3c71282242cb716b2089ccc1",
+    "digest_hex": "2dcb4de3faafd2a0ab17525b7ed91e56337bcd31fff998c45655eb7f101c28eb"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "",
+    "digest_hex": "ac353c1095ace21439251007862d6c62f829ddbe6de4f78e68d310a9205a736d8b11d99bffe448f57a1cfa2934f044a5"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "cc",
+    "digest_hex": "180967815d83acfd0c771c2140f5eed93eb4b346fc7b88e73d1febb77c6e11ea7834e35ecfabe03083a520dacb76e7b7"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "eed7422227613b6f53c9",
+    "digest_hex": "e8210c7e7f4bff2ed8d353951d5c2eae2d7ffabb103717d3c2129e062b110e0829824ffe7e673dd5a6a7c30ba7e15604"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "eaeed5cdffd89dece455f1",
+    "digest_hex": "c10755fd10fa198667d42cb0de7e130bd7db6b3294c3316b7c192097b9f750839aadc6b98743c80dd3dbe2e31b848cfe"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "5be43c90f22902e4fe8ed2d3",
+    "digest_hex": "986afd263b5bd7e202f255402033d5d87be3475b48141c984c75e9bdaa4f4506ecf09b087dca2c223fe06c8d9963c826"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "2b6db7ced8665ebe9deb080295218426bdaa7c6da9add2088932cdffbaa1c14129bccdd70f369efb149285858d2b1d155d14de2fdb680a8b027284055182a0cae275234cc9c92863c1b4ab66f304cf0621cd54565f5bff461d3b461bd40df28198e3732501b4860eadd503d26d6e69338f4e0456e9e9baf3d827ae685fb1d817",
+    "digest_hex": "91502d3dd560bcc6e2c7750dd95abce45a30e7daf7f4b42d8774ce1fc504c93cd8139daacbf6484ff496defab324823d"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "a746273228122f381c3b46e4f1",
+    "digest_hex": "1edb29ca851e12336ccb53c6cc5d9ca7d8f06ed1ddc599d0ad84a92efeab5dc82b4943a2fd87ec65f1b46d641ef13bf1"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "3c5871cd619c69a63b540eb5a625",
+    "digest_hex": "32bd7463a5777019da8ac359e69b615d7203d397239709ecde36dbef8d202d98e05a04d72e54f36c4d8f33b7e499b90d"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "fa22874bcc068879e8ef11a69f0722",
+    "digest_hex": "f246654aa8c33c52e300d00bfb71b72e3121098238eb36461eca2b47953e3d7a42dbccc3507be054462de81d054c49bc"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "52a608ab21ccdd8a4457a57ede782176",
+    "digest_hex": "af07bd127922dde4f60d9c911e718d3345ef6cd37ee42ba7b0f91a401e3ee760e437f6ff602c380dd77fa4678160d721"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "41fb",
+    "digest_hex": "0d997470158f646947c3105eafeb0a34d09d007becb83ebfc1fef41233eb92f6fd9225381f3939475669505b12bb724e"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "1f877c",
+    "digest_hex": "cfbc8c4b1c59e39e8ffacb28d81ec520e9a65466737a88a19c62bb442cfde76879d9575404a3bb86cd2ad867d765c3de"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "9f2fcc7c90de090d6b87cd7e9718c1ea6cb21118fc2d5de9f97e5db6ac1e9c10",
+    "digest_hex": "2b6c89fb77e6bb99e50762c31f69ac5d942d358fdf9fb211c515ae05a0d29526a829e47db0598a146407cf895efb0e95"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "c1ecfdfc",
+    "digest_hex": "5e67844ddb8626edecf9c40d826904058c126dc221a7136977600fdc3f0f2b0f1da9daaab54ed2687017955aadc60086"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "d8faba1f5194c4db5f176fabfff856924ef627a37cd08cf55608bba8f1e324d7c7f157298eabc4dce7d89ce5162499f9",
+    "digest_hex": "74c4cded272d6daa6b18cffd5f3b9d3ea4e06ca51e0b90211d094c8c17999ce56320cd68f2ff021d10be18a57844c5ad"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "21f134ac57",
+    "digest_hex": "0b4ef95bde916910c738750330c0dd99587cb4569847a38187d14b83664aaa892615720b9cecaa28518115db54504df6"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "c6f50bb74e29",
+    "digest_hex": "3e3197ba9eca972f90ea2c04ff35b8410d96a949ebe4847fff070497a20281b4aab2bbe23df5381cb1bba90bd67c627c"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "e926ae8b0af6e53176dbffcc2a6b88c6bd765f939d3d178a9bde9ef3aa131c61e31c1e42cdfaf4b4dcde579a37e150efbef5555b4c1cb40439d835a724e2fae7",
+    "digest_hex": "428aa2346ddcba643b9209b72ccbb56706a77846bcd1796387ee78a68086faf84865f14163cf3e6c4bb585b4337e40e2"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "119713cc83eeef",
+    "digest_hex": "75ad2fc7b38cbdeb430c2a9ca9a2f05ac62d8c28574c16690bf6536eb00232ea9b002dd13bfde8e9effd71178bd609c4"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "4a4f202484512526",
+    "digest_hex": "631f3bb9b30322595b72add70628eeea5c55cedc9916d2a625eab0b88c6fbf21333ef0eac4560942766af565315e483b"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "1f66ab4185ed9b6375",
+    "digest_hex": "c88f1bd9e3a7672b693f8f96d36389313f13b66caf8d2c4f88fef042f570a69ccfd134351480fad29548077f5c0ed266"
+  },
+  {
+    "algorithm": "GROESTL384",
+    "message_hex": "6efcbcaf451c129dbe00b9cef0c3749d3ee9d41c7bd500ade40cdc65dedbbbadb885a5b14b32a0c0d087825201e303288a733842fa7e599c0c514e078f05c821c7a4498b01c40032e9f1872a1c925fa17ce253e8935e4c3c71282242cb716b2089ccc1",
+    "digest_hex": "3a829300d81f736b5a456a51417ae46d2de3d18fbef827cc690d8e46c378cc1f7c8bca2f85f5122c61c5a6b3e886d1b6"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "",
+    "digest_hex": "6d3ad29d279110eef3adbd66de2a0345a77baede1557f5d099fce0c03d6dc2ba8e6d4a6633dfbd66053c20faa87d1a11f39a7fbe4a6c2f009801370308fc4ad8"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "cc",
+    "digest_hex": "b23eeeb675c272c6e37a6ee9ab4dc505c9d6a10020f6bed3948205d04cdd1e90b06e494d186ef4f19266d7da200c89dc009e2b1a538cdea199e773fc076f802e"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "eed7422227613b6f53c9",
+    "digest_hex": "ce2519bb31b0e34468b7ce259021731b7e0d9f66deef3f3fb6c49c4b939b4a305261e4f0b5bc719c40b5991c75e2e52da72388afe5dd8d163852c4c71b261490"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "eaeed5cdffd89dece455f1",
+    "digest_hex": "bb907d1e2543545b4b50f036ab9de37439213e8913572f0997f840213b1b02b1259191e7a103dff8390adaaf7a0af3bea29a656142e59d4d33310131849a0342"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "5be43c90f22902e4fe8ed2d3",
+    "digest_hex": "a6522e121344cd6adffc4fb2d92f4b50d514a5285b9e2607cbb7933f5d10f6facdd316d3b6bc189fbb0ee1fb673be661805df0f3a4318b8baed2a2724b443b23"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "2b6db7ced8665ebe9deb080295218426bdaa7c6da9add2088932cdffbaa1c14129bccdd70f369efb149285858d2b1d155d14de2fdb680a8b027284055182a0cae275234cc9c92863c1b4ab66f304cf0621cd54565f5bff461d3b461bd40df28198e3732501b4860eadd503d26d6e69338f4e0456e9e9baf3d827ae685fb1d817",
+    "digest_hex": "ff410b511135dbc0b8644c28efa3ec632326feb98e50edc6390c441610d7c514acdf0a61a0bf01aa9dc1f55d92e085248eba1c24ee23978b4986af41c13a6176"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "a746273228122f381c3b46e4f1",
+    "digest_hex": "c5ecc59553f49f4f930fc70f0ad4bd7cd11de2e3f85a0ecc2fdd4d67e94a39763d52eecec4f49f11c002aff6d5e209fc7399d21baa906b3ca31ebb8a9668cf5a"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "3c5871cd619c69a63b540eb5a625",
+    "digest_hex": "d9f81334f27c6940c82e94edae802af34b6b00b742fb98690e298981e1d0c51ee5f64aeb6becd440ee4872ad7f903eab50158f93eda1545f3da4ef6f209df689"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "fa22874bcc068879e8ef11a69f0722",
+    "digest_hex": "221a1d3550d014917fb9f5bdba9c9431dc793a708ef49df3870600c86132c8651459dd89d90077e160111b03a17cd7e36e9995978575dd0106d8bd4a79a6b8b2"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "52a608ab21ccdd8a4457a57ede782176",
+    "digest_hex": "34a2449cf43cb8c943266eba68a960f98d90811191bb707a01e9f358e8ca26796443ffd4158fd26977b13be9cf1adfc3dd8a72745c593d3875921e511c00b559"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "41fb",
+    "digest_hex": "272ba3fd8a6e392278f234e5053411e8267375a4f9b05d960afd2e664a67448f500f8bcdd5b8a68d0bddf3baf873cddde5c235943c58353ad90aed79a6c39cf3"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "1f877c",
+    "digest_hex": "413907c17d8ca9e5477de5491914dc4eb621f35c96267f8e807affc0335dd8f6781c053ced249ff3c8c5a4d4ac62fe3d9e6660b30cc09621de7162e6c271d3c7"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "9f2fcc7c90de090d6b87cd7e9718c1ea6cb21118fc2d5de9f97e5db6ac1e9c10",
+    "digest_hex": "2f84cfc1ea8e271e47e66bdea3cac8015b5b881c3e6cc074ab311bb436ac6cf59ddecb75bcd6989e9c97d89bde523a8c53c837494a77e7b73481b2e89dbd7fd6"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "c1ecfdfc",
+    "digest_hex": "4726d760203c1eaf847f6837c74c16adcef5b55ead5768a7c13e21a33d0d7b740f52de8c81356da63daba791da6680af015deb81246550201f232822bb087ce5"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "d8faba1f5194c4db5f176fabfff856924ef627a37cd08cf55608bba8f1e324d7c7f157298eabc4dce7d89ce5162499f9",
+    "digest_hex": "78890c54ee8e6290e10e358e778bd34e5291b53fa1f611234169666700fc8fc689b4fdc0fc04fe55e6e305603e1e11f972b7d67bdcb61f5c7880b584b8202a38"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "21f134ac57",
+    "digest_hex": "9cbd9bdc5786ee3e8bda3960ddc89cfd41b2bebd1f42b9a16b390d15026db6bf817c81c079906c2f4810a8b5cc5df5d80aeafa8247a9ca47d45fd2f018e7df05"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "c6f50bb74e29",
+    "digest_hex": "e44a8d25cf351f81aebaf5a0fcc464c22778813b998268bb422b58c7147f5bfd021302db33236344bedcfe83485171bb2c3707628938a9ef7c1918e0ef95bb23"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "e926ae8b0af6e53176dbffcc2a6b88c6bd765f939d3d178a9bde9ef3aa131c61e31c1e42cdfaf4b4dcde579a37e150efbef5555b4c1cb40439d835a724e2fae7",
+    "digest_hex": "e8eeddef7104f8ee0a93c4be5028db073b7ac44b73787b3adcafdb8aade084c19550ebb1d968e2b26b9f99ba48d5686e1d7658725f6934a845cb5ee475b8b7f0"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "119713cc83eeef",
+    "digest_hex": "2eda0e85c70122155190c52280b4587a9035c479514493848372d72d5d74707a6272c879a8c3e6cefe2566caa72c38b0c369b6b84a019bf8f97a84e9304a097e"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "4a4f202484512526",
+    "digest_hex": "75d6ae946bc0d3c56d23d0ab0bb85ee1eb4904970ea85225471e54d19e026f4092ea2f4705fc1da2bfafccfce268e5f864dabf246539821da19c3f544180a103"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "1f66ab4185ed9b6375",
+    "digest_hex": "4877af9fa9a1446a0d16c0c92da3ea8fadb587c20da0ab644213d2d3ad57dc55043c468ca6ddcd598ff592b1e65342f64468c81dd8b0b5663a93ce7d6002b0f5"
+  },
+  {
+    "algorithm": "GROESTL512",
+    "message_hex": "6efcbcaf451c129dbe00b9cef0c3749d3ee9d41c7bd500ade40cdc65dedbbbadb885a5b14b32a0c0d087825201e303288a733842fa7e599c0c514e078f05c821c7a4498b01c40032e9f1872a1c925fa17ce253e8935e4c3c71282242cb716b2089ccc1",
+    "digest_hex": "b76fe28cd3c06ba6d5c62781c73d568a18e0bc5fbae816cfc3268f4c3237cb89519257006300087e808a0bf578e679ec77e71919f5cc08fb596ab711fe9eebbe"
+  }
+]
