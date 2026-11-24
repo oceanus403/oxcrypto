@@ -3,6 +3,8 @@ import unittest
 from pathlib import Path
 
 from oxcrypto import InvalidTag
+from oxcrypto.cipher.aes import AES
+from oxcrypto.cipher.hazmat import encrypt_block
 from oxcrypto.keywrap.aes_kw import AES_KW
 
 # RFC 3394 section 4, RFC 5649 section 6 and NIST CAVP KWP vectors, as used by
@@ -40,6 +42,21 @@ class AesKwTests(unittest.TestCase):
             wrapped = AES_KW.KWP_AES256.wrap(kek, key)
             self.assertEqual(len(wrapped), max(16, -(-length // 8) * 8 + 8))
             self.assertEqual(AES_KW.KWP_AES256.unwrap(kek, wrapped), key)
+
+    def test_rejects_keys_below_sp800_38f_minimum(self):
+        kek = bytes(16)
+        with self.assertRaises(ValueError):
+            AES_KW.KW_AES128.wrap(kek, bytes(8))
+        with self.assertRaises(ValueError):
+            AES_KW.KWP_AES128.wrap(kek, b"")
+        # The bare RFC 3394 IV would otherwise unwrap to an empty key without the KEK.
+        with self.assertRaises(ValueError):
+            AES_KW.KW_AES128.unwrap(kek, bytes.fromhex("a6a6a6a6a6a6a6a6"))
+        forged = encrypt_block(
+            kek, bytes.fromhex("a65959a600000000") + bytes(8), cipher=AES.AES128
+        )
+        with self.assertRaises(InvalidTag):
+            AES_KW.KWP_AES128.unwrap(kek, forged)
 
     def test_invalid_lengths(self):
         kek = bytes(16)

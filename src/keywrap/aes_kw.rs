@@ -67,11 +67,24 @@ macro_rules! run {
     };
 }
 
+impl AesKw {
+    /// SP 800-38F minimum key length: two semiblocks for KW, one byte for KWP.
+    fn min_key_len(self) -> usize {
+        match self {
+            Self::KwAes128 | Self::KwAes192 | Self::KwAes256 => 16,
+            Self::KwpAes128 | Self::KwpAes192 | Self::KwpAes256 => 1,
+        }
+    }
+}
+
 #[pymethods]
 impl AesKw {
     /// Wrap key material under a key-encryption key.
     #[pyo3(signature = (kek, key, /))]
     fn wrap<'py>(&self, py: Python<'py>, kek: &[u8], key: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
+        if key.len() < self.min_key_len() {
+            return Err(error(Error::InvalidDataSize));
+        }
         // KWP pads to 8 bytes; both variants add one 8-byte integrity block.
         let mut output = vec![0; key.len().div_ceil(8) * 8 + 8];
         let length = run!(*self, kek, |kw| kw
@@ -89,11 +102,18 @@ impl AesKw {
         kek: &[u8],
         wrapped: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
+        if wrapped.len() < self.min_key_len().div_ceil(8) * 8 + 8 {
+            return Err(error(Error::InvalidDataSize));
+        }
         let mut output = Zeroizing::new(vec![0; wrapped.len()]);
         let length = run!(*self, kek, |kw| kw
             .unwrap_key(wrapped, &mut output)
             .map_err(error)?
             .len());
+        // A KWP blob that encodes an empty key passes upstream's check.
+        if length < self.min_key_len() {
+            return Err(error(Error::IntegrityCheckFailed));
+        }
         Ok(PyBytes::new(py, &output[..length]))
     }
 }
