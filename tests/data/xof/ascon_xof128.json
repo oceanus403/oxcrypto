@@ -1,0 +1,9 @@
+[
+  {
+    "variant": "ASCON_XOF128",
+    "input": "00",
+    "output": "51430e0438ecdf642b393630d977625f5f337656ba58ab1e960784ac32a16e0d",
+    "source": "RustCrypto/ascon-xof128 Ascon-XOF128 KAT",
+    "options": {}
+  }
+]

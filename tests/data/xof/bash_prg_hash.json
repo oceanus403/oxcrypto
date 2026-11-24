@@ -1,0 +1,56 @@
+[
+  {
+    "variant": "BASH_PRG128_1",
+    "input": "466966747920666f75722062797465206f7220666f75722068756e64726564207468697274792074776f20626974206d657373616765",
+    "output": "b8c6742cae437564074564bd3b99112e8399ce81e66e7b9aff7b59ece5ba2009",
+    "source": "Bee2 vectors from RustCrypto/bash-prg-hash",
+    "options": {
+      "header": "06075316"
+    }
+  },
+  {
+    "variant": "BASH_PRG128_2",
+    "input": "466966747920666f75722062797465206f7220666f75722068756e64726564207468697274792074776f20626974206d657373616765",
+    "output": "91eee1d59f198c7f86aafded153cb2a26bed32a8c51b1253e3618ed98b3d7c65",
+    "source": "Bee2 vectors from RustCrypto/bash-prg-hash",
+    "options": {
+      "header": "06075316"
+    }
+  },
+  {
+    "variant": "BASH_PRG192_1",
+    "input": "466966747920666f75722062797465206f7220666f75722068756e64726564207468697274792074776f20626974206d657373616765",
+    "output": "703dfc9c79a70e39f75efc8a9e54aae6604f21c928a335c4b5e1b1bc6c252f8bf677302bf6702c19bc9832e3a237113e",
+    "source": "Bee2 vectors from RustCrypto/bash-prg-hash",
+    "options": {
+      "header": "06075316"
+    }
+  },
+  {
+    "variant": "BASH_PRG192_2",
+    "input": "466966747920666f75722062797465206f7220666f75722068756e64726564207468697274792074776f20626974206d657373616765",
+    "output": "e5d531a4ed94dcc1699f0023f71c540695d69270398607045eebd4c30a815e87dd8b6e5ef0a25c7dca73d1046825cf5b",
+    "source": "Bee2 vectors from RustCrypto/bash-prg-hash",
+    "options": {
+      "header": "06075316"
+    }
+  },
+  {
+    "variant": "BASH_PRG256_1",
+    "input": "466966747920666f75722062797465206f7220666f75722068756e64726564207468697274792074776f20626974206d657373616765",
+    "output": "8f0b8a3a11505f7cdfd7ee033434b84778ba638561d7ab47568c868ae9fc6496a5e74e8b3c8576f12c128181db4dbdf915b8d5ce87f8d71f86dc4a55d7e7dc3b",
+    "source": "Bee2 vectors from RustCrypto/bash-prg-hash",
+    "options": {
+      "header": "06075316"
+    }
+  },
+  {
+    "variant": "BASH_PRG256_2",
+    "input": "466966747920666f75722062797465206f7220666f75722068756e64726564207468697274792074776f20626974206d657373616765",
+    "output": "5092fb2dfbb73fdc8d28b237890dbd0470eed5b96d8cdbef2d7e6ab601af20d511ab8f568c54adb32f289cf8222626b3b2ed8d791ecd29931188d22e050957f3",
+    "source": "Bee2 vectors from RustCrypto/bash-prg-hash",
+    "options": {
+      "header": "06075316"
+    }
+  }
+]

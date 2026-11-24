@@ -1,0 +1,16 @@
+[
+  {
+    "variant": "KT128",
+    "input": "",
+    "output": "1ac2d450fc3b4205d19da7bfca1b37513c0803577ac7167f06fe2ce1f0ef39e5",
+    "source": "RFC 9861, Appendix B",
+    "options": {}
+  },
+  {
+    "variant": "KT256",
+    "input": "",
+    "output": "b23d2e9cea9f4904e02bec06817fc10ce38ce8e93ef4c89e6537076af8646404e3e8b68107b8833a5d30490aa33482353fd4adc7148ecb782855003aaebde4a9",
+    "source": "RFC 9861, Appendix B",
+    "options": {}
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "variant": "TURBOSHAKE128",
+    "input": "",
+    "output": "1e415f1c5983aff2169217277d17bb538cd945a397ddec541f1ce41af2c1b74c",
+    "source": "RFC 9861, Appendix B",
+    "options": {}
+  },
+  {
+    "variant": "TURBOSHAKE256",
+    "input": "",
+    "output": "367a329dafea871c7802ec67f905ae13c57695dc2c6663c61035f59a18f8e7db11edc0e12e91ea60eb6b32df06dd7f002fbafabb6e13ec1cc20d995547600db0",
+    "source": "RFC 9861, Appendix B",
+    "options": {}
+  }
+]

@@ -37,6 +37,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "ascon-xof128"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd325f349523a0f1f6a034789e996419a18bc247b11f8f09f86a8fbcea3dec20"
+dependencies = [
+ "ascon",
+ "digest",
+ "sponge-cursor",
+]
+
+[[package]]
 name = "base64ct"
 version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -56,6 +67,17 @@ checksum = "934cdf3921906a2374a6c07408f244b661fdd6cb6eb48c89923261411a58c471"
 dependencies = [
  "bash-f",
  "digest",
+]
+
+[[package]]
+name = "bash-prg-hash"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0f2ae4539d097702694e5baf01cd141ac0aa4a53b71ad1899f6f6b701f7d353e"
+dependencies = [
+ "bash-f",
+ "digest",
+ "sponge-cursor",
 ]
 
 [[package]]
@@ -159,6 +181,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cshake"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6250a2d96a09edbe8e75ed29c87d05512ee2cbb24c7e8c684657f7930ffd3c6"
+dependencies = [
+ "digest",
+ "keccak",
+ "sponge-cursor",
+]
+
+[[package]]
 name = "ctutils"
 version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -257,6 +290,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "k12"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38a8cc72399dffa4a445bc5f5a84d4af4d441c76604231bc52e9c529c1d47693"
+dependencies = [
+ "digest",
+ "keccak",
+ "sponge-cursor",
+]
+
+[[package]]
 name = "keccak"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -264,6 +308,7 @@ checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
 dependencies = [
  "cfg-if",
  "cpufeatures",
+ "hybrid-array",
 ]
 
 [[package]]
@@ -321,15 +366,19 @@ version = "0.1.0"
 dependencies = [
  "argon2",
  "ascon-hash256",
+ "ascon-xof128",
  "bash-hash",
+ "bash-prg-hash",
  "belt-hash",
  "blake2",
  "blake3",
+ "cshake",
  "digest",
  "fsb",
  "gost94",
  "groestl",
  "jh",
+ "k12",
  "kupyna",
  "md-5",
  "md2",
@@ -346,6 +395,7 @@ dependencies = [
  "sm3",
  "streebog",
  "tiger",
+ "turboshake",
  "whirlpool",
 ]
 
@@ -619,6 +669,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ad6ecb56d435fa53bca61a6b7c9019bf1f18b56760150e2e97afd97290ff401"
 dependencies = [
  "digest",
+]
+
+[[package]]
+name = "turboshake"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f892c6904b0bd5a9241eac848347abcbbbd2b9f3892bad23ac3e6efab8d6f06a"
+dependencies = [
+ "digest",
+ "keccak",
+ "sponge-cursor",
 ]
 
 [[package]]
