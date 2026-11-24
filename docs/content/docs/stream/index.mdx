@@ -25,8 +25,9 @@ are not `bytes` or `int` raise `TypeError`.
 ## Zeroization
 
 A cipher object owns its Rust cipher state: the key schedule or internal
-state, the counter and any buffered keystream. This state is overwritten with
-zeros when the object is freed. Every wrapped upstream type must implement
+state, the counter and any buffered keystream. The upstream crates are written to
+overwrite this state with zeros when the object is freed; oxcrypto has not
+verified this independently. Every wrapped upstream type must implement
 `ZeroizeOnDrop`, which is checked when oxcrypto is compiled.
 
 Zeroization does not cover:

@@ -26,12 +26,13 @@ of 4 discards the rest of its last word, so `rng.bytes(3) + rng.bytes(5)`
 differs from `rng.bytes(8)`.
 
 Threads can share a generator; each call takes the next bytes of the stream.
-It cannot be copied or pickled. Its state is zeroized when it is freed.
+It cannot be copied or pickled. The `chacha20` crate is written to zeroize the
+generator state when it is freed; oxcrypto has not verified this independently.
 
 ## Implementation
 
 - Crate: [`chacha20`](https://crates.io/crates/chacha20) 0.10 (RustCrypto),
-  `rng` feature. Stable, not independently audited.
+  `rng` feature. Stable, no published audit.
 - Standard: ChaCha by D. J. Bernstein (2008). There is no NIST or RFC
   standard for ChaCha as a random generator; RFC 8439 standardizes the
   ChaCha20 cipher with a 96-bit nonce and 32-bit counter, which this layout
