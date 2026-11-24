@@ -1,3 +1,4 @@
+use std::mem::MaybeUninit;
 use std::sync::Mutex;
 
 use digest::Mac;
@@ -21,15 +22,29 @@ impl<M: Mac + Clone + Send + Sync + 'static> DynMac for M {
     }
 
     fn finalize(self: Box<Self>) -> Vec<u8> {
-        Mac::finalize(*self).into_bytes().to_vec()
+        Mac::finalize(unbox(self)).into_bytes().to_vec()
     }
 
     fn verify(self: Box<Self>, tag: &[u8]) -> bool {
-        Mac::verify_slice(*self, tag).is_ok()
+        Mac::verify_slice(unbox(self), tag).is_ok()
     }
 
     fn boxed_clone(&self) -> Box<dyn DynMac> {
         Box::new(self.clone())
+    }
+}
+
+/// Moves a state out of its box, wiping the heap copy that the move leaves behind.
+fn unbox<M>(boxed: Box<M>) -> M {
+    let raw = Box::into_raw(boxed);
+    // SAFETY: `raw` is a live allocation from `Box::into_raw`. It is read exactly
+    // once, then wiped and freed as `MaybeUninit<M>`, which has the same layout.
+    unsafe {
+        let state = raw.read();
+        let raw = raw.cast::<MaybeUninit<M>>();
+        zeroize::zeroize_flat_type(raw);
+        drop(Box::from_raw(raw));
+        state
     }
 }
 
