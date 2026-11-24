@@ -41,4 +41,4 @@ jobs:
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - run: uv lock --check
       - run: uv build
-      - run: uv run --isolated --no-project --with dist/*.whl python -m unittest discover -s tests -v
+      - run: uv run --locked --isolated --only-group test --with dist/*.whl pytest -n 2 tests
