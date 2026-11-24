@@ -103,10 +103,11 @@ ml-dsa = { version = "0.1.2", default-features = false, features = ["alloc", "pk
 ml-kem = { version = "0.3.4", features = ["getrandom", "zeroize"] }
 ofb = { version = "0.7", features = ["zeroize"] }
 one-step-kdf = "=0.1.0-rc.1"
+opaque-ke = { version = "=5.0.0-pre.0", default-features = false, features = ["curve25519", "ristretto255"] }
 p224 = { version = "=0.14.0-rc.15", features = ["ecdh", "ecdsa", "pem"] }
-p256 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "pem"] }
-p384 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "pem"] }
-p521 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "pem"] }
+p256 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "oprf", "pem"] }
+p384 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "oprf", "pem"] }
+p521 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "oprf", "pem"] }
 password-auth = { version = "2.0", default-features = false, features = ["argon2", "pbkdf2", "scrypt"] }
 password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
@@ -120,6 +121,7 @@ polyval = { version = "0.7", features = ["zeroize"] }
 pw_hash = "0.1"
 pyo3 = { version = "0.30", features = ["extension-module"] }
 rabbit = { version = "0.5", features = ["zeroize"] }
+rand_core = "0.10"
 rc2 = { version = "0.9", features = ["zeroize"] }
 rc4 = { version = "0.2", features = ["zeroize"] }
 rc5 = { version = "0.1", features = ["zeroize"] }

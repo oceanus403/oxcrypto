@@ -789,7 +789,9 @@ dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
  "curve25519-dalek-derive",
+ "digest 0.11.3",
  "fiat-crypto",
+ "rand_core 0.10.1",
  "rustc_version",
  "subtle",
  "zeroize",
@@ -839,6 +841,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "derive-where"
+version = "1.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2e2b94854e8576378ccda7c8de8a66ed8b4e8acbd2c50ec3418ea6c8aaf4b567"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "des"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -883,6 +896,17 @@ dependencies = [
  "crypto-common 0.2.2",
  "ctutils",
  "zeroize",
+]
+
+[[package]]
+name = "displaydoc"
+version = "0.2.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1093,8 +1117,10 @@ version = "1.4.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "337d46834ee672ab3e48caca2cb0c78cc174fb12b3a68d0d88f99a0519a5e36e"
 dependencies = [
+ "hybrid-array 0.4.15",
  "rustversion",
  "typenum",
+ "zeroize",
 ]
 
 [[package]]
@@ -1727,6 +1753,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "opaque-ke"
+version = "5.0.0-pre.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fcb98b5f65f45e88fd18fadda77a042aa9c322e92a66ee42e08aa9c2cda2cca5"
+dependencies = [
+ "curve25519-dalek",
+ "derive-where",
+ "digest 0.11.3",
+ "displaydoc",
+ "elliptic-curve",
+ "generic-array 1.4.5",
+ "hkdf",
+ "hmac",
+ "hybrid-array 0.4.15",
+ "rand",
+ "subtle",
+ "voprf",
+ "zeroize",
+]
+
+[[package]]
 name = "oxcrypto"
 version = "0.1.0"
 dependencies = [
@@ -1823,6 +1870,7 @@ dependencies = [
  "ml-kem",
  "ofb",
  "one-step-kdf",
+ "opaque-ke",
  "p224",
  "p256",
  "p384",
@@ -1840,6 +1888,7 @@ dependencies = [
  "pw_hash",
  "pyo3",
  "rabbit",
+ "rand_core 0.10.1",
  "rc2",
  "rc4",
  "rc5",
@@ -2962,6 +3011,25 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "voprf"
+version = "0.6.0-pre.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0bdbec5804fff4ed1fbbf7ca7aaa433b6f105d4622e3b134186fdad2be6e6392"
+dependencies = [
+ "curve25519-dalek",
+ "derive-where",
+ "digest 0.11.3",
+ "displaydoc",
+ "elliptic-curve",
+ "hash2curve",
+ "hybrid-array 0.4.15",
+ "rand_core 0.10.1",
+ "sha2 0.11.1",
+ "subtle",
+ "zeroize",
+]
 
 [[package]]
 name = "wasm-bindgen"
