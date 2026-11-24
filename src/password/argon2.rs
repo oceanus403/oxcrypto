@@ -1,10 +1,14 @@
 use std::fmt::Display;
 
-use argon2::password_hash::{self, PasswordHasher, PasswordVerifier, phc::PasswordHash};
-use argon2::{Algorithm, Argon2, AssociatedData, Params, ParamsBuilder, Version};
+use argon2::password_hash::{
+    self,
+    phc::{Output, ParamsString, PasswordHash, Salt},
+};
+use argon2::{Algorithm, Argon2, AssociatedData, Block, Params, ParamsBuilder, Version};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
+use zeroize::Zeroizing;
 
 const MEMORY_COST: u32 = 65_536;
 const TIME_COST: u32 = 3;
@@ -12,6 +16,17 @@ const PARALLELISM: u32 = 4;
 
 fn value_error(error: impl Display) -> PyErr {
     PyValueError::new_err(error.to_string())
+}
+
+/// Run Argon2 in memory owned here, because `argon2` frees its own blocks unwiped.
+fn hash_into(
+    hasher: &Argon2<'_>,
+    password: &[u8],
+    salt: &[u8],
+    output: &mut [u8],
+) -> argon2::Result<()> {
+    let mut memory = Zeroizing::new(vec![Block::default(); hasher.params().block_count()]);
+    hasher.hash_password_into_with_memory(password, salt, output, memory.as_mut_slice())
 }
 
 /// Argon2 cost parameters. Memory cost is measured in KiB.
@@ -106,12 +121,21 @@ impl Argon2Variant {
         let costs = builder.build().map_err(value_error)?;
         let version = Version::try_from(version).map_err(value_error)?;
         let hasher = self.hasher(secret, version, costs)?;
+        let salt = password_hash::generate_salt();
+        let mut output = [0; Params::DEFAULT_OUTPUT_LEN];
         let bytes = password.as_bytes();
         password
             .py()
-            .detach(|| hasher.hash_password(bytes))
-            .map(|encoded| encoded.to_string())
-            .map_err(value_error)
+            .detach(|| hash_into(&hasher, bytes, &salt, &mut output))
+            .map_err(value_error)?;
+        let encoded = PasswordHash {
+            algorithm: self.algorithm().ident(),
+            version: Some(version.into()),
+            params: ParamsString::try_from(hasher.params()).map_err(value_error)?,
+            salt: Some(Salt::new(&salt).map_err(value_error)?),
+            hash: Some(Output::new(&output).map_err(value_error)?),
+        };
+        Ok(encoded.to_string())
     }
 
     /// Verify a password using the version, salt, and parameters in its PHC string.
@@ -126,16 +150,25 @@ impl Argon2Variant {
         if hash.algorithm != self.algorithm().ident() {
             return Ok(false);
         }
-        let hasher = self.hasher(secret, Version::default(), Params::default())?;
+        let (Some(salt), Some(expected)) = (&hash.salt, &hash.hash) else {
+            return Ok(false);
+        };
+        let version = hash
+            .version
+            .map(Version::try_from)
+            .transpose()
+            .map_err(value_error)?
+            .unwrap_or_default();
+        let params = Params::try_from(&hash).map_err(value_error)?;
+        let hasher = self.hasher(secret, version, params)?;
+        let mut output = vec![0; expected.len()];
         let bytes = password.as_bytes();
-        match password
+        password
             .py()
-            .detach(|| hasher.verify_password(bytes, &hash))
-        {
-            Ok(()) => Ok(true),
-            Err(password_hash::Error::PasswordInvalid) => Ok(false),
-            Err(error) => Err(value_error(error)),
-        }
+            .detach(|| hash_into(&hasher, bytes, salt.as_ref(), &mut output))
+            .map_err(value_error)?;
+        // `Output` equality is constant-time.
+        Ok(Output::new(&output).map_err(value_error)? == *expected)
     }
 
     /// Derive raw bytes using an explicit salt, cost parameters, and output length.
@@ -159,7 +192,7 @@ impl Argon2Variant {
         let salt = salt.as_bytes();
         let py = password.py();
         PyBytes::new_with(py, length, |output| {
-            py.detach(|| hasher.hash_password_into(bytes, salt, output))
+            py.detach(|| hash_into(&hasher, bytes, salt, output))
                 .map_err(value_error)
         })
     }
@@ -220,9 +253,7 @@ mod tests {
             )
             .unwrap();
             let mut output = vec![0; length as usize];
-            hasher
-                .hash_password_into(&password, &salt, &mut output)
-                .unwrap();
+            hash_into(&hasher, &password, &salt, &mut output).unwrap();
             assert_eq!(output, from_hex(tag), "{name}");
         }
     }
