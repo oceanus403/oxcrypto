@@ -1,0 +1,36 @@
+{
+  "bake_kdf": [
+    {
+      "secret": "723356e335ed70620ffb1842752092c32603eb666040920587d800575becfc42",
+      "info": "6b13acbb086fb87618bcc2ef20a3fa89475654cb367e670a2441730b24b8ab31cd3d6487dc4eeb23456978186a069c71375d75c2df198bad1e61eea0dbbff737",
+      "number": 0,
+      "key": "dac4d8f411f9c523d28bbaab32a5270e4dfa1f0f757ef8e0f30af08fbde1e7f4"
+    },
+    {
+      "secret": "723356e335ed70620ffb1842752092c32603eb666040920587d800575becfc42",
+      "info": "6b13acbb086fb87618bcc2ef20a3fa89475654cb367e670a2441730b24b8ab31cd3d6487dc4eeb23456978186a069c71375d75c2df198bad1e61eea0dbbff737",
+      "number": 1,
+      "key": "54ac058284d679cf4c47d3d72651f3e4ef0d61d1d0ed5baf8ff30b8924e599d8"
+    }
+  ],
+  "belt_keyrep": [
+    {
+      "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+      "level": "010000000000000000000000",
+      "header": "5be3d61217b96181fe6786ad716b890b",
+      "output": "6bbbc2336670d31ab83daa90d52c0541"
+    },
+    {
+      "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+      "level": "010000000000000000000000",
+      "header": "5be3d61217b96181fe6786ad716b890b",
+      "output": "9a2532a18cbaf145398d5a95feea6c825b9c197156a00275"
+    },
+    {
+      "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+      "level": "010000000000000000000000",
+      "header": "5be3d61217b96181fe6786ad716b890b",
+      "output": "76e166e6ab21256b6739397b672b879614b81cf05955fc3ab09343a745c48f77"
+    }
+  ]
+}
