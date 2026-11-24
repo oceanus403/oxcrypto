@@ -52,7 +52,8 @@ def test_invalid_arguments(algorithm):
         algorithm.digest([b"abc"], -1)
     with pytest.raises(TypeError):
         algorithm.digest([b"abc", "text"], 32)
-    with pytest.raises(TypeError):
-        algorithm.digest(b"abc", 32)
+    for items in (b"abc", b"", bytearray(), ""):
+        with pytest.raises(TypeError):
+            algorithm.digest(items, 32)
     with pytest.raises(TypeError):
         algorithm.digest([b"abc"], 32, customization="text")

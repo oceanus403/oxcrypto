@@ -1,6 +1,6 @@
-use pyo3::exceptions::PyValueError;
+use pyo3::exceptions::{PyTypeError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::PyBytes;
+use pyo3::types::{PyByteArray, PyBytes, PyString};
 use tuple_hash::{
     TupleHash as Fixed, TupleHash128, TupleHash256, TupleHashXof, TupleHashXof128, TupleHashXof256,
     Xof,
@@ -32,36 +32,47 @@ impl TupleHashFunction {
         length: isize,
         customization: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let py = items.py();
         let length = usize::try_from(length)
             .map_err(|_| PyValueError::new_err("length must be non-negative"))?;
-        let items = items
-            .try_iter()?
-            .map(|item| Ok(item?.cast_into::<PyBytes>()?))
-            .collect::<PyResult<Vec<_>>>()?;
-        let items: Vec<&[u8]> = items.iter().map(|item| item.as_bytes()).collect();
-        PyBytes::new_with(py, length, |output| {
-            match self {
-                Self::TupleHash128 => fixed(TupleHash128::new(customization), &items, output),
-                Self::TupleHash256 => fixed(TupleHash256::new(customization), &items, output),
-                Self::TupleHashXof128 => xof(TupleHashXof128::new(customization), &items, output),
-                Self::TupleHashXof256 => xof(TupleHashXof256::new(customization), &items, output),
-            }
-            Ok(())
-        })
+        if items.is_instance_of::<PyBytes>()
+            || items.is_instance_of::<PyByteArray>()
+            || items.is_instance_of::<PyString>()
+        {
+            return Err(PyTypeError::new_err("items must be an iterable of bytes"));
+        }
+        match self {
+            Self::TupleHash128 => fixed(TupleHash128::new(customization), items, length),
+            Self::TupleHash256 => fixed(TupleHash256::new(customization), items, length),
+            Self::TupleHashXof128 => xof(TupleHashXof128::new(customization), items, length),
+            Self::TupleHashXof256 => xof(TupleHashXof256::new(customization), items, length),
+        }
     }
 }
 
-fn fixed<X: Xof>(mut hasher: Fixed<X>, items: &[&[u8]], output: &mut [u8]) {
-    for item in items {
-        hasher.update(item);
+fn fixed<'py, X: Xof>(
+    mut hasher: Fixed<X>,
+    items: &Bound<'py, PyAny>,
+    length: usize,
+) -> PyResult<Bound<'py, PyBytes>> {
+    for item in items.try_iter()? {
+        hasher.update(item?.cast_into::<PyBytes>()?.as_bytes());
     }
-    hasher.finalize_into(output);
+    PyBytes::new_with(items.py(), length, |output| {
+        hasher.finalize_into(output);
+        Ok(())
+    })
 }
 
-fn xof<X: Xof>(mut hasher: TupleHashXof<X>, items: &[&[u8]], output: &mut [u8]) {
-    for item in items {
-        hasher.update(item);
+fn xof<'py, X: Xof>(
+    mut hasher: TupleHashXof<X>,
+    items: &Bound<'py, PyAny>,
+    length: usize,
+) -> PyResult<Bound<'py, PyBytes>> {
+    for item in items.try_iter()? {
+        hasher.update(item?.cast_into::<PyBytes>()?.as_bytes());
     }
-    hasher.finalize_xof_into(output);
+    PyBytes::new_with(items.py(), length, |output| {
+        hasher.finalize_xof_into(output);
+        Ok(())
+    })
 }
