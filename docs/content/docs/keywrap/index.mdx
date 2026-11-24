@@ -1,6 +1,6 @@
 ---
 title: Key wrapping
-description: Protect key material under a key-encryption key.
+description: Encrypt key material under a key-encryption key.
 ---
 
 `wrap(kek, key)` returns the wrapped key and `unwrap(kek, wrapped)` returns the key. If the integrity check fails, `unwrap` raises `oxcrypto.InvalidTag` and returns nothing.
@@ -8,4 +8,4 @@ description: Protect key material under a key-encryption key.
 - [AES-KW and AES-KWP](/docs/keywrap/aes_kw) from RFC 3394, RFC 5649 and NIST SP 800-38F.
 - [BelT-KWP](/docs/keywrap/belt_kwp) from STB 34.101.31-2020.
 
-The key-wrap crates zeroize their expanded keys on drop, and oxcrypto zeroizes the unwrapped key buffer it owns. The `bytes` objects returned to Python are not wiped; see [zeroization](/docs/cipher#zeroization).
+The key-wrap crates are written to zeroize their expanded keys on drop (oxcrypto has not verified this independently), and oxcrypto zeroizes the unwrapped key buffer it owns. The `bytes` objects returned to Python are not wiped; see [zeroization](/docs/cipher#zeroization).

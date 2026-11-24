@@ -30,5 +30,5 @@ These modes do not authenticate data. Use them for interoperability or wrap them
 
 ### Zeroization
 
-With oxcrypto's build, the upstream crates zeroize expanded key schedules and mode state (IV, counter and buffered keystream or blocks) when a selector call or context ends, and oxcrypto zeroizes its own copies of padded blocks and outputs. This covers memory owned by Rust only. The `bytes` keys, plaintexts and ciphertexts you pass in or receive are Python objects: oxcrypto cannot wipe them, Python may copy them, and freed memory may still hold them. Values in CPU registers, on the stack of upstream code and in swap are not covered.
+With oxcrypto's build, the upstream crates are written to zeroize expanded key schedules and mode state (IV, counter and buffered keystream or blocks) when a selector call or context ends, and oxcrypto zeroizes its own copies of padded blocks and outputs. oxcrypto read the upstream source and requires `ZeroizeOnDrop` at compile time, but has not independently verified that memory is erased. This covers memory owned by Rust only. The `bytes` keys, plaintexts and ciphertexts you pass in or receive are Python objects: oxcrypto cannot wipe them, Python may copy them, and freed memory may still hold them. Values in CPU registers, on the stack of upstream code and in swap are not covered.
 
