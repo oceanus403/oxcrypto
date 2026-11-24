@@ -3,6 +3,8 @@ import unittest
 
 from oxcrypto.exchange.bign import BIGN
 from oxcrypto.exchange.ecdh import ECDH
+from oxcrypto.exchange.x448 import X448
+from oxcrypto.exchange.x25519 import X25519
 from oxcrypto.signature.ecdsa import ECDSA
 from oxcrypto.signature.ed448 import ED448
 from oxcrypto.signature.ed25519 import ED25519
@@ -84,6 +86,12 @@ LOADERS = {
         pem(d), password=b"pw"
     ),
     "ED448.load_private_der": lambda d: ED448.ED448.load_private_der(d, password=b"pw"),
+    "X25519.load_private_der": lambda d: X25519.X25519.load_private_der(
+        d, password=b"pw"
+    ),
+    "X448.load_private_pem": lambda d: X448.X448.load_private_pem(
+        pem(d), password=b"pw"
+    ),
 }
 
 
