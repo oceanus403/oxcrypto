@@ -1,6 +1,8 @@
 from collections.abc import Iterable
 from typing import ClassVar, final
 
+from . import XofHasher
+
 @final
 class BASH_PRG_HASH:
     BASH_PRG128_1: ClassVar[BASH_PRG_HASH]
@@ -14,3 +16,4 @@ class BASH_PRG_HASH:
     def digest_chunks(
         self, chunks: Iterable[bytes], /, length: int, *, header: bytes = b""
     ) -> bytes: ...
+    def new(self, *, header: bytes = b"") -> XofHasher: ...

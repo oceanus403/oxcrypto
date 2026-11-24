@@ -1,6 +1,8 @@
 from collections.abc import Iterable
 from typing import ClassVar, final
 
+from . import XofHasher
+
 @final
 class CSHAKE:
     CSHAKE128: ClassVar[CSHAKE]
@@ -24,3 +26,6 @@ class CSHAKE:
         customization: bytes = b"",
         function_name: bytes = b"",
     ) -> bytes: ...
+    def new(
+        self, *, customization: bytes = b"", function_name: bytes = b""
+    ) -> XofHasher: ...

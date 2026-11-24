@@ -19,5 +19,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     xof.add_class::<shake::Shake>()?;
     xof.add_class::<tuple_hash::TupleHashFunction>()?;
     xof.add_class::<turboshake::Turboshake>()?;
+    xof.add_class::<template::Hasher>()?;
+    xof.add_class::<template::Reader>()?;
     module.add_submodule(&xof)
 }

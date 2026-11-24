@@ -11,12 +11,12 @@ extendable_output! {
     /// Bash programmable hash with an optional header.
     BashPrg, "BASH_PRG_HASH", "oxcrypto.xof.bash_prg_hash"
     options(header: &[u8] = b"" as &[u8]) {
-        BashPrg128_1 => BashPrgHash1281::try_new_customized(header).map_err(header_error)?,
-        BashPrg128_2 => BashPrgHash1282::try_new_customized(header).map_err(header_error)?,
-        BashPrg192_1 => BashPrgHash1921::try_new_customized(header).map_err(header_error)?,
-        BashPrg192_2 => BashPrgHash1922::try_new_customized(header).map_err(header_error)?,
-        BashPrg256_1 => BashPrgHash2561::try_new_customized(header).map_err(header_error)?,
-        BashPrg256_2 => BashPrgHash2562::try_new_customized(header).map_err(header_error)?,
+        BashPrg128_1 => Box::new(BashPrgHash1281::try_new_customized(header).map_err(header_error)?),
+        BashPrg128_2 => Box::new(BashPrgHash1282::try_new_customized(header).map_err(header_error)?),
+        BashPrg192_1 => Box::new(BashPrgHash1921::try_new_customized(header).map_err(header_error)?),
+        BashPrg192_2 => Box::new(BashPrgHash1922::try_new_customized(header).map_err(header_error)?),
+        BashPrg256_1 => Box::new(BashPrgHash2561::try_new_customized(header).map_err(header_error)?),
+        BashPrg256_2 => Box::new(BashPrgHash2562::try_new_customized(header).map_err(header_error)?),
     }
 }
 

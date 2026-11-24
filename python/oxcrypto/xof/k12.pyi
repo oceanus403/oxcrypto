@@ -1,6 +1,8 @@
 from collections.abc import Iterable
 from typing import ClassVar, final
 
+from . import XofHasher
+
 @final
 class K12:
     KT128: ClassVar[K12]
@@ -12,3 +14,4 @@ class K12:
     def digest_chunks(
         self, chunks: Iterable[bytes], /, length: int, *, customization: bytes = b""
     ) -> bytes: ...
+    def new(self, *, customization: bytes = b"") -> XofHasher: ...
