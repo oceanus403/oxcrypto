@@ -55,6 +55,8 @@ independently. The `rsa` README tracks remaining work in
   MGF1 groups are not run.
 - The `rsa` decoder rejects keys whose larger prime is wider than half the
   modulus, and multi-prime keys.
+- Keys with the `id-RSASSA-PSS` algorithm identifier (without parameters) load
+  as ordinary RSA keys. oxcrypto does not restrict them to PSS signatures.
 - Private-key operations do not use CRT (see
   [Zeroization](./index.mdx#zeroization)), which makes them several times
   slower.
