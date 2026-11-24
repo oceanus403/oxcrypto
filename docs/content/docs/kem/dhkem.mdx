@@ -1,0 +1,43 @@
+---
+title: DHKEM
+description: Diffie-Hellman KEM from RFC 9180 (HPKE).
+---
+
+```python
+from oxcrypto.kem.dhkem import DHKEM
+
+private_key = DHKEM.X25519_HKDF_SHA256.generate()
+ciphertext, shared_secret = private_key.public_key().encapsulate()
+assert private_key.decapsulate(ciphertext) == shared_secret
+```
+
+| Variant | Private key | Public key | Ciphertext | Shared secret |
+| --- | --- | --- | --- | --- |
+| `X25519_HKDF_SHA256` | 32 bytes | 32 bytes | 32 bytes | 32 bytes |
+
+The shared secret is the RFC 9180 `ExtractAndExpand` output over the
+Diffie-Hellman value and `enc || pkR`, so it matches the `shared_secret` of
+HPKE `Encap`/`Decap`. The ciphertext is the ephemeral public key `enc`.
+Private keys serialize clamped, as RFC 9180 section 7.1.2 requires. A
+ciphertext that gives an all-zero X25519 output raises `ValueError`.
+
+- Standard: RFC 9180 (February 2022). Only X25519 is available; see
+  [not yet available](./index.mdx#not-yet-available).
+- Crate: RustCrypto [`dhkem`](https://crates.io/crates/dhkem) 0.1.1 with
+  `x25519-dalek` 3.0.0 and `hkdf`/`sha2`, stable releases, no published audit.
+  Builds with Rust 1.88.
+- Vectors: RFC 9180 Appendix A.1.1, A.1.2, A.2.1 and A.2.2 (the X25519 modes
+  without sender authentication).
+
+## Zeroization
+
+Retained state: the X25519 `StaticSecret`. `x25519-dalek` wipes it on drop
+when its `zeroize` feature is on. `dhkem`'s own `zeroize` feature does not
+enable it, so oxcrypto enables `x25519-dalek/zeroize` directly. The gap is
+tracked upstream in
+[RustCrypto/KEMs#395](https://github.com/RustCrypto/KEMs/issues/395) (patch
+prepared).
+
+Short-lived copies not wiped by the upstream crate: the ephemeral X25519
+secret during encapsulation and the HKDF state; oxcrypto wipes the raw
+Diffie-Hellman value and the derived shared secret it handles.
