@@ -33,6 +33,9 @@ Zeroization does not cover:
 - Short-lived copies `elliptic-curve` makes on the stack during
   `diffie_hellman`: the projective and affine shared point. An upstream patch
   is prepared for RustCrypto/traits.
+- The scalar copy `bignp256` makes on the stack while encoding a BIGN-256
+  private key as PKCS#8 (`to_der`/`to_pem`). An upstream patch is prepared for
+  RustCrypto/elliptic-curves.
 - The PBES2 key that `pkcs5` derives from `password` while encrypting or
   decrypting a PKCS#8 document; `pkcs5` 0.8.1 does not wipe it. An upstream
   patch is prepared for RustCrypto/formats.
