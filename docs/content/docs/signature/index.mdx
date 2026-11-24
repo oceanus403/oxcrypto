@@ -1,6 +1,6 @@
 ---
 title: Signatures
-description: Sign and verify messages with RSA, DSA and elliptic-curve key pairs.
+description: Sign and verify messages with RSA, DSA, elliptic-curve, post-quantum and stateful hash-based signatures.
 ---
 
 Each selector variant names a signature scheme, and for RSA and DSA its hash,
@@ -30,6 +30,18 @@ from `oxcrypto.hash` raise `TypeError`.
 - [ECDSA](./ecdsa.mdx) P-224, P-256, P-384, P-521, secp256k1, brainpoolP256r1,
   brainpoolP384r1, brainpoolP256t1 and brainpoolP384t1.
 - [Schnorr](./schnorr.mdx) BIP 340 Schnorr signatures over secp256k1.
+- [ML-DSA](./ml_dsa.mdx) FIPS 204 module-lattice signatures (`ml-dsa` 0.1.2).
+- [SLH-DSA](./slh_dsa.mdx) FIPS 205 stateless hash-based signatures
+  (`slh-dsa` 0.2.0-rc.5, pre-release).
+- [FN-DSA](./fn_dsa.mdx) Experimental: FIPS 206 is still a draft (`fn-dsa` 0.4.0).
+- [XMSS and XMSS^MT](./xmss.mdx) RFC 8391 and NIST SP 800-208 stateful
+  hash-based signatures (`xmss` 0.1.0-pre.0, pre-release).
+
+ML-DSA, SLH-DSA, FN-DSA and XMSS keys also load from and serialize to their
+raw encodings with `load_private_key`, `load_public_key` and `to_bytes()`, and
+accept an optional `context` of up to 255 bytes where the standard defines one.
+XMSS keys are stateful: each signature advances the key, and `remaining`
+reports how many signatures are left.
 
 ## Keys
 
@@ -43,7 +55,10 @@ draws key material from the operating system CSPRNG.
 The upstream crates are written to zeroize the secret parts of the key objects
 oxcrypto keeps when they are freed: the RSA private exponent and primes
 (`rsa`), the DSA private component `x` (`dsa`) and the secret scalar of
-`ecdsa::SigningKey` and `k256::schnorr::SigningKey`. oxcrypto has not
+`ecdsa::SigningKey` and `k256::schnorr::SigningKey`, the ML-DSA seed and
+expanded key, the SLH-DSA `SK.seed` and `SK.prf`, the FN-DSA decoded signing
+key and the XMSS key bytes with their index. oxcrypto keeps the encoded FN-DSA
+key in a zeroizing buffer. oxcrypto has not
 verified this independently beyond reading the crate sources. The DER and raw
 buffers oxcrypto builds while serializing a private key are wiped before they
 are freed.
@@ -53,9 +68,8 @@ the Montgomery parameters of `p` that it references). oxcrypto therefore drops
 the CRT values right after a key is generated or loaded, so the key object
 keeps only state that `rsa` zeroizes, and private-key operations use the
 slower non-CRT path. CRT is blocked (upstream:
-[RustCrypto/RSA#794](https://github.com/RustCrypto/RSA/issues/794), patches
-prepared for `rsa` and `crypto-bigint`) and will be re-enabled once a release
-zeroizes these values.
+[RustCrypto/RSA#794](https://github.com/RustCrypto/RSA/issues/794)) until a
+release zeroizes these values.
 
 Zeroization does not cover:
 
@@ -68,33 +82,17 @@ Zeroization does not cover:
     `crypto-bigint` temporaries during RSA private operations and DSA signing
     (blinding factors, resized copies of `x`, the nonce `k` and its inverse).
   - ECDSA and Schnorr: the encoded secret scalar and the ephemeral scalar `k`
-    in `ecdsa`, and the BIP 340 nonce inputs in `k256`. Upstream patches are
-    prepared for `rfc6979`, `ecdsa` and `k256`.
+    in `ecdsa`, and the BIP 340 nonce inputs in `k256`.
   - All deterministic-nonce schemes: the RFC 6979 HMAC_DRBG state `K` and `V`.
+  - ML-DSA: the mask `y`, `ρ″`, `w`, `c·s1`, `c·s2`, `c·t0` and the signing
+    randomness. SLH-DSA: hash and WOTS+ chain temporaries. FN-DSA: sampler and
+    key generation buffers. XMSS: chain values and key generation buffers.
+  - The ML-DSA and SLH-DSA buffers built while encoding PKCS#8, before any
+    password encryption.
 - The PBES2 key that `pkcs5` derives from `password` while encrypting or
-  decrypting a PKCS#8 document; `pkcs5` 0.8.1 does not wipe it. An upstream
-  patch is prepared for RustCrypto/formats.
+  decrypting a PKCS#8 document; `pkcs5` 0.8.1 does not wipe it.
 - Copies left behind when Rust moves a key into its Python object.
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are
 gone from process memory.
 
-## Alternatives evaluated
-
-The upstream-first policy asks for other maintained, permissively licensed
-crates before an algorithm is deferred. None of these qualified, so SM2 and
-BIGN-256 signatures stay blocked on the RustCrypto patch:
-
-| Crate | License | Last release | Declared `rust-version` | Reason not used |
-| --- | --- | --- | --- | --- |
-| `libsm` 0.6.1 | Apache-2.0 | 2026-05 | none | Secret key is a heap `num_bigint::BigUint` with variable-time arithmetic and no zeroization |
-| `efficient-sm2` 0.2.5 | Apache-2.0 | 2026-05 | none | `KeyPair` holds the secret scalar with no `Drop` or `zeroize`; depends on `libsm` |
-| `smcrypto` 0.3.1 | MIT | 2024-08 | none | Keys are hex `String`s handled with `num-bigint`; no zeroization; inactive since 2024 |
-| `gm-sm2` 0.13.0 | MIT | 2024-04 | none | `Sm2PrivateKey` has a public `d` field, derives `Clone`/`Debug`, and has no `Drop`; inactive since 2024 |
-| `gmsm` 0.1.0 | Apache-2.0 | 2021-08 | none | `BigUint` secret key, no zeroization, unmaintained |
-| `bign256` 0.13.1 | Apache-2.0 OR MIT | 2024-01 | 1.65 | Older RustCrypto release of `bignp256`, same missing signing-key wipe, superseded |
-| `bee2-rs` 0.2.3 | Apache-2.0 | 2025-08 | none | Single-author FFI bindings to the C Bee2 library built with CMake and bindgen; below the maturity bar and not Rust-native |
-
-No other BIGN crate is published on crates.io (`bign-genk` is the nonce
-generator `bignp256` already uses). Every candidate failed the zeroization or
-maturity check, so their Rust 1.88 builds and test vectors were not pursued.
