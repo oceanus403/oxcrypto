@@ -1,13 +1,30 @@
 use std::fmt::Display;
 
-use pyo3::exceptions::PyValueError;
+use pyo3::exceptions::{PyOverflowError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
-pub(super) fn length(length: isize, min: usize, max: u64) -> PyResult<usize> {
-    usize::try_from(length)
-        .ok()
-        .filter(|&length| length >= min && length as u64 <= max)
+/// An integer argument; values outside `0..2**128` are `None` so that they raise
+/// `ValueError` rather than `OverflowError`.
+pub(super) struct Int(pub(super) Option<u128>);
+
+impl FromPyObject<'_, '_> for Int {
+    type Error = PyErr;
+
+    fn extract(obj: Borrowed<'_, '_, PyAny>) -> PyResult<Self> {
+        match obj.extract::<u128>() {
+            Ok(value) => Ok(Self(Some(value))),
+            Err(error) if error.is_instance_of::<PyOverflowError>(obj.py()) => Ok(Self(None)),
+            Err(error) => Err(error),
+        }
+    }
+}
+
+pub(super) fn length(length: Int, min: usize, max: u64) -> PyResult<usize> {
+    length
+        .0
+        .filter(|&length| length >= min as u128 && length <= u128::from(max))
+        .map(|length| length as usize)
         .ok_or_else(|| PyValueError::new_err(format!("length must be between {min} and {max}")))
 }
 
@@ -50,7 +67,7 @@ macro_rules! digest_kdf {
                 py: ::pyo3::Python<'py>,
                 secret: &[u8],
                 $info: &[u8],
-                length: isize,
+                length: super::support::Int,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 use ::digest::OutputSizeUser;
                 match self {

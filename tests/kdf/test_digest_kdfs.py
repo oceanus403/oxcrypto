@@ -81,7 +81,7 @@ def test_matches_hashlib(kdf, variant, length):
 def test_invalid_parameters(kdf):
     keyword = KDFS[kdf][0]
     # 32 * (2**32 - 1) bytes is the first length the standards reject for SHA-256.
-    for length in (-1, 0, 32 * (2**32 - 1)):
+    for length in (-1, 0, 32 * (2**32 - 1), 2**64, 2**128):
         with pytest.raises(ValueError, match="length"):
             kdf.SHA256.derive(b"secret", length=length)
     with pytest.raises(ValueError):

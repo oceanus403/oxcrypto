@@ -98,7 +98,7 @@ def test_limits_and_composition(variant):
         algorithm.extract(b"ikm"), length=16
     )
     assert algorithm.expand(prk + b"x", length=16) != algorithm.expand(prk, length=16)
-    for length in (-1, maximum + 1):
+    for length in (-1, maximum + 1, 2**64, 2**128):
         with pytest.raises(ValueError):
             algorithm.derive(b"ikm", length=length)
         with pytest.raises(ValueError):

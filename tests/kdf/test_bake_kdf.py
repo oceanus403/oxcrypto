@@ -37,6 +37,8 @@ def test_bake_kdf_defaults_and_number_range():
     with pytest.raises(TypeError):
         derive(b"secret", number=1.0)
     with pytest.raises(TypeError):
+        derive(b"secret", number=None)
+    with pytest.raises(TypeError):
         derive("secret")
 
 
@@ -66,7 +68,7 @@ def test_belt_keyrep_sizes(key, length):
 
 def test_belt_keyrep_invalid_parameters():
     derive = BELT_KEYREP.BELT_KEYREP.derive
-    for key, length in ((16, 24), (24, 32), (32, 8), (32, -1), (32, 33)):
+    for key, length in ((16, 24), (24, 32), (32, 8), (32, -1), (32, 33), (32, 2**128)):
         with pytest.raises(ValueError, match="length"):
             derive(bytes(key), level=LEVEL, header=HEADER, length=length)
     with pytest.raises(ValueError, match="key"):

@@ -15,7 +15,7 @@ fn extract<'py, H: HmacImpl>(
     PyBytes::new(py, &prk)
 }
 
-fn output_length<H: HmacImpl>(length: isize) -> PyResult<usize> {
+fn output_length<H: HmacImpl>(length: support::Int) -> PyResult<usize> {
     support::length(length, 0, 255 * H::output_size() as u64)
 }
 
@@ -23,7 +23,7 @@ fn expand<'py, H: HmacImpl + Sync>(
     py: Python<'py>,
     prk: &[u8],
     info: &[u8],
-    length: isize,
+    length: support::Int,
 ) -> PyResult<Bound<'py, PyBytes>> {
     let length = output_length::<H>(length)?;
     let hkdf = GenericHkdf::<H>::from_prk(prk).map_err(|_| {
@@ -37,7 +37,7 @@ fn derive<'py, H: HmacImpl>(
     ikm: &[u8],
     salt: Option<&[u8]>,
     info: &[u8],
-    length: isize,
+    length: support::Int,
 ) -> PyResult<Bound<'py, PyBytes>> {
     let length = output_length::<H>(length)?;
     support::derive(py, length, |output| {
@@ -78,7 +78,7 @@ macro_rules! hkdf {
                 py: Python<'py>,
                 prk: &[u8],
                 info: &[u8],
-                length: isize,
+                length: support::Int,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
                     $(Self::$variant => expand::<$hmac>(py, prk, info, length)),+
@@ -93,7 +93,7 @@ macro_rules! hkdf {
                 ikm: &[u8],
                 salt: Option<&[u8]>,
                 info: &[u8],
-                length: isize,
+                length: support::Int,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
                     $(Self::$variant => derive::<$hmac>(py, ikm, salt, info, length)),+
