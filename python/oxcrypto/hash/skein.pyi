@@ -1,0 +1,15 @@
+from collections.abc import Iterable
+from typing import ClassVar, final
+
+@final
+class SKEIN:
+    SKEIN256_256: ClassVar[SKEIN]
+    SKEIN256_512: ClassVar[SKEIN]
+    SKEIN512_256: ClassVar[SKEIN]
+    SKEIN512_512: ClassVar[SKEIN]
+    SKEIN1024_256: ClassVar[SKEIN]
+    SKEIN1024_512: ClassVar[SKEIN]
+    SKEIN1024_1024: ClassVar[SKEIN]
+
+    def digest(self, data: bytes, /) -> bytes: ...
+    def digest_chunks(self, chunks: Iterable[bytes], /) -> bytes: ...
