@@ -18,9 +18,9 @@ The hash API supports SHA-2, SHA-3, Keccak, SHA-1, BLAKE3, BLAKE2, MD5, RIPEMD, 
 
 ## Build and test
 
-With Python 3.10+ and Rust 1.88+ in a virtual environment:
+With uv, Python 3.10+, and Rust 1.88+:
 
 ```sh
-python -m pip install .
-python -m unittest discover -s tests
+uv run --locked python -m unittest discover -s tests
+uv build
 ```

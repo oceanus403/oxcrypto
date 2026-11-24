@@ -30,11 +30,11 @@ jobs:
       RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
+          version: "0.13.6"
           python-version: ${{ matrix.python }}
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
-      - run: python -m pip install "maturin>=1.9,<2"
-      - run: maturin build --locked --release --interpreter python
-      - run: python -m pip install target/wheels/*.whl
-      - run: python -m unittest discover -s tests -v
+      - run: uv lock --check
+      - run: uv build
+      - run: uv run --isolated --no-project --with dist/*.whl python -m unittest discover -s tests -v
