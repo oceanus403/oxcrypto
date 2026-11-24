@@ -1,6 +1,7 @@
 use pyo3::prelude::*;
 use pyo3::types::PyModule;
 
+mod blind_rsa;
 mod bls;
 mod dsa;
 mod ecdsa;
@@ -46,5 +47,9 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     signature.add_class::<sr25519::Variant>()?;
     signature.add_class::<sr25519::PrivateKey>()?;
     signature.add_class::<sr25519::PublicKey>()?;
+    signature.add_class::<blind_rsa::Variant>()?;
+    signature.add_class::<blind_rsa::PrivateKey>()?;
+    signature.add_class::<blind_rsa::PublicKey>()?;
+    signature.add_class::<blind_rsa::Blinding>()?;
     module.add_submodule(&signature)
 }

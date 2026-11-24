@@ -45,6 +45,7 @@ blake2 = { version = "0.11", features = ["zeroize"] }
 blake2b_simd = "1.0.5"
 blake2s_simd = "1.0.5"
 blake3 = { version = "1.8", features = ["traits-preview", "zeroize"] }
+blind-rsa-signatures = "0.19.0"
 block-buffer = "0.12"
 block-padding = "0.4"
 blowfish = { version = "0.10", features = ["zeroize"] }
