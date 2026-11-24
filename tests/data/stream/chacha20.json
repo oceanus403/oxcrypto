@@ -1,0 +1,250 @@
+[
+  {
+    "variant": "CHACHA8",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC1 - All zero key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000000000000000000",
+    "offset": 0,
+    "keystream_hex": "3e00ef2f895f40d67f5bb8e81f09a5a12c840ec3ce9a7f3b181be188ef711a1e984ce172b9216f419f445367456d5619314a42a3da86b001387bfdb80e0cfe42"
+  },
+  {
+    "variant": "CHACHA8",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC2 - Single bit in key set. All zero IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000000000000000000",
+    "offset": 0,
+    "keystream_hex": "cf5ee9a0494aa9613e05d5ed725b804b12f4a465ee635acc3a311de8740489ea289d04f43c7518db56eb4433e498a1238cd8464d3763ddbb9222ee3bd8fae3c8"
+  },
+  {
+    "variant": "CHACHA8",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC3 - Single bit in IV set. All zero key (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000100000000000000",
+    "offset": 0,
+    "keystream_hex": "2b8f4bb3798306ca5130d47c4f8d4ed13aa0edccc1be6942090faeeca0d7599b7ff0fe616bb25aa0153ad6fdc88b954903c22426d478b97b22b8f9b1db00cf06"
+  },
+  {
+    "variant": "CHACHA8",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "00000000ffffffffffffffff",
+    "offset": 0,
+    "keystream_hex": "e163bbf8c9a739d18925ee8362dad2cdc973df05225afb2aa26396f2a9849a4a445e0547d31c1623c537df4ba85c70a9884a35bcbf3dfab077e98b0f68135f5481d4933f8b322ac0cd762c27235ce2b31534e0244a9a2f1fd5e94498d47ff108790c009cf9e1a348032a7694cb28024cd96d3498361edb1785af752d187ab54b4194b9407d743285217760b19d0548294855d4c1620cdff381657e106ca539e3e41cc0eaafcb1c502bce537275567f72cae2c076b7de295233132517e140ecf1b7b4f9de5e87123d72ae0fa8672bbe5b73c5382ddd779a963c91e40b6b9eaf39f53b3982d9e4ac76dfac3d5070373cf9e54036c9f0e9dbb327371d2e693086998991d340f91458804b2445641e24189956674baec8120ac451f9bddd14b65e992c526cabf185ea53fd0abd2db88de9fe88e19d3f26dc6ba4b9014924064d15e67901b9bf0f4eb76c3e06be3d1ca73289ff819a9dbf456f73686c5cf9207510f37d95a24249e11e779d301237af5a2bd3e6f34d7123811e26bb016c73d54a6d398b4e9bbcd2ee4c31cbd3326148004684f27847ceac28c341a894a670a0818324446468d08ca1c72bcbd1ce7efd73d67d53c671c35ea57700d8b581e52e238a7e25dda3e1c1e35d96bdb9cad13546971b1e5fdb2e83216fef93e5457de48a5ed81f7e4b95484834a58b6af8cce9545bbbdc58929a1deb2f6aebf0dc2079f644e3"
+  },
+  {
+    "variant": "CHACHA8",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "00000000ffffffffffffffff",
+    "offset": 32,
+    "keystream_hex": "445e0547d31c1623c537df4ba85c70a9884a35bcbf3dfab077e98b0f68135f5481d4933f8b322ac0cd762c27235ce2b31534e0244a9a2f1fd5e94498d47ff108"
+  },
+  {
+    "variant": "CHACHA12",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC1 - All zero key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000000000000000000",
+    "offset": 0,
+    "keystream_hex": "9bf49a6a0755f953811fce125f2683d50429c3bb49e074147e0089a52eae155f0564f879d27ae3c02ce82834acfa8c793a629f2ca0de6919610be82f411326be"
+  },
+  {
+    "variant": "CHACHA12",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC2 - Single bit in key set. All zero IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000000000000000000",
+    "offset": 0,
+    "keystream_hex": "12056e595d56b0f6eef090f0cd25a20949248c2790525d0f930218ff0b4ddd10a6002239d9a454e29e107a7d06fefdfef0210feba044f9f29b1772c960dc29c0"
+  },
+  {
+    "variant": "CHACHA12",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC3 - Single bit in IV set. All zero key (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000100000000000000",
+    "offset": 0,
+    "keystream_hex": "64b8bdf87b828c4b6dbaf7ef698de03df8b33f635714418f9836ade59be1296946c953a0f38ecffc9ecb98e81d5d99a5edfc8f9a0a45b9e41ef3b31f028f1d0f"
+  },
+  {
+    "variant": "CHACHA12",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "00000000ffffffffffffffff",
+    "offset": 0,
+    "keystream_hex": "04bf88dae8e47a228fa47b7e6379434ba664a7d28f4dab84e5f8b464add20c3acaa69c5ab221a23a57eb5f345c96f4d1322d0a2ff7a9cd43401cd536639a615a5c9429b55ca3c1b55354559669a154aca46cd761c41ab8ace385363b95675f068e18db5a673c11291bd4187892a9a3a33514f3712b26c13026103298ed76bc9a19e1c370231e9f3351c2e71c5d0635d8e9908ebebfbaa1f493c1accd015f7d504582c1b3d52449d7a707f5d136bf83e019643902fe052ad8577a037343e128f43514fed8b5b612ebdf26851de269e2e2398358383cd0067864bfb4e835613e2faa2b4759c7a615614176a133f6f30d063a64a8274a558773e537dcc0753a12089c90e1574d00e2e444efc18f1ccfa8ec328163a909c45dfcdb1b92049b2d01d5dec0f6f102eb3e63b724b7b0acd038962ca2a153e6b4756bfbb870d20d30c9701ec3fa344e26b02d4ce834630d2a1889df42f07d48ea08609fac95df29baef9b89bc66265947a35085f7c19bf30ca6019e48a736fdbb1e49236b3538f2f9fe982882b0524fd01f213f016326adcd8503dcd928efc1a02f824b9e9d998cd73ef25d52e6e6bb2ff8b0284c7565e26868efd6c1a86dad733417fb80606eb5bb3a9f5e16f52d6857a1a602a7fc6ddd578ca868f1e51aadd3209034a4740036de08a7a906067c997f01e4e334cba913407c7a462a968b272834d2d66df24922f4302c"
+  },
+  {
+    "variant": "CHACHA12",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "00000000ffffffffffffffff",
+    "offset": 32,
+    "keystream_hex": "caa69c5ab221a23a57eb5f345c96f4d1322d0a2ff7a9cd43401cd536639a615a5c9429b55ca3c1b55354559669a154aca46cd761c41ab8ace385363b95675f06"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC1 - All zero key and IV (32-byte key).)",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "0000000000000000",
+    "offset": 0,
+    "keystream_hex": "76b8e0ada0f13d90405d6ae55386bd28bdd219b8a08ded1aa836efcc8b770dc7da41597c5157488d7724e03fb8d84a376a43b8f41518a11cc387b669b2ee6586"
+  },
+  {
+    "variant": "CHACHA20",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC1 - All zero key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000000000000000000",
+    "offset": 0,
+    "keystream_hex": "76b8e0ada0f13d90405d6ae55386bd28bdd219b8a08ded1aa836efcc8b770dc7da41597c5157488d7724e03fb8d84a376a43b8f41518a11cc387b669b2ee6586"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC2 - Single bit in key set. All zero IV (32-byte key).)",
+    "key_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "0000000000000000",
+    "offset": 0,
+    "keystream_hex": "c5d30a7ce1ec119378c84f487d775a8542f13ece238a9455e8229e888de85bbd29eb63d0a17a5b999b52da22be4023eb07620a54f6fa6ad8737b71eb0464dac0"
+  },
+  {
+    "variant": "CHACHA20",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC2 - Single bit in key set. All zero IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000000000000000000",
+    "offset": 0,
+    "keystream_hex": "c5d30a7ce1ec119378c84f487d775a8542f13ece238a9455e8229e888de85bbd29eb63d0a17a5b999b52da22be4023eb07620a54f6fa6ad8737b71eb0464dac0"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC3 - Single bit in IV set. All zero key (32-byte key).)",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "0100000000000000",
+    "offset": 0,
+    "keystream_hex": "ef3fdfd6c61578fbf5cf35bd3dd33b8009631634d21e42ac33960bd138e50d32111e4caf237ee53ca8ad6426194a88545ddc497a0b466e7d6bbdb0041b2f586b"
+  },
+  {
+    "variant": "CHACHA20",
+    "source": "Crypto++ TestVectors/chacha.txt: http://tools.ietf.org/html/draft-strombergson-chacha-test-vectors (TC3 - Single bit in IV set. All zero key (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "000000000100000000000000",
+    "offset": 0,
+    "keystream_hex": "ef3fdfd6c61578fbf5cf35bd3dd33b8009631634d21e42ac33960bd138e50d32111e4caf237ee53ca8ad6426194a88545ddc497a0b466e7d6bbdb0041b2f586b"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).)",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "ffffffffffffffff",
+    "offset": 0,
+    "keystream_hex": "d9bf3f6bce6ed0b54254557767fb57443dd4778911b606055c39cc25e674b8363feabc57fde54f790c52c8ae43240b79d49042b777bfd6cb80e931270b7f50eb5bac2acd86a836c5dc98c116c1217ec31d3a63a9451319f097f3b4d6dab0778719477d24d24b403a12241d7cca064f790f1d51ccaff6b1667d4bbca1958c43062d83c32143f7d743a87f710c3202af7d30046775865f3934958597bb38ffe32c7c5b456e3e5457d203bb45d304d014d46709ea4db71a935efc388cefa5b894e5d1076a95ec7791ab0ad55c2a2fac3c61e35bae153036763326d632c9e004bc6da45d5fc9486c29f002e40a7ab619ddca1a660765f853c77e1ff44c2a4f49344f7530dc05190bd9a256fe38cede7daa540904135bec993088e712276467166a6304f1fc26c9dda89cee93d15441c88fc15e143db941bbb42424a36e5c8f5aaa492bfeed0ba93348aa786f40114f4895a6b21a11db8937a510b2a099f75c1e03e7a6e3e281ec9c66d400f36c232798c6496048028c8d7320f43e97a56d6c4d11838fd5dd8f45df7de235225b5f1c41c3afed4ec0526ab38dcb8597770803f1261cd22cfeaec86612e53defc29848c055053c6b1d462a3cf09b228e47211afba0af4e4c2b336e6ee2f471823808523f073c1bc8785d258ac2bd580209a82a87527393df828b6a6728abd7aad0485bff5ce92c8db78b1e63929fc76a905e8c7af310"
+  },
+  {
+    "variant": "CHACHA20",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "00000000ffffffffffffffff",
+    "offset": 0,
+    "keystream_hex": "d9bf3f6bce6ed0b54254557767fb57443dd4778911b606055c39cc25e674b8363feabc57fde54f790c52c8ae43240b79d49042b777bfd6cb80e931270b7f50eb5bac2acd86a836c5dc98c116c1217ec31d3a63a9451319f097f3b4d6dab0778719477d24d24b403a12241d7cca064f790f1d51ccaff6b1667d4bbca1958c43062d83c32143f7d743a87f710c3202af7d30046775865f3934958597bb38ffe32c7c5b456e3e5457d203bb45d304d014d46709ea4db71a935efc388cefa5b894e5d1076a95ec7791ab0ad55c2a2fac3c61e35bae153036763326d632c9e004bc6da45d5fc9486c29f002e40a7ab619ddca1a660765f853c77e1ff44c2a4f49344f7530dc05190bd9a256fe38cede7daa540904135bec993088e712276467166a6304f1fc26c9dda89cee93d15441c88fc15e143db941bbb42424a36e5c8f5aaa492bfeed0ba93348aa786f40114f4895a6b21a11db8937a510b2a099f75c1e03e7a6e3e281ec9c66d400f36c232798c6496048028c8d7320f43e97a56d6c4d11838fd5dd8f45df7de235225b5f1c41c3afed4ec0526ab38dcb8597770803f1261cd22cfeaec86612e53defc29848c055053c6b1d462a3cf09b228e47211afba0af4e4c2b336e6ee2f471823808523f073c1bc8785d258ac2bd580209a82a87527393df828b6a6728abd7aad0485bff5ce92c8db78b1e63929fc76a905e8c7af310"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).)",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "ffffffffffffffff",
+    "offset": 32,
+    "keystream_hex": "3feabc57fde54f790c52c8ae43240b79d49042b777bfd6cb80e931270b7f50eb5bac2acd86a836c5dc98c116c1217ec31d3a63a9451319f097f3b4d6dab07787"
+  },
+  {
+    "variant": "CHACHA20",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (All one's key and IV (32-byte key).) with a zero-prefixed 96-bit nonce",
+    "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce_hex": "00000000ffffffffffffffff",
+    "offset": 32,
+    "keystream_hex": "3feabc57fde54f790c52c8ae43240b79d49042b777bfd6cb80e931270b7f50eb5bac2acd86a836c5dc98c116c1217ec31d3a63a9451319f097f3b4d6dab07787"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (Counter crosses 32-bit boundary (0xffffffff*64))",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "0000000000000000",
+    "offset": 274877906880,
+    "keystream_hex": "ace4cd09e294d1912d4ad205d06f95d9c2f2bfcf453e8753f128765b62215f4d92c74f2f626c6a640c0b1284d839ec81f1696281dafc3e684593937023b58b1d3db41d3aa0d329285de6f225e6e24bd59c9a17006943d5c9b680e3873bdc683a5819469899989690c281cd17c96159af0682b5b903468a61f50228cf09622b5a46f0f6efee15c8f1b198cb49d92b990867905159440cc723916dc0012826981039ce1766aa2542b05db3bd809ab142489d5dbfe1273e7399637b4b3213768aaa89b1889375e99fe2442c4f68adf54158f4b8135713d00999b92b38e3aafe5ff4959b1834be3dc54fc36aa9d32eb121e0f688b90e7c7e2649f4aaef407bdd2b9409efec03114cb5d4ffd1788e0fe1897bd176c1311e368368c657a5ee55c9ca03cc71744f030822d53a0486a97b9d98240274fadeaf262bd81b58bce3dfa98414c24b5bc517fd91993a6b2e6232b0502125c6f48a6921e2dda8eb6b3c4ecf2aae889602ad90b5d2537ff45df525c67b983b51dbd23e1280aa656eae85b63cc42de8c70e7c19c1d66e3f902bea9d1acfd3326b5985ad7c8cabd431acbc62976ce523c938ea447d4af0f560dc52b0ab1d7d66a42ab8272e2c40bd66470fe6f6884612a11d899a0b7eb54907bbedd6483efced1f15621d4673ff928c5aab5f465257123679ef17c39648c537e150108e0f6608732e9f5b240689eeb5402fa04ccb89b7ca9649a361c526b41ed110402d9497715b03441118bc4953fcbef395267570bd43ec0eef7b6167f14fed205eb812907d0c134dc49fa5b18f5a3a3a9bd0a71b2ffe445ee4fabeb4054cc922ba360e4589b681f01e2a43b5a0c0f0c39a5adb94b3bc2d20ff7f287fdf17f53b7cb5e3a1abd46fc0819a3559c03c6b4106603066359a4a09b468b6dfef8a363c7b31d9e88abb85914f4a27c30e9915c66aac35769e481c87aee4c3138cf40f288ed3c172ffc17d3d78f8d32c3c756c13cfbfb95f3ecce6d8b54344d78998f58148c4b43b1a6201abff3d4fb4b76e3bba104cfaa55d8da4319a9e0606644b07dc204e9635502186c1ef9e43322efd69f86d4da1f6a98bf0b800ba04bd9fba5c5be8ec49d48d9eecbadee669ef69c9522c730110bb8339af0e45185262c9183307c5eea59de5095cac26e8428d4ca9e44dcf8fc7b41f9624a2dba36f44415bac489bf46cb6bb1bd2b70d719772fdabb3b166ea615abdf208c39ba8a708d933cbc8a3236d4a15629fcaa35e00c2b361527326e7ab51409a7de42c9093346e41d3a3c4529d9557bbc01eeff927f1052b5e02f74542b04e78f1e933c67dbc2c9187527c86da77f045d4b07cf646ba9547646905f1f1170c503c0aec51ec93f303d61756318ef5999b4b8efe1c7d74b8ff0e9fd0baeb55585f41aada7a83ed42153bf9d87349ad100d40d25b1b05423e56761a32dd01a9"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (Counter crosses 32-bit boundary (0xfffffffe*64))",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "0000000000000000",
+    "offset": 274877906816,
+    "keystream_hex": "032cc123482c31711f94c941af5ab1f4155784332ed5348fe79aec5ead4c06c3f13c280d8cc49925e4a6a5922ec80e13a4cdfa840c70a1427a3cb699166991a5ace4cd09e294d1912d4ad205d06f95d9c2f2bfcf453e8753f128765b62215f4d92c74f2f626c6a640c0b1284d839ec81f1696281dafc3e684593937023b58b1d3db41d3aa0d329285de6f225e6e24bd59c9a17006943d5c9b680e3873bdc683a5819469899989690c281cd17c96159af0682b5b903468a61f50228cf09622b5a46f0f6efee15c8f1b198cb49d92b990867905159440cc723916dc0012826981039ce1766aa2542b05db3bd809ab142489d5dbfe1273e7399637b4b3213768aaa89b1889375e99fe2442c4f68adf54158f4b8135713d00999b92b38e3aafe5ff4959b1834be3dc54fc36aa9d32eb121e0f688b90e7c7e2649f4aaef407bdd2b9409efec03114cb5d4ffd1788e0fe1897bd176c1311e368368c657a5ee55c9ca03cc71744f030822d53a0486a97b9d98240274fadeaf262bd81b58bce3dfa98414c24b5bc517fd91993a6b2e6232b0502125c6f48a6921e2dda8eb6b3c4ecf2aae889602ad90b5d2537ff45df525c67b983b51dbd23e1280aa656eae85b63cc42de8c70e7c19c1d66e3f902bea9d1acfd3326b5985ad7c8cabd431acbc62976ce523c938ea447d4af0f560dc52b0ab1d7d66a42ab8272e2c40bd66470fe6f6884612a11d899a0b7eb54907bbedd6483efced1f15621d4673ff928c5aab5f465257123679ef17c39648c537e150108e0f6608732e9f5b240689eeb5402fa04ccb89b7ca9649a361c526b41ed110402d9497715b03441118bc4953fcbef395267570bd43ec0eef7b6167f14fed205eb812907d0c134dc49fa5b18f5a3a3a9bd0a71b2ffe445ee4fabeb4054cc922ba360e4589b681f01e2a43b5a0c0f0c39a5adb94b3bc2d20ff7f287fdf17f53b7cb5e3a1abd46fc0819a3559c03c6b4106603066359a4a09b468b6dfef8a363c7b31d9e88abb85914f4a27c30e9915c66aac35769e481c87aee4c3138cf40f288ed3c172ffc17d3d78f8d32c3c756c13cfbfb95f3ecce6d8b54344d78998f58148c4b43b1a6201abff3d4fb4b76e3bba104cfaa55d8da4319a9e0606644b07dc204e9635502186c1ef9e43322efd69f86d4da1f6a98bf0b800ba04bd9fba5c5be8ec49d48d9eecbadee669ef69c9522c730110bb8339af0e45185262c9183307c5eea59de5095cac26e8428d4ca9e44dcf8fc7b41f9624a2dba36f44415bac489bf46cb6bb1bd2b70d719772fdabb3b166ea615abdf208c39ba8a708d933cbc8a3236d4a15629fcaa35e00c2b361527326e7ab51409a7de42c9093346e41d3a3c4529d9557bbc01eeff927f1052b5e02f74542b04e78f1e933c67dbc2c9187527c86da77f045d4b07cf646ba9547646905f1f117"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (Counter crosses 32-bit boundary (0xfffffffc*64))",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "0000000000000000",
+    "offset": 274877906688,
+    "keystream_hex": "98e5e54215c14f994e957fd3dd6a0309dfc3512cf12937f859a58725f16e9d4c3bfba511be065c2ae7452da187096671731a9954137ba780b808f9e93c919871582cb23e8f29e3b966b29d19e01a01debb32a8635cf49a1b178c3cd53cbf3ec512dd6174690da38fda7c125351035f99e61042c5dcfa0c312e002f0dc99962dc032cc123482c31711f94c941af5ab1f4155784332ed5348fe79aec5ead4c06c3f13c280d8cc49925e4a6a5922ec80e13a4cdfa840c70a1427a3cb699166991a5ace4cd09e294d1912d4ad205d06f95d9c2f2bfcf453e8753f128765b62215f4d92c74f2f626c6a640c0b1284d839ec81f1696281dafc3e684593937023b58b1d3db41d3aa0d329285de6f225e6e24bd59c9a17006943d5c9b680e3873bdc683a5819469899989690c281cd17c96159af0682b5b903468a61f50228cf09622b5a46f0f6efee15c8f1b198cb49d92b990867905159440cc723916dc0012826981039ce1766aa2542b05db3bd809ab142489d5dbfe1273e7399637b4b3213768aaa89b1889375e99fe2442c4f68adf54158f4b8135713d00999b92b38e3aafe5ff4959b1834be3dc54fc36aa9d32eb121e0f688b90e7c7e2649f4aaef407bdd2b9409efec03114cb5d4ffd1788e0fe1897bd176c1311e368368c657a5ee55c9ca03cc71744f030822d53a0486a97b9d98240274fadeaf262bd81b58bce3dfa98414c24b5bc517fd91993a6b2e6232b0502125c6f48a6921e2dda8eb6b3c4ecf2aae889602ad90b5d2537ff45df525c67b983b51dbd23e1280aa656eae85b63cc42de8c70e7c19c1d66e3f902bea9d1acfd3326b5985ad7c8cabd431acbc62976ce523c938ea447d4af0f560dc52b0ab1d7d66a42ab8272e2c40bd66470fe6f6884612a11d899a0b7eb54907bbedd6483efced1f15621d4673ff928c5aab5f465257123679ef17c39648c537e150108e0f6608732e9f5b240689eeb5402fa04ccb89b7ca9649a361c526b41ed110402d9497715b03441118bc4953fcbef395267570bd43ec0eef7b6167f14fed205eb812907d0c134dc49fa5b18f5a3a3a9bd0a71b2ffe445ee4fabeb4054cc922ba360e4589b681f01e2a43b5a0c0f0c39a5adb94b3bc2d20ff7f287fdf17f53b7cb5e3a1abd46fc0819a3559c03c6b4106603066359a4a09b468b6dfef8a363c7b31d9e88abb85914f4a27c30e9915c66aac35769e481c87aee4c3138cf40f288ed3c172ffc17d3d78f8d32c3c756c13cfbfb95f3ecce6d8b54344d78998f58148c4b43b1a6201abff3d4fb4b76e3bba104cfaa55d8da4319a9e0606644b07dc204e9635502186c1ef9e43322efd69f86d4da1f6a98bf0b800ba04bd9fba5c5be8ec49d48d9eecbadee669ef69c9522c730110bb8339af0e45185262c9183307c5eea59de5095cac26e8428d4ca9e44dcf8fc7b4"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (Counter crosses 32-bit boundary (0xfffffff0*64))",
+    "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce_hex": "0000000000000000",
+    "offset": 274877905920,
+    "keystream_hex": "35c5ddfad2617b5a6beddce1af0c115dbd221d7e6760d5520a74eea6eb1f9c703307014ccc1af56b7b72266e087c4193b4230de3023d86cfae19a9b71591e2c08513afb2cd7d939b5703e6883d460489ff00e3ce6eb5e1eca5e31b2a895bdb856b3de177489bdfdd97ab26141f94c771ebb94d187f2bf64172d3dc5f6feb71234c0715dcf16ba0edd15e8505fa3a97da766c9348030a4bba5734617027fc9e471125aa19c74296ac9cea414955ebf0f6781e447978f287c1201a481a07bb0f92d7865365b38f87a915fc08a8925db1124a6477f01b88eb0687606a8c53155e6f128fb6ffd03f83bff2c719a94438cef64219e1dee94ad2371985b45bb8544335bcf1cbba01aad69d86140ad06553b30817ac31ad88cce6dc45e493bcf7903955b4b4eb4efd1537b6bc772ad80ccbc2721a5359a143b999fffb5f85f9c46a193873554fd4fd66962c08d661323bd13e367ee6e64b0f7843be9b91bd285184350cf9ff7710208feffb7b7f75e46504bc4eb1db05021eaf656528f5d04c60d711527c307a8eda4de7f391b9924bc18ef13e4acef8622c724a2cda344214415e06139c057ca6fd78417f38d7c86b53d3484f085397a21594409eca7c5d193802d33cfd1c44e7c93185b3d8101e4a0c184b13f221bf40097a9c0dbbd5932d90bd342fa6f56654a7507e902ad9416ec69d692e19372707f530b4998be876cd772b39337035102b0f813905c4339ff8f0dc621ca2bc76f6a99163e0751be6f7968d9c22863a2161de3126abb102fca8ad47a035ea71358f1c418d2ba8af1afcb8ceb20dfe012d699b31d5f22828772a13a076f789b4b582e9736cdfa48e317ab1ff544360745f9eff11847eb86365dc0ab980231b0accd8da22e33867a6c2314d56688e17f6ec119b6ad7fe0a639f07ee6f7c0b5b88e8d0c97ec901636a7b62202d40d9176cf64365065ee642430787db981190a249b7771759157ba8aa3a253c48338c9e01be363682292bb181a75a51c2eeb3069951075dc92cfe58e695ab353646671336be145fe90b8c75982d565762f7c48b505b19868f36a6c3633450cb9e165e98e5e54215c14f994e957fd3dd6a0309dfc3512cf12937f859a58725f16e9d4c3bfba511be065c2ae7452da187096671731a9954137ba780b808f9e93c919871582cb23e8f29e3b966b29d19e01a01debb32a8635cf49a1b178c3cd53cbf3ec512dd6174690da38fda7c125351035f99e61042c5dcfa0c312e002f0dc99962dc032cc123482c31711f94c941af5ab1f4155784332ed5348fe79aec5ead4c06c3f13c280d8cc49925e4a6a5922ec80e13a4cdfa840c70a1427a3cb699166991a5ace4cd09e294d1912d4ad205d06f95d9c2f2bfcf453e8753f128765b62215f4d92c74f2f626c6a640c0b1284d839ec81f1696281dafc3e684593937023b58b1d"
+  },
+  {
+    "variant": "CHACHA8",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (GH 1362 feed-forward carry, block 1, rounds 8) with a zero-prefixed 96-bit nonce",
+    "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce_hex": "0000000017cfdb3a00000000",
+    "offset": 0,
+    "keystream_hex": "f4bef5ff324505f5ac995ff0069314f3584a2392f450b93a4d7b049a3d0be9148c0963d502e3585e1fc230f156f6a1c4de685737cb4677bdec137e96229eeb1cadccd48a78e6a066472f3ff5d668da0ddb96b1906a61bb2fd39d933eb8bbfc16dc43f5e461864b7e69b8b0cfda572692000000001e9d7ec5dae0d935ab4d156943ebe13c1f8e80c607d57380beaca4a70a89876354a21c188e1493a5b3c9caaaf06598aaf5f0f844e3c9ba3292855fcb510020dd88ba474dc697053e30af25f7e3b91414e4eff8ec67456f048789c5609a15a93b7e565955937297228b3f1e168d1210abbbaf12654cdf142b9d91a090f7fd8c0846774eabcf50500ee6735054"
+  },
+  {
+    "variant": "CHACHA12",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (GH 1362 feed-forward carry, block 2, rounds 12) with a zero-prefixed 96-bit nonce",
+    "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce_hex": "00000000c163c31c00000000",
+    "offset": 0,
+    "keystream_hex": "51433d526d00e44e9905838b1a69048cd0bad2e1748057a9df92bfcef09fbd24502a694cad0490134a2e182284abbb4ad413a9b0616e26c1c1798a3416402a4ddbc63b7fefaa4abf5a0d2cae19e735fd21447051a2ceafb4e99d540d2d47b5a8c1d7d09d0222765e56dd7fc9f51d140456647fa84dab10f13c3d64ec36ac97f9444cef5185eff5039b00cec268892179ec831c853c8d1bf5a0a1489690d218898363791430868e1bdb16e89776478b1d010000007bd1c25701f3fdee17147d8248e4b36903b2213832a5471546c53fd1f094dbc76a88fbed62f045a8ad87a2b2596922216d5b6b5e4802eca9658b2366fae44c6f2aec2a1de1b25e033796624a"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (GH 1362 feed-forward carry, block 3, rounds 20)",
+    "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce_hex": "8be87fdb00000000",
+    "offset": 0,
+    "keystream_hex": "0bd19bfeb4f50a08bdb20235c159586875ad7770eab9c3a29d7f218513c00fb789cfad34e144b330b2992f9624e36bd05ec35ed8ebbe6d1c5eb6d999748dbc9feeb98ee4a409a86ca038aa893c6f959848963522bf4b1a15a5fedce5efe9c479c00b46796769060892ebac40853671e7eded26bf14afb3bb5fe307ce10e191c00d1209f28aa847d0226a587a555629b70615ac920119ba611e32533183e0cca9684ec26d1518279651eda7d3f6bca87ea5bdf5e75d1f5327e0b59de58ca27ebecc09dc27064200159fb5b0bac0569cf9947f0c7793f77389e51176ca98698bda65a3c0ad915b7d89c5d7820330f0576a02000000ac54dc348ed44704f81b12ea"
+  },
+  {
+    "variant": "CHACHA20",
+    "source": "Crypto++ TestVectors/chacha.txt: https://cr.yp.to/streamciphers/timings/estreambench/submissions/salsa20/chacha8/ref/chacha.c (GH 1362 feed-forward carry, block 3, rounds 20) with a zero-prefixed 96-bit nonce",
+    "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce_hex": "000000008be87fdb00000000",
+    "offset": 0,
+    "keystream_hex": "0bd19bfeb4f50a08bdb20235c159586875ad7770eab9c3a29d7f218513c00fb789cfad34e144b330b2992f9624e36bd05ec35ed8ebbe6d1c5eb6d999748dbc9feeb98ee4a409a86ca038aa893c6f959848963522bf4b1a15a5fedce5efe9c479c00b46796769060892ebac40853671e7eded26bf14afb3bb5fe307ce10e191c00d1209f28aa847d0226a587a555629b70615ac920119ba611e32533183e0cca9684ec26d1518279651eda7d3f6bca87ea5bdf5e75d1f5327e0b59de58ca27ebecc09dc27064200159fb5b0bac0569cf9947f0c7793f77389e51176ca98698bda65a3c0ad915b7d89c5d7820330f0576a02000000ac54dc348ed44704f81b12ea"
+  },
+  {
+    "variant": "CHACHA20",
+    "source": "RFC 8439 section 2.4.2 (RustCrypto chacha20 0.10.2 tests/kats.rs)",
+    "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce_hex": "000000000000004a00000000",
+    "offset": 64,
+    "keystream_hex": "224f51f3401bd9e12fde276fb8631ded8c131f823d2c06e27e4fcaec9ef3cf788a3b0aa372600a92b57974cded2b9334794cba40c63e34cdea212c4cf07d41b769a6749f3f630f4122cafe28ec4dc47e26d4346d70b98c73f3e9c53ac40c5945398b6eda1a832c89c167eacd901d7e2bf363"
+  },
+  {
+    "variant": "CHACHA20_LEGACY",
+    "source": "RustCrypto chacha20 0.10.2 tests/kats.rs",
+    "key_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "nonce_hex": "0301040105090206",
+    "offset": 0,
+    "keystream_hex": "deeb6b9d06dff3e091bf3ad4f4d492b6dd98246f69691802e466e03bad2357870f1c6c010b6c2e650c4bf58d2d35c72ab639437069a384e03100078cc1d735a0db4e8f474ee6291460fd9197c77ed87b4c64e0d9ac685bd1c56cce021f3819cd13f49c9a3053603602582a060e59c2fbee90ab0bf7bb102d819ced03969d3bae71034fe598246583336aa744d8168e5dfff5c6d10270f125a4130e719717e783c0858b6f7964437173ea1d7556c158bc7a99e74a34d93da6bf72ac9736a215acaefd4ec031f3f13f099e3d811d83a2cf1d544a68d2752409cc6be852b0511a2e32f69aa0be91b30981584a1c56ce7546cca24d8cfdfca525d6b15eea83b6b686"
+  },
+  {
+    "variant": "XCHACHA20",
+    "source": "draft-irtf-cfrg-xchacha-03 appendix A.2 (Crypto++ TestVectors/xchacha.txt)",
+    "key_hex": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+    "nonce_hex": "404142434445464748494a4b4c4d4e4f5051525354555658",
+    "offset": 64,
+    "keystream_hex": "29624b4b1b140ace53740e405b2168540fd7d630c1f536fecd722fc3cddba7f4cca98cf9e47e5e64d115450f9b125b54449ff76141ca620a1f9cfcab2a1a8a255e766a5266b878846120ea64ad99aa479471e63befcbd37cd1c22a221fe462215cf32c74895bf505863ccddd48f62916dc6521f1ec50a5ae08903aa259d9bf607cd8026fba548604f1b6072d91bc91243a5b845f7fd171b02edc5a0a84cf28dd241146bc376e3f48df5e7fee1d11048c190a3d3deb0feb64b42d9c6fdeee290fa0e6ae2c26c0249ea8c181f7e2ffd100cbe5fd3c4f8271d62b15330cb8fdcf00b3df507ca8c924f7017b7e712d15a2eb5c50484451e54e1b4b995bd8fdd94597bb94d7af0b2c04df10ba0890899ed9293a0f55b8bafa999264035f1d4fbe7fe0aafa109a62372027e50e10cdfecca127"
+  }
+]

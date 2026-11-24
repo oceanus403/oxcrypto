@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "RABBIT_KEY_ONLY",
+    "source": "RFC 4503 appendix A.1",
+    "key_hex": "00000000000000000000000000000000",
+    "nonce_hex": "",
+    "offset": 0,
+    "keystream_hex": "02f74a1c26456bf5ecd6a536f05457b1a78ac689476c697b390c9cc515d8e88896d6731688d168da51d40c70c3a116f4"
+  },
+  {
+    "variant": "RABBIT_KEY_ONLY",
+    "source": "RFC 4503 appendix A.1",
+    "key_hex": "acc351dcf162fc3bfe363d2e29132891",
+    "nonce_hex": "",
+    "offset": 0,
+    "keystream_hex": "9c51e28784c37fe9a127f63ec8f32d3d19fc5485aa53bf96885b40f461cd76f55e4c4d20203be58a5043dbfb737454e5"
+  },
+  {
+    "variant": "RABBIT_KEY_ONLY",
+    "source": "RFC 4503 appendix A.1",
+    "key_hex": "43009bc001abe9e933c7e08715749583",
+    "nonce_hex": "",
+    "offset": 0,
+    "keystream_hex": "9b60d002fd5ceb32accd41a0cd0db10cad3eff4c1192707b5a01170fca9ffc952874943aad4741923f7ffc8bdee54996"
+  },
+  {
+    "variant": "RABBIT",
+    "source": "RFC 4503 appendix A.2",
+    "key_hex": "00000000000000000000000000000000",
+    "nonce_hex": "0000000000000000",
+    "offset": 0,
+    "keystream_hex": "edb70567375dcd7cd89554f85e27a7c68d4adc7032298f7bd4eff504aca6295f668fbf478adb2be51e6cde292b82de2a"
+  },
+  {
+    "variant": "RABBIT",
+    "source": "RFC 4503 appendix A.2",
+    "key_hex": "00000000000000000000000000000000",
+    "nonce_hex": "597e26c175f573c3",
+    "offset": 0,
+    "keystream_hex": "6d7d012292ccdce0e2120058b94ecd1f2e6f93edff99247b012521d1104e5fa7a79b0212d0bd56233938e793c312c1eb"
+  },
+  {
+    "variant": "RABBIT",
+    "source": "RFC 4503 appendix A.2",
+    "key_hex": "00000000000000000000000000000000",
+    "nonce_hex": "2717f4d21a56eba6",
+    "offset": 0,
+    "keystream_hex": "4d1051a123afb670bf8d8505c8d85a44035bc3acc667aeae5b2cf44779f2c896cb5115f034f03d31171ca75f89fccb9f"
+  }
+]
