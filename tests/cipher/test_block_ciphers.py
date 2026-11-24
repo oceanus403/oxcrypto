@@ -25,7 +25,6 @@ SELECTORS = {
     "magma": "MAGMA",
     "rc2": "RC2",
     "rc5": "RC5",
-    "rc6": "RC6",
     "serpent": "SERPENT",
     "sm4": "SM4",
     "speck": "SPECK",

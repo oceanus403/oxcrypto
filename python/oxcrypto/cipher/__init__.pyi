@@ -14,7 +14,6 @@ from .kuznyechik import KUZNYECHIK
 from .magma import MAGMA
 from .rc2 import RC2
 from .rc5 import RC5
-from .rc6 import RC6
 from .serpent import SERPENT
 from .sm4 import SM4
 from .speck import SPECK
@@ -37,7 +36,6 @@ BlockCipher: TypeAlias = (
     | MAGMA
     | RC2
     | RC5
-    | RC6
     | SERPENT
     | SM4
     | SPECK

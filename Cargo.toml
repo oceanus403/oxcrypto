@@ -52,12 +52,9 @@ cipher = { version = "0.5.2", features = ["zeroize"] }
 cmac = { version = "0.8", features = ["zeroize"] }
 cshake = "0.2"
 ctr = { version = "0.10", features = ["zeroize"] }
-cts = "0.7"
-ctutils = "0.4"
 des = { version = "0.9", features = ["zeroize"] }
 digest = { version = "0.11", features = ["oid", "zeroize"] }
 ecb = { version = "0.2", features = ["zeroize"] }
-fpe = "0.7"
 fsb = { version = "0.2", features = ["zeroize"] }
 getrandom = "0.4"
 ghash = { version = "0.6", features = ["zeroize"] }
@@ -96,7 +93,6 @@ rabbit = { version = "0.5", features = ["zeroize"] }
 rc2 = { version = "0.9", features = ["zeroize"] }
 rc4 = { version = "0.2", features = ["zeroize"] }
 rc5 = { version = "0.1", features = ["zeroize"] }
-rc6 = { version = "0.1", features = ["zeroize"] }
 retail-mac = { version = "0.1", features = ["zeroize"] }
 ripemd = { version = "0.2", features = ["zeroize"] }
 salsa20 = { version = "0.11", features = ["zeroize"] }
@@ -123,6 +119,5 @@ twofish = { version = "0.8", features = ["zeroize"] }
 universal-hash = "0.6"
 whirlpool = { version = "0.11", features = ["zeroize"] }
 xtea = { version = "0.1", features = ["zeroize"] }
-xts-mode = "0.6"
 yescrypt = "0.1"
 zeroize = "1"

@@ -11,7 +11,6 @@ from oxcrypto.cipher.cbc import CBC
 from oxcrypto.cipher.cfb import CFB
 from oxcrypto.cipher.cfb8 import CFB8
 from oxcrypto.cipher.ctr import CTR
-from oxcrypto.cipher.cts import CTS
 from oxcrypto.cipher.des import DES
 from oxcrypto.cipher.hazmat import ECB
 from oxcrypto.cipher.ige import IGE
@@ -19,7 +18,6 @@ from oxcrypto.cipher.kuznyechik import KUZNYECHIK
 from oxcrypto.cipher.magma import MAGMA
 from oxcrypto.cipher.ofb import OFB
 from oxcrypto.cipher.pcbc import PCBC
-from oxcrypto.cipher.xts import XTS
 
 # NIST CAVP, RFC 3962, IEEE 1619, GOST R 34.13 and STB 34.101.31 vectors as used
 # by RustCrypto block-modes; the source of every vector is in the data file.
@@ -228,54 +226,3 @@ class ValidationTests(unittest.TestCase):
                     mode.encrypt(KEY, bytes(16), AES.AES128, iv_for(mode))
         with self.assertRaises(ValueError):
             BELT_CTR.BELT_CTR.encrypt(bytes(31), b"", iv=bytes(16))
-
-    def test_xts(self):
-        key = bytes(range(32))
-        tweak = bytes(16)
-        data = bytes(range(37))
-        ciphertext = XTS.XTS.encrypt(key, data, cipher=AES.AES128, tweak=tweak)
-        self.assertEqual(len(ciphertext), len(data))
-        self.assertEqual(
-            XTS.XTS.decrypt(key, ciphertext, cipher=AES.AES128, tweak=tweak), data
-        )
-        with self.assertRaisesRegex(ValueError, "distinct"):
-            XTS.XTS.encrypt(bytes(32), data, cipher=AES.AES128, tweak=tweak)
-        with self.assertRaises(ValueError):
-            XTS.XTS.encrypt(key, bytes(15), cipher=AES.AES128, tweak=tweak)
-        with self.assertRaises(ValueError):
-            XTS.XTS.encrypt(key, data, cipher=AES.AES128, tweak=bytes(15))
-        with self.assertRaises(ValueError):
-            XTS.XTS.encrypt(bytes(range(16)), data, cipher=DES.DES, tweak=bytes(8))
-
-    def test_cts(self):
-        data = bytes(range(37))
-        block = bytes(range(32))
-        cbc = CBC.CBC.encrypt(
-            KEY, block, cipher=AES.AES128, iv=IV, padding=Padding.NONE
-        )
-        # SP 800-38A addendum: CS1 and CS2 equal CBC on whole blocks; CS3 swaps the last two.
-        for variant in (CTS.CBC_CS1, CTS.CBC_CS2):
-            self.assertEqual(variant.encrypt(KEY, block, cipher=AES.AES128, iv=IV), cbc)
-        self.assertEqual(
-            CTS.CBC_CS3.encrypt(KEY, block, cipher=AES.AES128, iv=IV),
-            cbc[16:] + cbc[:16],
-        )
-        for variant in (CTS.CBC_CS1, CTS.CBC_CS2, CTS.CBC_CS3):
-            with self.subTest(variant=variant):
-                ciphertext = variant.encrypt(KEY, data, cipher=AES.AES128, iv=IV)
-                self.assertEqual(len(ciphertext), len(data))
-                self.assertEqual(
-                    variant.decrypt(KEY, ciphertext, cipher=AES.AES128, iv=IV), data
-                )
-                with self.assertRaises(ValueError):
-                    variant.encrypt(KEY, data, cipher=AES.AES128)
-        for variant in (CTS.ECB_CS1, CTS.ECB_CS2, CTS.ECB_CS3):
-            with self.subTest(variant=variant):
-                ciphertext = variant.encrypt(KEY, data, cipher=AES.AES128)
-                self.assertEqual(
-                    variant.decrypt(KEY, ciphertext, cipher=AES.AES128), data
-                )
-                with self.assertRaises(ValueError):
-                    variant.encrypt(KEY, data, cipher=AES.AES128, iv=IV)
-        with self.assertRaises(ValueError):
-            CTS.CBC_CS3.encrypt(KEY, bytes(15), cipher=AES.AES128, iv=IV)

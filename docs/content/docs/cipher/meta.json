@@ -2,9 +2,9 @@
   "title": "Block ciphers",
   "pagesIndex": "index",
   "pages": [
-    "cbc", "ctr", "cfb", "cfb8", "ofb", "pcbc", "ige", "cts", "xts", "belt_ctr", "ff1", "hazmat",
+    "cbc", "ctr", "cfb", "cfb8", "ofb", "pcbc", "ige", "belt_ctr", "hazmat",
     "---Ciphers---",
-    "aes", "aria", "belt_block", "camellia", "cast6", "gift", "kuznyechik", "magma", "rc5", "rc6", "serpent", "sm4", "speck", "threefish", "twofish",
+    "aes", "aria", "belt_block", "camellia", "cast6", "gift", "kuznyechik", "magma", "rc5", "serpent", "sm4", "speck", "threefish", "twofish",
     "(legacy)"
   ]
 }

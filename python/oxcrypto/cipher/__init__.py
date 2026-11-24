@@ -1,4 +1,4 @@
-"""Block ciphers, block cipher modes and format-preserving encryption."""
+"""Block ciphers and block cipher modes."""
 
 from .._native import cipher as _cipher
 

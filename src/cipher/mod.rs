@@ -15,10 +15,8 @@ mod cfb;
 mod cfb8;
 mod context;
 mod ctr;
-mod cts;
 mod des;
 mod ecb;
-mod ff1;
 mod gift;
 mod hazmat;
 mod idea;
@@ -29,14 +27,12 @@ mod ofb;
 mod pcbc;
 mod rc2;
 mod rc5;
-mod rc6;
 mod serpent;
 mod sm4;
 mod speck;
 mod threefish;
 mod twofish;
 mod xtea;
-mod xts;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let cipher = PyModule::new(module.py(), "cipher")?;
@@ -55,10 +51,8 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     cipher.add_class::<context::Padding>()?;
     cipher.add_class::<context::SeekableContext>()?;
     cipher.add_class::<ctr::Ctr>()?;
-    cipher.add_class::<cts::Cts>()?;
     cipher.add_class::<des::Des>()?;
     cipher.add_class::<ecb::Ecb>()?;
-    cipher.add_class::<ff1::Ff1>()?;
     cipher.add_class::<gift::Gift>()?;
     cipher.add_class::<idea::Idea>()?;
     cipher.add_class::<ige::Ige>()?;
@@ -68,14 +62,12 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     cipher.add_class::<pcbc::Pcbc>()?;
     cipher.add_class::<rc2::Rc2>()?;
     cipher.add_class::<rc5::Rc5>()?;
-    cipher.add_class::<rc6::Rc6>()?;
     cipher.add_class::<serpent::Serpent>()?;
     cipher.add_class::<sm4::Sm4>()?;
     cipher.add_class::<speck::Speck>()?;
     cipher.add_class::<threefish::Threefish>()?;
     cipher.add_class::<twofish::Twofish>()?;
     cipher.add_class::<xtea::Xtea>()?;
-    cipher.add_class::<xts::Xts>()?;
     cipher.add_function(wrap_pyfunction!(hazmat::encrypt_block, &cipher)?)?;
     cipher.add_function(wrap_pyfunction!(hazmat::decrypt_block, &cipher)?)?;
     module.add_submodule(&cipher)
