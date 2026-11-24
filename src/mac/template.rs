@@ -191,10 +191,15 @@ macro_rules! mac_family {
         }
 
         impl $name {
-            fn init(&self, key: &[u8]) -> ::pyo3::PyResult<Box<dyn $crate::mac::template::DynMac>> {
-                match self {
+            fn init(
+                &self,
+                py: ::pyo3::Python<'_>,
+                key: &[u8],
+            ) -> ::pyo3::PyResult<Box<dyn $crate::mac::template::DynMac>> {
+                // HMAC hashes keys longer than one block, so keying can be slow.
+                py.detach(|| match self {
                     $(Self::$variant => $crate::mac::template::init::<$backend>(key)),+
-                }
+                })
             }
         }
 
@@ -207,7 +212,7 @@ macro_rules! mac_family {
                 key: &[u8],
                 data: &::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                Ok($crate::mac::template::mac(self.init(key)?, data))
+                Ok($crate::mac::template::mac(self.init(data.py(), key)?, data))
             }
 
             /// Raise `InvalidTag` unless `tag` is the tag of `data` under `key`.
@@ -218,15 +223,19 @@ macro_rules! mac_family {
                 data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>,
                 tag: &[u8],
             ) -> ::pyo3::PyResult<()> {
-                $crate::mac::template::verify(self.init(key)?, data, tag)
+                $crate::mac::template::verify(self.init(data.py(), key)?, data, tag)
             }
 
             /// Start an incremental MAC computation under `key`.
             // `new` is the Python-facing name from the state contract.
             #[allow(clippy::new_ret_no_self, clippy::wrong_self_convention)]
             #[pyo3(signature = (key, /))]
-            fn new(&self, key: &[u8]) -> ::pyo3::PyResult<$crate::mac::template::MacState> {
-                Ok($crate::mac::template::MacState::new(self.init(key)?))
+            fn new(
+                &self,
+                py: ::pyo3::Python<'_>,
+                key: &[u8],
+            ) -> ::pyo3::PyResult<$crate::mac::template::MacState> {
+                Ok($crate::mac::template::MacState::new(self.init(py, key)?))
             }
 
             /// Generate a random key of the algorithm's nominal size from the OS CSPRNG.
