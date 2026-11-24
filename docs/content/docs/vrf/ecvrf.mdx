@@ -1,0 +1,19 @@
+---
+title: ECVRF
+description: ECVRF-RISTRETTO255-SHA512 proofs and verification.
+---
+
+```python
+from oxcrypto.vrf.ecvrf import ECVRF
+
+algorithm = ECVRF.RISTRETTO255_SHA512
+key = algorithm.generate()
+
+proof = key.prove(b"alpha")
+beta = key.public_key().verify(b"alpha", proof)
+assert beta is not None and len(beta) == 64
+```
+
+`prove` is deterministic and returns an 80-byte proof. `verify` returns the
+64-byte output, or `None` if the proof is invalid. Private keys are 32-byte
+canonical nonzero scalars; public keys are 32-byte ristretto255 encodings.

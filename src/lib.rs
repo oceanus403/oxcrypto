@@ -24,6 +24,7 @@ mod signature;
 mod stream;
 mod threshold;
 mod universal_hash;
+mod vrf;
 mod xof;
 
 #[pymodule]
@@ -52,5 +53,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     stream::register(module)?;
     threshold::register(module)?;
     universal_hash::register(module)?;
+    vrf::register(module)?;
     xof::register(module)
 }
