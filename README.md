@@ -44,7 +44,8 @@ cargo clippy --locked --all-targets -- -D warnings
 Run `bun install --frozen-lockfile` from the repository root to set up the Git
 hooks. The hooks check staged source files and enforce Conventional Commits.
 
-[Run the documentation site locally](docs/README.md).
+[Run the documentation site locally](docs/README.md). See
+[CONTRIBUTING.md](CONTRIBUTING.md) for API contracts and conventions.
 
 ## License
 
