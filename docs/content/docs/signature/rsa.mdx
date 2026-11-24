@@ -1,0 +1,70 @@
+---
+title: RSA signatures
+description: Sign with RSASSA-PSS or RSASSA-PKCS1-v1_5 and SHA-1, SHA-2 or SHA-3.
+---
+
+```python
+from oxcrypto.signature.rsa import RSA
+
+private_key = RSA.generate(bits=3072)
+public_key = private_key.public_key()
+
+signature = RSA.PSS_SHA256.sign(private_key, b"message")
+assert RSA.PSS_SHA256.verify(public_key, signature, b"message")
+
+pem = private_key.to_pem(password=b"passphrase")
+assert RSA.load_private_pem(pem, password=b"passphrase") == private_key
+```
+
+Variants are `PKCS1V15_<HASH>` and `PSS_<HASH>`, where `<HASH>` is `SHA1`,
+`SHA224`, `SHA256`, `SHA384`, `SHA512`, `SHA512_224`, `SHA512_256`,
+`SHA3_224`, `SHA3_256`, `SHA3_384` or `SHA3_512`. SHA-1 is for verifying
+existing signatures only.
+
+PSS uses MGF1 with the same hash as the message. The keyword-only
+`salt_length` defaults to the hash output size and must match between `sign`
+and `verify`. PKCS#1 v1.5 signatures are deterministic. PSS signatures are
+randomized from the operating system CSPRNG.
+
+`generate` takes keyword-only `bits` (2048 to 8192, default 3072) and
+`public_exponent` (odd, 65537 to 2³³ − 1, default 65537), and draws from the
+operating system CSPRNG. Loading accepts keys from 1024 to 8192 bits and
+exponents from 2 to 2³³ − 1, so older 1024-bit keys can still verify existing
+signatures. Do not create new keys below 2048 bits.
+
+| Method | Formats |
+| --- | --- |
+| `RSAPrivateKey.to_der`, `to_pem`, `RSA.load_private_der`, `load_private_pem` | `"pkcs8"` (default, optional `password`), `"pkcs1"` |
+| `RSAPublicKey.to_der`, `to_pem`, `RSA.load_public_der`, `load_public_pem` | `"spki"` (default), `"pkcs1"` |
+
+The same key objects work with [RSA encryption](../encryption/rsa.mdx).
+
+## Side channels
+
+RUSTSEC-2023-0071 (the Marvin attack, CVE-2023-49092) reported timing leaks
+in earlier `rsa` releases. The advisory lists 0.10.0 as patched: the 0.10
+series moves to `crypto-bigint` and blinds private operations, following
+draft-irtf-cfrg-rsa-guidance. oxcrypto has not measured timing
+independently. The `rsa` README tracks remaining work in
+[RustCrypto/RSA#711](https://github.com/RustCrypto/RSA/issues/711).
+
+## Limitations
+
+- PSS with an MGF1 hash that differs from the message hash is blocked
+  (upstream: `rsa` 0.10 `Pss` uses one digest for both). Wycheproof's mixed
+  MGF1 groups are not run.
+- The `rsa` decoder rejects keys whose larger prime is wider than half the
+  modulus, and multi-prime keys.
+- Private-key operations do not use CRT (see
+  [Zeroization](./index.mdx#zeroization)), which makes them several times
+  slower.
+
+| | |
+| --- | --- |
+| Standard | RFC 8017 (PKCS #1 v2.2); FIPS 186-5 section 5 |
+| Crate | `rsa` 0.10.0 (RustCrypto, MIT OR Apache-2.0), stable |
+| Dependencies | `crypto-bigint` 0.7, `crypto-primes` 0.7, `pkcs1` 0.8, `pkcs8` 0.11, `pkcs5` 0.8 |
+| Audit | An [audit by Include Security](https://public.opentech.fund/documents/1907_OTF_DeltaChat_RPGP_RustRSA_GB_Report_v1.pdf) covered an older release; the `rsa` README notes that the code has diverged significantly since then |
+| MSRV | 1.87, builds with the project MSRV 1.88 |
+| Experimental | No |
+| Test vectors | Wycheproof `rsa_signature_*`, `rsa_pss_*` and `rsa_pkcs1_2048_sig_gen` |

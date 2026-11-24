@@ -1,0 +1,58 @@
+---
+title: Signatures
+description: Sign and verify messages with RSA or DSA key pairs.
+---
+
+Each selector variant names a signature scheme and its hash, for example
+`RSA.PSS_SHA256`. `sign(private_key, message)` hashes the message and returns
+the signature. `verify(public_key, signature, message)` returns `True` or
+`False`. `sign_prehash` and `verify_prehash` take a digest computed with the
+variant's hash instead of the message.
+
+Keys come from `generate()` or the selector's `load_private_der`,
+`load_private_pem`, `load_public_der` and `load_public_pem` functions.
+`private_key.public_key()` returns the matching public key. Keys serialize
+with `to_der()` and `to_pem()`, which take a keyword-only `format`. PKCS#8
+private keys accept a keyword-only `password`, which encrypts them with PBES2
+(scrypt and AES-256-CBC, the `pkcs8` crate's default).
+
+Invalid parameters, malformed keys and wrong passwords raise `ValueError`.
+Inputs that are not `bytes`, `int` or the expected key type raise
+`TypeError`. Private keys have no `repr` of their contents, cannot be copied
+or pickled, and compare in constant time through their PKCS#8 encodings.
+
+## Algorithms
+
+- [RSA](./rsa.mdx) RSASSA-PKCS1-v1_5 and RSASSA-PSS (RFC 8017).
+- [DSA](./dsa.mdx) Legacy FIPS 186-4 DSA with deterministic RFC 6979 nonces.
+
+## Zeroization
+
+The upstream crates are written to zeroize the secret parts of the key objects
+oxcrypto keeps when they are freed: the RSA private exponent and primes
+(`rsa`) and the DSA private component `x` (`dsa`). oxcrypto has not verified
+this independently beyond reading the crate sources.
+
+`rsa` 0.10 does not zeroize its cached CRT values (the coefficient `qInv` and
+the Montgomery parameters of `p` that it references). oxcrypto therefore drops
+the CRT values right after a key is generated or loaded, so the key object
+keeps only state that `rsa` zeroizes, and private-key operations use the
+slower non-CRT path. CRT is blocked (upstream:
+[RustCrypto/RSA#794](https://github.com/RustCrypto/RSA/issues/794), patches
+prepared for `rsa` and `crypto-bigint`) and will be re-enabled once a release
+zeroizes these values.
+
+Zeroization does not cover:
+
+- Messages, digests, signatures, passwords and serialized keys passed in or
+  returned as Python `bytes`. Python owns these objects. oxcrypto does not
+  wipe them, and Python may copy them or leave them in freed memory.
+- Short-lived copies the upstream crates make during a call. These include
+  the CRT values freed once at load or generation time, `crypto-bigint`
+  temporaries during RSA private operations and DSA signing (blinding factors,
+  resized copies of `x`, the nonce `k` and its inverse), the RFC 6979
+  HMAC-DRBG state, and the PBES2 key derived from a password.
+- Copies left behind when Rust moves a key into its Python object.
+
+Treat zeroization as defense in depth. It does not guarantee that secrets are
+gone from process memory.
