@@ -13,11 +13,14 @@ curve, raise `ValueError`. Inputs of the wrong type raise `TypeError`.
 
 ## Algorithms
 
-- [ECDH](./ecdh.mdx) P-224, P-256, P-384, P-521, secp256k1, brainpoolP256r1 and brainpoolP384r1.
+- [ECDH](./ecdh.mdx) P-224, P-256, P-384, P-521, secp256k1, brainpoolP256r1,
+  brainpoolP384r1, brainpoolP256t1 and brainpoolP384t1.
+- [BIGN-256](./bign.mdx) Diffie-Hellman over the STB 34.101.45 curve.
 
 ## Zeroization
 
-An `ECDHPrivateKey` owns an `elliptic_curve::SecretKey`, which the upstream
+An `ECDHPrivateKey` owns an `elliptic_curve::SecretKey` and a `BIGNPrivateKey`
+owns a `bignp256::SecretKey` wrapping one. The upstream
 crate is written to wipe when it is dropped. During `exchange`, oxcrypto wipes
 its copy of the scalar and the shared-secret buffer before freeing them.
 oxcrypto has not verified the upstream behavior independently.

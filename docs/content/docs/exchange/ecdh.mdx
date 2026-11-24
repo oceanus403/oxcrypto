@@ -12,8 +12,8 @@ shared = alice.exchange(bob.public_key())
 assert shared == bob.exchange(alice.public_key())
 ```
 
-`ECDH` has `P224`, `P256`, `P384`, `P521`, `SECP256K1`, `BRAINPOOL_P256R1`
-and `BRAINPOOL_P384R1`. `exchange` returns the x-coordinate of the shared
+`ECDH` has `P224`, `P256`, `P384`, `P521`, `SECP256K1`, `BRAINPOOL_P256R1`,
+`BRAINPOOL_P384R1`, `BRAINPOOL_P256T1` and `BRAINPOOL_P384T1`. `exchange` returns the x-coordinate of the shared
 point (the SEC 1 section 3.3.1 primitive, NIST SP 800-56A "ECC CDH"), as many
 bytes as the field size.
 
@@ -29,7 +29,7 @@ loaders, since the encodings are the same.
 | --- | --- | --- | --- |
 | P-224, P-256, P-384, P-521 | `p224` 0.14.0-rc.15 (pre-release), `p256`/`p384`/`p521` 0.14.0 | NIST SP 800-56A, SEC 1 | No published audit |
 | secp256k1 | `k256` 0.14.0 | SEC 1 | [NCC Group review](https://www.nccgroup.com/us/research-blog/public-report-entropyrust-cryptography-review/) of an earlier release |
-| brainpoolP256r1, brainpoolP384r1 | `bp256`/`bp384` 0.14.0 | RFC 5639 | No published audit |
+| brainpoolP256r1, brainpoolP384r1, brainpoolP256t1, brainpoolP384t1 | `bp256`/`bp384` 0.14.0 | RFC 5639 | No published audit |
 
 All curves use `elliptic-curve` 0.14.3, which builds with Rust 1.88. The
 crates are written to perform secret-dependent operations in constant time;
@@ -37,6 +37,7 @@ oxcrypto has not verified this independently.
 
 Tests use the C2SP Wycheproof ECDH vectors (SPKI-encoded peer keys, including
 invalid points and wrong curves) and the NIST CAVP KAS ECC CDH primitive
-vectors for P-224 to P-521.
+vectors for P-224 to P-521. Wycheproof and CAVP have no brainpool t1 vectors, so
+those curves are tested against shared secrets computed with OpenSSL 3.0.2.
 
 See [Key exchange](./index.mdx) for zeroization notes and deferred curves.

@@ -12,8 +12,8 @@ signature = key.sign(b"message", hash=SHA2.SHA256)
 assert key.public_key().verify(signature, b"message", hash=SHA2.SHA256)
 ```
 
-`ECDSA` has `P224`, `P256`, `P384`, `P521`, `SECP256K1`, `BRAINPOOL_P256R1`
-and `BRAINPOOL_P384R1`.
+`ECDSA` has `P224`, `P256`, `P384`, `P521`, `SECP256K1`, `BRAINPOOL_P256R1`,
+`BRAINPOOL_P384R1`, `BRAINPOOL_P256T1` and `BRAINPOOL_P384T1`.
 
 ## Signing and verification
 
@@ -63,7 +63,7 @@ both forms are accepted on input.
 | --- | --- | --- | --- |
 | P-224, P-256, P-384, P-521 | `p224` 0.14.0-rc.15 (pre-release), `p256`/`p384`/`p521` 0.14.0 | FIPS 186-5, SEC 2 | No published audit |
 | secp256k1 | `k256` 0.14.0 | SEC 2 | [NCC Group review](https://www.nccgroup.com/us/research-blog/public-report-entropyrust-cryptography-review/) of an earlier release |
-| brainpoolP256r1, brainpoolP384r1 | `bp256`/`bp384` 0.14.0 | RFC 5639 | No published audit |
+| brainpoolP256r1, brainpoolP384r1, brainpoolP256t1, brainpoolP384t1 | `bp256`/`bp384` 0.14.0 | RFC 5639 | No published audit |
 
 All curves use `ecdsa` 0.17.0, `rfc6979` 0.6.0 and `elliptic-curve` 0.14.3.
 These crates are written to perform secret-dependent operations in constant
@@ -74,6 +74,7 @@ the oxcrypto MSRV. `p224` is a release candidate: its API may change before
 Tests use the C2SP Wycheproof ECDSA vectors (DER for every curve, P1363 for
 P-256, the Bitcoin low-S file for secp256k1), NIST CAVP FIPS 186-4
 `SigVer.rsp` for P-224 to P-521, and the RFC 6979 appendix A.2.5 P-256
-vectors.
+vectors. Wycheproof and CAVP have no brainpool t1 vectors, so those curves are
+tested against signatures and keys generated with OpenSSL 3.0.2.
 
 See [Signatures](./index.mdx) for zeroization notes and deferred curves.
