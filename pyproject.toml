@@ -9,6 +9,8 @@ dynamic = ["version"]
 description = "Rust-based cryptographic infrastructure for Python"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY_LICENSES.md"]
 
 [tool.maturin]
 python-source = "python"
