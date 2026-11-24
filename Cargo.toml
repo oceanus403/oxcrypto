@@ -47,6 +47,8 @@ blake3 = { version = "1.8", features = ["traits-preview", "zeroize"] }
 block-buffer = "0.12"
 block-padding = "0.4"
 blowfish = { version = "0.10", features = ["zeroize"] }
+bp256 = { version = "0.14", features = ["arithmetic", "ecdsa", "pem"] }
+bp384 = { version = "0.14", features = ["arithmetic", "ecdsa", "pem"] }
 camellia = { version = "0.2", features = ["zeroize"] }
 cast5 = { version = "0.12", features = ["zeroize"] }
 cast6 = { version = "0.2", features = ["zeroize"] }
@@ -66,6 +68,8 @@ dhkem = { version = "0.1.1", features = ["getrandom", "x25519"] }
 digest = { version = "0.11", features = ["oid", "zeroize"] }
 dsa = { version = "0.7", features = ["hazmat"] }
 ecb = { version = "0.2", features = ["zeroize"] }
+ecdsa = { version = "0.17", features = ["algorithm", "der", "getrandom", "pem", "pkcs8"] }
+elliptic-curve = { version = "0.14.3", features = ["ecdh", "pem", "pkcs8", "sec1"] }
 frodo-kem = { version = "0.1", default-features = false, features = ["efrodo", "frodo"] }
 fsb = { version = "0.2", features = ["zeroize"] }
 getrandom = { version = "0.4", features = ["sys_rng"] }
@@ -73,6 +77,7 @@ ghash = { version = "0.6", features = ["zeroize"] }
 gift-cipher = { version = "0.1", features = ["zeroize"] }
 gost94 = { version = "0.11", features = ["zeroize"] }
 groestl = { version = "0.11", features = ["zeroize"] }
+hash2curve = "0.14"
 hc-256 = { version = "0.6", features = ["zeroize"] }
 hkdf = "0.13"
 hmac = { version = "0.13", features = ["zeroize"] }
@@ -82,6 +87,7 @@ ige = { version = "0.2", features = ["zeroize"] }
 jh = { version = "0.2", features = ["zeroize"] }
 kem = "0.3"
 k12 = "0.5"
+k256 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "pem", "schnorr"] }
 kbkdf = "=0.1.0-rc.1"
 keccak = "0.2"
 kupyna = { version = "0.1", features = ["zeroize"] }
@@ -94,13 +100,17 @@ md4 = { version = "0.11", features = ["zeroize"] }
 ml-kem = { version = "0.3.4", features = ["getrandom", "zeroize"] }
 ofb = { version = "0.7", features = ["zeroize"] }
 one-step-kdf = "=0.1.0-rc.1"
+p224 = { version = "=0.14.0-rc.15", features = ["ecdh", "ecdsa", "pem"] }
+p256 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "pem"] }
+p384 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "pem"] }
+p521 = { version = "0.14", features = ["ecdh", "ecdsa", "group-digest", "pem"] }
 password-auth = { version = "2.0", default-features = false, features = ["argon2", "pbkdf2", "scrypt"] }
 password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
 pcbc = { version = "0.2", features = ["zeroize"] }
 pem-rfc7468 = "1.0"
 pkcs1 = { version = "0.8", features = ["pem"] }
-pkcs8 = { version = "0.11", features = ["getrandom", "pem"] }
+pkcs8 = { version = "0.11", features = ["encryption", "getrandom"] }
 pmac = { version = "0.8", features = ["zeroize"] }
 poly1305 = { version = "0.9", features = ["zeroize"] }
 polyval = { version = "0.7", features = ["zeroize"] }
@@ -115,6 +125,7 @@ ripemd = { version = "0.2", features = ["zeroize"] }
 rsa = { version = "0.10", features = ["pkcs1v15", "pkcs5"] }
 salsa20 = { version = "0.11", features = ["zeroize"] }
 scrypt = { version = "0.12", features = ["phc", "mcf", "getrandom", "alloc"] }
+sec1 = "0.8.1"
 serpent = { version = "0.6", features = ["zeroize"] }
 sha-crypt = { version = "0.6", features = ["getrandom"] }
 sha1 = { version = "0.11", features = ["zeroize"] }
@@ -129,8 +140,9 @@ sm3 = { version = "0.5", features = ["zeroize"] }
 sm4 = { version = "0.6", features = ["zeroize"] }
 sntrup-kem = { version = "=0.1.0-rc.0", features = ["kem"] }
 speck-cipher = { version = "0.1", features = ["zeroize"] }
+spki = "0.8"
 streebog = { version = "0.11", features = ["zeroize"] }
-subtle = "2.6"
+subtle = "2"
 threefish = { version = "0.6", features = ["zeroize"] }
 tiger = { version = "0.3", features = ["zeroize"] }
 tuple-hash = "0.6"
