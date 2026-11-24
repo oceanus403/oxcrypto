@@ -20,7 +20,7 @@ The hash API supports SHA-2, SHA-3, Keccak, SHA-1, BLAKE3, BLAKE2, MD5, RIPEMD, 
 The stream API supports ChaCha8/12/20, XChaCha8/12/20, the original ChaCha20, Salsa20/8, Salsa20/12, Salsa20, XSalsa8/12/20, HC-256, Rabbit, and RC4 (legacy).
 
 The encoding API supports constant-time Base16, Base32, and Base64 (standard,
-URL-safe, bcrypt, SHA-crypt, crypt, and PBKDF2 alphabets).
+URL-safe, bcrypt, SHA-crypt, crypt, and PBKDF2 alphabets), and RFC 7468 PEM.
 
 See [XOFs](docs/content/docs/xof/index.mdx),
 [password hashing](docs/content/docs/password/index.mdx),
