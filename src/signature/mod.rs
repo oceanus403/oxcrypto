@@ -3,10 +3,14 @@ use pyo3::types::PyModule;
 
 mod dsa;
 mod ecdsa;
+mod fn_dsa;
+mod ml_dsa;
 pub(crate) mod rsa;
 mod schnorr;
+mod slh_dsa;
 pub(crate) mod support;
 pub(crate) mod template;
+mod xmss;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let signature = PyModule::new(module.py(), "signature")?;
@@ -22,5 +26,17 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     signature.add_class::<schnorr::Schnorr>()?;
     signature.add_class::<schnorr::SchnorrPrivateKey>()?;
     signature.add_class::<schnorr::SchnorrPublicKey>()?;
+    signature.add_class::<fn_dsa::Variant>()?;
+    signature.add_class::<fn_dsa::PrivateKey>()?;
+    signature.add_class::<fn_dsa::PublicKey>()?;
+    signature.add_class::<ml_dsa::Variant>()?;
+    signature.add_class::<ml_dsa::PrivateKey>()?;
+    signature.add_class::<ml_dsa::PublicKey>()?;
+    signature.add_class::<slh_dsa::Variant>()?;
+    signature.add_class::<slh_dsa::PrivateKey>()?;
+    signature.add_class::<slh_dsa::PublicKey>()?;
+    signature.add_class::<xmss::Variant>()?;
+    signature.add_class::<xmss::PrivateKey>()?;
+    signature.add_class::<xmss::PublicKey>()?;
     module.add_submodule(&signature)
 }
