@@ -31,7 +31,7 @@ Rust-side status per crate:
 
 | Crate | Wiped | Not wiped | Status |
 | --- | --- | --- | --- |
-| `argon2` 0.6.0 | Initial hash, final block hash | Memory matrix | blocked (upstream: [RustCrypto/password-hashes](https://github.com/RustCrypto/password-hashes), patch prepared) |
+| `argon2` 0.6.0 | Initial hash, final block hash, memory matrix (oxcrypto allocates and wipes it for `hash`, `verify` and `derive`) | Memory matrix when password-auth verifies an Argon2 record | Done; password-auth path blocked (upstream: [RustCrypto/password-hashes](https://github.com/RustCrypto/password-hashes), patch prepared) |
 | `balloon-hash` 0.5.0 | Memory blocks | Stack temporaries | Done |
 | `bcrypt` 0.19.3 | Password copy, Blowfish key schedule | Stack block and output arrays | deferred (stack temporaries) |
 | `pbkdf2` 0.13.0 | HMAC state | Final PRF block on the stack | deferred (upstream declined stack wiping: [RustCrypto/meta#38](https://github.com/RustCrypto/meta/issues/38)) |
