@@ -27,7 +27,7 @@ belt-hash = "0.2"
 blake2 = { version = "0.11", features = ["zeroize"] }
 blake2b_simd = "1.0.5"
 blake2s_simd = "1.0.5"
-blake3 = { version = "1.8", features = ["traits-preview"] }
+blake3 = { version = "1.8", features = ["traits-preview", "zeroize"] }
 chacha20 = { version = "0.10.2", features = ["legacy", "rng", "xchacha", "zeroize"] }
 cipher = { version = "0.5.2", features = ["zeroize"] }
 cshake = "0.2"
