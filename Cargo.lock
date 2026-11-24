@@ -441,6 +441,7 @@ dependencies = [
  "cfg-if",
  "libc",
  "r-efi",
+ "rand_core",
 ]
 
 [[package]]
@@ -663,6 +664,7 @@ dependencies = [
  "password-hash",
  "pbkdf2",
  "pem-rfc7468",
+ "pw_hash",
  "pyo3",
  "rabbit",
  "rc4",
@@ -679,6 +681,7 @@ dependencies = [
  "skein",
  "sm3",
  "streebog",
+ "subtle",
  "tiger",
  "tuple-hash",
  "turboshake",
@@ -768,6 +771,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "pw_hash"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91d5df55d52301d4b94f899f332fd101bdafa3ac33cedb55d9766ad98aaf35ce"
+dependencies = [
+ "blowfish",
+ "byteorder",
+ "hmac",
+ "md-5",
+ "rand",
+ "sha1",
+ "sha2",
+]
+
+[[package]]
 name = "pyo3"
 version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -846,6 +864,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7204c97584ac097d9749f4a52f2f96910d988f12303fe3e3b021628f88923f1"
 dependencies = [
  "cipher",
+]
+
+[[package]]
+name = "rand"
+version = "0.10.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+dependencies = [
+ "chacha20",
+ "getrandom",
+ "rand_core",
 ]
 
 [[package]]

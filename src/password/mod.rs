@@ -5,6 +5,7 @@ mod argon2;
 mod balloon;
 mod bcrypt;
 mod bcrypt_pbkdf;
+mod legacy_crypt;
 mod password_auth;
 mod pbkdf2;
 mod scrypt;
@@ -19,6 +20,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     password.add_class::<balloon::Variant>()?;
     password.add_class::<bcrypt::Variant>()?;
     password.add_class::<bcrypt_pbkdf::Variant>()?;
+    password.add_class::<legacy_crypt::Variant>()?;
     password.add_class::<password_auth::Variant>()?;
     password.add_class::<pbkdf2::Variant>()?;
     password.add_class::<scrypt::Variant>()?;

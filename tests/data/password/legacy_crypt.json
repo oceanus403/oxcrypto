@@ -1,0 +1,122 @@
+[
+  {
+    "variant": "MD5_CRYPT",
+    "password": "U*U*U*U*",
+    "encoded": "$1$dXc3I7Rw$ctlgjDdWJLMT.qwHsWhXR1",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "MD5_CRYPT",
+    "password": "U*U***U",
+    "encoded": "$1$dXc3I7Rw$94JPyQc/eAgQ3MFMCoMF.0",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "MD5_CRYPT",
+    "password": "U*U***U*",
+    "encoded": "$1$dXc3I7Rw$is1mVIAEtAhIzSdfn5JOO0",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "MD5_CRYPT",
+    "password": "*U*U*U*U",
+    "encoded": "$1$eQT9Hwbt$XtuElNJD.eW5MN5UCWyTQ0",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "MD5_CRYPT",
+    "password": "",
+    "encoded": "$1$Eu.GHtia$CFkL/nE1BYTlEPiVx1VWX0",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "DES_CRYPT",
+    "password": "U*U*U*U*",
+    "encoded": "CCNf8Sbh3HDfQ",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "DES_CRYPT",
+    "password": "U*U***U",
+    "encoded": "CCX.K.MFy4Ois",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "DES_CRYPT",
+    "password": "U*U***U*",
+    "encoded": "CC4rMpbg9AMZ.",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "DES_CRYPT",
+    "password": "*U*U*U*U",
+    "encoded": "XXxzOu6maQKqQ",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "DES_CRYPT",
+    "password": "",
+    "encoded": "SDbsugeBiC58A",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "U*U*U*U*",
+    "encoded": "_J9..CCCCXBrJUJV154M",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "U*U***U",
+    "encoded": "_J9..CCCCXUhOBTXzaiE",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "U*U***U*",
+    "encoded": "_J9..CCCC4gQ.mB/PffM",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "*U*U*U*U",
+    "encoded": "_J9..XXXXvlzQGqpPPdk",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "*U*U*U*U*",
+    "encoded": "_J9..XXXXsqM/YSSP..Y",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "*U*U*U*U*U*U*U*U",
+    "encoded": "_J9..XXXXVL7qJCnku0I",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "*U*U*U*U*U*U*U*U*",
+    "encoded": "_J9..XXXXAj8cFbP5scI",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "ab1234567",
+    "encoded": "_J9..SDizh.vll5VED9g",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "726 even",
+    "encoded": "_K9..SaltNrQgIYUAeoY",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  },
+  {
+    "variant": "BSDI_CRYPT",
+    "password": "",
+    "encoded": "_J9..SDSD5YGyRCr4W4c",
+    "source": "JtR 1.7.9 via passlib 1.7.4 tests/test_handlers.py"
+  }
+]
