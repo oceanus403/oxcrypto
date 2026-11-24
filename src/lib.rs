@@ -4,6 +4,7 @@ mod encoding;
 mod errors;
 mod hash;
 mod hazmat;
+mod kdf;
 mod password;
 mod random;
 mod stream;
@@ -15,6 +16,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     errors::register(module)?;
     hash::register(module)?;
     hazmat::register(module)?;
+    kdf::register(module)?;
     password::register(module)?;
     random::register(module)?;
     stream::register(module)?;

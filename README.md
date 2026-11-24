@@ -25,7 +25,7 @@ baseline, together under one strongly typed Python API.
   bytes, options are keyword-only, and invalid parameters raise `ValueError`.
   The same conventions apply to hashes, XOFs, ciphers and password hashes.
 - **Breadth from one package.** Hashes, XOFs, stream ciphers, password
-  hashing, random generation, encodings and permutations ship in one native
+  hashing, key derivation, random generation, encodings and permutations ship in one native
   extension, and more families are in progress.
 - **No in-house cryptography.** Every algorithm wraps a published Rust crate,
   mostly from RustCrypto. Its docs page names the crate, its exact version,
@@ -48,6 +48,7 @@ baseline, together under one strongly typed Python API.
 | [Extendable-output functions](docs/content/docs/xof/index.mdx) | SHAKE, cSHAKE, TurboSHAKE, KangarooTwelve, Ascon-XOF128, Bash programmable hash |
 | [Stream ciphers](docs/content/docs/stream/index.mdx) | ChaCha8/12/20, XChaCha8/12/20, ChaCha20 (original), Salsa20/8, /12, /20, XSalsa8/12/20, HC-256, Rabbit; legacy: RC4 |
 | [Password hashing](docs/content/docs/password/index.mdx) | Argon2d/i/id, scrypt, yescrypt, Balloon, PBKDF2, SHA-crypt, bcrypt-pbkdf |
+| [Key derivation](docs/content/docs/kdf/index.mdx) | HKDF, KBKDF (counter, feedback, double-pipeline), ANSI X9.63 KDF, NIST SP 800-56C one-step KDF, bake-kdf, belt-keyrep |
 | [Random generation](docs/content/docs/random/index.mdx) | Operating system CSPRNG, seeded ChaCha8/12/20 generators |
 | [Encodings](docs/content/docs/encoding/index.mdx) | Base16, Base32 and Base64 (`base16ct`, `base32ct`, `base64ct`), RFC 7468 PEM |
 | [Permutations](docs/content/docs/hazmat/index.mdx) (hazmat) | Keccak-f and Keccak-p, Ascon, bash-f |
