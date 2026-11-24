@@ -26,8 +26,9 @@ one-step construction as [One-step KDF](./one_step_kdf.mdx), and oxcrypto uses
 
 Every KDF crate here currently leaves some intermediate blocks unwiped. Each
 algorithm page lists its gap, which is **blocked** until the prepared upstream
-patches are released. The hash, HMAC, CMAC and AES states that oxcrypto holds
-are wiped on drop.
+patches are released. oxcrypto enables the `zeroize` feature of the hash, HMAC,
+CMAC and AES crates, which are written to wipe their states on drop; oxcrypto has
+not verified this independently.
 
 Zeroization stops at the Python boundary. The Python `bytes` you pass in (secrets,
 salts, keys) and the derived keys returned are immutable and are not wiped, and

@@ -19,7 +19,7 @@ and less than `HashLen * (2^32 - 1)` bytes. Selectors: `SHA1`, `SHA224`,
 | --- | --- |
 | Standard | ANSI X9.63-2011, SEC 1 v2.0 section 3.6.1, NIST SP 800-135 Rev. 1 section 4.1 |
 | Crate | `ansi-x963-kdf` 0.1.0 |
-| Maturity | Stable release, no public third-party audit |
+| Maturity | Stable release, no published audit |
 | MSRV | Rust 1.85, builds with the project MSRV 1.88 |
 | Experimental | No |
 | Zeroization | **Blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs), patch prepared). Each hash output block, including the truncated tail of the last block, is not wiped. |

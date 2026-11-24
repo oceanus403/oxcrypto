@@ -21,7 +21,7 @@ the upstream crate.
 | --- | --- |
 | Standard | NIST SP 800-56C Rev. 2 section 4.1, option 1 (also Concat KDF of SP 800-56A) |
 | Crate | `one-step-kdf` 0.1.0-rc.1 |
-| Maturity | Pre-release, no public third-party audit |
+| Maturity | Pre-release, no published audit |
 | MSRV | Rust 1.85, builds with the project MSRV 1.88 |
 | Experimental | No. The algorithm is standardized; the crate API may change before 0.1.0. |
 | Zeroization | **Blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs), patch prepared). Each hash output block, including the truncated tail of the last block, is not wiped. |

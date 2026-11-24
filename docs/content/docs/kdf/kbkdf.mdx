@@ -50,7 +50,7 @@ the fix is **blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypt
 | --- | --- |
 | Standard | NIST SP 800-108 Rev. 1 (final) |
 | Crate | `kbkdf` 0.1.0-rc.1 (pinned) with `hmac` 0.13.0, `cmac` 0.8.0 and `aes` 0.9.2 |
-| Maturity | Pre-release, no public third-party audit |
+| Maturity | Pre-release, no published audit |
 | MSRV | Rust 1.85, builds with the project MSRV 1.88 |
 | Experimental | No. The algorithm is standardized; the crate API may change before 0.1.0. |
-| Zeroization | **Blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs) and [RustCrypto/MACs](https://github.com/RustCrypto/MACs), patch prepared). `kbkdf` keeps `A(i)` and `K(i-1)` unwiped, and HMAC keeps its padded key block and inner hash. The CMAC and AES states are wiped. |
+| Zeroization | **Blocked** (upstream: [RustCrypto/KDFs](https://github.com/RustCrypto/KDFs) and [RustCrypto/MACs](https://github.com/RustCrypto/MACs), patch prepared). `kbkdf` keeps `A(i)` and `K(i-1)` unwiped, and HMAC keeps its padded key block and inner hash. The `cmac` and `aes` crates are written to wipe their states on drop; oxcrypto has not verified this independently. |
