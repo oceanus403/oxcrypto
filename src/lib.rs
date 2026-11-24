@@ -8,6 +8,7 @@ mod errors;
 mod exchange;
 mod hash;
 mod hazmat;
+mod hpke;
 mod kdf;
 mod kem;
 mod keywrap;
@@ -31,6 +32,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     exchange::register(module)?;
     hash::register(module)?;
     hazmat::register(module)?;
+    hpke::register(module)?;
     kdf::register(module)?;
     kem::register(module)?;
     keywrap::register(module)?;
