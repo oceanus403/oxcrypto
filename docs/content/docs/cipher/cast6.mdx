@@ -1,0 +1,24 @@
+---
+title: CAST6
+description: CAST6 block cipher selector.
+---
+
+```python
+from oxcrypto.cipher.cast6 import CAST6
+from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
+
+cipher = CAST6.CAST6
+key = cipher.generate_key()
+block = bytes(cipher.block_size)
+assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+```
+
+Variants: `CAST6.CAST6`.
+
+Standard: RFC 2612.
+
+Accepts keys of 16 to 32 bytes; `key_size` is 32.
+
+Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+
+Only AES has a third-party audit and constant-time software implementation in RustCrypto. This implementation has no formal security review and may not be constant-time.

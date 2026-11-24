@@ -1,0 +1,4 @@
+{
+  "title": "Legacy ciphers",
+  "pages": ["blowfish", "cast5", "des", "idea", "rc2", "xtea"]
+}

@@ -1,0 +1,22 @@
+---
+title: AES
+description: AES block cipher selector.
+---
+
+```python
+from oxcrypto.cipher.aes import AES
+from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
+
+cipher = AES.AES256
+key = cipher.generate_key()
+block = bytes(cipher.block_size)
+assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+```
+
+Variants: `AES.AES128`, `AES.AES192`, `AES.AES256`.
+
+Standard: FIPS 197.
+
+The only RustCrypto block cipher with a third-party audit and a constant-time software implementation.
+
+Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.

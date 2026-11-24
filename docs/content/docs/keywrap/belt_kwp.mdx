@@ -1,0 +1,17 @@
+---
+title: BelT-KWP
+description: BelT key wrap from STB 34.101.31.
+---
+
+```python
+from oxcrypto.keywrap.belt_kwp import BELT_KWP
+
+kw = BELT_KWP.BELT_KWP
+kek, key = bytes(range(32)), bytes(range(32))
+header = bytes(16)
+wrapped = kw.wrap(kek, key, header=header)
+assert len(wrapped) == len(key) + 16
+assert kw.unwrap(kek, wrapped, header=header) == key
+```
+
+Standard: STB 34.101.31-2020 section 6.7. The key-encryption key is 32 bytes, key material at least 16 bytes, and `header=` is 16 bytes (default zero). A wrong header, key or tampered data raises `oxcrypto.InvalidTag`.

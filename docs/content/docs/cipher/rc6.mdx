@@ -1,0 +1,24 @@
+---
+title: RC6
+description: RC6 block cipher selector.
+---
+
+```python
+from oxcrypto.cipher.rc6 import RC6
+from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
+
+cipher = RC6.RC6_64_24_24
+key = cipher.generate_key()
+block = bytes(cipher.block_size)
+assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+```
+
+Variants: `RC6.RC6_8_12_4`, `RC6.RC6_16_16_8`, `RC6.RC6_32_20_16`, `RC6.RC6_64_24_24`.
+
+Standard: AES finalist; draft-krovetz-rc6-rc5-vectors. Variant names are word size in bits, rounds and key bytes.
+
+
+
+Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+
+Only AES has a third-party audit and constant-time software implementation in RustCrypto. This implementation has no formal security review and may not be constant-time.

@@ -1,0 +1,24 @@
+---
+title: Camellia
+description: Camellia block cipher selector.
+---
+
+```python
+from oxcrypto.cipher.camellia import CAMELLIA
+from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
+
+cipher = CAMELLIA.CAMELLIA256
+key = cipher.generate_key()
+block = bytes(cipher.block_size)
+assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+```
+
+Variants: `CAMELLIA.CAMELLIA128`, `CAMELLIA.CAMELLIA192`, `CAMELLIA.CAMELLIA256`.
+
+Standard: RFC 3713 and ISO/IEC 18033-3.
+
+
+
+Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+
+Only AES has a third-party audit and constant-time software implementation in RustCrypto. This implementation has no formal security review and may not be constant-time.

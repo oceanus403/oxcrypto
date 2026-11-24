@@ -1,0 +1,24 @@
+---
+title: CTR
+description: CTR mode for any block cipher selector.
+---
+
+```python
+from oxcrypto.cipher.ctr import CTR
+from oxcrypto.cipher.aes import AES
+
+mode = CTR.CTR128BE
+key = AES.AES128.generate_key()
+iv = bytes(16)  # use a fresh, unpredictable IV for every message
+ciphertext = mode.encrypt(key, b"hello", cipher=AES.AES128, iv=iv)
+assert mode.decrypt(key, ciphertext, cipher=AES.AES128, iv=iv) == b"hello"
+
+encryptor = mode.encryptor(key, cipher=AES.AES128, iv=iv)
+assert encryptor.update(b"hel") + encryptor.update(b"lo") == ciphertext
+```
+
+Standard: NIST SP 800-38A. Flavors `CTR128BE`, `CTR128LE`, `CTR64BE`, `CTR64LE`, `CTR32BE` and `CTR32LE` name the counter width and byte order; the counter must fit in the block. Contexts are `SeekableContext` objects with `seek(offset)` and `position`.
+
+Data of any length is accepted. These modes provide no integrity; prefer an AEAD.
+
+`encryptor` and `decryptor` return the same keystream operation; reusing a key and IV pair leaks plaintext.

@@ -1,0 +1,24 @@
+---
+title: Speck
+description: Speck block cipher selector.
+---
+
+```python
+from oxcrypto.cipher.speck import SPECK
+from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
+
+cipher = SPECK.SPECK128_256
+key = cipher.generate_key()
+block = bytes(cipher.block_size)
+assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+```
+
+Variants: `SPECK.SPECK32_64`, `SPECK.SPECK48_72`, `SPECK.SPECK48_96`, `SPECK.SPECK64_96`, `SPECK.SPECK64_128`, `SPECK.SPECK96_96`, `SPECK.SPECK96_144`, `SPECK.SPECK128_128`, `SPECK.SPECK128_192`, `SPECK.SPECK128_256`.
+
+Standard: NSA lightweight cipher (2013); rejected by ISO/IEC. Variant names are block and key size in bits.
+
+
+
+Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+
+Only AES has a third-party audit and constant-time software implementation in RustCrypto. This implementation has no formal security review and may not be constant-time.

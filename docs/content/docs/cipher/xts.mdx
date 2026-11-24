@@ -1,0 +1,16 @@
+---
+title: XTS
+description: XTS mode for disk sectors.
+---
+
+```python
+from oxcrypto.cipher.aes import AES
+from oxcrypto.cipher.xts import XTS
+
+key = bytes(range(32))  # two distinct AES-128 keys
+tweak = (7).to_bytes(16, "little")  # the sector number
+ciphertext = XTS.XTS.encrypt(key, bytes(512), cipher=AES.AES128, tweak=tweak)
+assert XTS.XTS.decrypt(key, ciphertext, cipher=AES.AES128, tweak=tweak) == bytes(512)
+```
+
+Standard: IEEE 1619-2018 and NIST SP 800-38E. Requires a 128-bit block cipher, a key made of two distinct halves, a 16-byte tweak and at least 16 bytes of data. Each call processes one data unit. One-shot only.

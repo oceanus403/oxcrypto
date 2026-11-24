@@ -1,0 +1,17 @@
+---
+title: Ciphertext stealing
+description: CBC and ECB ciphertext stealing modes.
+---
+
+```python
+from oxcrypto.cipher.aes import AES
+from oxcrypto.cipher.cts import CTS
+
+key, iv = AES.AES128.generate_key(), bytes(16)
+data = bytes(37)
+ciphertext = CTS.CBC_CS3.encrypt(key, data, cipher=AES.AES128, iv=iv)
+assert len(ciphertext) == len(data)
+assert CTS.CBC_CS3.decrypt(key, ciphertext, cipher=AES.AES128, iv=iv) == data
+```
+
+Standard: NIST SP 800-38A addendum (CS1, CS2, CS3); `CBC_CS3` is the RFC 3962 Kerberos variant. `ECB_CS1`, `ECB_CS2` and `ECB_CS3` take no IV and are used by STB 34.101.31. Data must be at least one block long. One-shot only.

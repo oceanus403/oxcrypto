@@ -1,0 +1,24 @@
+---
+title: GIFT-128
+description: GIFT-128 block cipher selector.
+---
+
+```python
+from oxcrypto.cipher.gift import GIFT
+from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
+
+cipher = GIFT.GIFT128
+key = cipher.generate_key()
+block = bytes(cipher.block_size)
+assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+```
+
+Variants: `GIFT.GIFT128`.
+
+Standard: GIFT (CHES 2017), the block cipher of the NIST lightweight finalist GIFT-COFB; not standardized on its own.
+
+
+
+Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+
+Only AES has a third-party audit and constant-time software implementation in RustCrypto. This implementation has no formal security review and may not be constant-time.

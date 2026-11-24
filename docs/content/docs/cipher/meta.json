@@ -1,0 +1,10 @@
+{
+  "title": "Block ciphers",
+  "pagesIndex": "index",
+  "pages": [
+    "cbc", "ctr", "cfb", "cfb8", "ofb", "pcbc", "ige", "cts", "xts", "belt_ctr", "ff1", "hazmat",
+    "---Ciphers---",
+    "aes", "aria", "belt_block", "camellia", "cast6", "gift", "kuznyechik", "magma", "rc5", "rc6", "serpent", "sm4", "speck", "threefish", "twofish",
+    "(legacy)"
+  ]
+}
