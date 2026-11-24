@@ -1,6 +1,7 @@
 use pyo3::prelude::*;
 use pyo3::types::PyModule;
 
+mod bls;
 mod dsa;
 mod ecdsa;
 mod fn_dsa;
@@ -38,5 +39,8 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     signature.add_class::<xmss::Variant>()?;
     signature.add_class::<xmss::PrivateKey>()?;
     signature.add_class::<xmss::PublicKey>()?;
+    signature.add_class::<bls::Variant>()?;
+    signature.add_class::<bls::PrivateKey>()?;
+    signature.add_class::<bls::PublicKey>()?;
     module.add_submodule(&signature)
 }

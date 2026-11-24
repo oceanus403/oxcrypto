@@ -48,6 +48,7 @@ blake3 = { version = "1.8", features = ["traits-preview", "zeroize"] }
 block-buffer = "0.12"
 block-padding = "0.4"
 blowfish = { version = "0.10", features = ["zeroize"] }
+blst = "0.3.17"
 bp256 = { version = "0.14", features = ["arithmetic", "ecdsa", "pem"] }
 bp384 = { version = "0.14", features = ["arithmetic", "ecdsa", "pem"] }
 bignp256 = { version = "0.14", default-features = false, features = ["ecdh", "getrandom", "pem"] }
