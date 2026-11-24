@@ -221,7 +221,15 @@ def test_encrypted_key_derivation_limits(key):
         int.from_bytes(contents(v), "big") for v in elements(elements(kdf)[1])
     )
     assert DSA.load_private_der(scrypt(encrypted, n, r, p), password=b"pw") == key
-    for n, r, p in ((0, 8, 1), (1, 8, 1), (3, 8, 1), (2**21, 8, 1), (2, 2**15, 2**15)):
+    for n, r, p in (
+        (0, 8, 1),
+        (1, 8, 1),
+        (3, 8, 1),
+        (2**21, 8, 1),
+        (2, 2**15, 2**15),
+        (2**20, 9, 1),
+        (2**14, 2**10, 1),
+    ):
         with pytest.raises(ValueError, match="scrypt N must be"):
             DSA.load_private_der(scrypt(encrypted, n, r, p), password=b"pw")
     with pytest.raises(ValueError, match="PBKDF2 iteration count"):

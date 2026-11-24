@@ -154,6 +154,7 @@ pub(crate) fn from_pkcs8_der<K: pkcs8::DecodePrivateKey>(
 }
 
 const MAX_SCRYPT_COST: u64 = 1 << 20;
+const MAX_SCRYPT_MEMORY: u64 = 1 << 30;
 const MAX_PBKDF2_ITERATIONS: u32 = 10_000_000;
 
 /// Bound the work a crafted key can demand before deriving its key: `scrypt` panics on `N` = 0.
@@ -170,10 +171,12 @@ fn check_kdf(scheme: &EncryptionScheme) -> PyResult<()> {
         Kdf::Scrypt(kdf)
             if !(2..=MAX_SCRYPT_COST).contains(&kdf.cost_parameter)
                 || !kdf.cost_parameter.is_power_of_two()
-                || u32::from(kdf.block_size) * u32::from(kdf.parallelization) >= 1 << 30 =>
+                || u32::from(kdf.block_size) * u32::from(kdf.parallelization) >= 1 << 30
+                || 128 * u64::from(kdf.block_size) * kdf.cost_parameter > MAX_SCRYPT_MEMORY =>
         {
             Err(PyValueError::new_err(
-                "scrypt N must be a power of two from 2 to 2**20 and r * p below 2**30",
+                "scrypt N must be a power of two from 2 to 2**20, r * p below 2**30 \
+                 and 128 * r * N at most 2**30",
             ))
         }
         _ => Ok(()),
