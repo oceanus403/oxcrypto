@@ -505,6 +505,8 @@ DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
+- [num-bigint 0.5.1](https://github.com/rust-num/num-bigint)
+- [num-integer 0.1.47](https://github.com/rust-num/num-integer)
 - [num-traits 0.2.19](https://github.com/rust-num/num-traits)
 
 ```text
@@ -1096,6 +1098,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 - [heapless 0.7.17](https://github.com/japaric/heapless)
+- [heapless 0.9.4](https://github.com/rust-embedded/heapless)
 
 ```text
 Copyright (c) 2017 Jorge Aparicio
@@ -1411,6 +1414,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 - [hash32 0.2.1](https://github.com/japaric/hash32)
+- [hash32 0.3.1](https://github.com/japaric/hash32)
 
 ```text
 Copyright (c) 2018 Jorge Aparicio
@@ -4276,6 +4280,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 - [curve25519-dalek-derive 0.1.1](https://github.com/dalek-cryptography/curve25519-dalek)
+- [elliptic-curve-tools 0.3.0](https://github.com/mikelodder7/elliptic-curve-tools)
 - [group 0.14.0](https://github.com/zkcrypto/group)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
 - [proc-macro2 1.0.107](https://github.com/dtolnay/proc-macro2)
@@ -4289,6 +4294,7 @@ Used by:
 - [thiserror-impl 2.0.21](https://github.com/dtolnay/thiserror)
 - [thiserror 2.0.21](https://github.com/dtolnay/thiserror)
 - [unicode-ident 1.0.27](https://github.com/dtolnay/unicode-ident)
+- [vsss-rs 6.0.1](https://github.com/mikelodder7/vsss-rs)
 
 ```text
 Permission is hereby granted, free of charge, to any

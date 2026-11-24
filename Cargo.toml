@@ -166,6 +166,7 @@ turboshake = "0.7"
 # Enables `StaticSecret` zeroization, which `dhkem/zeroize` does not forward.
 twofish = { version = "0.8", features = ["zeroize"] }
 universal-hash = "0.6"
+vsss-rs = "6.0.1"
 whirlpool = { version = "0.11", features = ["zeroize"] }
 x-wing = { version = "0.1.1", features = ["getrandom", "zeroize"] }
 x25519-dalek = { version = "3", default-features = false, features = ["static_secrets", "zeroize"] }

@@ -18,6 +18,7 @@ mod otp;
 mod pake;
 mod password;
 mod random;
+mod secret_sharing;
 mod signature;
 mod stream;
 mod threshold;
@@ -44,6 +45,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     pake::register(module)?;
     password::register(module)?;
     random::register(module)?;
+    secret_sharing::register(module)?;
     signature::register(module)?;
     stream::register(module)?;
     threshold::register(module)?;
