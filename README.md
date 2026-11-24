@@ -21,12 +21,14 @@ The stream API supports ChaCha8/12/20, XChaCha8/12/20, the original ChaCha20, Sa
 
 The encoding API supports constant-time Base16, Base32, and Base64 (standard,
 URL-safe, bcrypt, SHA-crypt, crypt, and PBKDF2 alphabets), and RFC 7468 PEM.
+The hazmat permutation API supports Keccak-f and Keccak-p, Ascon, and bash-f.
 
 See [XOFs](docs/content/docs/xof/index.mdx),
 [password hashing](docs/content/docs/password/index.mdx),
 [random generation](docs/content/docs/random/index.mdx),
-[stream ciphers](docs/content/docs/stream/index.mdx), and
-[encodings](docs/content/docs/encoding/index.mdx) for the supported algorithms.
+[stream ciphers](docs/content/docs/stream/index.mdx),
+[encodings](docs/content/docs/encoding/index.mdx), and
+[permutations](docs/content/docs/hazmat/index.mdx) for the supported algorithms.
 
 ## Build and test
 

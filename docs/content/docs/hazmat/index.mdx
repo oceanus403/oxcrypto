@@ -1,0 +1,20 @@
+---
+title: Permutations
+description: Apply raw sponge permutations to state bytes.
+---
+
+`oxcrypto.hazmat.permutation` exposes the permutations inside sponge
+constructions. They are not hashes, ciphers or MACs: they give no security on
+their own, and building a mode on top needs protocol expertise. Use them for
+interoperability, testing, and research.
+
+`permute` takes the full state as `bytes` and returns the new state; the input
+is not modified. A state of the wrong length raises `ValueError`. Where a
+permutation is defined with fewer rounds, the keyword-only `rounds` option
+applies the last `rounds` rounds and defaults to the full permutation.
+
+## Permutations
+
+- [Keccak](./keccak.mdx) Keccak-f[200], [400], [800], [1600] and Keccak-p rounds.
+- [Ascon](./ascon.mdx) The Ascon permutation from NIST SP 800-232.
+- [bash-f](./bash_f.mdx) The bash-f permutation from STB 34.101.77-2020.

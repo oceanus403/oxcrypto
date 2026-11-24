@@ -1,0 +1,23 @@
+---
+title: Ascon
+description: Apply the Ascon permutation from NIST SP 800-232.
+---
+
+```python
+from oxcrypto.hazmat.permutation.ascon import ASCON
+
+state = ASCON.ASCON.permute(bytes(40))  # Ascon-p[12]
+state = ASCON.ASCON.permute(state, rounds=8)  # Ascon-p[8]
+```
+
+The state is five 64-bit words, each little-endian, as in SP 800-232. `rounds`
+is 1 to 12 and applies the last `rounds` rounds.
+
+| | |
+| --- | --- |
+| Standard | NIST SP 800-232 (Final) |
+| Crate | `ascon` 0.5.0 (RustCrypto sponges), pre-1.0 release |
+| Audit | No published audit |
+| MSRV | 1.85, builds with the project MSRV 1.88 |
+| Experimental | No |
+| Test vectors | `ascon` crate tests for 6, 8 and 12 rounds |

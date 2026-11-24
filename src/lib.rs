@@ -3,6 +3,7 @@ use pyo3::prelude::*;
 mod encoding;
 mod errors;
 mod hash;
+mod hazmat;
 mod password;
 mod random;
 mod stream;
@@ -13,6 +14,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     encoding::register(module)?;
     errors::register(module)?;
     hash::register(module)?;
+    hazmat::register(module)?;
     password::register(module)?;
     random::register(module)?;
     stream::register(module)?;

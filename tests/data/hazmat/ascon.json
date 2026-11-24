@@ -1,0 +1,20 @@
+[
+  {
+    "rounds": 6,
+    "state": "efcdab8967452301cdab8967452301efab8967452301efcd8967452301efcdab67452301efcdab89",
+    "output": "7fb05e635c507bc2fa4620a7d2f588d3e7157b4d205c419e8145e40f45710dce48febe57ef5f7cdd",
+    "source": "RustCrypto sponges ascon 0.5.0 tests/mod.rs"
+  },
+  {
+    "rounds": 8,
+    "state": "efcdab8967452301cdab8967452301efab8967452301efcd8967452301efcdab67452301efcdab89",
+    "output": "ee6ef4728222ed674479ad7a090bbc8015b26d2c3899a52f7a66f7e2fa3381361c657c5a19fbce28",
+    "source": "RustCrypto sponges ascon 0.5.0 tests/mod.rs"
+  },
+  {
+    "rounds": 12,
+    "state": "efcdab8967452301cdab8967452301efab8967452301efcd8967452301efcdab67452301efcdab89",
+    "output": "14bb24c6df166420ab8a0501a6470c1bddcd1438c9cf34894b8e747a288d73a9e1c7af58f034d9dd",
+    "source": "RustCrypto sponges ascon 0.5.0 tests/mod.rs"
+  }
+]

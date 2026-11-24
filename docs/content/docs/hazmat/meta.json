@@ -1,0 +1,5 @@
+{
+  "title": "Hazmat",
+  "pagesIndex": "index",
+  "pages": ["keccak", "ascon", "bash_f"]
+}
