@@ -22,12 +22,14 @@ base64ct = "1.8"
 bash-f = "0.1"
 bash-hash = "0.1"
 bash-prg-hash = "0.1"
+bcrypt = "0.19"
 bcrypt-pbkdf = "0.11"
 belt-hash = "0.2"
 blake2 = { version = "0.11", features = ["zeroize"] }
 blake2b_simd = "1.0.5"
 blake2s_simd = "1.0.5"
 blake3 = { version = "1.8", features = ["traits-preview", "zeroize"] }
+blowfish = { version = "0.10", features = ["zeroize"] }
 chacha20 = { version = "0.10.2", features = ["legacy", "rng", "xchacha", "zeroize"] }
 cipher = { version = "0.5.2", features = ["zeroize"] }
 cshake = "0.2"
