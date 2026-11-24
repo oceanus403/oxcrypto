@@ -6,7 +6,7 @@ use aead::{AeadInOut, KeyInit, Nonce, Tag};
 use aead_stream::{Decryptor, Encryptor, StreamBE32, StreamLE31};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use zeroize::Zeroize;
+use zeroize::Zeroizing;
 
 use super::stream::Stream;
 use crate::errors::InvalidTag;
@@ -27,15 +27,14 @@ fn nonce<A: AeadInOut>(nonce: &[u8]) -> PyResult<Nonce<A>> {
     Nonce::<A>::try_from(nonce).map_err(|_| length_error("nonce", A::NonceSize::USIZE))
 }
 
-/// Never hand back plaintext from a failed decryption.
-fn authenticated(result: aead::Result<()>, mut buffer: Vec<u8>) -> PyResult<Vec<u8>> {
-    match result {
-        Ok(()) => Ok(buffer),
-        Err(_) => {
-            buffer.zeroize();
-            Err(InvalidTag::new_err("authentication failed"))
-        }
-    }
+/// Never hand back plaintext from a failed decryption; dropping `buffer` wipes it.
+fn authenticated(
+    result: aead::Result<()>,
+    buffer: Zeroizing<Vec<u8>>,
+) -> PyResult<Zeroizing<Vec<u8>>> {
+    result
+        .map(|()| buffer)
+        .map_err(|_| InvalidTag::new_err("authentication failed"))
 }
 
 /// Upstream AEAD with key and STREAM construction from bytes.
@@ -84,9 +83,9 @@ where
     }
 }
 
-type Crypt = fn(&[u8], &[u8], &[u8], &[u8]) -> PyResult<Vec<u8>>;
-type SealDetached = fn(&[u8], &[u8], &[u8], &[u8]) -> PyResult<(Vec<u8>, Vec<u8>)>;
-type OpenDetached = fn(&[u8], &[u8], &[u8], &[u8], &[u8]) -> PyResult<Vec<u8>>;
+type Crypt = fn(&[u8], &[u8], &[u8], &[u8]) -> PyResult<Zeroizing<Vec<u8>>>;
+type SealDetached = fn(&[u8], &[u8], &[u8], &[u8]) -> PyResult<(Zeroizing<Vec<u8>>, Vec<u8>)>;
+type OpenDetached = fn(&[u8], &[u8], &[u8], &[u8], &[u8]) -> PyResult<Zeroizing<Vec<u8>>>;
 type NewStream = fn(&[u8], &[u8], &str, bool) -> PyResult<Box<dyn Stream>>;
 
 /// Type-erased operations of one concrete AEAD.
@@ -105,20 +104,20 @@ impl Backend {
         Self {
             key_size: A::KeySize::USIZE,
             encrypt: |key, iv, data, aad| {
-                let mut buffer = data.to_vec();
+                let mut buffer = Zeroizing::new(data.to_vec());
                 new_cipher::<A>(key)?
-                    .encrypt_in_place(&nonce::<A>(iv)?, aad, &mut buffer)
+                    .encrypt_in_place(&nonce::<A>(iv)?, aad, &mut *buffer)
                     .map_err(too_long)?;
                 Ok(buffer)
             },
             decrypt: |key, iv, data, aad| {
                 let (cipher, iv) = (new_cipher::<A>(key)?, nonce::<A>(iv)?);
-                let mut buffer = data.to_vec();
-                let result = cipher.decrypt_in_place(&iv, aad, &mut buffer);
+                let mut buffer = Zeroizing::new(data.to_vec());
+                let result = cipher.decrypt_in_place(&iv, aad, &mut *buffer);
                 authenticated(result, buffer)
             },
             encrypt_detached: |key, iv, data, aad| {
-                let mut buffer = data.to_vec();
+                let mut buffer = Zeroizing::new(data.to_vec());
                 let tag = new_cipher::<A>(key)?
                     .encrypt_inout_detached(&nonce::<A>(iv)?, aad, buffer.as_mut_slice().into())
                     .map_err(too_long)?;
@@ -128,7 +127,7 @@ impl Backend {
                 let (cipher, iv) = (new_cipher::<A>(key)?, nonce::<A>(iv)?);
                 let tag =
                     Tag::<A>::try_from(tag).map_err(|_| length_error("tag", A::TagSize::USIZE))?;
-                let mut buffer = data.to_vec();
+                let mut buffer = Zeroizing::new(data.to_vec());
                 let result =
                     cipher.decrypt_inout_detached(&iv, aad, buffer.as_mut_slice().into(), &tag);
                 authenticated(result, buffer)

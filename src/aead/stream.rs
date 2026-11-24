@@ -7,7 +7,7 @@ use aead_stream::{Decryptor, Encryptor, NonceSize, StreamPrimitive};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
-use zeroize::Zeroize;
+use zeroize::Zeroizing;
 
 use crate::errors::InvalidTag;
 
@@ -64,7 +64,7 @@ impl State {
             .map_err(|_| PyValueError::new_err("stream is unusable"))?
             .take()
             .ok_or_else(|| PyValueError::new_err("stream is finished or in use"))?;
-        let mut buffer = data.to_vec();
+        let mut buffer = Zeroizing::new(data.to_vec());
         let (result, stream) = py.detach(|| {
             if last {
                 (stream.last(associated_data, &mut buffer), None)
@@ -84,10 +84,7 @@ impl State {
                 }
                 Ok(PyBytes::new(py, &buffer))
             }
-            Err(_) => {
-                buffer.zeroize();
-                Err(failure())
-            }
+            Err(_) => Err(failure()),
         }
     }
 }
