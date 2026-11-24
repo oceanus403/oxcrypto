@@ -11,11 +11,11 @@ name = "_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-argon2 = "0.6"
+argon2 = { version = "0.6", features = ["zeroize"] }
 ascon = "0.5"
 ascon-hash256 = "0.1"
 ascon-xof128 = "0.2"
-balloon-hash = "0.5"
+balloon-hash = { version = "0.5", features = ["zeroize"] }
 base16ct = "1.0"
 base32ct = "0.3"
 base64ct = "1.8"
@@ -58,8 +58,8 @@ scrypt = { version = "0.12", features = ["phc", "mcf", "getrandom", "alloc"] }
 sha-crypt = { version = "0.6", features = ["getrandom"] }
 sha1 = "0.11"
 sha1-checked = "0.11.0-rc.0"
-sha2 = "0.11"
-sha3 = "0.12"
+sha2 = { version = "0.11", features = ["zeroize"] }
+sha3 = { version = "0.12", features = ["zeroize"] }
 shabal = "0.5"
 shake = "0.1"
 skein = "0.2"
