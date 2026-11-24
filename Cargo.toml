@@ -11,10 +11,12 @@ name = "_native"
 crate-type = ["cdylib"]
 
 [dependencies]
+ansi-x963-kdf = "0.1"
 argon2 = { version = "0.6", features = ["zeroize"] }
 ascon = "0.5"
 ascon-hash256 = "0.1"
 ascon-xof128 = "0.2"
+bake-kdf = "=0.1.0-rc.1"
 balloon-hash = { version = "0.5", features = ["zeroize"] }
 base16ct = "1.0"
 base32ct = "0.3"
@@ -39,6 +41,8 @@ getrandom = "0.4"
 gost94 = "0.11"
 groestl = "0.11"
 hc-256 = { version = "0.6", features = ["zeroize"] }
+hkdf = "0.13"
+hmac = { version = "0.13", features = ["zeroize"] }
 jh = "0.2"
 k12 = "0.5"
 keccak = "0.2"
@@ -47,6 +51,7 @@ mcf = "0.6"
 md-5 = { version = "0.11", features = ["zeroize"] }
 md2 = "0.11"
 md4 = "0.11"
+one-step-kdf = "=0.1.0-rc.1"
 password-auth = { version = "2.0", default-features = false, features = ["argon2", "pbkdf2", "scrypt"] }
 password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }

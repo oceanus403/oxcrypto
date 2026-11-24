@@ -3,6 +3,15 @@
 version = 4
 
 [[package]]
+name = "ansi-x963-kdf"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a813d97aa3fa6fa23ad0f4ea5bf6c13bfe2404c02ce0552ed47cd9962ae9b159"
+dependencies = [
+ "digest 0.11.3",
+]
+
+[[package]]
 name = "argon2"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -56,6 +65,15 @@ name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+
+[[package]]
+name = "bake-kdf"
+version = "0.1.0-rc.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "96fcd7cf8cc598d871a691eb1a8f89057a4b7520f220ec08af1d2202067fcbdc"
+dependencies = [
+ "belt-hash",
+]
 
 [[package]]
 name = "balloon-hash"
@@ -484,6 +502,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e712f64ec3850b98572bffac52e2c6f282b29fe6c5fa6d42334b30be438d95c1"
 
 [[package]]
+name = "hkdf"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018"
+dependencies = [
+ "hmac",
+]
+
+[[package]]
 name = "hmac"
 version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -621,13 +648,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "one-step-kdf"
+version = "0.1.0-rc.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd4dc68a57d9494825faa914644f4ec754f23366f51b4f09d8feea37c64808db"
+dependencies = [
+ "digest 0.11.3",
+]
+
+[[package]]
 name = "oxcrypto"
 version = "0.1.0"
 dependencies = [
+ "ansi-x963-kdf",
  "argon2",
  "ascon",
  "ascon-hash256",
  "ascon-xof128",
+ "bake-kdf",
  "balloon-hash",
  "base16ct",
  "base32ct",
@@ -652,6 +690,8 @@ dependencies = [
  "gost94",
  "groestl",
  "hc-256",
+ "hkdf",
+ "hmac",
  "jh",
  "k12",
  "keccak 0.2.2",
@@ -660,6 +700,7 @@ dependencies = [
  "md-5",
  "md2",
  "md4",
+ "one-step-kdf",
  "password-auth",
  "password-hash",
  "pbkdf2",
