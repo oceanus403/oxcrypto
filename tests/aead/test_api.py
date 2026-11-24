@@ -4,16 +4,12 @@ import pickle
 import unittest
 
 from oxcrypto import InvalidTag
-from oxcrypto.aead.aegis import AEGIS
 from oxcrypto.aead.aes_gcm import AES_GCM
 from oxcrypto.aead.aes_gcm_siv import AES_GCM_SIV
 from oxcrypto.aead.aes_siv import AES_SIV
 from oxcrypto.aead.belt_dwp import BELT_DWP
-from oxcrypto.aead.ccm import AES_CCM
 from oxcrypto.aead.chacha20poly1305 import CHACHA20_POLY1305
 from oxcrypto.aead.deoxys import DEOXYS
-from oxcrypto.aead.eax import EAX
-from oxcrypto.aead.ocb3 import AES_OCB3
 from oxcrypto.aead.xaes_256_gcm import XAES_256_GCM
 from oxcrypto.aead.xoodyak import XOODYAK
 
@@ -30,9 +26,6 @@ CASES = [
             AES_SIV.AES256_PMAC,
         )
     ),
-    *((a, 13, 16) for a in (AES_CCM.AES128, AES_CCM.AES192, AES_CCM.AES256)),
-    *((a, 12, 16) for a in (AES_OCB3.AES128, AES_OCB3.AES192, AES_OCB3.AES256)),
-    *((a, 16, 16) for a in (EAX.AES128, EAX.AES192, EAX.AES256)),
     *(
         (a, 12, 16)
         for a in (
@@ -55,8 +48,6 @@ CASES = [
     (DEOXYS.DEOXYS_II_256, 15, 16),
     (BELT_DWP.BELT_DWP, 16, 8),
     (XAES_256_GCM.XAES_256_GCM, 24, 16),
-    *((a, 16, 16) for a in (AEGIS.AEGIS128L, AEGIS.AEGIS128X2, AEGIS.AEGIS128X4)),
-    *((a, 32, 16) for a in (AEGIS.AEGIS256, AEGIS.AEGIS256X2, AEGIS.AEGIS256X4)),
     (XOODYAK.XOODYAK, 16, 16),
 ]
 
@@ -148,13 +139,11 @@ class AeadApiTests(unittest.TestCase):
                     with self.assertRaises(TypeError):
                         op(key)
 
-    def test_tag_length_is_part_of_key_identity(self):
-        raw = bytes(16)
+    def test_algorithm_is_part_of_key_identity(self):
+        raw = bytes(32)
         self.assertNotEqual(
-            AES_CCM.AES128.from_bytes(raw, tag_length=8),
-            AES_CCM.AES128.from_bytes(raw, tag_length=16),
+            AES_GCM.AES256.from_bytes(raw), CHACHA20_POLY1305.CHACHA20.from_bytes(raw)
         )
-        self.assertNotEqual(AES_GCM.AES128.from_bytes(raw), EAX.AES128.from_bytes(raw))
 
     def test_selectors(self):
         self.assertEqual(AES_GCM.AES128, AES_GCM.AES128)

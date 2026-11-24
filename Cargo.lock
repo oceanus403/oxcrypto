@@ -22,17 +22,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aegis"
-version = "0.9.22"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d92f5fc1add24bcc452c34386fa93af450dbdce30e6fb1260b69cce6fc07502"
-dependencies = [
- "aead",
- "cc",
- "softaes",
-]
-
-[[package]]
 name = "aes"
 version = "0.9.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -71,6 +60,7 @@ dependencies = [
  "ctr",
  "ctutils",
  "polyval",
+ "zeroize",
 ]
 
 [[package]]
@@ -98,6 +88,7 @@ dependencies = [
  "dbl",
  "digest 0.11.3",
  "pmac",
+ "zeroize",
 ]
 
 [[package]]
@@ -467,18 +458,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ccm"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0be9b34d99d395af800e996c5784f810f8400ccd64202f91859dc677825b5378"
-dependencies = [
- "aead",
- "cipher",
- "ctr",
- "ctutils",
-]
-
-[[package]]
 name = "cfb-mode"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -673,6 +652,7 @@ dependencies = [
  "aead",
  "aes",
  "ctutils",
+ "zeroize",
 ]
 
 [[package]]
@@ -705,19 +685,6 @@ dependencies = [
  "crypto-common 0.2.2",
  "ctutils",
  "zeroize",
-]
-
-[[package]]
-name = "eax"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0e576f1e6a494c9dff641883eb55c1a30322977f8d48e059decbe55d5c02fb16"
-dependencies = [
- "aead",
- "cipher",
- "cmac",
- "ctr",
- "ctutils",
 ]
 
 [[package]]
@@ -1023,18 +990,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ocb3"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "912ff80ac25d578d4c9e260650b9e6d65cea9f5b4a49ce9e88a2c5536e2326b2"
-dependencies = [
- "aead",
- "cipher",
- "ctutils",
- "dbl",
-]
-
-[[package]]
 name = "ofb"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1064,7 +1019,6 @@ version = "0.1.0"
 dependencies = [
  "aead",
  "aead-stream",
- "aegis",
  "aes",
  "aes-gcm",
  "aes-gcm-siv",
@@ -1103,7 +1057,6 @@ dependencies = [
  "cast6",
  "cbc",
  "cbc-mac",
- "ccm",
  "cfb-mode",
  "cfb8",
  "chacha20",
@@ -1116,7 +1069,6 @@ dependencies = [
  "deoxys",
  "des",
  "digest 0.11.3",
- "eax",
  "ecb",
  "fsb",
  "getrandom",
@@ -1140,7 +1092,6 @@ dependencies = [
  "md-5",
  "md2",
  "md4",
- "ocb3",
  "ofb",
  "one-step-kdf",
  "password-auth",
@@ -1642,12 +1593,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "softaes"
-version = "0.1.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8c63890bd112432d974bab5e562a256e2ea23c6b690c02f0e2210d774e6ead2b"
-
-[[package]]
 name = "speck-cipher"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1806,6 +1751,7 @@ dependencies = [
  "aes",
  "aes-gcm",
  "cipher",
+ "zeroize",
 ]
 
 [[package]]

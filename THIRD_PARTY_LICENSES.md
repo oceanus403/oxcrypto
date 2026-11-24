@@ -1412,10 +1412,8 @@ DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
-- [ccm 0.6.1](https://github.com/RustCrypto/AEADs)
 - [const-oid 0.10.3](https://github.com/RustCrypto/formats)
 - [cpufeatures 0.3.1](https://github.com/RustCrypto/utils)
-- [eax 0.6.1](https://github.com/RustCrypto/AEADs)
 - [groestl 0.11.0](https://github.com/RustCrypto/hashes)
 - [k12 0.5.1](https://github.com/RustCrypto/XOFs)
 
@@ -1849,7 +1847,6 @@ Used by:
 - [ascon 0.5.0](https://github.com/RustCrypto/sponges)
 - [cpubits 0.1.1](https://github.com/RustCrypto/utils)
 - [jh 0.2.0](https://github.com/RustCrypto/hashes)
-- [ocb3 0.2.0](https://github.com/RustCrypto/AEADs)
 - [skein 0.2.0](https://github.com/RustCrypto/hashes)
 
 ```text
@@ -2310,8 +2307,6 @@ DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
-- [aegis 0.9.22](https://github.com/jedisct1/rust-aegis)
-- [softaes 0.1.8](https://github.com/jedisct1/rust-softaes)
 - [xoodyak 0.8.5](https://github.com/jedisct1/rust-xoodyak)
 
 ```text
