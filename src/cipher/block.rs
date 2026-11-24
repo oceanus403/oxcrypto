@@ -1,5 +1,6 @@
 use block_buffer::BlockSizes;
 use cipher::typenum::{U2, U4, U6, U8, U12, U16, U32, U64, U128, Unsigned};
+use cipher::zeroize::ZeroizeOnDrop;
 use cipher::{
     BlockCipherDecrypt, BlockCipherEncrypt, BlockSizeUser, InnerIvInit, KeyInit, KeySizeUser,
     StreamCipherCoreWrapper,
@@ -16,6 +17,7 @@ pub(crate) trait Block:
     BlockCipherEncrypt
     + BlockCipherDecrypt
     + KeyInit
+    + ZeroizeOnDrop
     + Send
     + Sync
     + 'static
@@ -25,7 +27,7 @@ pub(crate) trait Block:
 
 impl<C> Block for C
 where
-    C: BlockCipherEncrypt + BlockCipherDecrypt + KeyInit + Send + Sync + 'static,
+    C: BlockCipherEncrypt + BlockCipherDecrypt + KeyInit + ZeroizeOnDrop + Send + Sync + 'static,
     C::BlockSize: Sizes,
 {
 }
@@ -44,7 +46,7 @@ pub(crate) fn new_cipher<C: KeyInit>(key: &[u8]) -> PyResult<C> {
     C::new_from_slice(key).map_err(|_| value_error("invalid key length"))
 }
 
-pub(crate) fn inner_iv<M: InnerIvInit>(cipher: M::Inner, iv: &[u8]) -> PyResult<M> {
+pub(crate) fn inner_iv<M: InnerIvInit + ZeroizeOnDrop>(cipher: M::Inner, iv: &[u8]) -> PyResult<M> {
     M::inner_iv_slice_init(cipher, iv).map_err(|_| value_error("invalid IV length"))
 }
 
