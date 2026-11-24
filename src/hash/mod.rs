@@ -6,6 +6,7 @@ mod blake2;
 mod blake3;
 mod gost94;
 mod groestl;
+mod jh;
 mod keccak;
 mod md2;
 mod md4;
@@ -30,6 +31,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash.add_class::<blake3::Blake3>()?;
     hash.add_class::<gost94::Gost94Family>()?;
     hash.add_class::<groestl::Groestl>()?;
+    hash.add_class::<jh::Jh>()?;
     hash.add_class::<keccak::Keccak>()?;
     hash.add_class::<md2::Md2>()?;
     hash.add_class::<md4::Md4>()?;

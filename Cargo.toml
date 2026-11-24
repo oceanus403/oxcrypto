@@ -17,6 +17,7 @@ blake3 = { version = "1.8", features = ["traits-preview"] }
 digest = "0.11"
 gost94 = "0.11"
 groestl = "0.11"
+jh = "0.2"
 md-5 = "0.11"
 md2 = "0.11"
 md4 = "0.11"
