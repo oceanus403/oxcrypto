@@ -25,8 +25,8 @@ baseline, together under one strongly typed Python API.
   bytes, options are keyword-only, and invalid parameters raise `ValueError`.
   The same conventions apply to hashes, XOFs, ciphers and password hashes.
 - **Breadth from one package.** Hashes, XOFs, stream ciphers, password
-  hashing, key derivation, random generation, encodings and permutations ship in one native
-  extension, and more families are in progress.
+  hashing, key derivation, random generation, encodings and permutations ship
+  in one native extension, and more families are in progress.
 - **No in-house cryptography.** Every algorithm wraps a published Rust crate,
   mostly from RustCrypto. Its docs page names the crate, its exact version,
   its maturity and the standard it implements.
