@@ -3,6 +3,36 @@
 version = 4
 
 [[package]]
+name = "aead"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
+dependencies = [
+ "crypto-common 0.2.2",
+ "inout",
+]
+
+[[package]]
+name = "aead-stream"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a901e5bcd15b4a9555a8f17a608d28ef92cf77bc4aa3b4a0c1a3fce1a9cc0bac"
+dependencies = [
+ "aead",
+]
+
+[[package]]
+name = "aegis"
+version = "0.9.22"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1d92f5fc1add24bcc452c34386fa93af450dbdce30e6fb1260b69cce6fc07502"
+dependencies = [
+ "aead",
+ "cc",
+ "softaes",
+]
+
+[[package]]
 name = "aes"
 version = "0.9.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -15,6 +45,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "aes-gcm"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
+dependencies = [
+ "aead",
+ "aes",
+ "cipher",
+ "ctr",
+ "ctutils",
+ "ghash",
+ "zeroize",
+]
+
+[[package]]
+name = "aes-gcm-siv"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4c32325128cb24de2a2d14d92da7569dae7073f9e47334521d494747fa94d902"
+dependencies = [
+ "aead",
+ "aes",
+ "cipher",
+ "ctr",
+ "ctutils",
+ "polyval",
+]
+
+[[package]]
 name = "aes-kw"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -23,6 +82,22 @@ dependencies = [
  "aes",
  "const-oid",
  "zeroize",
+]
+
+[[package]]
+name = "aes-siv"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4f60ec3717e40f849d065676ef76a0fbd76ed6c300b18cc70a9a3bde80d7c8e8"
+dependencies = [
+ "aead",
+ "aes",
+ "cipher",
+ "cmac",
+ "ctr",
+ "dbl",
+ "digest 0.11.3",
+ "pmac",
 ]
 
 [[package]]
@@ -214,6 +289,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "belt-dwp"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2bc289f7c14f7a2a28dd022e3b103bfac8d19791d9dc97f5f6b12d2092f1d268"
+dependencies = [
+ "aead",
+ "belt-block",
+ "belt-ctr",
+ "ctutils",
+ "universal-hash",
+ "zeroize",
+]
+
+[[package]]
 name = "belt-hash"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -378,6 +467,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "ccm"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0be9b34d99d395af800e996c5784f810f8400ccd64202f91859dc677825b5378"
+dependencies = [
+ "aead",
+ "cipher",
+ "ctr",
+ "ctutils",
+]
+
+[[package]]
 name = "cfb-mode"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -411,6 +512,19 @@ dependencies = [
  "cipher",
  "cpufeatures 0.3.1",
  "rand_core",
+ "zeroize",
+]
+
+[[package]]
+name = "chacha20poly1305"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b89e1c441e926b9c82a8d023f6e1b7ae0adcfaa7d621814e4d60789bac751cb"
+dependencies = [
+ "aead",
+ "chacha20",
+ "cipher",
+ "poly1305",
  "zeroize",
 ]
 
@@ -507,7 +621,9 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
 dependencies = [
+ "getrandom",
  "hybrid-array",
+ "rand_core",
 ]
 
 [[package]]
@@ -549,6 +665,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "deoxys"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "70b61c5476bec076fc3266d584d5f889da1fbed793fd252ab1ef807964ee4197"
+dependencies = [
+ "aead",
+ "aes",
+ "ctutils",
+]
+
+[[package]]
 name = "des"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -578,6 +705,19 @@ dependencies = [
  "crypto-common 0.2.2",
  "ctutils",
  "zeroize",
+]
+
+[[package]]
+name = "eax"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0e576f1e6a494c9dff641883eb55c1a30322977f8d48e059decbe55d5c02fb16"
+dependencies = [
+ "aead",
+ "cipher",
+ "cmac",
+ "ctr",
+ "ctutils",
 ]
 
 [[package]]
@@ -883,6 +1023,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "ocb3"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "912ff80ac25d578d4c9e260650b9e6d65cea9f5b4a49ce9e88a2c5536e2326b2"
+dependencies = [
+ "aead",
+ "cipher",
+ "ctutils",
+ "dbl",
+]
+
+[[package]]
 name = "ofb"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -910,8 +1062,14 @@ dependencies = [
 name = "oxcrypto"
 version = "0.1.0"
 dependencies = [
+ "aead",
+ "aead-stream",
+ "aegis",
  "aes",
+ "aes-gcm",
+ "aes-gcm-siv",
  "aes-kw",
+ "aes-siv",
  "ansi-x963-kdf",
  "argon2",
  "aria",
@@ -930,6 +1088,7 @@ dependencies = [
  "bcrypt-pbkdf",
  "belt-block",
  "belt-ctr",
+ "belt-dwp",
  "belt-hash",
  "belt-kwp",
  "blake2",
@@ -944,15 +1103,20 @@ dependencies = [
  "cast6",
  "cbc",
  "cbc-mac",
+ "ccm",
  "cfb-mode",
  "cfb8",
  "chacha20",
+ "chacha20poly1305",
  "cipher",
  "cmac",
  "cshake",
  "ctr",
+ "ctutils",
+ "deoxys",
  "des",
  "digest 0.11.3",
+ "eax",
  "ecb",
  "fsb",
  "getrandom",
@@ -976,6 +1140,7 @@ dependencies = [
  "md-5",
  "md2",
  "md4",
+ "ocb3",
  "ofb",
  "one-step-kdf",
  "password-auth",
@@ -1017,6 +1182,8 @@ dependencies = [
  "twofish",
  "universal-hash",
  "whirlpool",
+ "xaes-256-gcm",
+ "xoodyak",
  "xtea",
  "yescrypt",
  "zeroize",
@@ -1475,6 +1642,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "softaes"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c63890bd112432d974bab5e562a256e2ea23c6b690c02f0e2210d774e6ead2b"
+
+[[package]]
 name = "speck-cipher"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1620,6 +1793,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2f91573899d76e68467e923f18e87a7cee644a243a4ff110de3e6c173667d1c7"
 dependencies = [
  "digest 0.11.3",
+]
+
+[[package]]
+name = "xaes-256-gcm"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc0e35bc669c7ce781caf52f51a1e672237825014c7a8cbb1292e194800d97fe"
+dependencies = [
+ "aead",
+ "aead-stream",
+ "aes",
+ "aes-gcm",
+ "cipher",
+]
+
+[[package]]
+name = "xoodyak"
+version = "0.8.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db9a4f8272b1de6379cd264425ed814db87d77e8a152ca7d96f67193778dccb4"
+dependencies = [
+ "zeroize",
 ]
 
 [[package]]
