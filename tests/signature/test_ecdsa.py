@@ -171,10 +171,11 @@ class ECDSATests(unittest.TestCase):
                         normalized, b"msg", hash=SHA2.SHA256, encoding="raw"
                     )
                 )
-                with self.assertRaises(ValueError):
-                    curve.recover_public_key(
-                        signature, b"msg", recovery_id=4, hash=SHA2.SHA256
-                    )
+                for recovery_id in (4, -1, 256, 2**64):
+                    with self.assertRaises(ValueError):
+                        curve.recover_public_key(
+                            signature, b"msg", recovery_id=recovery_id, hash=SHA2.SHA256
+                        )
         # secp256k1 signatures are low-S; the high-S twin is rejected (BIP 146).
         key = ECDSA.SECP256K1.generate()
         signature = key.sign(b"msg", hash=SHA2.SHA256, encoding="raw")

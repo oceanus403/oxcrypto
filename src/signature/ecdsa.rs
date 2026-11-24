@@ -2,7 +2,7 @@ use ecdsa::{RecoveryId, Signature, SigningKey, VerifyingKey, hazmat};
 use elliptic_curve::{FieldBytes, Generate, SecretKey};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3::types::PyBytes;
+use pyo3::types::{PyBytes, PyInt};
 use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
 
@@ -258,16 +258,20 @@ macro_rules! ecdsa_curves {
                 &self,
                 signature: &[u8],
                 data: &[u8],
-                recovery_id: u8,
+                recovery_id: &Bound<'_, PyInt>,
                 hash: &Bound<'_, PyAny>,
                 prehashed: bool,
                 encoding: &str,
             ) -> PyResult<EcdsaPublicKey> {
+                let py = hash.py();
                 let hash = HashKind::extract(hash)?;
                 let der = der_signature(encoding)?;
-                let recovery_id = RecoveryId::from_byte(recovery_id)
+                let recovery_id = recovery_id
+                    .extract::<u8>()
+                    .ok()
+                    .and_then(RecoveryId::from_byte)
                     .ok_or_else(|| PyValueError::new_err("recovery_id must be 0, 1, 2 or 3"))?;
-                Ok(EcdsaPublicKey(match self {
+                Ok(EcdsaPublicKey(py.detach(|| -> PyResult<Public> { Ok(match self {
                     $(Self::$variant => with_digest!(hash, D => {
                         let z = message_digest::<D>(data, prehashed)?;
                         let signature = if der {
@@ -281,7 +285,7 @@ macro_rules! ecdsa_curves {
                                 .map_err(invalid("public key recovery failed"))?,
                         )
                     })),+
-                }))
+                }) })?))
             }
         }
     };
