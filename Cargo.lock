@@ -525,6 +525,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cmac"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac78aa94ce13e432b332a4d1bf2eff167d3a2520188ee05b337180a42fd2e62e"
+dependencies = [
+ "cipher",
+ "dbl",
+ "digest 0.11.3",
+]
+
+[[package]]
 name = "cmov"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -626,6 +637,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
 dependencies = [
  "cmov",
+]
+
+[[package]]
+name = "dbl"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0d7a944e61df464668c5f51f56cc667396a8821434273112948ea0b66e405d7"
+dependencies = [
+ "hybrid-array",
 ]
 
 [[package]]
@@ -1047,6 +1067,7 @@ dependencies = [
  "chacha20",
  "chacha20poly1305",
  "cipher",
+ "cmac",
  "cshake",
  "ctr",
  "deoxys",
@@ -1082,6 +1103,7 @@ dependencies = [
  "pbkdf2",
  "pcbc",
  "pem-rfc7468",
+ "pmac",
  "poly1305",
  "polyval",
  "pw_hash",
@@ -1185,6 +1207,17 @@ dependencies = [
  "base64ct",
  "ctutils",
  "getrandom",
+]
+
+[[package]]
+name = "pmac"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "24ceb90ade0c891295d683cc9c70a798ebdba27b574e7f80b703d40d8b2e9123"
+dependencies = [
+ "cipher",
+ "dbl",
+ "digest 0.11.3",
 ]
 
 [[package]]
