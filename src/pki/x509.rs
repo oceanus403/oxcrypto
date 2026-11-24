@@ -9,7 +9,7 @@ use x509_cert::builder::profile::BuilderProfile;
 use x509_cert::builder::{self, Builder, CertificateBuilder, CrlBuilder, RequestBuilder};
 use x509_cert::certificate::TbsCertificate;
 use x509_cert::crl::{CertificateList, RevokedCert};
-use x509_cert::der::asn1::{BitString, Ia5String};
+use x509_cert::der::asn1::{AnyRef, BitString, Ia5String};
 use x509_cert::der::pem::{LineEnding, PemLabel};
 use x509_cert::der::{DateTime, asn1::Uint};
 use x509_cert::der::{Decode, DecodeOwned, Encode, EncodePem};
@@ -63,9 +63,16 @@ fn to_serial(value: &Bound<'_, PyInt>) -> PyResult<SerialNumber> {
     SerialNumber::new(&bytes).map_err(value_error)
 }
 
-fn from_uint<'py>(py: Python<'py>, bytes: &[u8]) -> PyResult<Bound<'py, PyAny>> {
-    py.get_type::<PyInt>()
-        .call_method1("from_bytes", (PyBytes::new(py, bytes), "big"))
+fn from_serial<'py>(py: Python<'py>, serial: &SerialNumber) -> PyResult<Bound<'py, PyAny>> {
+    let encoded = serial.to_der().map_err(value_error)?;
+    let bytes = AnyRef::from_der(&encoded).map_err(value_error)?.value();
+    let options = pyo3::types::PyDict::new(py);
+    options.set_item("signed", true)?;
+    py.get_type::<PyInt>().call_method(
+        "from_bytes",
+        (PyBytes::new(py, bytes), "big"),
+        Some(&options),
+    )
 }
 
 fn to_name(value: &str) -> PyResult<Name> {
@@ -201,7 +208,7 @@ der_object!(Certificate, x509_cert::Certificate {
 
     #[getter]
     fn serial_number<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        from_uint(py, self.inner.tbs_certificate().serial_number().as_bytes())
+        from_serial(py, self.inner.tbs_certificate().serial_number())
     }
 
     #[getter]
@@ -344,7 +351,7 @@ der_object!(CertificateRevocationList, CertificateList {
             .flatten()
             .map(|revoked| {
                 Ok((
-                    from_uint(py, revoked.serial_number.as_bytes())?,
+                    from_serial(py, &revoked.serial_number)?,
                     from_time(py, &revoked.revocation_date)?,
                 ))
             })
@@ -366,6 +373,7 @@ der_object!(CertificateRevocationList, CertificateList {
 
 struct Profile {
     issuer: Name,
+    issuer_ski: Option<SubjectKeyIdentifier>,
     subject: Name,
     ca: bool,
     path_length: Option<u8>,
@@ -414,7 +422,10 @@ impl BuilderProfile for Profile {
         let ski = SubjectKeyIdentifier::try_from(spk)?;
         extensions.push(ski.to_extension(subject, &extensions)?);
         let aki = AuthorityKeyIdentifier {
-            key_identifier: Some(SubjectKeyIdentifier::try_from(issuer_spk)?.0),
+            key_identifier: Some(match &self.issuer_ski {
+                Some(ski) => ski.0.clone(),
+                None => SubjectKeyIdentifier::try_from(issuer_spk)?.0,
+            }),
             ..Default::default()
         };
         extensions.push(aki.to_extension(subject, &extensions)?);
@@ -516,12 +527,30 @@ impl X509 {
             return Err(PyValueError::new_err("path_length requires ca=True"));
         }
         let subject = to_name(subject)?;
-        let issuer = match issuer {
+        let (issuer, issuer_ski) = match issuer {
             Some(issuer) => {
                 check_issuer(&issuer, &signer)?;
-                issuer.inner.tbs_certificate().subject().clone()
+                let certificate = issuer.inner.tbs_certificate();
+                let ski = certificate
+                    .get_extension::<SubjectKeyIdentifier>()
+                    .map_err(value_error)?
+                    .map(|(_, ski)| ski);
+                (certificate.subject().clone(), ski)
             }
-            None => subject.clone(),
+            None => {
+                use signature::Keypair;
+                use x509_cert::spki::EncodePublicKey;
+                let signer_spki = signer
+                    .verifying_key()
+                    .to_public_key_der()
+                    .map_err(value_error)?;
+                if signer_spki.as_bytes() != spki.to_der().map_err(value_error)? {
+                    return Err(PyValueError::new_err(
+                        "self-signed certificate requires matching subject and signing keys",
+                    ));
+                }
+                (subject.clone(), None)
+            }
         };
         let validity = Validity::new(to_time(not_valid_before)?, to_time(not_valid_after)?);
         if validity.not_after.to_unix_duration() < validity.not_before.to_unix_duration() {
@@ -531,6 +560,7 @@ impl X509 {
         }
         let profile = Profile {
             issuer,
+            issuer_ski,
             subject,
             ca,
             path_length,
@@ -578,8 +608,14 @@ impl X509 {
     ) -> PyResult<CertificateRevocationList> {
         let signer = Signer::new(issuer_private_key, algorithm)?;
         check_issuer(&issuer, &signer)?;
-        let number = to_serial(crl_number)?;
-        let number = CrlNumber(Uint::new(number.as_bytes()).map_err(value_error)?);
+        let bits: usize = crl_number.call_method0("bit_length")?.extract()?;
+        if crl_number.lt(0)? || bits > 159 {
+            return Err(PyValueError::new_err("crl_number must be in [0, 2**159)"));
+        }
+        let bytes: Vec<u8> = crl_number
+            .call_method1("to_bytes", (bits.div_ceil(8).max(1), "big"))?
+            .extract()?;
+        let number = CrlNumber(Uint::new(&bytes).map_err(value_error)?);
         let revoked = revoked
             .iter()
             .map(|(serial, date)| {
@@ -593,8 +629,12 @@ impl X509 {
         let builder =
             CrlBuilder::new_with_this_update(&issuer.inner, number, to_time(this_update)?)
                 .map_err(value_error)?
-                .with_next_update(next_update.map(to_time).transpose()?)
-                .with_certificates(revoked.into_iter());
+                .with_next_update(next_update.map(to_time).transpose()?);
+        let builder = if revoked.is_empty() {
+            builder
+        } else {
+            builder.with_certificates(revoked.into_iter())
+        };
         CertificateRevocationList::new(build(builder, &signer)?)
     }
 }

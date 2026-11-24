@@ -133,12 +133,20 @@ def test_errors():
         lambda: self_signed(key, serial_number=2**160),
         lambda: self_signed(key, ca=False, path_length=1),
         lambda: self_signed(key, not_valid_before=LATER, not_valid_after=NOW),
-        lambda: self_signed(key, not_valid_after=dt.datetime(2036, 1, 1)),
+        lambda: self_signed(key, not_valid_after=dt.datetime(2036, 1, 1)),  # noqa: DTZ001
         lambda: self_signed(key, algorithm=SHA2.SHA256),
         lambda: self_signed(RSA.generate(bits=2048), RSA.PKCS1V15_SHA1),
         lambda: self_signed(ECDSA.P256.generate(), SHA2.SHA224),
         lambda: self_signed(ED25519.ED25519PH.generate()),
         lambda: self_signed(ED448.ED448PH.generate()),
+        lambda: X.build_certificate(
+            key.public_key(),
+            other,
+            subject="CN=x",
+            serial_number=2,
+            not_valid_before=NOW,
+            not_valid_after=LATER,
+        ),
         lambda: X.build_certificate(
             other.public_key(),
             other,

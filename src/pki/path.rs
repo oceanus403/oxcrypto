@@ -1,3 +1,4 @@
+use std::sync::LazyLock;
 use std::time::Duration;
 
 use pyo3::exceptions::PyValueError;
@@ -11,8 +12,10 @@ use webpki::{
     BorrowedCertRevocationList, CertRevocationList, EndEntityCert, KeyUsage,
     RevocationOptionsBuilder,
 };
+use x509_cert::crl::CertificateList;
 use x509_cert::der::asn1::{AnyRef, BitString};
 use x509_cert::der::{Decode, Encode, Tag};
+use x509_cert::ext::pkix::KeyUsage as CertificateKeyUsage;
 use x509_cert::spki::{AlgorithmIdentifierOwned, SubjectPublicKeyInfoOwned};
 
 use super::keys;
@@ -85,6 +88,18 @@ static ALGORITHMS: &[&dyn SignatureVerificationAlgorithm] = algorithms![
     ML_DSA_87 => [ML_DSA_87],
 ];
 
+// webpki compares DER AlgorithmIdentifiers before dispatching to the verifier.
+static PSS_IDENTIFIERS: LazyLock<Vec<Vec<u8>>> = LazyLock::new(keys::pss_identifiers);
+static PSS_ALGORITHMS: LazyLock<Vec<Algorithm>> = LazyLock::new(|| {
+    PSS_IDENTIFIERS
+        .iter()
+        .map(|der| Algorithm {
+            public_key: alg_id::RSA_ENCRYPTION,
+            signature: AlgorithmIdentifier::from_slice(der),
+        })
+        .collect()
+});
+
 /// RFC 5280 certification path validation for TLS-style end-entity certificates (rustls-webpki).
 #[pyclass(name = "WEBPKI", module = "oxcrypto.pki.path", frozen, eq)]
 #[derive(PartialEq, Clone, Copy)]
@@ -96,6 +111,21 @@ pub(super) enum WebPki {
 }
 
 type Chain = (usize, Vec<usize>);
+
+fn check_intermediate_key_usage(path: &webpki::VerifiedPath<'_>) -> Result<(), webpki::Error> {
+    for intermediate in path.intermediate_certificates() {
+        let cert = x509_cert::Certificate::from_der(intermediate.der().as_ref())
+            .map_err(|_| webpki::Error::BadDer)?;
+        let usage = cert
+            .tbs_certificate()
+            .get_extension::<CertificateKeyUsage>()
+            .map_err(|_| webpki::Error::ExtensionValueInvalid)?;
+        if usage.is_some_and(|(_, usage)| !usage.key_cert_sign()) {
+            return Err(webpki::Error::ExtensionValueInvalid);
+        }
+    }
+    Ok(())
+}
 
 fn validate(
     usage: WebPki,
@@ -120,11 +150,20 @@ fn validate(
         .iter()
         .map(|der| CertificateDer::from(der.as_slice()))
         .collect();
-    let crls = crls
+    let mut crls = crls
         .iter()
-        .map(|der| BorrowedCertRevocationList::from_der(der).map(CertRevocationList::from))
-        .collect::<Result<Vec<_>, _>>()?;
-    let crl_refs: Vec<_> = crls.iter().collect();
+        .map(|der| {
+            let update = CertificateList::<x509_cert::certificate::Rfc5280>::from_der(der)
+                .map_err(|_| webpki::Error::BadDer)?
+                .tbs_cert_list
+                .this_update
+                .to_unix_duration();
+            let list = CertRevocationList::from(BorrowedCertRevocationList::from_der(der)?);
+            Ok((update, list))
+        })
+        .collect::<Result<Vec<_>, webpki::Error>>()?;
+    crls.sort_by_key(|(update, _)| std::cmp::Reverse(*update));
+    let crl_refs: Vec<_> = crls.iter().map(|(_, list)| list).collect();
     let revocation = RevocationOptionsBuilder::new(&crl_refs)
         .ok()
         .map(RevocationOptionsBuilder::build);
@@ -133,14 +172,23 @@ fn validate(
         WebPki::ClientAuth => KeyUsage::client_auth(),
     };
     let time = UnixTime::since_unix_epoch(time);
+    let algorithms = ALGORITHMS
+        .iter()
+        .copied()
+        .chain(
+            PSS_ALGORITHMS
+                .iter()
+                .map(|algorithm| algorithm as &dyn SignatureVerificationAlgorithm),
+        )
+        .collect::<Vec<_>>();
     let path = leaf.verify_for_usage(
-        ALGORITHMS,
+        &algorithms,
         &anchors,
         &intermediate_ders,
         time,
         usage,
         revocation,
-        None,
+        Some(&check_intermediate_key_usage),
     )?;
     if let Some(name) = server_name {
         leaf.verify_is_valid_for_subject_name(name)?;

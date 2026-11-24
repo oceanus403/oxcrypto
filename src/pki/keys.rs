@@ -491,3 +491,22 @@ impl<'py> Signer<'py> {
         signature.extract()
     }
 }
+
+pub(super) fn pss_identifiers() -> Vec<Vec<u8>> {
+    Hash::ALL
+        .into_iter()
+        .flat_map(|hash| {
+            (u8::MIN..=u8::MAX).map(move |salt| {
+                let der = Scheme::RsaPss(hash, salt)
+                    .algorithm()
+                    .expect("fixed PSS parameters")
+                    .to_der()
+                    .expect("PSS algorithm DER");
+                x509_cert::der::asn1::AnyRef::from_der(&der)
+                    .expect("PSS algorithm sequence")
+                    .value()
+                    .to_vec()
+            })
+        })
+        .collect()
+}
