@@ -8,4 +8,4 @@ from .._native import hash as _hash
 SHA1_CHECKED = _hash.SHA1_CHECKED
 CollisionResult = _hash.CollisionResult
 
-__all__ = ["CollisionResult", "SHA1_CHECKED"]
+__all__ = ["SHA1_CHECKED", "CollisionResult"]

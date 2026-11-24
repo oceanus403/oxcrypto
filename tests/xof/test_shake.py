@@ -15,10 +15,14 @@ class ShakeTests(unittest.TestCase):
             algorithm = getattr(SHAKE, vector["algorithm"])
             message = bytes.fromhex(vector["message_hex"])
             expected = bytes.fromhex(vector["digest_hex"])
-            with self.subTest(algorithm=algorithm, length=len(message), output=len(expected)):
+            with self.subTest(
+                algorithm=algorithm, length=len(message), output=len(expected)
+            ):
                 chunks = (message[i : i + 31] for i in range(0, len(message), 31))
                 self.assertEqual(algorithm.digest(message, len(expected)), expected)
-                self.assertEqual(algorithm.digest_chunks(chunks, length=len(expected)), expected)
+                self.assertEqual(
+                    algorithm.digest_chunks(chunks, length=len(expected)), expected
+                )
 
     def test_shake_zero_length(self):
         self.assertEqual(SHAKE.SHAKE128.digest(b"abc", 0), b"")
