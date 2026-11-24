@@ -1,0 +1,24 @@
+{
+  "keys": [
+    {
+      "source": "schnorrkel 0.11.5 SecretKey::from_ed25519_bytes doc example, converted to SecretKey::to_bytes",
+      "secret": "05d65584630d16cd4af6d0bec10f34bb504a5dcb62dba2122d49f5a663763d0afd190cce74df356432b410bd64682309d6dedb27c76845daf388557cbac3ca34",
+      "public": "46ebddef8cd9bb167dc30878d7113b7e168e6f0646beffd77d69d39bad76b47a"
+    },
+    {
+      "source": "schnorrkel 0.11.5 MiniSecretKey::expand_to_keypair(ExpansionMode::Ed25519)",
+      "seed": "0707070707070707070707070707070707070707070707070707070707070707",
+      "secret": "a535c7bfff6f541c20d5d8c4bd3ed35ca3a5800b091545d1c98f69493907050f9c7d6db3506d65dbac7c052aaee4857425210c9bc54030c826e54055983452a5",
+      "public": "7c0f469d3bd340bae718203fa30ca071a5e37c751e891dbded837b213d45d91d"
+    }
+  ],
+  "signatures": [
+    {
+      "source": "schnorrkel 0.11.5 Keypair::sign_simple",
+      "public": "7c0f469d3bd340bae718203fa30ca071a5e37c751e891dbded837b213d45d91d",
+      "context": "substrate",
+      "message": "6f7863727970746f207372323535313920766563746f72",
+      "signature": "8ecd1225ff27a42c12bfde76f95a5bd7a29f28593afd5fa489f572e7a86d91316f2fd69b45b72284b3d6c498e6721a7b98a493a609bef44658a6583a201ad988"
+    }
+  ]
+}

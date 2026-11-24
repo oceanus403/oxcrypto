@@ -9,6 +9,7 @@ mod ml_dsa;
 pub(crate) mod rsa;
 mod schnorr;
 mod slh_dsa;
+mod sr25519;
 pub(crate) mod support;
 pub(crate) mod template;
 mod xmss;
@@ -42,5 +43,8 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     signature.add_class::<bls::Variant>()?;
     signature.add_class::<bls::PrivateKey>()?;
     signature.add_class::<bls::PublicKey>()?;
+    signature.add_class::<sr25519::Variant>()?;
+    signature.add_class::<sr25519::PrivateKey>()?;
+    signature.add_class::<sr25519::PublicKey>()?;
     module.add_submodule(&signature)
 }

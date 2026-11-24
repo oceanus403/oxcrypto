@@ -38,6 +38,8 @@ from `oxcrypto.hash` raise `TypeError`.
   hash-based signatures (`xmss` 0.1.0-pre.0, pre-release).
 - [BLS](./bls.mdx) BLS signatures over BLS12-381 with aggregation and proofs of
   possession (experimental).
+- [sr25519](./sr25519.mdx) Schnorr signatures over ristretto255 with a signing
+  context (experimental).
 
 ML-DSA, SLH-DSA, FN-DSA and XMSS keys also load from and serialize to their
 raw encodings with `load_private_key`, `load_public_key` and `to_bytes()`, and
