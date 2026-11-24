@@ -1,6 +1,7 @@
 use pyo3::prelude::*;
 
 mod aead;
+mod age;
 mod cipher;
 mod encoding;
 mod encryption;
@@ -31,6 +32,7 @@ mod xof;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     aead::register(module)?;
+    age::register(module)?;
     cipher::register(module)?;
     encoding::register(module)?;
     encryption::register(module)?;

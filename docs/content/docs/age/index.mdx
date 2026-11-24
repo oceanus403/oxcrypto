@@ -1,0 +1,14 @@
+---
+title: age
+description: Decrypt files in the age-encryption.org/v1 format.
+---
+
+`oxcrypto.age` reads files in the [age](https://age-encryption.org/v1)
+format with the [`age`](https://github.com/str4d/rage) crate 0.11.5. Keys are
+the [X25519](../exchange/x25519.mdx) classes from `oxcrypto.exchange.x25519`.
+Failed header or payload authentication raises `oxcrypto.InvalidTag`.
+
+## Algorithms
+
+- [X25519](./x25519.mdx) Decrypt binary or ASCII-armored age files with X25519 identities.
+
