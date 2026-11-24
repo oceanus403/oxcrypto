@@ -3,7 +3,7 @@ title: Key derivation
 description: Derive keys from shared secrets or other keying material.
 ---
 
-Select an algorithm and call `derive` with the secret as the only positional
+Select an algorithm and call `derive` (for KBKDF, the mode method) with the secret as the only positional
 argument. All other parameters are keyword-only. Output lengths are checked
 against the limit of each standard and raise `ValueError` when out of range.
 
@@ -16,6 +16,4 @@ secret. Use the [password hashing](../password/index.mdx) family for passwords.
 - [ANSI X9.63 KDF](./ansi_x963_kdf.mdx) Hash-based KDF from ANSI X9.63 and SEC 1 with SHA-1, SHA-2 or SHA-3.
 - [One-step KDF](./one_step_kdf.mdx) Hash-based one-step KDF from NIST SP 800-56C with SHA-1, SHA-2 or SHA-3.
 - [bake-kdf and belt-keyrep](./bake_kdf.mdx) Belarusian KDF and key transformation from STB 34.101.66 and STB 34.101.31.
-
-KBKDF (NIST SP 800-108) is not available yet: the RustCrypto `kbkdf` crate
-fixes the output length at compile time, so it cannot take a `length` argument.
+- [KBKDF](./kbkdf.mdx) Key-based KDF from NIST SP 800-108 in counter, feedback and double-pipeline modes with HMAC or CMAC-AES.
