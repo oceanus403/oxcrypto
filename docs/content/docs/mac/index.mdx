@@ -36,7 +36,7 @@ restarts from the keyed initial state. States cannot be pickled. See
 - [PMAC](./pmac.mdx) Parallelizable MAC over 64-, 128- and 256-bit block ciphers.
 - [CBC-MAC](./cbc_mac.mdx) ISO/IEC 9797-1 MAC algorithm 1.
 - [Retail MAC](./retail_mac.mdx) ISO/IEC 9797-1 MAC algorithm 3.
-- [belt-mac](./belt_mac.mdx) STB 34.101.31-2020.
+- [belt-mac](./belt_mac.mdx) STB 34.101.31-2020, blocked upstream.
 
 For Poly1305, GHASH and POLYVAL see [universal hashes](../universal_hash/index.mdx).
 
@@ -58,14 +58,14 @@ finalization and does not wipe them:
 | HMAC | inner and outer hash states, buffers: wiped | the `K ⊕ ipad`/`K ⊕ opad` block and a hashed long key in `new` |
 | CMAC | key schedule, chaining state: wiped | the subkeys `L`, `K1` and `K2` in `finalize` |
 | PMAC | key schedule, `L` cache, `L⁻¹`, offset, tag: wiped | one leftover multiple of `L` in `new` |
-| belt-mac | key schedule, `r`, chaining state: wiped | the masked `r` and a state copy in `finalize` |
 | CBC-MAC, Retail MAC | key schedules, chaining state: wiped | none |
 
 The copies in column (b) are a known limitation. A patch to
 [RustCrypto/MACs](https://github.com/RustCrypto/MACs) that wipes them is
 prepared, and oxcrypto will pick it up once it is released.
 
-HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and collision-checked SHA-1 is
-**blocked (upstream: RustCrypto/MACs, patch prepared)**. Upstream's
-`SimpleHmac`, which those hashes need, keeps the `K ⊕ opad` block in the state
-and never wipes it. The same patch fixes it.
+HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and collision-checked SHA-1,
+and belt-mac, are **blocked (upstream: RustCrypto/MACs, patch prepared)**.
+Upstream's `SimpleHmac`, which those hashes need, keeps the `K ⊕ opad` block in
+the state and never wipes it. `belt-mac` keeps `r = E_K(0)` the same way. The
+same patch fixes both.
