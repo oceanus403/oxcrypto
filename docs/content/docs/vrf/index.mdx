@@ -43,8 +43,8 @@ Zeroization does not cover:
 - Short-lived copies inside `vrf-r255` during a call: the rebuilt
   `SecretKey` (scalar copies, including inside `CtOption`), the SHA-512 nonce
   hash state and nonce `k`, and scalar temporaries on the stack or in
-  registers. An upstream `zeroize` feature is prepared
-  (upstream: str4d/vrf-r255, patch prepared).
+  registers. `vrf-r255` 0.1.0 has no `zeroize` support
+  (upstream: [str4d/vrf-r255](https://github.com/str4d/vrf-r255)).
 
 Treat zeroization as defense in depth. It does not guarantee that secrets are
 gone from process memory.
