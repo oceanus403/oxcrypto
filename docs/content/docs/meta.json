@@ -1,3 +1,3 @@
 {
-  "pages": ["index", "hashes", "xof", "stream", "signature", "exchange", "password", "otp", "random", "encoding", "hazmat", "encryption", "kem", "aead", "cipher", "keywrap", "kdf", "mac", "universal_hash", "pake", "nacl", "hpke"]
+  "pages": ["index", "hashes", "xof", "stream", "signature", "exchange", "password", "random", "encoding", "hazmat", "encryption", "kem", "aead", "cipher", "keywrap", "kdf", "mac", "universal_hash", "threshold", "pake", "nacl", "hpke", "otp"]
 }

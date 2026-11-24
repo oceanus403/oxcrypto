@@ -76,6 +76,10 @@ ecdsa = { version = "0.17", features = ["algorithm", "der", "getrandom", "pem", 
 elliptic-curve = { version = "0.14.3", features = ["ecdh", "pem", "pkcs8", "sec1"] }
 fn-dsa = "0.4"
 frodo-kem = { version = "0.1", default-features = false, features = ["efrodo", "frodo"] }
+frost-core = "3.0.0"
+frost-ed25519 = "3.0.0"
+frost-ed448 = "3.0.0"
+frost-ristretto255 = "3.0.0"
 fsb = { version = "0.2", features = ["zeroize"] }
 getrandom = { version = "0.4", features = ["sys_rng"] }
 ghash = { version = "0.6", features = ["zeroize"] }
@@ -126,6 +130,7 @@ pw_hash = "0.1"
 pyo3 = { version = "0.30", features = ["extension-module"] }
 rabbit = { version = "0.5", features = ["zeroize"] }
 rand_core = "0.10"
+rand_core06 = { package = "rand_core", version = "0.6", features = ["getrandom"] }
 rc2 = { version = "0.9", features = ["zeroize"] }
 rc4 = { version = "0.2", features = ["zeroize"] }
 rc5 = { version = "0.1", features = ["zeroize"] }
