@@ -45,12 +45,17 @@ nonce with the same key unless the algorithm is nonce-misuse resistant.
 
 ## Zeroization
 
-Each algorithm on this page wipes its expanded keys, authenticator keys and
-internal state when the Rust object is dropped, and oxcrypto wipes its own
-copies of keys, plaintexts and failed decryptions. These guarantees stop at
-the Python boundary: key bytes passed to the selector methods or returned by
-`to_bytes()`, plaintexts and decryption results are ordinary immutable Python
-`bytes` objects that oxcrypto cannot erase, and the interpreter, allocator or
-operating system may keep further copies. Erasure is best effort and is not a
-defence against an attacker who can read process memory.
+For each algorithm on this page, the Rust cipher objects wipe their keys,
+expanded round keys, authenticator keys (GHASH, POLYVAL, Poly1305, CMAC and
+PMAC) and permutation state when dropped. oxcrypto wipes its own copies of
+keys, of plaintexts and of the buffer of a failed decryption, and a failed
+decryption never returns partial plaintext. Some short-lived stack temporaries
+inside upstream crates, such as a padded partial block, are not wiped.
+
+Zeroization stops at the Python boundary. Key bytes passed to the selector
+methods or returned by `to_bytes()`, plaintexts and decryption results are
+immutable Python `bytes` objects that oxcrypto cannot erase, and Python, the
+allocator or the operating system may keep further copies. Treat erasure as
+best effort, not as protection against an attacker who can read process
+memory.
 
