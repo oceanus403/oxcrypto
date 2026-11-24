@@ -4,6 +4,7 @@ use pyo3::types::PyModule;
 mod belt_hash;
 mod blake2;
 mod blake3;
+mod gost94;
 mod groestl;
 mod keccak;
 mod md2;
@@ -26,6 +27,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash.add_class::<belt_hash::BeltHashFamily>()?;
     hash.add_class::<blake2::Blake2>()?;
     hash.add_class::<blake3::Blake3>()?;
+    hash.add_class::<gost94::Gost94Family>()?;
     hash.add_class::<groestl::Groestl>()?;
     hash.add_class::<keccak::Keccak>()?;
     hash.add_class::<md2::Md2>()?;
