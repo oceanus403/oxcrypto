@@ -1,4 +1,5 @@
 use pw_hash::{bsdi_crypt, md5_crypt, unix_crypt};
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use subtle::ConstantTimeEq;
@@ -36,6 +37,9 @@ impl Variant {
                 Self::Bsdi => bsdi_crypt::hash_with(encoded, bytes),
             })
             .map_err(support::value_error)?;
+        if computed.len() != encoded.len() {
+            return Err(PyValueError::new_err("malformed crypt record"));
+        }
         Ok(computed.as_bytes().ct_eq(encoded.as_bytes()).into())
     }
 }

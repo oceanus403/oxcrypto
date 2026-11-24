@@ -38,6 +38,10 @@ def test_verify_only():
         ("DES_CRYPT", ""),
         ("BSDI_CRYPT", "CCNf8Sbh3HDfQ"),
         ("BSDI_CRYPT", "_J9.."),
+        ("MD5_CRYPT", "$1$dXc3I7Rw$"),
+        ("MD5_CRYPT", "$1$dXc3I7Rw"),
+        ("DES_CRYPT", "CC"),
+        ("BSDI_CRYPT", "_J9..CCCC"),
     ],
 )
 def test_invalid_records(name, encoded):
