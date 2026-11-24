@@ -53,7 +53,7 @@ rabbit = { version = "0.5", features = ["zeroize"] }
 rc4 = { version = "0.2", features = ["zeroize"] }
 ripemd = "0.2"
 salsa20 = { version = "0.11", features = ["zeroize"] }
-scrypt = { version = "0.12", features = ["phc", "getrandom", "alloc"] }
+scrypt = { version = "0.12", features = ["phc", "mcf", "getrandom", "alloc"] }
 sha-crypt = { version = "0.6", features = ["getrandom"] }
 sha1 = "0.11"
 sha1-checked = "0.11.0-rc.0"
