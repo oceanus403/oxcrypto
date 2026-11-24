@@ -16,7 +16,7 @@ under one consistent, strongly typed Python API.
 </p>
 
 <p>
-<a href="docs/content/docs/index.mdx"><b>Documentation</b></a>
+<a href="https://oceanus403.github.io/oxcrypto/docs/"><b>Documentation</b></a>
 &nbsp;&middot;&nbsp;
 <a href="#capabilities"><b>Capabilities</b></a>
 &nbsp;&middot;&nbsp;
