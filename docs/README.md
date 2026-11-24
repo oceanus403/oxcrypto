@@ -1,6 +1,6 @@
 # oxcrypto documentation
 
-Run these commands from `docs/` with Bun, uv, and Python 3.10 or newer.
+Run these commands from `docs/` with Bun, uv, and Python 3.11 or newer.
 
 ```sh
 bun install --frozen-lockfile

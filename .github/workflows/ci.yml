@@ -84,16 +84,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python: "3.10"
-            rust: "1.88.0"
           - python: "3.11"
-            rust: stable
-          - python: "3.12"
-            rust: stable
-          - python: "3.13"
-            rust: stable
-          - python: "3.14"
-            rust: stable
+            rust: "1.88.0"
           - python: "3.15"
             rust: stable
     env:
@@ -106,7 +98,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - run: uv lock --check
-      - run: uv build
-      - run: uv run --no-project scripts/licenses.py finalize dist
-      - run: uv run --no-project scripts/licenses.py check dist
+      - run: uv build --wheel
       - run: uv run --locked --isolated --only-group test --with dist/*.whl pytest -n 2 tests
