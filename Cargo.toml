@@ -15,6 +15,7 @@ blake2 = "0.11"
 blake3 = { version = "1.8", features = ["traits-preview"] }
 digest = "0.11"
 md-5 = "0.11"
+md4 = "0.11"
 pyo3 = { version = "0.30", features = ["extension-module"] }
 ripemd = "0.2"
 sha1 = "0.11"
