@@ -3,7 +3,7 @@ authors = ["Oceanus <295322314+oceanus403@users.noreply.github.com>"]
 name = "oxcrypto"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 
 [lib]
 name = "_native"
@@ -12,7 +12,7 @@ crate-type = ["cdylib"]
 [dependencies]
 argon2 = "0.6"
 digest = "0.11"
-pyo3 = { version = "0.28.2", features = ["extension-module"] }
+pyo3 = { version = "0.30", features = ["extension-module"] }
 sha2 = "0.11"
-sha3 = "0.11"
+sha3 = "0.12"
 shake = "0.1"

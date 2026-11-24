@@ -18,7 +18,7 @@ The hash API supports SHA-2, SHA-3, and Keccak. The XOF API supports SHAKE. The 
 
 ## Build and test
 
-With Python 3.10+ and Rust 1.85+ in a virtual environment:
+With Python 3.10+ and Rust 1.88+ in a virtual environment:
 
 ```sh
 python -m pip install .
