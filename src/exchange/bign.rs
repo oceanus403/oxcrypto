@@ -8,7 +8,9 @@ use spki::EncodePublicKey;
 use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
 
-use crate::signature::template::{invalid, pem, public_from_der, public_from_pem, unpem};
+use crate::signature::template::{
+    check_pbes2, invalid, pem, public_from_der, public_from_pem, unpem,
+};
 
 /// Diffie-Hellman over the STB 34.101.45 bign-curve256v1 curve (`bignp256` crate).
 #[pyclass(
@@ -36,7 +38,10 @@ fn check_format(format: &str, expected: &'static str) -> PyResult<()> {
 fn private_from_der(der: &[u8], password: Option<&[u8]>) -> PyResult<BignPrivateKey> {
     match password {
         None => SecretKey::from_pkcs8_der(der),
-        Some(password) => SecretKey::from_pkcs8_encrypted_der(der, password),
+        Some(password) => {
+            check_pbes2(der)?;
+            SecretKey::from_pkcs8_encrypted_der(der, password)
+        }
     }
     .map(BignPrivateKey)
     .map_err(invalid("invalid or wrong-curve private key"))

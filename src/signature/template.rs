@@ -191,6 +191,46 @@ where
     Ok((label, Zeroizing::new(document.as_bytes().to_vec())))
 }
 
+/// Reject PBES2 parameters that would panic or exhaust memory or time before key derivation.
+pub(crate) fn check_pbes2(der: &[u8]) -> PyResult<()> {
+    use pkcs8::der::Decode;
+    use pkcs8::pkcs5::{EncryptionScheme, pbes2::Kdf};
+
+    let Ok(info) = pkcs8::EncryptedPrivateKeyInfoRef::from_der(der) else {
+        return Ok(());
+    };
+    let EncryptionScheme::Pbes2(params) = info.encryption_algorithm else {
+        return Ok(());
+    };
+    match params.kdf {
+        Kdf::Pbkdf2(kdf) if kdf.iteration_count > MAX_PBKDF2_ITERATIONS => Err(
+            PyValueError::new_err("PBKDF2 iteration count exceeds 10000000"),
+        ),
+        Kdf::Scrypt(kdf) => {
+            let n = kdf.cost_parameter;
+            let rp = u64::from(kdf.block_size) * u64::from(kdf.parallelization);
+            if n < 2
+                || !n.is_power_of_two()
+                || n > MAX_SCRYPT_N
+                || rp >= 1 << 30
+                || 128 * u64::from(kdf.block_size) * n > MAX_SCRYPT_MEMORY
+            {
+                Err(PyValueError::new_err(
+                    "scrypt parameters must have N a power of two in [2, 2**20], \
+                     r * p < 2**30 and 128 * r * N <= 2**30",
+                ))
+            } else {
+                Ok(())
+            }
+        }
+        _ => Ok(()),
+    }
+}
+
+const MAX_PBKDF2_ITERATIONS: u32 = 10_000_000;
+const MAX_SCRYPT_N: u64 = 1 << 20;
+const MAX_SCRYPT_MEMORY: u64 = 1 << 30;
+
 /// Decode a DER private key in `format`, decrypting PKCS#8 when `password` is given.
 pub(crate) fn private_from_der<K>(der: &[u8], format: &str, password: Option<&[u8]>) -> PyResult<K>
 where
@@ -200,8 +240,11 @@ where
         ("pkcs8", None) => {
             K::from_pkcs8_der(der).map_err(invalid("invalid or wrong-curve private key"))
         }
-        ("pkcs8", Some(password)) => K::from_pkcs8_encrypted_der(der, password)
-            .map_err(invalid("invalid or wrong-curve private key")),
+        ("pkcs8", Some(password)) => {
+            check_pbes2(der)?;
+            K::from_pkcs8_encrypted_der(der, password)
+                .map_err(invalid("invalid or wrong-curve private key"))
+        }
         ("sec1", None) => {
             K::from_sec1_der(der).map_err(invalid("invalid or wrong-curve private key"))
         }
