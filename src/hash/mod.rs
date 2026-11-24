@@ -11,6 +11,7 @@ mod sha1_checked;
 mod sha2;
 mod sha3;
 mod template;
+mod whirlpool;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let hash = PyModule::new(module.py(), "hash")?;
@@ -24,5 +25,6 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     hash.add_class::<template::CollisionResult>()?;
     hash.add_class::<sha2::Sha2>()?;
     hash.add_class::<sha3::Sha3>()?;
+    hash.add_class::<whirlpool::Whirlpool>()?;
     module.add_submodule(&hash)
 }
