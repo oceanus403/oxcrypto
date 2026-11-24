@@ -636,6 +636,7 @@ dependencies = [
  "md-5",
  "md2",
  "md4",
+ "password-auth",
  "password-hash",
  "pbkdf2",
  "pem-rfc7468",
@@ -661,6 +662,19 @@ dependencies = [
  "whirlpool",
  "yescrypt",
  "zeroize",
+]
+
+[[package]]
+name = "password-auth"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc13a5c07b2e3daa8d110979358bfc25c451398ba2944e7c1b08ba671a4a0b34"
+dependencies = [
+ "argon2",
+ "getrandom",
+ "password-hash",
+ "pbkdf2",
+ "scrypt",
 ]
 
 [[package]]

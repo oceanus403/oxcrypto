@@ -45,6 +45,7 @@ mcf = "0.6"
 md-5 = "0.11"
 md2 = "0.11"
 md4 = "0.11"
+password-auth = { version = "2.0", default-features = false, features = ["argon2", "pbkdf2", "scrypt"] }
 password-hash = { version = "0.6", features = ["phc"] }
 pbkdf2 = { version = "0.13", features = ["phc", "getrandom", "alloc"] }
 pem-rfc7468 = "1.0"

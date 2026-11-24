@@ -1593,6 +1593,7 @@ Used by:
 - [belt-hash 0.2.1](https://github.com/RustCrypto/hashes)
 - [cmov 0.5.4](https://github.com/RustCrypto/utils)
 - [hybrid-array 0.4.15](https://github.com/RustCrypto/hybrid-array)
+- [password-auth 2.0.0](https://github.com/RustCrypto/password-hashes)
 - [rc4 0.2.0](https://github.com/RustCrypto/stream-ciphers)
 
 ```text

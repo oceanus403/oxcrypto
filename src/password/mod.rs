@@ -4,6 +4,7 @@ use pyo3::types::PyModule;
 mod argon2;
 mod balloon;
 mod bcrypt_pbkdf;
+mod password_auth;
 mod pbkdf2;
 mod scrypt;
 mod sha_crypt;
@@ -16,6 +17,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     password.add_class::<argon2::Parameters>()?;
     password.add_class::<balloon::Variant>()?;
     password.add_class::<bcrypt_pbkdf::Variant>()?;
+    password.add_class::<password_auth::Variant>()?;
     password.add_class::<pbkdf2::Variant>()?;
     password.add_class::<scrypt::Variant>()?;
     password.add_class::<sha_crypt::Variant>()?;
