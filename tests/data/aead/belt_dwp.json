@@ -1,0 +1,21 @@
+{
+ "source": "belt-dwp 0.1.1 tests/belt.rs (STB 34.101.31-2020, Table A.20)",
+ "vectors": [
+  {
+   "aad": "8504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b",
+   "key": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+   "nonce": "be32971343fc9a48a02a885f194b09a1",
+   "plaintext": "b194bac80a08f53b366d008e584a5de4",
+   "ciphertext": "52c9af96ff50f64435fc43def56bd797",
+   "tag": "3b2e0aeb2b91854b"
+  },
+  {
+   "aad": "c1ab76389fe678caf7c6f860d5bb9c4ff33c657b637c306add4ea7799eb23d31",
+   "key": "92bd9b1ce5d141015445fbc95e4d0ef2682080aa227d642f2687f93490405511",
+   "nonce": "7ecda4d01544af8ca58450bf66d2e88a",
+   "plaintext": "df181ed008a20f43dcbbb93650dad34b",
+   "ciphertext": "e12bdc1ae28257ec703fccf095ee8df1",
+   "tag": "6a2c2c94c4150dc0"
+  }
+ ]
+}
