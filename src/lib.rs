@@ -21,6 +21,7 @@ mod oprf;
 mod otp;
 mod pake;
 mod password;
+mod pki;
 mod random;
 mod secret_sharing;
 mod signature;
@@ -51,6 +52,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     nacl::register(module)?;
     otp::register(module)?;
     pake::register(module)?;
+    pki::register(module)?;
     oprf::register(module)?;
     password::register(module)?;
     random::register(module)?;
