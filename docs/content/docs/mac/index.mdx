@@ -52,7 +52,7 @@ Inside Rust, every state is dropped through the upstream `zeroize` support,
 which covers the cipher key schedules, hash states, block buffers and MAC
 accumulators. Upstream gaps are tracked as blocked until a release fixes them:
 
-| Algorithm | Zeroized on drop | Not yet wiped upstream |
+| Algorithm | Zeroized on drop | Not yet wiped (blocked upstream) |
 |---|---|---|
 | HMAC over SHA-1/2, MD, RIPEMD, Streebog, SM3 and other block-level hashes | inner and outer hash states, buffers | the `K ⊕ ipad`/`K ⊕ opad` block and hashed long keys during `new` |
 | HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and SHA-1 checked | inner hash state, buffers | the stored `K ⊕ opad` block, the `K ⊕ ipad` block and hashed long keys |
@@ -61,6 +61,6 @@ accumulators. Upstream gaps are tracked as blocked until a release fixes them:
 | belt-mac | cipher key schedule, `r`, chaining state | the masked `r` and state copy during `finalize` |
 | CBC-MAC, Retail MAC | cipher key schedules, chaining state | none |
 
-The HMAC, CMAC, PMAC and belt-mac gaps are fixed by one patch to
-[RustCrypto/MACs](https://github.com/RustCrypto/MACs), which oxcrypto will
-pick up once it is released.
+HMAC, CMAC, PMAC and belt-mac zeroization is **blocked (upstream:
+[RustCrypto/MACs](https://github.com/RustCrypto/MACs), patch prepared)**. One
+patch fixes all four, and oxcrypto will pick it up once it is released.
