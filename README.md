@@ -44,7 +44,7 @@ baseline, together under one strongly typed Python API.
 
 | Family | Algorithms |
 |---|---|
-| [Hashes](docs/content/docs/hashes/index.mdx) | SHA-2, SHA-3, Keccak, BLAKE2, BLAKE3, SM3, Streebog, BelT, Bash, Ascon-Hash256, Kupyna, Grøstl, Skein, JH, Shabal, Whirlpool, Tiger, FSB, RIPEMD; legacy: SHA-1, collision-checked SHA-1, MD5, MD4, MD2, GOST R 34.11-94 |
+| [Hashes](docs/content/docs/hashes/index.mdx) | SHA-2, SHA-3, Keccak, BLAKE2 (variable length, keyed, salt, personalization; BLAKE2bp/BLAKE2sp), BLAKE3 (keyed, key derivation, extendable output), SM3, Streebog, BelT, Bash, Ascon-Hash256, Kupyna, Grøstl, Skein, JH, Shabal, Whirlpool, Tiger, FSB, RIPEMD; legacy: SHA-1, collision-checked SHA-1, MD5, MD4, MD2, GOST R 34.11-94; incremental `new()` hashers for every hash |
 | [Extendable-output functions](docs/content/docs/xof/index.mdx) | SHAKE, cSHAKE, TurboSHAKE, KangarooTwelve, Ascon-XOF128, Bash programmable hash |
 | [Stream ciphers](docs/content/docs/stream/index.mdx) | ChaCha8/12/20, XChaCha8/12/20, ChaCha20 (original), Salsa20/8, /12, /20, XSalsa8/12/20, HC-256, Rabbit; legacy: RC4 |
 | [Password hashing](docs/content/docs/password/index.mdx) | Argon2d/i/id, scrypt, yescrypt, Balloon, PBKDF2, SHA-crypt, bcrypt-pbkdf |
