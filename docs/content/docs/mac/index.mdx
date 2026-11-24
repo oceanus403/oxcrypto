@@ -26,8 +26,8 @@ state.verify(tag)
 `new(key)` returns a `MacState` with `update(data)`, `copy()`, `finalize()`,
 `verify(tag)` and `reset()`. `finalize()` and `verify(tag)` finish the state;
 using it afterwards raises `ValueError` until you call `reset()`, which
-restarts from the keyed initial state. States cannot be pickled and keys are
-zeroized when the state is dropped.
+restarts from the keyed initial state. States cannot be pickled. See
+[Zeroization](#zeroization) for what is wiped when a state is dropped.
 
 ## Algorithms
 
@@ -39,3 +39,28 @@ zeroized when the state is dropped.
 - [belt-mac](./belt_mac.mdx) STB 34.101.31-2020.
 
 For Poly1305, GHASH and POLYVAL see [universal hashes](../universal_hash/index.mdx).
+
+## Zeroization
+
+Only memory owned by Rust is zeroized. The `bytes` you pass in as keys, the
+keys from `generate_key()` and the tags you get back are Python objects. Python
+does not wipe them, and the interpreter or your code may copy them. Compiler
+register spills and arithmetic temporaries inside cipher and field operations
+are also out of reach.
+
+Inside Rust, every state is dropped through the upstream `zeroize` support,
+which covers the cipher key schedules, hash states, block buffers and MAC
+accumulators. Upstream gaps are tracked as blocked until a release fixes them:
+
+| Algorithm | Zeroized on drop | Not yet wiped upstream |
+|---|---|---|
+| HMAC over SHA-1/2, MD, RIPEMD, Streebog, SM3 and other block-level hashes | inner and outer hash states, buffers | the `K ⊕ ipad`/`K ⊕ opad` block and hashed long keys during `new` |
+| HMAC over BLAKE2, BLAKE3, SHA-3, Keccak, Skein and SHA-1 checked | inner hash state, buffers | the stored `K ⊕ opad` block, the `K ⊕ ipad` block and hashed long keys |
+| CMAC | cipher key schedule, chaining state | the subkeys `L`, `K1` and `K2` derived during `finalize` |
+| PMAC | cipher key schedule, `L` cache, `L⁻¹`, offset, tag | one leftover multiple of `L` during `new` |
+| belt-mac | cipher key schedule, `r`, chaining state | the masked `r` and state copy during `finalize` |
+| CBC-MAC, Retail MAC | cipher key schedules, chaining state | none |
+
+The HMAC, CMAC, PMAC and belt-mac gaps are fixed by one patch to
+[RustCrypto/MACs](https://github.com/RustCrypto/MACs), which oxcrypto will
+pick up once it is released.
