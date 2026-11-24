@@ -6,6 +6,14 @@ use scrypt::{Params, Scrypt, mcf, scrypt};
 
 use super::support;
 
+/// RFC 7914 requires N > 1, which `scrypt` does not check.
+fn params(log_n: u8, r: u32, p: u32) -> PyResult<Params> {
+    if log_n == 0 {
+        return Err(PyValueError::new_err("log_n must be at least 1"));
+    }
+    Params::new(log_n, r, p).map_err(support::value_error)
+}
+
 /// scrypt password hashing and key derivation.
 #[pyclass(name = "SCRYPT", module = "oxcrypto.password.scrypt", frozen, eq)]
 #[derive(PartialEq)]
@@ -33,7 +41,7 @@ impl Variant {
         p: u32,
         format: &str,
     ) -> PyResult<String> {
-        let params = Params::new(log_n, r, p).map_err(support::value_error)?;
+        let params = params(log_n, r, p)?;
         let hasher = Scrypt::new_with_params(params);
         match format {
             "phc" => support::hash::<PasswordHash>(password, hasher),
@@ -68,7 +76,7 @@ impl Variant {
         p: u32,
         length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let params = Params::new(log_n, r, p).map_err(support::value_error)?;
+        let params = params(log_n, r, p)?;
         support::derive(password, salt, length, |password, salt, output| {
             scrypt(password, salt, &params, output)
         })

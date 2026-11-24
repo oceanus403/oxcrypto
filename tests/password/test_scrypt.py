@@ -60,7 +60,7 @@ def test_hash_options(format, prefix):
 
 @pytest.mark.parametrize(
     "options",
-    [{"log_n": 64}, {"r": 0}, {"p": 0}, {"format": "crypt"}],
+    [{"log_n": 0}, {"log_n": 64}, {"r": 0}, {"p": 0}, {"format": "crypt"}],
 )
 def test_hash_rejects_invalid_options(options):
     with pytest.raises(ValueError):
