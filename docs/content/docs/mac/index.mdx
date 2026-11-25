@@ -4,8 +4,8 @@ description: Authenticate messages with a secret key.
 ---
 
 Choose an algorithm, then call `mac(key, data)` for a tag,
-`check(key, data, tag)` to get a boolean, or `new(key)` for incremental input.
-`verify` raises `oxcrypto.InvalidTag` when the tag does not match. It compares
+`verify(key, data, tag)` to get a boolean, or `new(key)` for incremental input.
+`verify_or_raise(key, data, tag)` raises `oxcrypto.InvalidTag` on a mismatch. Both methods compare
 tags with the `digest` crate's `verify_slice`, which is written to run in
 constant time; oxcrypto has not verified this independently. `generate_key()` returns a random key of the
 algorithm's nominal size from the operating system CSPRNG.
@@ -16,20 +16,24 @@ from oxcrypto.mac.hmac import HMAC
 algorithm = HMAC.SHA256
 key = algorithm.generate_key()
 tag = algorithm.mac(key, b"message")
-assert algorithm.check(key, b"message", tag)
+assert algorithm.verify(key, b"message", tag)
 
 state = algorithm.new(key)
 state.update(b"mess")
 state.update(b"age")
-assert state.check(tag)
+assert state.verify(tag)
 ```
 
 `new(key)` returns a `MacState` with `update(data)`, `copy()`, `finalize()`,
-`verify(tag)`, `check(tag)` and `reset()`. `finalize()`, `verify(tag)` and
-`check(tag)` finish the state. Using it afterwards raises `ValueError` until
+`verify(tag)`, `verify_or_raise(tag)` and `reset()`. Finalization and
+verification finish the state. Using it afterwards raises `ValueError` until
 you call `reset()`, which
 restarts from the keyed initial state. States cannot be pickled. See
 [Zeroization](#zeroization) for what is wiped when a state is dropped.
+
+> [!IMPORTANT]
+> Callers that relied on `verify()` raising on a mismatch must switch to
+> `verify_or_raise()` or explicitly handle the boolean result.
 
 ## Algorithms
 

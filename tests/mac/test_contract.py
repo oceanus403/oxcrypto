@@ -27,7 +27,7 @@ def test_every_variant_round_trips(algorithm):
     assert key != algorithm.generate_key()
     message = bytes(range(100))
     tag = algorithm.mac(key, message)
-    algorithm.verify(key, message, tag)
+    algorithm.verify_or_raise(key, message, tag)
 
     state = algorithm.new(key)
     state.update(message[:33])
@@ -45,7 +45,7 @@ def test_selectors_are_frozen_enums():
 
 def test_hmac_accepts_any_key_length():
     for key in (b"", b"k", bytes(1000)):
-        HMAC.SHA256.verify(key, b"data", HMAC.SHA256.mac(key, b"data"))
+        HMAC.SHA256.verify_or_raise(key, b"data", HMAC.SHA256.mac(key, b"data"))
 
 
 def test_hmac_selector_excludes_incompatible_hashes():
@@ -78,7 +78,7 @@ def test_wrong_tag_length_raises_invalid_tag():
     tag = CMAC.AES128.mac(key, b"data")
     for bad in (b"", tag[:-1], tag + b"\0"):
         with pytest.raises(oxcrypto.InvalidTag):
-            CMAC.AES128.verify(key, b"data", bad)
+            CMAC.AES128.verify_or_raise(key, b"data", bad)
 
 
 def test_inputs_require_bytes():
@@ -107,27 +107,27 @@ def test_state_contract():
         lambda: state.update(b""),
         state.finalize,
         state.copy,
-        lambda: state.verify(b""),
+        lambda: state.verify_or_raise(b""),
     ):
         with pytest.raises(ValueError, match="finalized"):
             finished()
 
     state.reset()
     state.update(b"abc")
-    state.verify(HMAC.SHA256.mac(key, b"abc"))
+    state.verify_or_raise(HMAC.SHA256.mac(key, b"abc"))
 
     state.reset()
     state.update(b"abc")
-    assert state.check(HMAC.SHA256.mac(key, b"abc")) is True
+    assert state.verify(HMAC.SHA256.mac(key, b"abc")) is True
 
     state.reset()
-    assert state.check(bytes(32)) is False
+    assert state.verify(bytes(32)) is False
     with pytest.raises(ValueError, match="finalized"):
         state.finalize()
 
     state.reset()
     with pytest.raises(oxcrypto.InvalidTag):
-        state.verify(bytes(32))
+        state.verify_or_raise(bytes(32))
     with pytest.raises(ValueError, match="finalized"):
         state.finalize()
 

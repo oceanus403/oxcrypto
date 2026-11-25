@@ -149,13 +149,13 @@ impl MacState {
 
     /// Finish the state and raise `InvalidTag` unless `tag` matches.
     #[pyo3(signature = (tag, /))]
-    fn verify(&self, tag: &[u8]) -> PyResult<()> {
-        require_valid(self.check(tag)?)
+    fn verify_or_raise(&self, tag: &[u8]) -> PyResult<()> {
+        require_valid(self.verify(tag)?)
     }
 
     /// Finish the state and return whether `tag` matches.
     #[pyo3(signature = (tag, /))]
-    fn check(&self, tag: &[u8]) -> PyResult<bool> {
+    fn verify(&self, tag: &[u8]) -> PyResult<bool> {
         Ok(self.take()?.verify(tag))
     }
 
@@ -216,18 +216,18 @@ macro_rules! mac_family {
 
             /// Raise `InvalidTag` unless `tag` is the tag of `data` under `key`.
             #[pyo3(signature = (key, data, tag, /))]
-            fn verify(
+            fn verify_or_raise(
                 &self,
                 key: &[u8],
                 data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>,
                 tag: &[u8],
             ) -> ::pyo3::PyResult<()> {
-                $crate::mac::template::require_valid(self.check(key, data, tag)?)
+                $crate::mac::template::require_valid(self.verify(key, data, tag)?)
             }
 
             /// Return whether `tag` matches the MAC of `data` under `key`.
             #[pyo3(signature = (key, data, tag, /))]
-            fn check(
+            fn verify(
                 &self,
                 key: &[u8],
                 data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>,
