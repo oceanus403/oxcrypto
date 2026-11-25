@@ -36,6 +36,19 @@ pickled, and compare with `subtle`'s constant-time equality over their
 encoding. Public keys compare and hash by value. Generation, encapsulation,
 decapsulation and key loading release the GIL.
 
+## Accept KEM keys in a typed API
+
+Use `EncapsulationKey` for functions that send to a public key and
+`DecapsulationKey` for functions that receive with a private key.
+
+```python
+from oxcrypto.kem import DecapsulationKey
+
+
+def receive(private_key: DecapsulationKey, ciphertext: bytes) -> bytes:
+    return private_key.decapsulate(ciphertext)
+```
+
 ## Algorithms
 
 | Module | Variants | Standard | Status |
