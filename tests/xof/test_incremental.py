@@ -57,7 +57,7 @@ def test_copy_reset_and_finalize_keep_state(algorithm):
     hasher.update(DATA[10:])
     fork.update(b"other")
     assert hasher.finalize().read(32) == algorithm.digest(DATA, 32, **options)
-    assert hasher.finalize().read(32) == algorithm.digest(DATA, 32, **options)
+    assert hasher.reader().read(32) == algorithm.digest(DATA, 32, **options)
     assert fork.finalize().read(32) == algorithm.digest(
         DATA[:10] + b"other", 32, **options
     )

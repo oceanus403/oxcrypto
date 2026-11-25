@@ -101,13 +101,18 @@ impl Hasher {
 
     /// Return a reader over the output; the hasher keeps its state.
     fn finalize(&self) -> Reader {
+        self.reader()
+    }
+
+    /// Return a fresh reader over the current output.
+    fn reader(&self) -> Reader {
         Reader {
             reader: Mutex::new(lock(&self.state).reader()),
         }
     }
 }
 
-/// Output stream returned by `XofHasher.finalize()`.
+/// Output stream returned by `XofHasher.reader()`.
 #[pyclass(name = "XofReader", module = "oxcrypto.xof", frozen)]
 pub(super) struct Reader {
     reader: Mutex<Box<dyn XofReader + Send>>,

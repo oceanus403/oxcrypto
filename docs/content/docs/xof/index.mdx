@@ -17,14 +17,14 @@ from oxcrypto.xof.shake import SHAKE
 hasher = SHAKE.SHAKE256.new()
 hasher.update(b"hel")
 hasher.update(b"lo")
-reader = hasher.finalize()
+reader = hasher.reader()
 assert reader.read(16) + reader.read(16) == SHAKE.SHAKE256.digest(b"hello", 32)
 ```
 
 - `update(data)` absorbs more bytes.
 - `copy()` returns an independent hasher with the same absorbed input.
 - `reset()` discards the input and keeps the options given to `new`.
-- `finalize()` returns an `XofReader` and leaves the hasher usable, so later
+- `reader()` returns an `XofReader` and leaves the hasher usable, so later
   `update` calls continue from the same state.
 - `XofReader.read(n)` returns the next `n` output bytes.
 
