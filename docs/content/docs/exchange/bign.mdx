@@ -25,7 +25,7 @@ own classes:
 | `BIGNPrivateKey` | `to_bytes()`: 32-byte little-endian scalar | `to_der()`/`to_pem()`: PKCS#8 with the `bign-pubkey` algorithm identifier, PBES2-encrypted when `password` is given |
 | `BIGNPublicKey` | `to_bytes()`: 64-byte untagged point | `to_der()`/`to_pem()`: SubjectPublicKeyInfo |
 
-Load them with `BIGN.P256.private_key_from_bytes`, `public_key_from_bytes`,
+Load them with `BIGN.P256.load_private_bytes`, `load_public_bytes`,
 `load_private_key_der`, `load_private_key_pem`, `load_public_key_der` and
 `load_public_key_pem`. There is no SEC1 private key format and no compressed
 point form.

@@ -31,6 +31,10 @@ impl Schnorr {
 
     /// Load a private key from its 32-byte big-endian scalar.
     #[pyo3(signature = (data, /))]
+    fn load_private_bytes(&self, data: &[u8]) -> PyResult<SchnorrPrivateKey> {
+        self.private_key_from_bytes(data)
+    }
+
     fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<SchnorrPrivateKey> {
         if data.len() != 32 {
             return Err(PyValueError::new_err("private key must be 32 bytes"));
@@ -42,6 +46,10 @@ impl Schnorr {
 
     /// Load a public key from its 32-byte x-only encoding.
     #[pyo3(signature = (data, /))]
+    fn load_public_bytes(&self, data: &[u8]) -> PyResult<SchnorrPublicKey> {
+        self.public_key_from_bytes(data)
+    }
+
     fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<SchnorrPublicKey> {
         if data.len() != 32 {
             return Err(PyValueError::new_err("public key must be 32 bytes"));

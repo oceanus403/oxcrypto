@@ -19,11 +19,11 @@ PKCS8 = bytes.fromhex(
 
 class BIGNTests(unittest.TestCase):
     def test_vectors(self):
-        key = BIGN.P256.private_key_from_bytes(D)
+        key = BIGN.P256.load_private_bytes(D)
         self.assertEqual(key.public_key().to_bytes(), Q)
         self.assertEqual(key.to_der(), PKCS8)
         self.assertEqual(BIGN.P256.load_private_key_der(PKCS8), key)
-        one = BIGN.P256.private_key_from_bytes(b"\x01" + bytes(31))
+        one = BIGN.P256.load_private_bytes(b"\x01" + bytes(31))
         self.assertEqual(key.exchange(one.public_key()), Q[:32])
 
     def test_exchange_and_serialization(self):
@@ -34,7 +34,7 @@ class BIGNTests(unittest.TestCase):
         shared = alice.exchange(bob.public_key())
         self.assertEqual(len(shared), 32)
         self.assertEqual(shared, bob.exchange(alice.public_key()))
-        self.assertEqual(BIGN.P256.private_key_from_bytes(alice.to_bytes()), alice)
+        self.assertEqual(BIGN.P256.load_private_bytes(alice.to_bytes()), alice)
         self.assertEqual(BIGN.P256.load_private_key_pem(alice.to_pem()), alice)
         self.assertEqual(
             BIGN.P256.load_private_key_der(
@@ -49,7 +49,7 @@ class BIGNTests(unittest.TestCase):
             alice,
         )
         public = alice.public_key()
-        self.assertEqual(BIGN.P256.public_key_from_bytes(public.to_bytes()), public)
+        self.assertEqual(BIGN.P256.load_public_bytes(public.to_bytes()), public)
         self.assertEqual(BIGN.P256.load_public_key_der(public.to_der()), public)
         self.assertEqual(BIGN.P256.load_public_key_pem(public.to_pem()), public)
 
@@ -57,10 +57,10 @@ class BIGNTests(unittest.TestCase):
         key = BIGN.P256.generate()
         for data in (b"", b"\x00" * 32, b"\xff" * 32, D + b"\x00"):
             with self.assertRaises(ValueError):
-                BIGN.P256.private_key_from_bytes(data)
+                BIGN.P256.load_private_bytes(data)
         for data in (b"", Q[:-1], b"\x00" * 64, b"\x04" + Q):
             with self.assertRaises(ValueError):
-                BIGN.P256.public_key_from_bytes(data)
+                BIGN.P256.load_public_bytes(data)
         with self.assertRaises(ValueError):
             key.to_der(format="sec1")
         with self.assertRaises(ValueError):
@@ -72,7 +72,7 @@ class BIGNTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             BIGN.P256.load_public_key_pem(key.to_pem())
         with self.assertRaises(TypeError):
-            BIGN.P256.private_key_from_bytes("00" * 32)
+            BIGN.P256.load_private_bytes("00" * 32)
 
     def test_contract(self):
         key = BIGN.P256.generate()

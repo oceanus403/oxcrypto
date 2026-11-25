@@ -18,8 +18,8 @@ fresh bytes from the operating system CSPRNG. Pass it only to reproduce test
 vectors.
 
 Private keys are 32-byte scalars (`to_bytes()`,
-`SCHNORR.BIP340.private_key_from_bytes`). Public keys are 32-byte x-only
-points (`to_bytes()`, `SCHNORR.BIP340.public_key_from_bytes`). BIP 340 defines
+`SCHNORR.BIP340.load_private_bytes`). Public keys are 32-byte x-only
+points (`to_bytes()`, `SCHNORR.BIP340.load_public_bytes`). BIP 340 defines
 no DER or PEM encoding.
 
 ## Upstream

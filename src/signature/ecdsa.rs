@@ -166,6 +166,10 @@ macro_rules! ecdsa_curves {
 
             /// Load a private key from its big-endian scalar bytes.
             #[pyo3(signature = (data, /))]
+            fn load_private_bytes(&self, data: &[u8]) -> PyResult<EcdsaPrivateKey> {
+                self.private_key_from_bytes(data)
+            }
+
             pub(crate) fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdsaPrivateKey> {
                 Ok(EcdsaPrivateKey(match self {
                     $(Self::$variant => {
@@ -181,6 +185,10 @@ macro_rules! ecdsa_curves {
 
             /// Load a public key from a compressed or uncompressed SEC1 point.
             #[pyo3(signature = (data, /))]
+            fn load_public_bytes(&self, data: &[u8]) -> PyResult<EcdsaPublicKey> {
+                self.public_key_from_bytes(data)
+            }
+
             pub(crate) fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdsaPublicKey> {
                 Ok(EcdsaPublicKey(match self {
                     $(Self::$variant => Public::$variant(

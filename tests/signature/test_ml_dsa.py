@@ -25,7 +25,7 @@ VARIANTS = ["ML_DSA_44", "ML_DSA_65", "ML_DSA_87"]
 @pytest.mark.parametrize("vector", VECTORS["keygen"], ids=lambda v: v["variant"])
 def test_keygen(vector):
     seed = bytes.fromhex(vector["seed"])
-    key = getattr(ML_DSA, vector["variant"]).load_private_key(seed)
+    key = getattr(ML_DSA, vector["variant"]).load_private_bytes(seed)
     assert key.to_bytes() == seed
     assert key.public_key().to_bytes() == bytes.fromhex(vector["public_key"])
 
@@ -33,7 +33,7 @@ def test_keygen(vector):
 @pytest.mark.parametrize("vector", VECTORS["verify"], ids=lambda v: v["variant"])
 def test_verify(vector):
     algorithm = getattr(ML_DSA, vector["variant"])
-    key = algorithm.load_public_key(bytes.fromhex(vector["public_key"]))
+    key = algorithm.load_public_bytes(bytes.fromhex(vector["public_key"]))
     actual = key.verify(
         bytes.fromhex(vector["signature"]),
         bytes.fromhex(vector["message"]),
@@ -70,8 +70,8 @@ def test_serialization(name):
     algorithm = getattr(ML_DSA, name)
     key = algorithm.generate()
     public = key.public_key()
-    assert algorithm.load_private_key(key.to_bytes()) == key
-    assert algorithm.load_public_key(public.to_bytes()) == public
+    assert algorithm.load_private_bytes(key.to_bytes()) == key
+    assert algorithm.load_public_bytes(public.to_bytes()) == public
     assert algorithm.load_der_private_key(key.to_der()) == key
     assert algorithm.load_pem_private_key(key.to_pem(format="pkcs8")) == key
     assert key.to_pem().startswith(b"-----BEGIN PRIVATE KEY-----\n")
@@ -94,9 +94,9 @@ def test_invalid_parameters():
     with pytest.raises(ValueError):
         key.sign(b"m", context=b"x" * 256)
     with pytest.raises(ValueError):
-        ML_DSA.ML_DSA_44.load_private_key(b"\x00" * 31)
+        ML_DSA.ML_DSA_44.load_private_bytes(b"\x00" * 31)
     with pytest.raises(ValueError):
-        ML_DSA.ML_DSA_44.load_public_key(b"\x00" * 10)
+        ML_DSA.ML_DSA_44.load_public_bytes(b"\x00" * 10)
     with pytest.raises(ValueError):
         ML_DSA.ML_DSA_65.load_der_private_key(key.to_der())
     with pytest.raises(ValueError):
@@ -120,7 +120,7 @@ def test_types():
     with pytest.raises(TypeError):
         key.sign(b"m", b"context")
     with pytest.raises(TypeError):
-        ML_DSA.ML_DSA_44.load_private_key(bytearray(32))
+        ML_DSA.ML_DSA_44.load_private_bytes(bytearray(32))
     with pytest.raises(TypeError):
         key.public_key().verify(b"s", "m")
 
@@ -130,7 +130,7 @@ def test_private_key_handling():
     assert repr(key) == "<MLDSAPrivateKey ML_DSA.ML_DSA_65>"
     assert repr(key.public_key()) == "<MLDSAPublicKey ML_DSA.ML_DSA_65>"
     assert key != ML_DSA.ML_DSA_65.generate()
-    assert key != ML_DSA.ML_DSA_44.load_private_key(key.to_bytes())
+    assert key != ML_DSA.ML_DSA_44.load_private_bytes(key.to_bytes())
     for operation in (pickle.dumps, copy.copy, copy.deepcopy, hash):
         with pytest.raises(TypeError):
             operation(key)

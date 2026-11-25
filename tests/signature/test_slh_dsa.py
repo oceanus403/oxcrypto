@@ -31,7 +31,7 @@ FAST = [name for name in VARIANTS if name.endswith("F")]
 @pytest.mark.parametrize("vector", VECTORS["keygen"], ids=lambda v: v["variant"])
 def test_keygen(vector):
     private = bytes.fromhex(vector["private_key"])
-    key = getattr(SLH_DSA, vector["variant"]).load_private_key(private)
+    key = getattr(SLH_DSA, vector["variant"]).load_private_bytes(private)
     assert key.to_bytes() == private
     assert key.public_key().to_bytes() == bytes.fromhex(vector["public_key"])
 
@@ -39,7 +39,7 @@ def test_keygen(vector):
 @pytest.mark.parametrize("vector", VECTORS["sign"], ids=lambda v: v["variant"])
 def test_sign(vector):
     algorithm = getattr(SLH_DSA, vector["variant"])
-    key = algorithm.load_private_key(bytes.fromhex(vector["private_key"]))
+    key = algorithm.load_private_bytes(bytes.fromhex(vector["private_key"]))
     message = bytes.fromhex(vector["message"])
     context = bytes.fromhex(vector["context"])
     signature = key.sign(message, context=context, deterministic=True)
@@ -50,7 +50,7 @@ def test_sign(vector):
 @pytest.mark.parametrize("vector", VECTORS["verify"], ids=lambda v: v["variant"])
 def test_verify(vector):
     algorithm = getattr(SLH_DSA, vector["variant"])
-    key = algorithm.load_public_key(bytes.fromhex(vector["public_key"]))
+    key = algorithm.load_public_bytes(bytes.fromhex(vector["public_key"]))
     actual = key.verify(
         bytes.fromhex(vector["signature"]),
         bytes.fromhex(vector["message"]),
@@ -68,8 +68,8 @@ def test_generate(name):
     assert isinstance(public, SLHDSAPublicKey)
     assert key.algorithm == algorithm
     assert public.algorithm == algorithm
-    assert algorithm.load_private_key(key.to_bytes()) == key
-    assert algorithm.load_public_key(public.to_bytes()) == public
+    assert algorithm.load_private_bytes(key.to_bytes()) == key
+    assert algorithm.load_public_bytes(public.to_bytes()) == public
     assert algorithm.load_der_private_key(key.to_der()) == key
     assert algorithm.load_pem_public_key(public.to_pem()) == public
 
@@ -106,9 +106,9 @@ def test_invalid_parameters():
     with pytest.raises(ValueError):
         key.sign(b"m", context=b"x" * 256)
     with pytest.raises(ValueError):
-        SLH_DSA.SLH_DSA_SHAKE_128F.load_private_key(b"\x00" * 63)
+        SLH_DSA.SLH_DSA_SHAKE_128F.load_private_bytes(b"\x00" * 63)
     with pytest.raises(ValueError):
-        SLH_DSA.SLH_DSA_SHAKE_128F.load_public_key(b"\x00" * 31)
+        SLH_DSA.SLH_DSA_SHAKE_128F.load_public_bytes(b"\x00" * 31)
     with pytest.raises(ValueError):
         SLH_DSA.SLH_DSA_SHA2_128F.load_der_private_key(key.to_der())
     with pytest.raises(ValueError):
@@ -140,4 +140,4 @@ def test_private_key_handling():
 def test_private_key_of_other_parameter_set_is_rejected():
     key = SLH_DSA.SLH_DSA_SHA2_128F.generate()
     with pytest.raises(ValueError):
-        SLH_DSA.SLH_DSA_SHAKE_128F.load_private_key(key.to_bytes())
+        SLH_DSA.SLH_DSA_SHAKE_128F.load_private_bytes(key.to_bytes())

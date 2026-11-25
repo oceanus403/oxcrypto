@@ -41,7 +41,7 @@ class ECDHTests(unittest.TestCase):
                 if result == "acceptable":
                     continue
                 with self.subTest(curve=curve, tc_id=tc_id):
-                    key = curve.private_key_from_bytes(scalar(size, private))
+                    key = curve.load_private_bytes(scalar(size, private))
                     if result == "valid":
                         peer = curve.load_public_key_der(bytes.fromhex(public))
                         self.assertEqual(key.exchange(peer).hex(), shared)
@@ -57,8 +57,8 @@ class ECDHTests(unittest.TestCase):
             size = SIZES[group["curve"]]
             for index, test in enumerate(group["tests"]):
                 with self.subTest(curve=curve, index=index):
-                    key = curve.private_key_from_bytes(scalar(size, test["dIUT"]))
-                    peer = curve.public_key_from_bytes(
+                    key = curve.load_private_bytes(scalar(size, test["dIUT"]))
+                    peer = curve.load_public_bytes(
                         b"\x04"
                         + scalar(size, test["QCAVSx"])
                         + scalar(size, test["QCAVSy"])
@@ -91,7 +91,7 @@ class ECDHTests(unittest.TestCase):
                 shared = alice.exchange(bob.public_key())
                 self.assertEqual(len(shared), size)
                 self.assertEqual(shared, bob.exchange(alice.public_key()))
-                self.assertEqual(curve.private_key_from_bytes(alice.to_bytes()), alice)
+                self.assertEqual(curve.load_private_bytes(alice.to_bytes()), alice)
                 for format in ("pkcs8", "sec1"):
                     der = alice.to_der(format=format)
                     self.assertEqual(
@@ -109,7 +109,7 @@ class ECDHTests(unittest.TestCase):
                 public = alice.public_key()
                 for flag in (False, True):
                     self.assertEqual(
-                        curve.public_key_from_bytes(public.to_bytes(compressed=flag)),
+                        curve.load_public_bytes(public.to_bytes(compressed=flag)),
                         public,
                     )
                     self.assertEqual(

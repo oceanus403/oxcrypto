@@ -166,12 +166,20 @@ impl Variant {
 
     /// Load a private key, including its signing index, from `to_bytes()` output.
     #[pyo3(signature = (data, /))]
+    fn load_private_bytes(&self, data: &[u8]) -> PyResult<PrivateKey> {
+        self.load_private_key(data)
+    }
+
     fn load_private_key(&self, data: &[u8]) -> PyResult<PrivateKey> {
         Ok(PrivateKey::new(*self, self.ops().load_private(data)?))
     }
 
     /// Load a public key from its raw encoding.
     #[pyo3(signature = (data, /))]
+    fn load_public_bytes(&self, data: &[u8]) -> PyResult<PublicKey> {
+        self.load_public_key(data)
+    }
+
     fn load_public_key(&self, data: &[u8]) -> PyResult<PublicKey> {
         Ok(PublicKey {
             variant: *self,

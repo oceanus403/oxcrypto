@@ -20,7 +20,7 @@ class SchnorrTests(unittest.TestCase):
                 signature = bytes.fromhex(vector["signature"])
                 valid = vector["verification result"] == "TRUE"
                 if vector["secret key"]:
-                    key = SCHNORR.BIP340.private_key_from_bytes(
+                    key = SCHNORR.BIP340.load_private_bytes(
                         bytes.fromhex(vector["secret key"])
                     )
                     aux = bytes.fromhex(vector["aux_rand"])
@@ -29,7 +29,7 @@ class SchnorrTests(unittest.TestCase):
                         key.public_key().to_bytes().hex().upper(), vector["public key"]
                     )
                 try:
-                    public = SCHNORR.BIP340.public_key_from_bytes(
+                    public = SCHNORR.BIP340.load_public_bytes(
                         bytes.fromhex(vector["public key"])
                     )
                 except ValueError:
@@ -48,10 +48,8 @@ class SchnorrTests(unittest.TestCase):
         self.assertTrue(public.verify(signature, b"msg"))
         self.assertFalse(public.verify(signature, b"other"))
         self.assertFalse(public.verify(signature[:-1], b"msg"))
-        self.assertEqual(SCHNORR.BIP340.private_key_from_bytes(key.to_bytes()), key)
-        self.assertEqual(
-            SCHNORR.BIP340.public_key_from_bytes(public.to_bytes()), public
-        )
+        self.assertEqual(SCHNORR.BIP340.load_private_bytes(key.to_bytes()), key)
+        self.assertEqual(SCHNORR.BIP340.load_public_bytes(public.to_bytes()), public)
         self.assertNotEqual(key, SCHNORR.BIP340.generate())
         self.assertNotIn(key.to_bytes().hex(), repr(key))
         with self.assertRaises(TypeError):
@@ -61,9 +59,9 @@ class SchnorrTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             key.sign(b"msg", aux_rand=b"short")
         with self.assertRaises(ValueError):
-            SCHNORR.BIP340.private_key_from_bytes(bytes(32))
+            SCHNORR.BIP340.load_private_bytes(bytes(32))
         with self.assertRaises(ValueError):
-            SCHNORR.BIP340.public_key_from_bytes(bytes(31))
+            SCHNORR.BIP340.load_public_bytes(bytes(31))
         with self.assertRaises(TypeError):
             key.sign("msg")
 

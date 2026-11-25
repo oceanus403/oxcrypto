@@ -43,10 +43,10 @@ def test_serialization(name):
     algorithm = getattr(FN_DSA, name)
     key = algorithm.generate()
     public = key.public_key()
-    loaded = algorithm.load_private_key(key.to_bytes())
+    loaded = algorithm.load_private_bytes(key.to_bytes())
     assert loaded == key
     assert loaded.public_key() == public
-    assert algorithm.load_public_key(public.to_bytes()) == public
+    assert algorithm.load_public_bytes(public.to_bytes()) == public
     assert public.verify(loaded.sign(b"m"), b"m")
 
 
@@ -57,13 +57,13 @@ def test_invalid_parameters():
     with pytest.raises(ValueError):
         key.sign(b"m", deterministic=True)
     with pytest.raises(ValueError):
-        FN_DSA.FN_DSA_1024.load_private_key(key.to_bytes())
+        FN_DSA.FN_DSA_1024.load_private_bytes(key.to_bytes())
     with pytest.raises(ValueError):
-        FN_DSA.FN_DSA_1024.load_public_key(key.public_key().to_bytes())
+        FN_DSA.FN_DSA_1024.load_public_bytes(key.public_key().to_bytes())
     with pytest.raises(ValueError):
-        FN_DSA.FN_DSA_512.load_private_key(key.to_bytes()[:-1])
+        FN_DSA.FN_DSA_512.load_private_bytes(key.to_bytes()[:-1])
     with pytest.raises(ValueError):
-        FN_DSA.FN_DSA_512.load_public_key(b"\x00" * 897)
+        FN_DSA.FN_DSA_512.load_public_bytes(b"\x00" * 897)
     for operation in (key.to_der, key.to_pem, key.public_key().to_der):
         with pytest.raises(ValueError):
             operation()

@@ -46,7 +46,7 @@ from `oxcrypto.hash` raise `TypeError`.
   signatures (experimental).
 
 ML-DSA, SLH-DSA, FN-DSA and XMSS keys also load from and serialize to their
-raw encodings with `load_private_key`, `load_public_key` and `to_bytes()`, and
+raw encodings with `load_private_bytes`, `load_public_bytes` and `to_bytes()`, and
 accept an optional `context` of up to 255 bytes where the standard defines one.
 XMSS keys are stateful: each signature advances the key, and `remaining`
 reports how many signatures are left.

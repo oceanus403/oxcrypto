@@ -56,6 +56,10 @@ impl Bign {
 
     /// Load a private key from its 32-byte little-endian scalar (STB 34.101.45 encoding).
     #[pyo3(signature = (data, /))]
+    fn load_private_bytes(&self, data: &[u8]) -> PyResult<BignPrivateKey> {
+        self.private_key_from_bytes(data)
+    }
+
     fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<BignPrivateKey> {
         if data.len() != 32 {
             return Err(PyValueError::new_err("invalid private key length"));
@@ -67,6 +71,10 @@ impl Bign {
 
     /// Load a public key from its 64-byte untagged point encoding (STB 34.101.45).
     #[pyo3(signature = (data, /))]
+    fn load_public_bytes(&self, data: &[u8]) -> PyResult<BignPublicKey> {
+        self.public_key_from_bytes(data)
+    }
+
     fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<BignPublicKey> {
         PublicKey::from_bytes(data)
             .map(BignPublicKey)

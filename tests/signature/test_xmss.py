@@ -36,8 +36,8 @@ def test_sign_and_verify(name):
     assert public.verify(signature, b"message") is True
     assert public.verify(signature, b"other") is False
     assert public.verify(signature[:-1], b"message") is False
-    assert algorithm.load_private_key(key.to_bytes()) == key
-    assert algorithm.load_public_key(public.to_bytes()) == public
+    assert algorithm.load_private_bytes(key.to_bytes()) == key
+    assert algorithm.load_public_bytes(public.to_bytes()) == public
 
 
 def test_state_advances_before_return(key):
@@ -47,7 +47,7 @@ def test_state_advances_before_return(key):
     first = key.sign(b"m")
     assert key.remaining == remaining - 1
     assert key.to_bytes() != before
-    restored = algorithm.load_private_key(key.to_bytes())
+    restored = algorithm.load_private_bytes(key.to_bytes())
     second = restored.sign(b"m")
     assert second != first
     assert restored.remaining == remaining - 2
@@ -61,7 +61,7 @@ def test_exhausted_keys_compare_by_public_key():
     for _ in range(2):
         state = bytearray(algorithm.generate().to_bytes())
         state[4:8] = (1023).to_bytes(4, "big")
-        keys.append(algorithm.load_private_key(bytes(state)))
+        keys.append(algorithm.load_private_bytes(bytes(state)))
         keys[-1].sign(b"m")
     assert keys[0] != keys[1]
 
@@ -72,7 +72,7 @@ def test_remaining_and_exhaustion():
     assert key.remaining == 1024
     state = bytearray(key.to_bytes())
     state[4:8] = (1023).to_bytes(4, "big")
-    last = algorithm.load_private_key(bytes(state))
+    last = algorithm.load_private_bytes(bytes(state))
     assert last.remaining == 1
     final = last.sign(b"m")
     assert last.remaining == 0
@@ -80,7 +80,7 @@ def test_remaining_and_exhaustion():
     assert last.public_key().verify(final, b"m")
     with pytest.raises(ValueError):
         last.sign(b"m")
-    exhausted = algorithm.load_private_key(last.to_bytes())
+    exhausted = algorithm.load_private_bytes(last.to_bytes())
     assert exhausted.remaining == 0
     with pytest.raises(ValueError):
         exhausted.public_key()
@@ -90,7 +90,7 @@ def test_multi_tree_exhaustion():
     algorithm = XMSS.XMSSMT_SHAKE256_60_12_256
     state = bytearray(algorithm.generate().to_bytes())
     state[4:12] = (2**60 - 1).to_bytes(8, "big")
-    last = algorithm.load_private_key(bytes(state))
+    last = algorithm.load_private_bytes(bytes(state))
     assert last.remaining == 1
     last.sign(b"m")
     assert last.remaining == 0
@@ -105,11 +105,11 @@ def test_selector_excludes_unsafe_parameter_sets():
 
 def test_invalid_parameters(key):
     with pytest.raises(ValueError):
-        XMSS.XMSS_SHA2_10_256.load_private_key(key.to_bytes())
+        XMSS.XMSS_SHA2_10_256.load_private_bytes(key.to_bytes())
     with pytest.raises(ValueError):
-        XMSS.XMSS_SHA2_10_256.load_public_key(key.public_key().to_bytes())
+        XMSS.XMSS_SHA2_10_256.load_public_bytes(key.public_key().to_bytes())
     with pytest.raises(ValueError):
-        key.algorithm.load_private_key(key.to_bytes()[:-1])
+        key.algorithm.load_private_bytes(key.to_bytes()[:-1])
     assert key.public_key().verify(b"", b"m") is False
 
 

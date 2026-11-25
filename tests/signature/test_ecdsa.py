@@ -33,7 +33,7 @@ def load(name):
 
 def verify(curve, public_key, signature, msg, hash, encoding):
     try:
-        key = curve.public_key_from_bytes(public_key)
+        key = curve.load_public_bytes(public_key)
     except ValueError:
         return False
     return key.verify(signature, msg, hash=hash, encoding=encoding)
@@ -102,7 +102,7 @@ class ECDSATests(unittest.TestCase):
                     self.assertFalse(public.verify(signature, msg + b"x", hash=hash))
 
     def test_rfc6979(self):
-        key = ECDSA.P256.private_key_from_bytes(
+        key = ECDSA.P256.load_private_bytes(
             bytes.fromhex(
                 "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721"
             )
@@ -211,7 +211,7 @@ class ECDSATests(unittest.TestCase):
                 key = curve.generate()
                 public = key.public_key()
                 self.assertEqual(len(key.to_bytes()), size)
-                self.assertEqual(curve.private_key_from_bytes(key.to_bytes()), key)
+                self.assertEqual(curve.load_private_bytes(key.to_bytes()), key)
                 for format in ("pkcs8", "sec1"):
                     self.assertEqual(
                         curve.load_private_key_der(
@@ -248,7 +248,7 @@ class ECDSATests(unittest.TestCase):
                 self.assertEqual(len(uncompressed), 2 * size + 1)
                 self.assertEqual(len(compressed), size + 1)
                 for point in (uncompressed, compressed):
-                    self.assertEqual(curve.public_key_from_bytes(point), public)
+                    self.assertEqual(curve.load_public_bytes(point), public)
                 for flag in (False, True):
                     der = public.to_der(compressed=flag)
                     self.assertEqual(curve.load_public_key_der(der), public)
@@ -258,11 +258,11 @@ class ECDSATests(unittest.TestCase):
                     )
                 self.assertTrue(public.to_der(compressed=True).endswith(compressed))
                 with self.assertRaises(ValueError):
-                    curve.private_key_from_bytes(bytes(size))
+                    curve.load_private_bytes(bytes(size))
                 with self.assertRaises(ValueError):
-                    curve.private_key_from_bytes(key.to_bytes()[1:])
+                    curve.load_private_bytes(key.to_bytes()[1:])
                 with self.assertRaises(ValueError):
-                    curve.public_key_from_bytes(b"\x00")
+                    curve.load_public_bytes(b"\x00")
 
     def test_wrong_curve(self):
         key = ECDSA.P256.generate()
