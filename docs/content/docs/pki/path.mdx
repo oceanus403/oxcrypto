@@ -21,8 +21,18 @@ assert path[0] == leaf and path[-1] == root
 `WEBPKI.SERVER_AUTH` and `WEBPKI.CLIENT_AUTH` validate an end-entity
 certificate for TLS server or client authentication with `rustls-webpki`. They
 return the path from the leaf to the trust anchor as a list of `Certificate`
-objects, or raise `ValueError` naming the `rustls-webpki` error, for example
-`UnknownIssuer`, `CertExpired`, `CertNotValidForName` or `CertRevoked`.
+objects, or raise `oxcrypto.PathValidationError`, a subclass of `ValueError`.
+Use its `reason` attribute to handle validation failures without interpreting
+the error message.
+
+| `reason` | Meaning |
+| --- | --- |
+| `unknown_issuer` | The chain could not reach a trust anchor. |
+| `certificate_expired`, `certificate_not_yet_valid` | The validation time is outside the certificate's validity. |
+| `name_mismatch` | The certificate does not cover the requested server name. |
+| `certificate_revoked`, `crl_expired`, `unknown_revocation_status` | Revocation or CRL validation failed. |
+| `invalid_signature` | The certificate or CRL signature failed validation. |
+| `invalid_path` | Another path constraint failed. The exception message describes the cause. |
 
 `trust_anchors` are certificates whose subject, public key and name
 constraints act as trust anchors; their own signature and dates are not

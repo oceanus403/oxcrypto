@@ -1,6 +1,7 @@
 import datetime as dt
 
 import pytest
+from oxcrypto import PathValidationError
 from oxcrypto.pki.path import WEBPKI
 from oxcrypto.signature.ecdsa import ECDSA
 from oxcrypto.signature.ed25519 import ED25519
@@ -48,8 +49,9 @@ def test_pkits_invalid(name):
 def test_pkits_revoked():
     crls = [pkits("TrustAnchorRootCRL.crl"), pkits("GoodCACRL.crl")]
     assert pkits_validate("InvalidRevokedEETest3EE.crt")
-    with pytest.raises(ValueError, match="CertRevoked"):
+    with pytest.raises(PathValidationError, match="CertRevoked") as revoked:
         pkits_validate("InvalidRevokedEETest3EE.crt", crls=crls)
+    assert revoked.value.reason == "certificate_revoked"
 
 
 def test_built_chain(signer):
@@ -109,8 +111,12 @@ def test_built_chain(signer):
     with pytest.raises(ValueError, match="CertRevoked"):
         WEBPKI.SERVER_AUTH.validate(leaf, crls=[root_crl, revoked], **common)
     expired = X.build_crl(ca, ca_key, crl_number=2, this_update=NOW, next_update=time)
-    with pytest.raises(ValueError, match="CrlExpired"):
+    with pytest.raises(PathValidationError, match="CrlExpired") as failure:
         WEBPKI.SERVER_AUTH.validate(leaf, crls=[root_crl, expired], **common)
+    assert failure.value.reason == "crl_expired"
+    with pytest.raises(PathValidationError) as failure:
+        WEBPKI.SERVER_AUTH.validate(leaf, server_name="other.example", **common)
+    assert failure.value.reason == "name_mismatch"
     with pytest.raises(ValueError):
         WEBPKI.SERVER_AUTH.validate(leaf, server_name="not a name", **common)
     with pytest.raises(TypeError):

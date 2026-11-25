@@ -1,5 +1,5 @@
 """Rust-based cryptographic infrastructure for Python."""
 
-from ._native import InvalidTag, SecretBytes
+from ._native import InvalidTag, PathValidationError, SecretBytes
 
-__all__ = ["InvalidTag", "SecretBytes"]
+__all__ = ["InvalidTag", "PathValidationError", "SecretBytes"]

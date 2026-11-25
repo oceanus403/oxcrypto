@@ -18,8 +18,32 @@ use x509_cert::der::{Decode, Encode, Tag};
 use x509_cert::ext::pkix::KeyUsage as CertificateKeyUsage;
 use x509_cert::spki::{AlgorithmIdentifierOwned, SubjectPublicKeyInfoOwned};
 
+use crate::errors::PathValidationError;
+
 use super::keys;
 use super::x509::{Certificate, CertificateRevocationList, to_time};
+
+fn path_validation_error(py: Python<'_>, error: webpki::Error) -> PyResult<PyErr> {
+    use webpki::Error;
+
+    let reason = match error {
+        Error::UnknownIssuer => "unknown_issuer",
+        Error::CertExpired { .. } => "certificate_expired",
+        Error::CertNotValidYet { .. } => "certificate_not_yet_valid",
+        Error::CertNotValidForName(_) => "name_mismatch",
+        Error::CertRevoked => "certificate_revoked",
+        Error::CrlExpired { .. } => "crl_expired",
+        Error::UnknownRevocationStatus => "unknown_revocation_status",
+        Error::InvalidSignatureForPublicKey | Error::InvalidCrlSignatureForPublicKey => {
+            "invalid_signature"
+        }
+        _ => "invalid_path",
+    };
+    let exception =
+        PathValidationError::new_err(format!("certificate path validation failed: {error}"));
+    exception.value(py).setattr("reason", reason)?;
+    Ok(exception)
+}
 
 /// Verifies a webpki signature through the matching `oxcrypto.signature` key class.
 #[derive(Debug)]
@@ -258,9 +282,7 @@ impl WebPki {
                     &crl_ders,
                 )
             })
-            .map_err(|error| {
-                PyValueError::new_err(format!("certificate path validation failed: {error}"))
-            })?;
+            .or_else(|error| Err(path_validation_error(py, error)?))?;
         let mut path = vec![certificate];
         path.extend(
             used.into_iter()
