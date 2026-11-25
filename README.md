@@ -61,8 +61,21 @@ under one consistent, strongly typed Python API.
 
 ## Installation
 
-Build it from source with [uv](https://docs.astral.sh/uv/), Python 3.11+ and
-Rust 1.88+:
+oxcrypto supports Python 3.11 and newer.
+
+Add it to a uv project:
+
+```sh
+uv add oxcrypto
+```
+
+To install it in an active Python environment:
+
+```sh
+pip install oxcrypto
+```
+
+To build from source with [uv](https://docs.astral.sh/uv/) and Rust 1.88+:
 
 ```sh
 git clone https://github.com/oceanus403/oxcrypto
