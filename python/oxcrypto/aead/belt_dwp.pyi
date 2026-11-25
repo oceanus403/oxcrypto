@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto import SecretBytes
+
 from .stream import StreamDecryptor, StreamEncryptor
 
 @final
@@ -8,6 +10,7 @@ class BELT_DWP:
 
     def generate(self) -> BeltDwpKey: ...
     def from_bytes(self, key: bytes, /) -> BeltDwpKey: ...
+    def from_secret(self, key: SecretBytes, /) -> BeltDwpKey: ...
     def encrypt(
         self,
         key: bytes,

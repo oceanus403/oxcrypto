@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto import SecretBytes
+
 from .stream import StreamDecryptor, StreamEncryptor
 
 @final
@@ -13,6 +15,7 @@ class CHACHA20_POLY1305:
 
     def generate(self) -> ChaCha20Poly1305Key: ...
     def from_bytes(self, key: bytes, /) -> ChaCha20Poly1305Key: ...
+    def from_secret(self, key: SecretBytes, /) -> ChaCha20Poly1305Key: ...
     def encrypt(
         self,
         key: bytes,

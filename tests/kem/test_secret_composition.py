@@ -1,0 +1,51 @@
+import pytest
+from oxcrypto import SecretBytes
+from oxcrypto.aead import AEADKey
+from oxcrypto.aead.aes_gcm import AES_GCM
+from oxcrypto.exchange.bign import BIGN
+from oxcrypto.exchange.ecdh import ECDH
+from oxcrypto.exchange.x448 import X448
+from oxcrypto.exchange.x25519 import X25519
+from oxcrypto.kdf.hkdf import HKDF
+from oxcrypto.kem.ml_kem import ML_KEM
+
+
+def session_key(secret: SecretBytes) -> AEADKey:
+    material = HKDF.SHA256.derive_secret(secret, info=b"session key", length=32)
+    return AES_GCM.AES256.from_secret(material)
+
+
+def test_kem_to_aead():
+    recipient = ML_KEM.ML_KEM_768.generate()
+    ciphertext, sender_secret = recipient.public_key().encapsulate_secret()
+    recipient_secret = recipient.decapsulate_secret(ciphertext)
+    sender_key = session_key(sender_secret)
+    recipient_key = session_key(recipient_secret)
+    nonce = bytes(12)
+
+    assert (
+        recipient_key.decrypt(nonce, sender_key.encrypt(nonce, b"message"))
+        == b"message"
+    )
+    with pytest.raises(TypeError):
+        bytes(sender_secret)
+    with pytest.raises(ValueError, match="ciphertext"):
+        recipient.decapsulate_secret(b"")
+    with pytest.raises(ValueError, match="key"):
+        AES_GCM.AES256.from_secret(HKDF.SHA256.derive_secret(sender_secret, length=16))
+
+
+@pytest.mark.parametrize("algorithm", [X25519.X25519, X448.X448, ECDH.P256, BIGN.P256])
+def test_key_exchange_to_aead_matches_bytes_api(algorithm):
+    alice = algorithm.generate()
+    bob = algorithm.generate()
+    secret = alice.exchange_secret(bob.public_key())
+    legacy_material = HKDF.SHA256.derive(
+        bob.exchange(alice.public_key()), info=b"session key", length=32
+    )
+    legacy_key = AES_GCM.AES256.from_bytes(legacy_material)
+    nonce = bytes(12)
+
+    assert session_key(secret).encrypt(nonce, b"message") == legacy_key.encrypt(
+        nonce, b"message"
+    )

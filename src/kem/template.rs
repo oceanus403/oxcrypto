@@ -237,13 +237,23 @@ macro_rules! kem {
                 py: ::pyo3::Python<'py>,
                 ciphertext: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                let shared = py.detach(|| self.key.decapsulate(ciphertext)).ok_or_else(|| {
+                let shared = self.decapsulate_secret(py, ciphertext)?;
+                Ok(::pyo3::types::PyBytes::new(py, &shared.0))
+            }
+
+            /// Recover the shared secret into a Rust-owned buffer.
+            #[pyo3(signature = (ciphertext, /))]
+            fn decapsulate_secret(
+                &self,
+                py: ::pyo3::Python<'_>,
+                ciphertext: &[u8],
+            ) -> ::pyo3::PyResult<$crate::secret::SecretBytes> {
+                py.detach(|| self.key.decapsulate(ciphertext)).map($crate::secret::SecretBytes).ok_or_else(|| {
                     ::pyo3::exceptions::PyValueError::new_err(format!(
                         "invalid {} ciphertext",
                         self.algorithm.label()
                     ))
-                })?;
-                Ok(::pyo3::types::PyBytes::new(py, &shared))
+                })
             }
 
             fn to_bytes<'py>(
@@ -279,11 +289,17 @@ macro_rules! kem {
                 ::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
                 ::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
             ) {
+                let (ciphertext, shared) = self.encapsulate_secret(py);
+                (ciphertext, ::pyo3::types::PyBytes::new(py, &shared.0))
+            }
+
+            /// Return the ciphertext and a Rust-owned shared secret.
+            fn encapsulate_secret<'py>(
+                &self,
+                py: ::pyo3::Python<'py>,
+            ) -> (::pyo3::Bound<'py, ::pyo3::types::PyBytes>, $crate::secret::SecretBytes) {
                 let (ciphertext, shared) = py.detach(|| self.key.encapsulate());
-                (
-                    ::pyo3::types::PyBytes::new(py, &ciphertext),
-                    ::pyo3::types::PyBytes::new(py, &shared),
-                )
+                (::pyo3::types::PyBytes::new(py, &ciphertext), $crate::secret::SecretBytes(shared))
             }
 
             fn to_bytes<'py>(

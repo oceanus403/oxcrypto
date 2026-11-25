@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto import SecretBytes
+
 from .stream import StreamDecryptor, StreamEncryptor
 
 @final
@@ -11,6 +13,7 @@ class DEOXYS:
 
     def generate(self) -> DeoxysKey: ...
     def from_bytes(self, key: bytes, /) -> DeoxysKey: ...
+    def from_secret(self, key: SecretBytes, /) -> DeoxysKey: ...
     def encrypt(
         self,
         key: bytes,

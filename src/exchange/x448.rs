@@ -135,6 +135,14 @@ impl PrivateKey {
         Ok(PyBytes::new(py, self.shared(peer)?.as_ref()))
     }
 
+    /// Compute the shared secret into a Rust-owned buffer.
+    #[pyo3(signature = (peer, /))]
+    fn exchange_secret(&self, peer: &PublicKey) -> PyResult<crate::secret::SecretBytes> {
+        Ok(crate::secret::SecretBytes(Zeroizing::new(
+            self.shared(peer)?.to_vec(),
+        )))
+    }
+
     /// Return the 56-byte scalar as given, before clamping.
     fn to_bytes<'py>(&self, py: Python<'py>) -> Bound<'py, PyBytes> {
         PyBytes::new(py, self.key.as_ref())

@@ -26,6 +26,7 @@ mod paseto;
 mod password;
 mod pki;
 mod random;
+mod secret;
 mod secret_sharing;
 mod signature;
 mod ssh;
@@ -62,6 +63,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     oprf::register(module)?;
     password::register(module)?;
     random::register(module)?;
+    module.add_class::<secret::SecretBytes>()?;
     secret_sharing::register(module)?;
     signature::register(module)?;
     ssh::register(module)?;

@@ -159,13 +159,22 @@ impl BignPrivateKey {
         py: Python<'py>,
         peer: &Bound<'py, BignPublicKey>,
     ) -> Bound<'py, PyBytes> {
+        PyBytes::new(py, &self.exchange_secret(py, peer).0)
+    }
+
+    /// Compute the shared secret into a Rust-owned buffer.
+    #[pyo3(signature = (peer, /))]
+    fn exchange_secret(
+        &self,
+        py: Python<'_>,
+        peer: &Bound<'_, BignPublicKey>,
+    ) -> crate::secret::SecretBytes {
         let peer = peer.get().0;
-        let shared = py.detach(|| {
+        py.detach(|| {
             let scalar = Zeroizing::new(self.0.to_nonzero_scalar());
             let shared = bignp256::ecdh::diffie_hellman(&*scalar, peer.as_affine());
-            Zeroizing::new(shared.raw_secret_bytes().to_vec())
-        });
-        PyBytes::new(py, &shared)
+            crate::secret::SecretBytes(Zeroizing::new(shared.raw_secret_bytes().to_vec()))
+        })
     }
 
     /// Return the 32-byte little-endian private scalar.

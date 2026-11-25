@@ -3,9 +3,10 @@ use hkdf::{GenericHkdf, HmacImpl};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
-use zeroize::Zeroize;
+use zeroize::{Zeroize, Zeroizing};
 
 use super::support;
+use crate::secret::SecretBytes;
 
 fn extract<'py, H: HmacImpl>(
     py: Python<'py>,
@@ -46,6 +47,20 @@ fn derive<'py, H: HmacImpl>(
     support::derive(py, length, |output| {
         GenericHkdf::<H>::new(salt, ikm).expand(info, output)
     })
+}
+
+fn derive_secret<H: HmacImpl>(
+    py: Python<'_>,
+    ikm: &[u8],
+    salt: Option<&[u8]>,
+    info: &[u8],
+    length: u128,
+) -> PyResult<SecretBytes> {
+    let length = output_length::<H>(length)?;
+    let mut output = Zeroizing::new(vec![0; length]);
+    py.detach(|| GenericHkdf::<H>::new(salt, ikm).expand(info, &mut output))
+        .map_err(|error| PyValueError::new_err(error.to_string()))?;
+    Ok(SecretBytes(output))
 }
 
 macro_rules! hkdf {
@@ -100,6 +115,21 @@ macro_rules! hkdf {
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
                     $(Self::$variant => derive::<$hmac>(py, ikm, salt, info, length)),+
+                }
+            }
+
+            /// Derive key material into a Rust-owned buffer.
+            #[pyo3(signature = (ikm, /, *, salt = None, info = b"" as &[u8], length))]
+            fn derive_secret(
+                &self,
+                py: Python<'_>,
+                ikm: &SecretBytes,
+                salt: Option<&[u8]>,
+                info: &[u8],
+                #[pyo3(from_py_with = $crate::int::length)] length: u128,
+            ) -> PyResult<SecretBytes> {
+                match self {
+                    $(Self::$variant => derive_secret::<$hmac>(py, &ikm.0, salt, info, length)),+
                 }
             }
         }

@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto import SecretBytes
+
 from .stream import StreamDecryptor, StreamEncryptor
 
 @final
@@ -8,6 +10,7 @@ class XAES_256_GCM:
 
     def generate(self) -> Xaes256GcmKey: ...
     def from_bytes(self, key: bytes, /) -> Xaes256GcmKey: ...
+    def from_secret(self, key: SecretBytes, /) -> Xaes256GcmKey: ...
     def encrypt(
         self,
         key: bytes,

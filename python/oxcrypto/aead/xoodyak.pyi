@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto import SecretBytes
+
 from .stream import StreamDecryptor, StreamEncryptor
 
 @final
@@ -8,6 +10,7 @@ class XOODYAK:
 
     def generate(self) -> XoodyakKey: ...
     def from_bytes(self, key: bytes, /) -> XoodyakKey: ...
+    def from_secret(self, key: SecretBytes, /) -> XoodyakKey: ...
     def encrypt(
         self,
         key: bytes,

@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto import SecretBytes
+
 from .stream import StreamDecryptor, StreamEncryptor
 
 @final
@@ -8,6 +10,7 @@ class ASCON_AEAD128:
 
     def generate(self) -> AsconAead128Key: ...
     def from_bytes(self, key: bytes, /) -> AsconAead128Key: ...
+    def from_secret(self, key: SecretBytes, /) -> AsconAead128Key: ...
     def encrypt(
         self,
         key: bytes,

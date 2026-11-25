@@ -193,6 +193,12 @@ macro_rules! aead_family {
                 Ok($key { algorithm: *self, tag_length, key })
             }
 
+            /// Load key material directly from a Rust-owned secret.
+            #[pyo3(name = "from_secret", signature = (key, / $(, *, $tag = $default)?))]
+            fn load_secret(&self, key: &$crate::secret::SecretBytes, $(#[pyo3(from_py_with = $crate::int::$tag)] $tag: usize)?) -> ::pyo3::PyResult<$key> {
+                self.from_bytes(&key.0 $(, $tag)?)
+            }
+
             /// Load a raw key.
             #[pyo3(signature = (key, / $(, *, $tag = $default)?))]
             #[allow(clippy::wrong_self_convention, reason = "selector variants build keys")]

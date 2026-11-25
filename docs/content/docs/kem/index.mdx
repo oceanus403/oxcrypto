@@ -36,6 +36,27 @@ pickled, and compare with `subtle`'s constant-time equality over their
 encoding. Public keys compare and hash by value. Generation, encapsulation,
 decapsulation and key loading release the GIL.
 
+## Derive an encryption key from a shared secret
+
+`encapsulate_secret()` and `decapsulate_secret()` return `SecretBytes`.
+Pass it through HKDF to create an AEAD key. The shared secret and derived key
+material stay in Rust-owned buffers that are wiped when dropped.
+
+```python
+from oxcrypto.aead.aes_gcm import AES_GCM
+from oxcrypto.kdf.hkdf import HKDF
+from oxcrypto.kem.ml_kem import ML_KEM
+
+recipient = ML_KEM.ML_KEM_768.generate()
+ciphertext, shared = recipient.public_key().encapsulate_secret()
+material = HKDF.SHA256.derive_secret(shared, info=b"session key", length=32)
+key = AES_GCM.AES256.from_secret(material)
+```
+
+The recipient uses `recipient.decapsulate_secret(ciphertext)` and the same
+HKDF parameters to derive its copy of the key. For Diffie–Hellman, use
+`exchange_secret(peer)` in place of encapsulation.
+
 ## Accept KEM keys in a typed API
 
 Use `EncapsulationKey` for functions that send to a public key and

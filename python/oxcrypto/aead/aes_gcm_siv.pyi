@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto import SecretBytes
+
 from .stream import StreamDecryptor, StreamEncryptor
 
 @final
@@ -9,6 +11,7 @@ class AES_GCM_SIV:
 
     def generate(self) -> AesGcmSivKey: ...
     def from_bytes(self, key: bytes, /) -> AesGcmSivKey: ...
+    def from_secret(self, key: SecretBytes, /) -> AesGcmSivKey: ...
     def encrypt(
         self,
         key: bytes,

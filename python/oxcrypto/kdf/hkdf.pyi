@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class HKDF:
     ASCON_HASH256: ClassVar[HKDF]
@@ -87,3 +89,12 @@ class HKDF:
         info: bytes = b"",
         length: int,
     ) -> bytes: ...
+    def derive_secret(
+        self,
+        ikm: SecretBytes,
+        /,
+        *,
+        salt: bytes | None = None,
+        info: bytes = b"",
+        length: int,
+    ) -> SecretBytes: ...

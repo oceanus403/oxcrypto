@@ -220,9 +220,19 @@ impl EcdhPrivateKey {
         py: Python<'py>,
         peer: &Bound<'py, EcdhPublicKey>,
     ) -> PyResult<Bound<'py, PyBytes>> {
+        Ok(PyBytes::new(py, &self.exchange_secret(py, peer)?.0))
+    }
+
+    /// Compute the shared secret into a Rust-owned buffer.
+    #[pyo3(signature = (peer, /))]
+    fn exchange_secret(
+        &self,
+        py: Python<'_>,
+        peer: &Bound<'_, EcdhPublicKey>,
+    ) -> PyResult<crate::secret::SecretBytes> {
         let peer = &peer.get().0;
-        let shared = py.detach(|| self.0.exchange(peer))?;
-        Ok(PyBytes::new(py, &shared))
+        py.detach(|| self.0.exchange(peer))
+            .map(crate::secret::SecretBytes)
     }
 
     /// Return the big-endian private scalar.
