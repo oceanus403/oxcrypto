@@ -8,6 +8,8 @@ from oxcrypto.hash import Hasher
 
 def variants():
     for module in pkgutil.iter_modules(oxcrypto.hash.__path__):
+        if module.name.startswith("_"):
+            continue
         selector = getattr(
             importlib.import_module(f"oxcrypto.hash.{module.name}"), module.name.upper()
         )

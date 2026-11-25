@@ -45,6 +45,28 @@ assert prefix.digest() == SHA2.SHA256.digest(b"he")
 print(hasher.name, hasher.digest_size, hasher.oid)  # SHA256 32 2.16.840.1.101.3.4.2.1
 ```
 
+## Accept a hash selector in a typed API
+
+`HashAlgorithm` describes the common operations on hash selectors. `HashState`
+describes the incremental state returned by `new()`.
+
+```python
+from oxcrypto.hash import HashAlgorithm
+from oxcrypto.hash.blake3 import BLAKE3
+from oxcrypto.hash.sha2 import SHA2
+
+
+def hash_parts(algorithm: HashAlgorithm, header: bytes, body: bytes) -> bytes:
+    state = algorithm.new()
+    state.update(header)
+    state.update(body)
+    return state.digest()
+
+
+sha256 = hash_parts(SHA2.SHA256, b"header", b"body")
+blake3 = hash_parts(BLAKE3.BLAKE3, b"header", b"body")
+```
+
 ## Keyed and parameterized hashing
 
 [BLAKE2](/docs/hashes/blake2) and [BLAKE3](/docs/hashes/blake3) accept keyword-only parameters on `digest`, `digest_chunks` and `new`: an output `digest_size`, a `key` for keyed hashing (a MAC), and BLAKE2 `salt`/`person` or a BLAKE3 `derive_key_context`. [Grøstl](/docs/hashes/groestl) and [Kupyna](/docs/hashes/kupyna) accept `digest_size` on their variable-length variant.

@@ -1,5 +1,8 @@
 from typing import final
 
+from ._protocols import HashAlgorithm as HashAlgorithm
+from ._protocols import HashState as HashState
+
 @final
 class Hasher:
     """Incremental hash state returned by a selector's `new()`."""
