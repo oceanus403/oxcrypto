@@ -72,20 +72,20 @@ def test_serialization(name):
     public = key.public_key()
     assert algorithm.load_private_bytes(key.to_bytes()) == key
     assert algorithm.load_public_bytes(public.to_bytes()) == public
-    assert algorithm.load_der_private_key(key.to_der()) == key
-    assert algorithm.load_pem_private_key(key.to_pem(format="pkcs8")) == key
+    assert algorithm.load_private_key_der(key.to_der()) == key
+    assert algorithm.load_private_key_pem(key.to_pem(format="pkcs8")) == key
     assert key.to_pem().startswith(b"-----BEGIN PRIVATE KEY-----\n")
     encrypted = key.to_der(password=b"password")
-    assert algorithm.load_der_private_key(encrypted, password=b"password") == key
+    assert algorithm.load_private_key_der(encrypted, password=b"password") == key
     encrypted = key.to_pem(password=b"password")
     assert encrypted.startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----\n")
-    assert algorithm.load_pem_private_key(encrypted, password=b"password") == key
+    assert algorithm.load_private_key_pem(encrypted, password=b"password") == key
     with pytest.raises(ValueError):
-        algorithm.load_pem_private_key(encrypted, password=b"wrong")
+        algorithm.load_private_key_pem(encrypted, password=b"wrong")
     with pytest.raises(ValueError):
-        algorithm.load_pem_private_key(encrypted)
-    assert algorithm.load_der_public_key(public.to_der()) == public
-    assert algorithm.load_pem_public_key(public.to_pem(format="spki")) == public
+        algorithm.load_private_key_pem(encrypted)
+    assert algorithm.load_public_key_der(public.to_der()) == public
+    assert algorithm.load_public_key_pem(public.to_pem(format="spki")) == public
     assert public.to_pem().startswith(b"-----BEGIN PUBLIC KEY-----\n")
 
 
@@ -98,13 +98,13 @@ def test_invalid_parameters():
     with pytest.raises(ValueError):
         ML_DSA.ML_DSA_44.load_public_bytes(b"\x00" * 10)
     with pytest.raises(ValueError):
-        ML_DSA.ML_DSA_65.load_der_private_key(key.to_der())
+        ML_DSA.ML_DSA_65.load_private_key_der(key.to_der())
     with pytest.raises(ValueError):
-        ML_DSA.ML_DSA_65.load_der_public_key(key.public_key().to_der())
+        ML_DSA.ML_DSA_65.load_public_key_der(key.public_key().to_der())
     with pytest.raises(ValueError):
-        ML_DSA.ML_DSA_44.load_pem_public_key(key.to_pem())
+        ML_DSA.ML_DSA_44.load_public_key_pem(key.to_pem())
     with pytest.raises(ValueError):
-        ML_DSA.ML_DSA_44.load_der_private_key(b"garbage")
+        ML_DSA.ML_DSA_44.load_private_key_der(b"garbage")
     with pytest.raises(ValueError):
         key.to_der(format="spki")
     with pytest.raises(ValueError):
@@ -186,4 +186,4 @@ def _scrypt(n: int, r: int, p: int) -> bytes:
 )
 def test_encrypted_key_kdf_limits(der, match):
     with pytest.raises(ValueError, match=match):
-        ML_DSA.ML_DSA_44.load_der_private_key(der, password=b"password")
+        ML_DSA.ML_DSA_44.load_private_key_der(der, password=b"password")

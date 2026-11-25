@@ -68,7 +68,7 @@ def test_invalid_parameters():
         with pytest.raises(ValueError):
             operation()
     with pytest.raises(ValueError):
-        FN_DSA.FN_DSA_512.load_der_public_key(b"\x30\x00")
+        FN_DSA.FN_DSA_512.load_public_key_der(b"\x30\x00")
 
 
 def test_types():

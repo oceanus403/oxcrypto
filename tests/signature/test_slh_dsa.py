@@ -70,8 +70,8 @@ def test_generate(name):
     assert public.algorithm == algorithm
     assert algorithm.load_private_bytes(key.to_bytes()) == key
     assert algorithm.load_public_bytes(public.to_bytes()) == public
-    assert algorithm.load_der_private_key(key.to_der()) == key
-    assert algorithm.load_pem_public_key(public.to_pem()) == public
+    assert algorithm.load_private_key_der(key.to_der()) == key
+    assert algorithm.load_public_key_pem(public.to_pem()) == public
 
 
 @pytest.mark.parametrize("name", FAST)
@@ -91,13 +91,13 @@ def test_serialization():
     algorithm = SLH_DSA.SLH_DSA_SHA2_128F
     key = algorithm.generate()
     public = key.public_key()
-    assert algorithm.load_pem_private_key(key.to_pem()) == key
+    assert algorithm.load_private_key_pem(key.to_pem()) == key
     assert key.to_pem().startswith(b"-----BEGIN PRIVATE KEY-----\n")
     encrypted = key.to_pem(password=b"password")
-    assert algorithm.load_pem_private_key(encrypted, password=b"password") == key
+    assert algorithm.load_private_key_pem(encrypted, password=b"password") == key
     with pytest.raises(ValueError):
-        algorithm.load_pem_private_key(encrypted, password=b"wrong")
-    assert algorithm.load_der_public_key(public.to_der()) == public
+        algorithm.load_private_key_pem(encrypted, password=b"wrong")
+    assert algorithm.load_public_key_der(public.to_der()) == public
     assert public.to_pem().startswith(b"-----BEGIN PUBLIC KEY-----\n")
 
 
@@ -110,9 +110,9 @@ def test_invalid_parameters():
     with pytest.raises(ValueError):
         SLH_DSA.SLH_DSA_SHAKE_128F.load_public_bytes(b"\x00" * 31)
     with pytest.raises(ValueError):
-        SLH_DSA.SLH_DSA_SHA2_128F.load_der_private_key(key.to_der())
+        SLH_DSA.SLH_DSA_SHA2_128F.load_private_key_der(key.to_der())
     with pytest.raises(ValueError):
-        SLH_DSA.SLH_DSA_SHA2_128F.load_der_public_key(key.public_key().to_der())
+        SLH_DSA.SLH_DSA_SHA2_128F.load_public_key_der(key.public_key().to_der())
     with pytest.raises(ValueError):
         key.to_der(format="spki")
 
