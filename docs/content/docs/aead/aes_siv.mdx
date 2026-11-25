@@ -1,0 +1,23 @@
+---
+title: AES-SIV
+description: Deterministic authenticated encryption with ordered associated data.
+---
+
+```python
+from oxcrypto.aead.aes_siv import AES_SIV
+
+key = AES_SIV.AES256.generate()
+headers = (b"version 1", b"record metadata")
+sealed = key.encrypt(b"message", associated_data=headers)
+assert key.decrypt(sealed, associated_data=headers) == b"message"
+```
+
+`AES128` takes a 32-byte key, and `AES256` takes a 64-byte key. Both return
+the 16-byte synthetic IV followed by ciphertext, as specified in
+[RFC 5297](https://www.rfc-editor.org/rfc/rfc5297.html). To interoperate with
+a nonce-based protocol, pass its nonce as the final associated-data item.
+Repeat encryption with the same plaintext and associated data yields the
+same output. Authentication failure raises `oxcrypto.InvalidTag`.
+
+The backend is RustCrypto `aes-siv` 0.8 with AES-CMAC. oxcrypto keeps the
+key and working buffers in zeroizing Rust allocations.

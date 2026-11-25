@@ -45,7 +45,7 @@ under one consistent, strongly typed Python API.
 | [MACs](docs/content/docs/mac/index.mdx) and [universal hashes](docs/content/docs/universal_hash/index.mdx) | HMAC, CMAC, PMAC, CBC-MAC, Retail MAC; Poly1305, GHASH, POLYVAL |
 | [Block ciphers](docs/content/docs/cipher/index.mdx) and [key wrap](docs/content/docs/keywrap/index.mdx) | AES, ARIA, Camellia, Serpent, Twofish, SM4, Kuznyechik, Magma, BelT and more; CBC, CFB, CTR, OFB, IGE, PCBC; AES-KW, AES-KWP, BelT-KWP |
 | [Stream ciphers](docs/content/docs/stream/index.mdx) | ChaCha, XChaCha, Salsa20, XSalsa20, HC-256, Rabbit; legacy RC4 |
-| [AEADs](docs/content/docs/aead/index.mdx) | AES-GCM, AES-GCM-SIV, ChaCha20-Poly1305, XChaCha20-Poly1305, Deoxys, XAES-256-GCM, Ascon-AEAD128, Xoodyak, belt-dwp, STREAM |
+| [AEADs](docs/content/docs/aead/index.mdx) | AES-GCM, AES-GCM-SIV, AES-SIV, ChaCha20-Poly1305, XChaCha20-Poly1305, Deoxys, XAES-256-GCM, Ascon-AEAD128, Xoodyak, belt-dwp, STREAM |
 | [Key derivation](docs/content/docs/kdf/index.mdx) | HKDF, KBKDF, ANSI X9.63, SP 800-56C one-step, bake-kdf |
 | [Password hashing](docs/content/docs/password/index.mdx) | Argon2, scrypt, yescrypt, bcrypt, Balloon, PBKDF2, SHA-crypt, bcrypt-pbkdf |
 | [Signatures](docs/content/docs/signature/index.mdx) | RSA PKCS#1 v1.5 and PSS, DSA, ECDSA on NIST, secp256k1 and Brainpool curves, BIP 340 Schnorr, Ed25519, ML-DSA, SLH-DSA, XMSS and XMSS^MT; experimental Ed448, FN-DSA, BLS, sr25519, RFC 9474 blind RSA |

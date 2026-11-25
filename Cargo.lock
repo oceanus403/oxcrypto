@@ -85,6 +85,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "aes-siv"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4f60ec3717e40f849d065676ef76a0fbd76ed6c300b18cc70a9a3bde80d7c8e8"
+dependencies = [
+ "aead 0.6.1",
+ "aes",
+ "cipher 0.5.2",
+ "cmac",
+ "ctr",
+ "dbl",
+ "digest 0.11.3",
+ "zeroize",
+]
+
+[[package]]
 name = "age"
 version = "0.11.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2905,6 +2921,7 @@ dependencies = [
  "aes-gcm",
  "aes-gcm-siv",
  "aes-kw",
+ "aes-siv",
  "age",
  "age-core",
  "ansi-x963-kdf",

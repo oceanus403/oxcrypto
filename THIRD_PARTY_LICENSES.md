@@ -3365,6 +3365,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 - [aes-gcm-siv 0.12.1](https://github.com/RustCrypto/AEADs)
 - [aes-gcm 0.11.1](https://github.com/RustCrypto/AEADs)
+- [aes-siv 0.8.0](https://github.com/RustCrypto/AEADs)
 - [chacha20 0.10.2](https://github.com/RustCrypto/stream-ciphers)
 - [chacha20poly1305 0.11.0](https://github.com/RustCrypto/AEADs)
 - [ghash 0.6.0](https://github.com/RustCrypto/universal-hashes)
