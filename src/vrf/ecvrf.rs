@@ -136,22 +136,9 @@ impl EcvrfPublicKey {
         PyBytes::new(py, &self.0.to_bytes())
     }
 
-    /// Verify `proof` for `alpha`; return the 64-byte VRF output `beta`, or `None` if invalid.
-    #[pyo3(signature = (alpha, proof, /))]
-    fn verify<'py>(
-        &self,
-        py: Python<'py>,
-        alpha: &[u8],
-        proof: &[u8],
-    ) -> PyResult<Option<Bound<'py, PyBytes>>> {
-        Ok(self
-            .output(py, alpha, array(proof, "proof")?)
-            .map(|beta| PyBytes::new(py, &beta)))
-    }
-
     /// Return whether the proof verifies.
     #[pyo3(signature = (alpha, proof, /))]
-    fn check(&self, py: Python<'_>, alpha: &[u8], proof: &[u8]) -> bool {
+    fn verify(&self, py: Python<'_>, alpha: &[u8], proof: &[u8]) -> bool {
         proof
             .try_into()
             .ok()

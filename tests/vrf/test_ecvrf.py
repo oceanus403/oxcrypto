@@ -25,14 +25,15 @@ class EcvrfTests(unittest.TestCase):
             self.assertEqual(key.public_key().to_bytes(), pk)
             self.assertEqual(algorithm.load_public_bytes(pk), key.public_key())
             self.assertEqual(key.prove(alpha), pi)
-            self.assertEqual(algorithm.load_public_bytes(pk).verify(alpha, pi), beta)
-            self.assertEqual(key.public_key().verify_and_hash(alpha, pi), beta)
-            self.assertTrue(key.public_key().check(alpha, pi))
-            self.assertFalse(key.public_key().check(alpha + b"x", pi))
-            self.assertIsNone(key.public_key().verify(alpha + b"x", pi))
+            self.assertEqual(
+                algorithm.load_public_bytes(pk).verify_and_hash(alpha, pi), beta
+            )
+            self.assertTrue(key.public_key().verify(alpha, pi))
+            self.assertFalse(key.public_key().verify(alpha + b"x", pi))
+            self.assertIsNone(key.public_key().verify_and_hash(alpha + b"x", pi))
             tampered = bytearray(pi)
             tampered[40] ^= 1
-            self.assertIsNone(key.public_key().verify(alpha, bytes(tampered)))
+            self.assertIsNone(key.public_key().verify_and_hash(alpha, bytes(tampered)))
 
     def test_contract(self):
         algorithm = ECVRF.RISTRETTO255_SHA512
@@ -47,8 +48,10 @@ class EcvrfTests(unittest.TestCase):
         proof = key.prove(b"alpha")
         self.assertEqual(proof, key.prove(b"alpha"))
         self.assertEqual(len(proof), 80)
-        self.assertEqual(len(public.verify(b"alpha", proof)), 64)
-        self.assertIsNone(algorithm.generate().public_key().verify(b"alpha", proof))
+        self.assertEqual(len(public.verify_and_hash(b"alpha", proof)), 64)
+        self.assertIsNone(
+            algorithm.generate().public_key().verify_and_hash(b"alpha", proof)
+        )
         self.assertEqual(len(key.prove(b"")), 80)
         with self.assertRaises(TypeError):
             copy.copy(key)
@@ -69,10 +72,8 @@ class EcvrfTests(unittest.TestCase):
             algorithm.load_public_bytes(bytes(31))
         with self.assertRaisesRegex(ValueError, "invalid"):
             algorithm.load_public_bytes(b"\xff" * 32)
-        with self.assertRaisesRegex(ValueError, "80 bytes"):
-            public.verify(b"a", bytes(79))
-        self.assertIsNone(public.verify(b"a", b"\xff" * 80))
-        self.assertFalse(public.check(b"a", bytes(79)))
+        self.assertIsNone(public.verify_and_hash(b"a", b"\xff" * 80))
+        self.assertFalse(public.verify(b"a", bytes(79)))
         self.assertIsNone(public.verify_and_hash(b"a", bytes(79)))
         for bad in ("text", bytearray(32), memoryview(bytes(32)), None):
             with self.subTest(bad=type(bad)):
@@ -81,6 +82,6 @@ class EcvrfTests(unittest.TestCase):
                 with self.assertRaises(TypeError):
                     key.prove(bad)
                 with self.assertRaises(TypeError):
-                    public.verify(bad, bytes(80))
+                    public.verify_and_hash(bad, bytes(80))
         with self.assertRaises(TypeError):
             key.prove(alpha=b"a")

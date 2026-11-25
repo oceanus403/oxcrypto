@@ -14,7 +14,8 @@ beta = key.public_key().verify_and_hash(b"alpha", proof)
 assert beta is not None and len(beta) == 64
 ```
 
-Use `check(alpha, proof)` when the caller only needs a boolean.
+`verify(alpha, proof)` returns a boolean. Use `verify_and_hash()` to retrieve
+the output previously returned by `verify()`.
 
 `prove` is deterministic and returns an 80-byte proof. `verify_and_hash` returns the
 64-byte output, or `None` if the proof is invalid. Private keys are 32-byte
