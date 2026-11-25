@@ -191,6 +191,16 @@ macro_rules! kem {
                 py: ::pyo3::Python<'_>,
                 data: &[u8],
             ) -> ::pyo3::PyResult<$private> {
+                self.load_private_bytes(py, data)
+            }
+
+            /// Load a private key from its raw encoding.
+            #[pyo3(signature = (data, /))]
+            fn load_private_bytes(
+                &self,
+                py: ::pyo3::Python<'_>,
+                data: &[u8],
+            ) -> ::pyo3::PyResult<$private> {
                 let backend = self.backend();
                 let key = py.detach(|| backend.load_private(data)).ok_or_else(|| {
                     ::pyo3::exceptions::PyValueError::new_err(format!(
@@ -204,6 +214,16 @@ macro_rules! kem {
             /// Load a public key from its raw `to_bytes()` encoding.
             #[pyo3(signature = (data, /))]
             fn load_public_key(
+                &self,
+                py: ::pyo3::Python<'_>,
+                data: &[u8],
+            ) -> ::pyo3::PyResult<$public> {
+                self.load_public_bytes(py, data)
+            }
+
+            /// Load a public key from its raw encoding.
+            #[pyo3(signature = (data, /))]
+            fn load_public_bytes(
                 &self,
                 py: ::pyo3::Python<'_>,
                 data: &[u8],

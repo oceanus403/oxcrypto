@@ -50,9 +50,11 @@ def check_key_contract(test, algorithm, private_type, public_type, sizes):
     test.assertNotEqual(public.encapsulate(), (ciphertext, shared))
 
     loaded = algorithm.load_private_key(key.to_bytes())
+    test.assertEqual(algorithm.load_private_bytes(key.to_bytes()), loaded)
     test.assertEqual(loaded, key)
     test.assertEqual(loaded.decapsulate(ciphertext), shared)
     test.assertEqual(algorithm.load_public_key(public.to_bytes()), public)
+    test.assertEqual(algorithm.load_public_bytes(public.to_bytes()), public)
     test.assertEqual(hash(algorithm.load_public_key(public.to_bytes())), hash(public))
     other = algorithm.generate()
     test.assertNotEqual(other, key)

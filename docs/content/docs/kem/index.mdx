@@ -18,12 +18,12 @@ public_key = private_key.public_key()
 ciphertext, shared_secret = public_key.encapsulate()
 assert private_key.decapsulate(ciphertext) == shared_secret
 
-restored = ML_KEM.ML_KEM_768.load_private_key(private_key.to_bytes())
+restored = ML_KEM.ML_KEM_768.load_private_bytes(private_key.to_bytes())
 assert restored == private_key
 ```
 
 `to_bytes()` returns the raw key encoding listed on each algorithm page, and
-`load_private_key()` and `load_public_key()` read it back. Wrong key or
+`load_private_bytes()` and `load_public_bytes()` read it back. Wrong key or
 ciphertext lengths, and keys or ciphertexts the upstream crate rejects, raise
 `ValueError`. Inputs that are not `bytes` raise `TypeError`.
 
