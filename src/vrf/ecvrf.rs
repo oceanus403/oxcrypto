@@ -117,6 +117,13 @@ impl EcvrfPrivateKey {
 #[pyclass(name = "EcvrfPublicKey", module = "oxcrypto.vrf.ecvrf", frozen)]
 pub(super) struct EcvrfPublicKey(PublicKey);
 
+impl EcvrfPublicKey {
+    fn output(&self, py: Python<'_>, alpha: &[u8], proof: [u8; 80]) -> Option<[u8; 64]> {
+        let proof = Proof::from_bytes(proof)?;
+        py.detach(|| Option::from(self.0.verify(alpha, &proof)))
+    }
+}
+
 #[pymethods]
 impl EcvrfPublicKey {
     #[getter]
@@ -137,11 +144,31 @@ impl EcvrfPublicKey {
         alpha: &[u8],
         proof: &[u8],
     ) -> PyResult<Option<Bound<'py, PyBytes>>> {
-        let Some(proof) = Proof::from_bytes(array(proof, "proof")?) else {
-            return Ok(None);
-        };
-        let beta = py.detach(|| Option::<[u8; 64]>::from(self.0.verify(alpha, &proof)));
-        Ok(beta.map(|beta| PyBytes::new(py, &beta)))
+        Ok(self
+            .output(py, alpha, array(proof, "proof")?)
+            .map(|beta| PyBytes::new(py, &beta)))
+    }
+
+    /// Return whether the proof verifies.
+    #[pyo3(signature = (alpha, proof, /))]
+    fn check(&self, py: Python<'_>, alpha: &[u8], proof: &[u8]) -> bool {
+        proof
+            .try_into()
+            .ok()
+            .and_then(|proof| self.output(py, alpha, proof))
+            .is_some()
+    }
+
+    /// Verify the proof and return its 64-byte output.
+    #[pyo3(signature = (alpha, proof, /))]
+    fn verify_and_hash<'py>(
+        &self,
+        py: Python<'py>,
+        alpha: &[u8],
+        proof: &[u8],
+    ) -> Option<Bound<'py, PyBytes>> {
+        self.output(py, alpha, proof.try_into().ok()?)
+            .map(|beta| PyBytes::new(py, &beta))
     }
 
     fn __eq__(&self, other: PyRef<'_, Self>) -> bool {

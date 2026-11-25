@@ -10,10 +10,12 @@ algorithm = ECVRF.RISTRETTO255_SHA512
 key = algorithm.generate()
 
 proof = key.prove(b"alpha")
-beta = key.public_key().verify(b"alpha", proof)
+beta = key.public_key().verify_and_hash(b"alpha", proof)
 assert beta is not None and len(beta) == 64
 ```
 
-`prove` is deterministic and returns an 80-byte proof. `verify` returns the
+Use `check(alpha, proof)` when the caller only needs a boolean.
+
+`prove` is deterministic and returns an 80-byte proof. `verify_and_hash` returns the
 64-byte output, or `None` if the proof is invalid. Private keys are 32-byte
 canonical nonzero scalars; public keys are 32-byte ristretto255 encodings.

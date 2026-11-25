@@ -26,6 +26,9 @@ class EcvrfTests(unittest.TestCase):
             self.assertEqual(algorithm.load_public_bytes(pk), key.public_key())
             self.assertEqual(key.prove(alpha), pi)
             self.assertEqual(algorithm.load_public_bytes(pk).verify(alpha, pi), beta)
+            self.assertEqual(key.public_key().verify_and_hash(alpha, pi), beta)
+            self.assertTrue(key.public_key().check(alpha, pi))
+            self.assertFalse(key.public_key().check(alpha + b"x", pi))
             self.assertIsNone(key.public_key().verify(alpha + b"x", pi))
             tampered = bytearray(pi)
             tampered[40] ^= 1
@@ -69,6 +72,8 @@ class EcvrfTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "80 bytes"):
             public.verify(b"a", bytes(79))
         self.assertIsNone(public.verify(b"a", b"\xff" * 80))
+        self.assertFalse(public.check(b"a", bytes(79)))
+        self.assertIsNone(public.verify_and_hash(b"a", bytes(79)))
         for bad in ("text", bytearray(32), memoryview(bytes(32)), None):
             with self.subTest(bad=type(bad)):
                 with self.assertRaises(TypeError):
