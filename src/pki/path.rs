@@ -9,7 +9,7 @@ use rustls_pki_types::{
     SignatureVerificationAlgorithm, UnixTime,
 };
 use webpki::{
-    BorrowedCertRevocationList, CertRevocationList, EndEntityCert, KeyUsage,
+    BorrowedCertRevocationList, CertRevocationList, EndEntityCert, ExpirationPolicy, KeyUsage,
     RevocationOptionsBuilder,
 };
 use x509_cert::crl::CertificateList;
@@ -166,7 +166,11 @@ fn validate(
     let crl_refs: Vec<_> = crls.iter().map(|(_, list)| list).collect();
     let revocation = RevocationOptionsBuilder::new(&crl_refs)
         .ok()
-        .map(RevocationOptionsBuilder::build);
+        .map(|options| {
+            options
+                .with_expiration_policy(ExpirationPolicy::Enforce)
+                .build()
+        });
     let usage = match usage {
         WebPki::ServerAuth => KeyUsage::server_auth(),
         WebPki::ClientAuth => KeyUsage::client_auth(),

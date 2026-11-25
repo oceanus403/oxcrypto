@@ -31,8 +31,9 @@ address checked against the Subject Alternative Name.
 
 When `crls` is not empty, every certificate in the path except the trust
 anchor needs a CRL from its issuer, and a certificate without one fails with
-`UnknownRevocationStatus`. Expired CRLs are accepted. Without `crls`,
-revocation is not checked.
+`UnknownRevocationStatus`. The validation time must precede the CRL's
+`nextUpdate`, otherwise validation raises `CrlExpired`. With an empty
+`crls` list, validation checks the certificate path without revocation data.
 
 `rustls-webpki` implements the Web PKI subset of RFC 5280: it checks
 signatures, validity periods, Basic Constraints, name constraints, Key Usage

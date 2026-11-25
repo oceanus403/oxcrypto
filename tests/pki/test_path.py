@@ -108,6 +108,9 @@ def test_built_chain(signer):
     )
     with pytest.raises(ValueError, match="CertRevoked"):
         WEBPKI.SERVER_AUTH.validate(leaf, crls=[root_crl, revoked], **common)
+    expired = X.build_crl(ca, ca_key, crl_number=2, this_update=NOW, next_update=time)
+    with pytest.raises(ValueError, match="CrlExpired"):
+        WEBPKI.SERVER_AUTH.validate(leaf, crls=[root_crl, expired], **common)
     with pytest.raises(ValueError):
         WEBPKI.SERVER_AUTH.validate(leaf, server_name="not a name", **common)
     with pytest.raises(TypeError):
