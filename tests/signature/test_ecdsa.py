@@ -92,8 +92,8 @@ class ECDSATests(unittest.TestCase):
             curve = getattr(ECDSA, group["curve"])
             for index, test in enumerate(group["tests"]):
                 with self.subTest(curve=curve, index=index):
-                    key = curve.load_private_key_der(bytes.fromhex(test["private"]))
-                    public = curve.load_public_key_der(bytes.fromhex(test["public"]))
+                    key = curve.load_private_der(bytes.fromhex(test["private"]))
+                    public = curve.load_public_der(bytes.fromhex(test["public"]))
                     self.assertEqual(key.public_key().to_der(), public.to_der())
                     hash = getattr(SHA2, test["hash"])
                     msg = bytes.fromhex(test["msg"])
@@ -214,31 +214,27 @@ class ECDSATests(unittest.TestCase):
                 self.assertEqual(curve.load_private_bytes(key.to_bytes()), key)
                 for format in ("pkcs8", "sec1"):
                     self.assertEqual(
-                        curve.load_private_key_der(
+                        curve.load_private_der(
                             key.to_der(format=format), format=format
                         ),
                         key,
                     )
                     self.assertEqual(
-                        curve.load_private_key_pem(key.to_pem(format=format)), key
+                        curve.load_private_pem(key.to_pem(format=format)), key
                     )
                 encrypted = key.to_pem(password=b"pw")
                 self.assertTrue(
                     encrypted.startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----")
                 )
+                self.assertEqual(curve.load_private_pem(encrypted, password=b"pw"), key)
                 self.assertEqual(
-                    curve.load_private_key_pem(encrypted, password=b"pw"), key
-                )
-                self.assertEqual(
-                    curve.load_private_key_der(
-                        key.to_der(password=b"pw"), password=b"pw"
-                    ),
+                    curve.load_private_der(key.to_der(password=b"pw"), password=b"pw"),
                     key,
                 )
                 with self.assertRaises(ValueError):
-                    curve.load_private_key_pem(encrypted, password=b"wrong")
+                    curve.load_private_pem(encrypted, password=b"wrong")
                 with self.assertRaises(ValueError):
-                    curve.load_private_key_pem(encrypted)
+                    curve.load_private_pem(encrypted)
                 with self.assertRaises(ValueError):
                     key.to_der(format="sec1", password=b"pw")
                 with self.assertRaises(ValueError):
@@ -251,9 +247,9 @@ class ECDSATests(unittest.TestCase):
                     self.assertEqual(curve.load_public_bytes(point), public)
                 for flag in (False, True):
                     der = public.to_der(compressed=flag)
-                    self.assertEqual(curve.load_public_key_der(der), public)
+                    self.assertEqual(curve.load_public_der(der), public)
                     self.assertEqual(
-                        curve.load_public_key_pem(public.to_pem(compressed=flag)),
+                        curve.load_public_pem(public.to_pem(compressed=flag)),
                         public,
                     )
                 self.assertTrue(public.to_der(compressed=True).endswith(compressed))
@@ -267,9 +263,9 @@ class ECDSATests(unittest.TestCase):
     def test_wrong_curve(self):
         key = ECDSA.P256.generate()
         with self.assertRaises(ValueError):
-            ECDSA.P384.load_private_key_der(key.to_der())
+            ECDSA.P384.load_private_der(key.to_der())
         with self.assertRaises(ValueError):
-            ECDSA.SECP256K1.load_public_key_der(key.public_key().to_der())
+            ECDSA.SECP256K1.load_public_der(key.public_key().to_der())
         self.assertNotEqual(key, ECDSA.P256.generate())
         self.assertNotEqual(key, object())
 

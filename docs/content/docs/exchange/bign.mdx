@@ -26,8 +26,8 @@ own classes:
 | `BIGNPublicKey` | `to_bytes()`: 64-byte untagged point | `to_der()`/`to_pem()`: SubjectPublicKeyInfo |
 
 Load them with `BIGN.P256.load_private_bytes`, `load_public_bytes`,
-`load_private_key_der`, `load_private_key_pem`, `load_public_key_der` and
-`load_public_key_pem`. There is no SEC1 private key format and no compressed
+`load_private_der`, `load_private_pem`, `load_public_der` and
+`load_public_pem`. There is no SEC1 private key format and no compressed
 point form.
 Encrypted PKCS#8 keys are subject to the same
 [key-derivation limits](../signature/ecdsa.mdx#keys) as ECDSA keys.

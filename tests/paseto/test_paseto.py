@@ -27,7 +27,7 @@ def keys(version, test):
         return bytes.fromhex(test["key"])
     if version == "v4":
         return ED25519.ED25519.load_public_bytes(bytes.fromhex(test["public-key"]))
-    return ECDSA.P384.load_public_key_pem(test["public-key-pem"].encode())
+    return ECDSA.P384.load_public_pem(test["public-key-pem"].encode())
 
 
 @pytest.mark.parametrize(

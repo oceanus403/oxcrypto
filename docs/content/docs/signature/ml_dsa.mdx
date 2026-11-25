@@ -11,7 +11,7 @@ signature = key.sign(b"hello", context=b"app v1")
 assert key.public_key().verify(signature, b"hello", context=b"app v1")
 
 pem = key.to_pem(password=b"secret")
-assert ML_DSA.ML_DSA_65.load_private_key_pem(pem, password=b"secret") == key
+assert ML_DSA.ML_DSA_65.load_private_pem(pem, password=b"secret") == key
 ```
 
 | Variant | Private key (seed) | Public key | Signature |

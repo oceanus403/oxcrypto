@@ -22,7 +22,7 @@ class BIGNTests(unittest.TestCase):
         key = BIGN.P256.load_private_bytes(D)
         self.assertEqual(key.public_key().to_bytes(), Q)
         self.assertEqual(key.to_der(), PKCS8)
-        self.assertEqual(BIGN.P256.load_private_key_der(PKCS8), key)
+        self.assertEqual(BIGN.P256.load_private_der(PKCS8), key)
         one = BIGN.P256.load_private_bytes(b"\x01" + bytes(31))
         self.assertEqual(key.exchange(one.public_key()), Q[:32])
 
@@ -35,23 +35,19 @@ class BIGNTests(unittest.TestCase):
         self.assertEqual(len(shared), 32)
         self.assertEqual(shared, bob.exchange(alice.public_key()))
         self.assertEqual(BIGN.P256.load_private_bytes(alice.to_bytes()), alice)
-        self.assertEqual(BIGN.P256.load_private_key_pem(alice.to_pem()), alice)
+        self.assertEqual(BIGN.P256.load_private_pem(alice.to_pem()), alice)
         self.assertEqual(
-            BIGN.P256.load_private_key_der(
-                alice.to_der(password=b"pw"), password=b"pw"
-            ),
+            BIGN.P256.load_private_der(alice.to_der(password=b"pw"), password=b"pw"),
             alice,
         )
         self.assertEqual(
-            BIGN.P256.load_private_key_pem(
-                alice.to_pem(password=b"pw"), password=b"pw"
-            ),
+            BIGN.P256.load_private_pem(alice.to_pem(password=b"pw"), password=b"pw"),
             alice,
         )
         public = alice.public_key()
         self.assertEqual(BIGN.P256.load_public_bytes(public.to_bytes()), public)
-        self.assertEqual(BIGN.P256.load_public_key_der(public.to_der()), public)
-        self.assertEqual(BIGN.P256.load_public_key_pem(public.to_pem()), public)
+        self.assertEqual(BIGN.P256.load_public_der(public.to_der()), public)
+        self.assertEqual(BIGN.P256.load_public_pem(public.to_pem()), public)
 
     def test_errors(self):
         key = BIGN.P256.generate()
@@ -66,11 +62,11 @@ class BIGNTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             key.public_key().to_der(format="pkcs1")
         with self.assertRaises(ValueError):
-            BIGN.P256.load_private_key_der(key.to_der(password=b"pw"), password=b"no")
+            BIGN.P256.load_private_der(key.to_der(password=b"pw"), password=b"no")
         with self.assertRaises(ValueError):
-            BIGN.P256.load_private_key_pem(key.to_pem(password=b"pw"))
+            BIGN.P256.load_private_pem(key.to_pem(password=b"pw"))
         with self.assertRaises(ValueError):
-            BIGN.P256.load_public_key_pem(key.to_pem())
+            BIGN.P256.load_public_pem(key.to_pem())
         with self.assertRaises(TypeError):
             BIGN.P256.load_private_bytes("00" * 32)
 

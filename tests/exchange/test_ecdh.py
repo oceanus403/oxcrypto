@@ -43,13 +43,11 @@ class ECDHTests(unittest.TestCase):
                 with self.subTest(curve=curve, tc_id=tc_id):
                     key = curve.load_private_bytes(scalar(size, private))
                     if result == "valid":
-                        peer = curve.load_public_key_der(bytes.fromhex(public))
+                        peer = curve.load_public_der(bytes.fromhex(public))
                         self.assertEqual(key.exchange(peer).hex(), shared)
                     else:
                         with self.assertRaises(ValueError):
-                            key.exchange(
-                                curve.load_public_key_der(bytes.fromhex(public))
-                            )
+                            key.exchange(curve.load_public_der(bytes.fromhex(public)))
 
     def test_cavp(self):
         for group in load("ecdh_cavp.json"):
@@ -77,8 +75,8 @@ class ECDHTests(unittest.TestCase):
             curve = getattr(ECDH, group["curve"])
             for index, test in enumerate(group["tests"]):
                 with self.subTest(curve=curve, index=index):
-                    key = curve.load_private_key_der(bytes.fromhex(test["private"]))
-                    peer = curve.load_public_key_der(bytes.fromhex(test["public"]))
+                    key = curve.load_private_der(bytes.fromhex(test["private"]))
+                    peer = curve.load_public_der(bytes.fromhex(test["public"]))
                     self.assertEqual(key.exchange(peer).hex(), test["shared"])
 
     def test_exchange_and_serialization(self):
@@ -94,14 +92,12 @@ class ECDHTests(unittest.TestCase):
                 self.assertEqual(curve.load_private_bytes(alice.to_bytes()), alice)
                 for format in ("pkcs8", "sec1"):
                     der = alice.to_der(format=format)
+                    self.assertEqual(curve.load_private_der(der, format=format), alice)
                     self.assertEqual(
-                        curve.load_private_key_der(der, format=format), alice
-                    )
-                    self.assertEqual(
-                        curve.load_private_key_pem(alice.to_pem(format=format)), alice
+                        curve.load_private_pem(alice.to_pem(format=format)), alice
                     )
                 self.assertEqual(
-                    curve.load_private_key_pem(
+                    curve.load_private_pem(
                         alice.to_pem(password=b"pw"), password=b"pw"
                     ),
                     alice,
@@ -113,11 +109,11 @@ class ECDHTests(unittest.TestCase):
                         public,
                     )
                     self.assertEqual(
-                        curve.load_public_key_der(public.to_der(compressed=flag)),
+                        curve.load_public_der(public.to_der(compressed=flag)),
                         public,
                     )
                     self.assertEqual(
-                        curve.load_public_key_pem(public.to_pem(compressed=flag)),
+                        curve.load_public_pem(public.to_pem(compressed=flag)),
                         public,
                     )
 
@@ -135,11 +131,11 @@ class ECDHTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             key.exchange(b"not a key")
         with self.assertRaises(ValueError):
-            ECDH.P384.load_private_key_der(key.to_der())
+            ECDH.P384.load_private_der(key.to_der())
         with self.assertRaises(ValueError):
-            ECDH.P256.load_private_key_der(key.to_der(), format="pkcs1")
+            ECDH.P256.load_private_der(key.to_der(), format="pkcs1")
         with self.assertRaises(ValueError):
-            ECDH.P256.load_public_key_pem(key.to_pem())
+            ECDH.P256.load_public_pem(key.to_pem())
 
 
 if __name__ == "__main__":

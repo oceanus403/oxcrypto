@@ -199,7 +199,7 @@ macro_rules! ecdsa_curves {
 
             /// Load a DER private key (`format` is `"pkcs8"` or `"sec1"`).
             #[pyo3(signature = (data, /, *, format = "pkcs8", password = None))]
-            fn load_private_key_der(
+            fn load_private_der(
                 &self,
                 py: Python<'_>,
                 data: &[u8],
@@ -215,7 +215,7 @@ macro_rules! ecdsa_curves {
 
             /// Load a PEM private key; the label selects PKCS#8, encrypted PKCS#8 or SEC1.
             #[pyo3(signature = (data, /, *, password = None))]
-            fn load_private_key_pem(&self, py: Python<'_>, data: &[u8], password: Option<&[u8]>) -> PyResult<EcdsaPrivateKey> {
+            fn load_private_pem(&self, py: Python<'_>, data: &[u8], password: Option<&[u8]>) -> PyResult<EcdsaPrivateKey> {
                 Ok(EcdsaPrivateKey(match self {
                     $(Self::$variant => Secret::$variant(SigningKey::from(
                         py.detach(|| private_from_pem::<SecretKey<$curve>>(data, password))?,
@@ -225,7 +225,7 @@ macro_rules! ecdsa_curves {
 
             /// Load a DER SubjectPublicKeyInfo public key.
             #[pyo3(signature = (data, /, *, format = "spki"))]
-            fn load_public_key_der(&self, data: &[u8], format: &str) -> PyResult<EcdsaPublicKey> {
+            fn load_public_der(&self, data: &[u8], format: &str) -> PyResult<EcdsaPublicKey> {
                 Ok(EcdsaPublicKey(match self {
                     $(Self::$variant => Public::$variant(public_from_der::<VerifyingKey<$curve>>(data, format)?)),+
                 }))
@@ -233,7 +233,7 @@ macro_rules! ecdsa_curves {
 
             /// Load a PEM SubjectPublicKeyInfo public key.
             #[pyo3(signature = (data, /))]
-            fn load_public_key_pem(&self, data: &[u8]) -> PyResult<EcdsaPublicKey> {
+            fn load_public_pem(&self, data: &[u8]) -> PyResult<EcdsaPublicKey> {
                 Ok(EcdsaPublicKey(match self {
                     $(Self::$variant => Public::$variant(public_from_pem::<VerifyingKey<$curve>>(data)?)),+
                 }))

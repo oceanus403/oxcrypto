@@ -514,18 +514,7 @@ macro_rules! signature_keys {
 
             /// Load a PKCS#8 DER private key, optionally PBES2-encrypted.
             #[pyo3(signature = (data, /, *, password = None))]
-            fn load_private_key_der(
-                &self,
-                py: Python<'_>,
-                data: &[u8],
-                password: Option<&[u8]>,
-            ) -> PyResult<$private> {
-                self.load_der_private_key(py, data, password)
-            }
-
-            /// Load a PKCS#8 DER private key, optionally PBES2-encrypted.
-            #[pyo3(signature = (data, /, *, password = None))]
-            fn load_der_private_key(
+            fn load_private_der(
                 &self,
                 py: Python<'_>,
                 data: &[u8],
@@ -536,18 +525,7 @@ macro_rules! signature_keys {
 
             /// Load a PKCS#8 PEM private key, optionally PBES2-encrypted.
             #[pyo3(signature = (data, /, *, password = None))]
-            fn load_private_key_pem(
-                &self,
-                py: Python<'_>,
-                data: &[u8],
-                password: Option<&[u8]>,
-            ) -> PyResult<$private> {
-                self.load_pem_private_key(py, data, password)
-            }
-
-            /// Load a PKCS#8 PEM private key, optionally PBES2-encrypted.
-            #[pyo3(signature = (data, /, *, password = None))]
-            fn load_pem_private_key(
+            fn load_private_pem(
                 &self,
                 py: Python<'_>,
                 data: &[u8],
@@ -558,13 +536,7 @@ macro_rules! signature_keys {
 
             /// Load an SPKI DER public key.
             #[pyo3(signature = (data, /))]
-            fn load_public_key_der(&self, data: &[u8]) -> PyResult<$public> {
-                self.load_der_public_key(data)
-            }
-
-            /// Load an SPKI DER public key.
-            #[pyo3(signature = (data, /))]
-            fn load_der_public_key(&self, data: &[u8]) -> PyResult<$public> {
+            fn load_public_der(&self, data: &[u8]) -> PyResult<$public> {
                 let document = $crate::signature::template::decode_public(data, false)?;
                 Ok($public {
                     variant: *self,
@@ -574,13 +546,7 @@ macro_rules! signature_keys {
 
             /// Load an SPKI PEM public key.
             #[pyo3(signature = (data, /))]
-            fn load_public_key_pem(&self, data: &[u8]) -> PyResult<$public> {
-                self.load_pem_public_key(data)
-            }
-
-            /// Load an SPKI PEM public key.
-            #[pyo3(signature = (data, /))]
-            fn load_pem_public_key(&self, data: &[u8]) -> PyResult<$public> {
+            fn load_public_pem(&self, data: &[u8]) -> PyResult<$public> {
                 let document = $crate::signature::template::decode_public(data, true)?;
                 Ok($public {
                     variant: *self,

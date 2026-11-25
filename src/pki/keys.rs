@@ -200,7 +200,7 @@ pub(super) fn load_public<'py>(py: Python<'py>, spki_der: &[u8]) -> PyResult<Bou
                 .ok_or_else(unsupported)?;
             class(py, "oxcrypto.signature.ecdsa", "ECDSA")?
                 .getattr(curve.1)?
-                .call_method1("load_public_key_der", (data,))
+                .call_method1("load_public_der", (data,))
         }
         rfc8410::ID_ED_25519 => class(py, "oxcrypto.signature.ed25519", "ED25519")?
             .getattr("ED25519")?
@@ -216,7 +216,7 @@ pub(super) fn load_public<'py>(py: Python<'py>, spki_der: &[u8]) -> PyResult<Bou
                 .1;
             class(py, "oxcrypto.signature.ml_dsa", "ML_DSA")?
                 .getattr(name)?
-                .call_method1("load_der_public_key", (data,))
+                .call_method1("load_public_der", (data,))
         }
     }
 }

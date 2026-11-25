@@ -83,7 +83,7 @@ impl Bign {
 
     /// Load a DER PKCS#8 private key, encrypted with PBES2 when `password` is given.
     #[pyo3(signature = (data, /, *, format = "pkcs8", password = None))]
-    fn load_private_key_der(
+    fn load_private_der(
         &self,
         py: Python<'_>,
         data: &[u8],
@@ -96,7 +96,7 @@ impl Bign {
 
     /// Load a PEM PKCS#8 or encrypted PKCS#8 private key.
     #[pyo3(signature = (data, /, *, password = None))]
-    fn load_private_key_pem(
+    fn load_private_pem(
         &self,
         py: Python<'_>,
         data: &[u8],
@@ -115,13 +115,13 @@ impl Bign {
 
     /// Load a DER SubjectPublicKeyInfo public key.
     #[pyo3(signature = (data, /, *, format = "spki"))]
-    fn load_public_key_der(&self, data: &[u8], format: &str) -> PyResult<BignPublicKey> {
+    fn load_public_der(&self, data: &[u8], format: &str) -> PyResult<BignPublicKey> {
         public_from_der(data, format).map(BignPublicKey)
     }
 
     /// Load a PEM SubjectPublicKeyInfo public key.
     #[pyo3(signature = (data, /))]
-    fn load_public_key_pem(&self, data: &[u8]) -> PyResult<BignPublicKey> {
+    fn load_public_pem(&self, data: &[u8]) -> PyResult<BignPublicKey> {
         public_from_pem(data).map(BignPublicKey)
     }
 }

@@ -155,7 +155,7 @@ macro_rules! ecdh_curves {
 
             /// Load a DER private key (`format` is `"pkcs8"` or `"sec1"`).
             #[pyo3(signature = (data, /, *, format = "pkcs8", password = None))]
-            fn load_private_key_der(
+            fn load_private_der(
                 &self,
                 py: Python<'_>,
                 data: &[u8],
@@ -169,7 +169,7 @@ macro_rules! ecdh_curves {
 
             /// Load a PEM private key; the label selects PKCS#8, encrypted PKCS#8 or SEC1.
             #[pyo3(signature = (data, /, *, password = None))]
-            fn load_private_key_pem(&self, py: Python<'_>, data: &[u8], password: Option<&[u8]>) -> PyResult<EcdhPrivateKey> {
+            fn load_private_pem(&self, py: Python<'_>, data: &[u8], password: Option<&[u8]>) -> PyResult<EcdhPrivateKey> {
                 Ok(EcdhPrivateKey(match self {
                     $(Self::$variant => Secret::$variant(py.detach(|| private_from_pem(data, password))?)),+
                 }))
@@ -177,7 +177,7 @@ macro_rules! ecdh_curves {
 
             /// Load a DER SubjectPublicKeyInfo public key.
             #[pyo3(signature = (data, /, *, format = "spki"))]
-            fn load_public_key_der(&self, data: &[u8], format: &str) -> PyResult<EcdhPublicKey> {
+            fn load_public_der(&self, data: &[u8], format: &str) -> PyResult<EcdhPublicKey> {
                 Ok(EcdhPublicKey(match self {
                     $(Self::$variant => Public::$variant(public_from_der(data, format)?)),+
                 }))
@@ -185,7 +185,7 @@ macro_rules! ecdh_curves {
 
             /// Load a PEM SubjectPublicKeyInfo public key.
             #[pyo3(signature = (data, /))]
-            fn load_public_key_pem(&self, data: &[u8]) -> PyResult<EcdhPublicKey> {
+            fn load_public_pem(&self, data: &[u8]) -> PyResult<EcdhPublicKey> {
                 Ok(EcdhPublicKey(match self {
                     $(Self::$variant => Public::$variant(public_from_pem(data)?)),+
                 }))

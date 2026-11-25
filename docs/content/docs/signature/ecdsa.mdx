@@ -47,8 +47,8 @@ and Bitcoin message signing) and works on every listed curve.
 | Format | Private key | Public key |
 | --- | --- | --- |
 | Raw | `to_bytes()`, `load_private_bytes` (big-endian scalar) | `to_bytes(compressed=...)`, `load_public_bytes` (SEC1 point) |
-| DER | `to_der(format="pkcs8" \| "sec1", password=None)`, `load_private_key_der` | `to_der(compressed=...)`, `load_public_key_der` (SPKI) |
-| PEM | `to_pem(...)`, `load_private_key_pem` | `to_pem(compressed=...)`, `load_public_key_pem` |
+| DER | `to_der(format="pkcs8" \| "sec1", password=None)`, `load_private_der` | `to_der(compressed=...)`, `load_public_der` (SPKI) |
+| PEM | `to_pem(...)`, `load_private_pem` | `to_pem(compressed=...)`, `load_public_pem` |
 
 With `password`, the private key is written as an encrypted PKCS#8
 `EncryptedPrivateKeyInfo` using PBES2 with scrypt and AES-256-CBC, the

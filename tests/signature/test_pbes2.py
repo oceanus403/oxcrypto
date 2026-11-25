@@ -64,19 +64,13 @@ def pem(der):
 
 
 LOADERS = {
-    "ECDSA.load_private_key_der": lambda d: ECDSA.P256.load_private_key_der(
-        d, password=b"pw"
-    ),
-    "ECDSA.load_private_key_pem": lambda d: ECDSA.P256.load_private_key_pem(
+    "ECDSA.load_private_der": lambda d: ECDSA.P256.load_private_der(d, password=b"pw"),
+    "ECDSA.load_private_pem": lambda d: ECDSA.P256.load_private_pem(
         pem(d), password=b"pw"
     ),
-    "ECDH.load_private_key_der": lambda d: ECDH.P256.load_private_key_der(
-        d, password=b"pw"
-    ),
-    "BIGN.load_private_key_der": lambda d: BIGN.P256.load_private_key_der(
-        d, password=b"pw"
-    ),
-    "BIGN.load_private_key_pem": lambda d: BIGN.P256.load_private_key_pem(
+    "ECDH.load_private_der": lambda d: ECDH.P256.load_private_der(d, password=b"pw"),
+    "BIGN.load_private_der": lambda d: BIGN.P256.load_private_der(d, password=b"pw"),
+    "BIGN.load_private_pem": lambda d: BIGN.P256.load_private_pem(
         pem(d), password=b"pw"
     ),
     "ED25519.load_private_der": lambda d: ED25519.ED25519.load_private_der(
