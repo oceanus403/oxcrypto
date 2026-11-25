@@ -44,6 +44,8 @@ def test_vector(selector, vector):
 
     assert algorithm.mac(key, message) == tag
     algorithm.verify(key, message, tag)
+    assert algorithm.check(key, message, tag) is True
+    assert algorithm.check(key, message, bytes([tag[0] ^ 1]) + tag[1:]) is False
 
     state = algorithm.new(key)
     for start in range(0, len(message), 7):

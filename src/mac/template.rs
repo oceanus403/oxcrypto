@@ -75,21 +75,18 @@ pub(crate) fn mac<'py>(
     PyBytes::new(py, &tag)
 }
 
-pub(crate) fn verify(
-    mut state: Box<dyn DynMac>,
-    data: &Bound<'_, PyBytes>,
-    tag: &[u8],
-) -> PyResult<()> {
+pub(crate) fn check(mut state: Box<dyn DynMac>, data: &Bound<'_, PyBytes>, tag: &[u8]) -> bool {
     let bytes = data.as_bytes();
-    let valid = data.py().detach(|| {
+    data.py().detach(|| {
         state.update(bytes);
         state.verify(tag)
-    });
-    if valid {
-        Ok(())
-    } else {
-        Err(InvalidTag::new_err("MAC check failed"))
-    }
+    })
+}
+
+pub(crate) fn require_valid(valid: bool) -> PyResult<()> {
+    valid
+        .then_some(())
+        .ok_or_else(|| InvalidTag::new_err("MAC check failed"))
 }
 
 /// Incremental MAC state created by a selector's `new(key)`.
@@ -153,11 +150,13 @@ impl MacState {
     /// Finish the state and raise `InvalidTag` unless `tag` matches.
     #[pyo3(signature = (tag, /))]
     fn verify(&self, tag: &[u8]) -> PyResult<()> {
-        if self.take()?.verify(tag) {
-            Ok(())
-        } else {
-            Err(InvalidTag::new_err("MAC check failed"))
-        }
+        require_valid(self.check(tag)?)
+    }
+
+    /// Finish the state and return whether `tag` matches.
+    #[pyo3(signature = (tag, /))]
+    fn check(&self, tag: &[u8]) -> PyResult<bool> {
+        Ok(self.take()?.verify(tag))
     }
 
     /// Restart from the keyed initial state.
@@ -223,7 +222,18 @@ macro_rules! mac_family {
                 data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>,
                 tag: &[u8],
             ) -> ::pyo3::PyResult<()> {
-                $crate::mac::template::verify(self.init(data.py(), key)?, data, tag)
+                $crate::mac::template::require_valid(self.check(key, data, tag)?)
+            }
+
+            /// Return whether `tag` matches the MAC of `data` under `key`.
+            #[pyo3(signature = (key, data, tag, /))]
+            fn check(
+                &self,
+                key: &[u8],
+                data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>,
+                tag: &[u8],
+            ) -> ::pyo3::PyResult<bool> {
+                Ok($crate::mac::template::check(self.init(data.py(), key)?, data, tag))
             }
 
             /// Start an incremental MAC computation under `key`.

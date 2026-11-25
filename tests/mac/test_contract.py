@@ -117,6 +117,15 @@ def test_state_contract():
     state.verify(HMAC.SHA256.mac(key, b"abc"))
 
     state.reset()
+    state.update(b"abc")
+    assert state.check(HMAC.SHA256.mac(key, b"abc")) is True
+
+    state.reset()
+    assert state.check(bytes(32)) is False
+    with pytest.raises(ValueError, match="finalized"):
+        state.finalize()
+
+    state.reset()
     with pytest.raises(oxcrypto.InvalidTag):
         state.verify(bytes(32))
     with pytest.raises(ValueError, match="finalized"):

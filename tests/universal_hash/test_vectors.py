@@ -37,6 +37,8 @@ def test_vector(vector):
 
     assert algorithm.mac(key, message) == tag
     algorithm.verify(key, message, tag)
+    assert algorithm.check(key, message, tag) is True
+    assert algorithm.check(key, message, bytes([tag[0] ^ 1]) + tag[1:]) is False
 
     for size in (1, 5, 16, 17):
         state = algorithm.new(key)

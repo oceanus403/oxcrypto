@@ -10,7 +10,8 @@ you need a reusable key.
 
 The API matches the [MAC family](../mac/index.mdx): one-shot
 `mac(key, data)` and `verify(key, data, tag)`, and incremental `new(key)`
-returning a `MacState`. `verify` raises `oxcrypto.InvalidTag`; its tag
+returning a `MacState`. `check(key, data, tag)` returns a boolean.
+`verify` raises `oxcrypto.InvalidTag`; its tag
 comparison is the `digest` crate's, which is written to run in constant time.
 
 The `poly1305`, `ghash` and `polyval` crates are written to zeroize the Poly1305
