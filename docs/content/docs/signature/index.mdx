@@ -56,6 +56,31 @@ Private keys are concrete classes per algorithm (for example
 copied or pickled, and equality is computed in constant time. `generate()`
 draws key material from the operating system CSPRNG.
 
+## Generic verification
+
+Use `SigningKey` and `VerifyingKey` from `oxcrypto.signature` to write
+functions that accept different key types while preserving each scheme's
+options in the type checker.
+
+```python
+from typing import ParamSpec
+
+from oxcrypto.signature import VerifyingKey
+
+Options = ParamSpec("Options")
+
+
+def verify_message(
+    key: VerifyingKey[Options],
+    signature: bytes,
+    message: bytes,
+    /,
+    *args: Options.args,
+    **kwargs: Options.kwargs,
+) -> bool:
+    return key.verify(signature, message, *args, **kwargs)
+```
+
 ## Zeroization
 
 The upstream crates are written to zeroize the secret parts of the key objects
