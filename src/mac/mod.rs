@@ -10,6 +10,7 @@ pub(crate) mod template;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let mac = PyModule::new(module.py(), "mac")?;
+    mac.add_class::<template::MacKey>()?;
     mac.add_class::<template::MacState>()?;
     mac.add_class::<cbc_mac::CbcMac>()?;
     mac.add_class::<cmac::Cmac>()?;

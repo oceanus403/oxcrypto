@@ -6,8 +6,8 @@ description: Authenticate one message with Poly1305.
 ```python
 from oxcrypto.universal_hash.poly1305 import POLY1305
 
-one_time_key = POLY1305.POLY1305.generate_key()
-tag = POLY1305.POLY1305.mac(one_time_key, b"message")
+one_time_key = POLY1305.POLY1305.generate()
+tag = one_time_key.mac(b"message")
 ```
 
 Poly1305 (RFC 8439) takes a 32-byte one-time key and returns a 16-byte tag.

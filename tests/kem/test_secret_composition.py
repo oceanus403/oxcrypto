@@ -8,6 +8,7 @@ from oxcrypto.exchange.x448 import X448
 from oxcrypto.exchange.x25519 import X25519
 from oxcrypto.kdf.hkdf import HKDF
 from oxcrypto.kem.ml_kem import ML_KEM
+from oxcrypto.mac.hmac import HMAC
 
 
 def session_key(secret: SecretBytes) -> AEADKey:
@@ -49,3 +50,19 @@ def test_key_exchange_to_aead_matches_bytes_api(algorithm):
     assert session_key(secret).encrypt(nonce, b"message") == legacy_key.encrypt(
         nonce, b"message"
     )
+
+
+def test_kem_to_mac():
+    recipient = ML_KEM.ML_KEM_768.generate()
+    ciphertext, sender_secret = recipient.public_key().encapsulate_secret()
+    recipient_secret = recipient.decapsulate_secret(ciphertext)
+    sender_key, recipient_key = (
+        HMAC.SHA256.from_secret(
+            HKDF.SHA256.derive_secret(secret, info=b"authentication key", length=32)
+        )
+        for secret in (sender_secret, recipient_secret)
+    )
+
+    tag = sender_key.mac(b"message")
+    assert recipient_key.verify(b"message", tag) is True
+    assert recipient_key.verify(b"other", tag) is False

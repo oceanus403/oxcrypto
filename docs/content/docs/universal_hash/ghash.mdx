@@ -6,8 +6,8 @@ description: Compute the GCM universal hash.
 ```python
 from oxcrypto.universal_hash.ghash import GHASH
 
-hash_key = GHASH.GHASH.generate_key()
-output = GHASH.GHASH.mac(hash_key, b"sixteen byte blk")
+hash_key = GHASH.GHASH.generate()
+output = hash_key.mac(b"sixteen byte blk")
 ```
 
 GHASH (NIST SP 800-38D) takes the 16-byte hash key `H` and returns 16 bytes.

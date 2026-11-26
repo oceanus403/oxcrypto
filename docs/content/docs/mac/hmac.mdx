@@ -6,12 +6,12 @@ description: Authenticate messages with HMAC.
 ```python
 from oxcrypto.mac.hmac import HMAC
 
-tag = HMAC.SHA256.mac(b"key", b"message")
+tag = HMAC.SHA256.from_bytes(b"key").mac(b"message")
 ```
 
 HMAC (RFC 2104, FIPS 198-1) uses named hash variants such as `HMAC.SHA512` and
 `HMAC.STREEBOG512`.
-Keys of any length are accepted; `generate_key()` returns one hash block.
+Keys of any length are accepted; `generate()` uses one hash block of random key material.
 Tags have the hash's output length.
 
 HMAC over MD2, MD4, MD5 and SHA-1 exists for interoperability with legacy

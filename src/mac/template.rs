@@ -56,10 +56,10 @@ pub(crate) fn init<M: Mac + digest::KeyInit + Clone + Send + Sync + 'static>(
         .map_err(|_| PyValueError::new_err("invalid key length"))
 }
 
-pub(crate) fn generate_key(py: Python<'_>, length: usize) -> PyResult<Bound<'_, PyBytes>> {
-    PyBytes::new_with(py, length, |key| {
-        getrandom::fill(key).map_err(|error| PyValueError::new_err(error.to_string()))
-    })
+pub(crate) fn random_key(length: usize) -> PyResult<zeroize::Zeroizing<Vec<u8>>> {
+    let mut key = zeroize::Zeroizing::new(vec![0; length]);
+    getrandom::fill(&mut key).map_err(|error| PyValueError::new_err(error.to_string()))?;
+    Ok(key)
 }
 
 pub(crate) fn mac<'py>(
@@ -89,7 +89,38 @@ pub(crate) fn require_valid(valid: bool) -> PyResult<()> {
         .ok_or_else(|| InvalidTag::new_err("MAC check failed"))
 }
 
-/// Incremental MAC state created by a selector's `new(key)`.
+/// An initialized MAC key.
+#[pyclass(name = "MacKey", module = "oxcrypto.mac", frozen)]
+pub(crate) struct MacKey(pub(crate) Box<dyn DynMac>);
+
+#[pymethods]
+impl MacKey {
+    /// Return the tag for the data.
+    #[pyo3(signature = (data, /))]
+    fn mac<'py>(&self, data: &Bound<'py, PyBytes>) -> Bound<'py, PyBytes> {
+        mac(self.0.boxed_clone(), data)
+    }
+
+    /// Return whether the tag matches.
+    #[pyo3(signature = (data, tag, /))]
+    fn verify(&self, data: &Bound<'_, PyBytes>, tag: &[u8]) -> bool {
+        check(self.0.boxed_clone(), data, tag)
+    }
+
+    /// Raise InvalidTag on a mismatch.
+    #[pyo3(signature = (data, tag, /))]
+    fn verify_or_raise(&self, data: &Bound<'_, PyBytes>, tag: &[u8]) -> PyResult<()> {
+        require_valid(self.verify(data, tag))
+    }
+
+    /// Start an incremental MAC computation.
+    #[allow(clippy::new_ret_no_self, clippy::wrong_self_convention)]
+    fn new(&self) -> MacState {
+        MacState::new(self.0.boxed_clone())
+    }
+}
+
+/// Incremental MAC state created by a MAC key.
 #[pyclass(name = "MacState", module = "oxcrypto.mac", frozen)]
 pub(crate) struct MacState {
     initial: Box<dyn DynMac>,
@@ -204,59 +235,35 @@ macro_rules! mac_family {
 
         #[::pyo3::pymethods]
         impl $name {
-            /// Return the tag of `data` under `key`.
-            #[pyo3(signature = (key, data, /))]
-            fn mac<'py>(
-                &self,
-                key: &[u8],
-                data: &::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
-            ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                Ok($crate::mac::template::mac(self.init(data.py(), key)?, data))
-            }
-
-            /// Raise `InvalidTag` unless `tag` is the tag of `data` under `key`.
-            #[pyo3(signature = (key, data, tag, /))]
-            fn verify_or_raise(
-                &self,
-                key: &[u8],
-                data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>,
-                tag: &[u8],
-            ) -> ::pyo3::PyResult<()> {
-                $crate::mac::template::require_valid(self.verify(key, data, tag)?)
-            }
-
-            /// Return whether `tag` matches the MAC of `data` under `key`.
-            #[pyo3(signature = (key, data, tag, /))]
-            fn verify(
-                &self,
-                key: &[u8],
-                data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>,
-                tag: &[u8],
-            ) -> ::pyo3::PyResult<bool> {
-                Ok($crate::mac::template::check(self.init(data.py(), key)?, data, tag))
-            }
-
-            /// Start an incremental MAC computation under `key`.
-            // `new` is the Python-facing name from the state contract.
-            #[allow(clippy::new_ret_no_self, clippy::wrong_self_convention)]
-            #[pyo3(signature = (key, /))]
-            fn new(
+            /// Initialize a MAC key from bytes.
+            #[pyo3(name = "from_bytes", signature = (key, /))]
+            fn key_from_bytes(
                 &self,
                 py: ::pyo3::Python<'_>,
                 key: &[u8],
-            ) -> ::pyo3::PyResult<$crate::mac::template::MacState> {
-                Ok($crate::mac::template::MacState::new(self.init(py, key)?))
+            ) -> ::pyo3::PyResult<$crate::mac::template::MacKey> {
+                self.init(py, key).map($crate::mac::template::MacKey)
             }
 
-            /// Generate a random key of the algorithm's nominal size from the OS CSPRNG.
-            fn generate_key<'py>(
+            /// Initialize a MAC key from Rust-held secret material.
+            #[pyo3(name = "from_secret", signature = (key, /))]
+            fn key_from_secret(
                 &self,
-                py: ::pyo3::Python<'py>,
-            ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
+                py: ::pyo3::Python<'_>,
+                key: &$crate::secret::SecretBytes,
+            ) -> ::pyo3::PyResult<$crate::mac::template::MacKey> {
+                self.key_from_bytes(py, &key.0)
+            }
+
+            /// Generate a MAC key of the algorithm's nominal size.
+            fn generate(
+                &self,
+                py: ::pyo3::Python<'_>,
+            ) -> ::pyo3::PyResult<$crate::mac::template::MacKey> {
                 let length = match self {
                     $(Self::$variant => $crate::mac::template::mac_family!(@key_size $backend $(, $cipher)?)),+
                 };
-                $crate::mac::template::generate_key(py, length)
+                self.key_from_bytes(py, &$crate::mac::template::random_key(length)?)
             }
         }
     };

@@ -6,8 +6,8 @@ description: Authenticate messages with ISO/IEC 9797-1 MAC algorithm 3.
 ```python
 from oxcrypto.mac.retail_mac import RETAIL_MAC
 
-key = RETAIL_MAC.DES.generate_key()
-tag = RETAIL_MAC.DES.mac(key, b"message")
+key = RETAIL_MAC.DES.generate()
+tag = key.mac(b"message")
 ```
 
 Retail MAC (ISO/IEC 9797-1 MAC algorithm 3, ANSI X9.19) runs CBC-MAC with the

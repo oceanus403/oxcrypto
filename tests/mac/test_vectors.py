@@ -42,16 +42,17 @@ def test_vector(selector, vector):
         bytes.fromhex(vector[field]) for field in ("key", "message", "tag")
     )
 
-    assert algorithm.mac(key, message) == tag
-    algorithm.verify_or_raise(key, message, tag)
-    assert algorithm.verify(key, message, tag) is True
-    assert algorithm.verify(key, message, bytes([tag[0] ^ 1]) + tag[1:]) is False
+    key = algorithm.from_bytes(key)
+    assert key.mac(message) == tag
+    key.verify_or_raise(message, tag)
+    assert key.verify(message, tag) is True
+    assert key.verify(message, bytes([tag[0] ^ 1]) + tag[1:]) is False
 
-    state = algorithm.new(key)
+    state = key.new()
     for start in range(0, len(message), 7):
         state.update(message[start : start + 7])
     assert state.copy().finalize() == tag
     state.verify_or_raise(tag)
 
     with pytest.raises(oxcrypto.InvalidTag):
-        algorithm.verify_or_raise(key, message, bytes([tag[0] ^ 1]) + tag[1:])
+        key.verify_or_raise(message, bytes([tag[0] ^ 1]) + tag[1:])

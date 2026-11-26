@@ -35,31 +35,30 @@ def test_vector(vector):
         bytes.fromhex(vector[field]) for field in ("key", "message", "tag")
     )
 
-    assert algorithm.mac(key, message) == tag
-    algorithm.verify_or_raise(key, message, tag)
-    assert algorithm.verify(key, message, tag) is True
-    assert algorithm.verify(key, message, bytes([tag[0] ^ 1]) + tag[1:]) is False
+    key = algorithm.from_bytes(key)
+    assert key.mac(message) == tag
+    key.verify_or_raise(message, tag)
+    assert key.verify(message, tag) is True
+    assert key.verify(message, bytes([tag[0] ^ 1]) + tag[1:]) is False
 
     for size in (1, 5, 16, 17):
-        state = algorithm.new(key)
+        state = key.new()
         for start in range(0, len(message), size):
             state.update(message[start : start + size])
         assert state.copy().finalize() == tag
         state.verify_or_raise(tag)
 
     with pytest.raises(oxcrypto.InvalidTag):
-        algorithm.verify_or_raise(key, message, bytes([tag[0] ^ 1]) + tag[1:])
+        key.verify_or_raise(message, bytes([tag[0] ^ 1]) + tag[1:])
 
 
 @pytest.mark.parametrize("algorithm", [GHASH.GHASH, POLYVAL.POLYVAL])
 def test_partial_block_is_zero_padded(algorithm):
-    key = algorithm.generate_key()
-    assert algorithm.mac(key, b"abc") == algorithm.mac(key, b"abc" + bytes(13))
-    assert algorithm.mac(key, b"") == bytes(16)
+    key = algorithm.generate()
+    assert key.mac(b"abc") == key.mac(b"abc" + bytes(13))
+    assert key.mac(b"") == bytes(16)
 
 
 def test_poly1305_is_not_zero_padded():
-    key = POLY1305.POLY1305.generate_key()
-    assert POLY1305.POLY1305.mac(key, b"abc") != POLY1305.POLY1305.mac(
-        key, b"abc" + bytes(13)
-    )
+    key = POLY1305.POLY1305.generate()
+    assert key.mac(b"abc") != key.mac(b"abc" + bytes(13))

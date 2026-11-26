@@ -8,11 +8,8 @@ one message; reusing it lets an attacker forge tags or recover the key. AEAD
 modes derive a fresh key per nonce. Use [HMAC or CMAC](../mac/index.mdx) when
 you need a reusable key.
 
-The API matches the [MAC family](../mac/index.mdx): one-shot
-`mac(key, data)` and `verify(key, data, tag)`, and incremental `new(key)`
-returning a `MacState`. `verify()` returns a boolean. Use `verify_or_raise()` to raise
-`oxcrypto.InvalidTag` on a mismatch. Both methods use the `digest` crate's
-constant-time tag comparison.
+Create a `MacKey` through the [MAC API](../mac/index.mdx). Use
+`key.mac(data)` for one-shot tags or `key.new()` for incremental input.
 
 The `poly1305`, `ghash` and `polyval` crates are written to zeroize the Poly1305
 `r`, `s` and accumulator and the GHASH and POLYVAL `H` powers and accumulator
@@ -24,8 +21,8 @@ tags apply here too.
 ```python
 from oxcrypto.universal_hash.poly1305 import POLY1305
 
-key = POLY1305.POLY1305.generate_key()
-tag = POLY1305.POLY1305.mac(key, b"message")
+key = POLY1305.POLY1305.generate()
+tag = key.mac(b"message")
 ```
 
 ## Algorithms

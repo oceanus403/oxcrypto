@@ -3,28 +3,26 @@ title: Message authentication codes
 description: Authenticate messages with a secret key.
 ---
 
-Choose an algorithm, then call `mac(key, data)` for a tag,
-`verify(key, data, tag)` to get a boolean, or `new(key)` for incremental input.
-`verify_or_raise(key, data, tag)` raises `oxcrypto.InvalidTag` on a mismatch. Both methods compare
-tags with the `digest` crate's `verify_slice`, which is written to run in
-constant time; oxcrypto has not verified this independently. `generate_key()` returns a random key of the
-algorithm's nominal size from the operating system CSPRNG.
+Create a `MacKey` with `generate()`, `from_bytes(key)`, or
+`from_secret(secret)`. Call `key.mac(data)` for a tag or
+`key.verify(data, tag)` for a boolean. `key.verify_or_raise(data, tag)`
+raises `oxcrypto.InvalidTag` on a mismatch.
 
 ```python
 from oxcrypto.mac.hmac import HMAC
 
 algorithm = HMAC.SHA256
-key = algorithm.generate_key()
-tag = algorithm.mac(key, b"message")
-assert algorithm.verify(key, b"message", tag)
+key = algorithm.generate()
+tag = key.mac(b"message")
+assert key.verify(b"message", tag)
 
-state = algorithm.new(key)
+state = key.new()
 state.update(b"mess")
 state.update(b"age")
 assert state.verify(tag)
 ```
 
-`new(key)` returns a `MacState` with `update(data)`, `copy()`, `finalize()`,
+`key.new()` returns a `MacState` with `update(data)`, `copy()`, `finalize()`,
 `verify(tag)`, `verify_or_raise(tag)` and `reset()`. Finalization and
 verification finish the state. Using it afterwards raises `ValueError` until
 you call `reset()`, which
@@ -32,8 +30,9 @@ restarts from the keyed initial state. States cannot be pickled. See
 [Zeroization](#zeroization) for what is wiped when a state is dropped.
 
 > [!IMPORTANT]
-> Callers that relied on `verify()` raising on a mismatch must switch to
-> `verify_or_raise()` or explicitly handle the boolean result.
+> Replace `algorithm.generate_key()` with `algorithm.generate()`. Import
+> existing key bytes with `algorithm.from_bytes(key)`, then call MAC methods
+> on the returned key. Use `verify_or_raise()` when a mismatch must raise.
 
 ## Algorithms
 
@@ -48,9 +47,8 @@ For Poly1305, GHASH and POLYVAL see [universal hashes](../universal_hash/index.m
 ## Zeroization
 
 oxcrypto turns on the upstream crates' `zeroize` features, and only memory
-owned by Rust can be zeroized. The `bytes` you pass in as keys, the
-keys from `generate_key()` and the tags you get back are Python objects. Python
-does not wipe them, and the interpreter or your code may copy them. Compiler
+owned by Rust can be zeroized. Imported key bytes and returned tags are Python objects. The interpreter or
+your code may retain copies of them. Compiler
 register spills and arithmetic temporaries inside cipher and field operations
 are also out of reach.
 

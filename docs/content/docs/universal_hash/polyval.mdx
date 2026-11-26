@@ -6,8 +6,8 @@ description: Compute the AES-GCM-SIV universal hash.
 ```python
 from oxcrypto.universal_hash.polyval import POLYVAL
 
-hash_key = POLYVAL.POLYVAL.generate_key()
-output = POLYVAL.POLYVAL.mac(hash_key, b"sixteen byte blk")
+hash_key = POLYVAL.POLYVAL.generate()
+output = hash_key.mac(b"sixteen byte blk")
 ```
 
 POLYVAL (RFC 8452) takes a 16-byte key and returns 16 bytes. A trailing

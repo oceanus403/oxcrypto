@@ -6,8 +6,8 @@ description: Authenticate messages with CMAC over a block cipher.
 ```python
 from oxcrypto.mac.cmac import CMAC
 
-key = CMAC.AES256.generate_key()
-tag = CMAC.AES256.mac(key, b"message")
+key = CMAC.AES256.generate()
+tag = key.mac(b"message")
 ```
 
 CMAC (OMAC1, NIST SP 800-38B, RFC 4493) is offered over AES, ARIA,
