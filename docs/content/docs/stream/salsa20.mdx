@@ -6,12 +6,12 @@ description: Encrypt with Salsa20, its reduced-round variants or XSalsa20.
 ```python
 from oxcrypto.stream.salsa20 import SALSA
 
-key = bytes(32)
+key = SALSA.XSALSA20.from_bytes(bytes(32))
 nonce = bytes(24)
-ciphertext = SALSA.XSALSA20.apply_keystream(key, nonce, b"hello")
-assert SALSA.XSALSA20.apply_keystream(key, nonce, ciphertext) == b"hello"
+ciphertext = key.apply_keystream(nonce, b'hello')
+assert key.apply_keystream(nonce, ciphertext) == b"hello"
 
-cipher = SALSA.XSALSA20.new(key, nonce, counter=2)
+cipher = key.new(nonce, counter=2)
 assert cipher.position == 128
 ```
 

@@ -14,4 +14,6 @@ class Hc256Tests(unittest.TestCase):
 
     def test_state_contract(self):
         check_state_contract(self, HC256.HC256, bytes(range(32)), bytes(range(32)))
-        self.assertFalse(hasattr(HC256.HC256.new(bytes(32), bytes(32)), "seek"))
+        self.assertFalse(
+            hasattr(HC256.HC256.from_bytes(bytes(32)).new(bytes(32)), "seek")
+        )

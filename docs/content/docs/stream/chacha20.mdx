@@ -6,12 +6,12 @@ description: Encrypt with ChaCha8, ChaCha12, ChaCha20, XChaCha or the original 6
 ```python
 from oxcrypto.stream.chacha20 import CHACHA
 
-key = bytes(32)
+key = CHACHA.CHACHA20.from_bytes(bytes(32))
 nonce = bytes(12)
-ciphertext = CHACHA.CHACHA20.apply_keystream(key, nonce, b"hello", counter=1)
-assert CHACHA.CHACHA20.apply_keystream(key, nonce, ciphertext, counter=1) == b"hello"
+ciphertext = key.apply_keystream(nonce, b'hello', counter=1)
+assert key.apply_keystream(nonce, ciphertext, counter=1) == b"hello"
 
-cipher = CHACHA.CHACHA20.new(key, nonce)
+cipher = key.new(nonce)
 first = cipher.apply_keystream(b"hel")
 cipher.seek(64)
 assert cipher.position == 64

@@ -30,13 +30,13 @@ class SalsaTests(unittest.TestCase):
             with self.subTest(algorithm=algorithm):
                 nonce = bytes(range(1, nonce_size + 1))
                 check_state_contract(self, algorithm, KEY, nonce)
-                self.assertIsInstance(algorithm.new(KEY, nonce), SalsaCipher)
+                self.assertIsInstance(algorithm.from_bytes(KEY).new(nonce), SalsaCipher)
                 check_seek_contract(self, algorithm, KEY, nonce, 2**64 - 1)
 
     def test_variants_differ(self):
         nonce = bytes(8)
         outputs = {
-            algorithm.apply_keystream(KEY, nonce, bytes(64))
+            algorithm.from_bytes(KEY).apply_keystream(nonce, bytes(64))
             for algorithm in (SALSA.SALSA8, SALSA.SALSA12, SALSA.SALSA20)
         }
         self.assertEqual(len(outputs), 3)

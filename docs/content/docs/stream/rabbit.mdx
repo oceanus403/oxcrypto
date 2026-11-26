@@ -7,8 +7,8 @@ description: Encrypt with the Rabbit stream cipher from RFC 4503.
 from oxcrypto.stream.rabbit import RABBIT
 
 key = bytes(16)
-ciphertext = RABBIT.RABBIT.apply_keystream(key, bytes(8), b"hello")
-key_only = RABBIT.RABBIT_KEY_ONLY.apply_keystream(key, b"", b"hello")
+ciphertext = RABBIT.RABBIT.from_bytes(key).apply_keystream(bytes(8), b'hello')
+key_only = RABBIT.RABBIT_KEY_ONLY.from_bytes(key).apply_keystream(b'', b'hello')
 ```
 
 `RABBIT` takes a 16-byte key and an 8-byte IV. `RABBIT_KEY_ONLY` skips IV

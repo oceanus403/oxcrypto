@@ -11,6 +11,7 @@ from oxcrypto.exchange.x25519 import X25519
 from oxcrypto.kdf.hkdf import HKDF
 from oxcrypto.kem.ml_kem import ML_KEM
 from oxcrypto.mac.hmac import HMAC
+from oxcrypto.stream.chacha20 import CHACHA
 
 
 def session_key(secret: SecretBytes) -> AEADKey:
@@ -88,3 +89,21 @@ def test_key_exchange_to_block_cipher():
     iv = bytes(16)
     ciphertext = mode.encrypt(sender_key, b"message", iv=iv)
     assert mode.decrypt(recipient_key, ciphertext, iv=iv) == b"message"
+
+
+def test_key_exchange_to_stream_cipher():
+    alice = X25519.X25519.generate()
+    bob = X25519.X25519.generate()
+    sender_key, recipient_key = (
+        CHACHA.CHACHA20.from_secret(
+            HKDF.SHA256.derive_secret(secret, info=b"stream key", length=32)
+        )
+        for secret in (
+            alice.exchange_secret(bob.public_key()),
+            bob.exchange_secret(alice.public_key()),
+        )
+    )
+
+    nonce = bytes(12)
+    ciphertext = sender_key.apply_keystream(nonce, b"message")
+    assert recipient_key.new(nonce).apply_keystream(ciphertext) == b"message"

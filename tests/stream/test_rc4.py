@@ -14,21 +14,22 @@ class Rc4Tests(unittest.TestCase):
 
     def test_state_contract(self):
         check_state_contract(self, RC4.RC4, bytes(range(16)), b"")
-        self.assertFalse(hasattr(RC4.RC4.new(bytes(16), b""), "seek"))
+        self.assertFalse(hasattr(RC4.RC4.from_bytes(bytes(16)).new(b""), "seek"))
 
     def test_key_lengths(self):
         for length in (1, 5, 256):
             with self.subTest(length=length):
                 self.assertEqual(
-                    len(RC4.RC4.apply_keystream(bytes(length), b"", b"ab")), 2
+                    len(RC4.RC4.from_bytes(bytes(length)).apply_keystream(b"", b"ab")),
+                    2,
                 )
         for length in (0, 257):
             with (
                 self.subTest(length=length),
-                self.assertRaisesRegex(ValueError, "1 to 256 bytes"),
+                self.assertRaisesRegex(ValueError, "invalid key length"),
             ):
-                RC4.RC4.new(bytes(length), b"")
+                RC4.RC4.from_bytes(bytes(length)).new(b"")
 
     def test_rejects_nonce(self):
         with self.assertRaisesRegex(ValueError, "nonce must be empty"):
-            RC4.RC4.apply_keystream(bytes(16), b"\0", b"")
+            RC4.RC4.from_bytes(bytes(16)).apply_keystream(b"\x00", b"")

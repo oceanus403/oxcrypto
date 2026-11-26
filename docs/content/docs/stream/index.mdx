@@ -3,10 +3,10 @@ title: Stream ciphers
 description: Encrypt or decrypt bytes by XORing them with a keystream.
 ---
 
-Choose an algorithm and pass a key, a nonce and the data. `apply_keystream`
-returns the data XORed with the keystream, so the same call encrypts and
-decrypts. `new` returns a cipher object that keeps its keystream position
-across calls. Cipher objects cannot be copied or pickled, because a copy would
+Choose an algorithm and create its key with `generate()`, `from_bytes(key)`,
+or `from_secret(secret)`. Call `key.apply_keystream(nonce, data)` to XOR
+the data with the keystream. `key.new(nonce)` creates a cipher object that
+keeps its keystream position across calls. Cipher objects cannot be copied or pickled, because a copy would
 reuse keystream.
 
 Stream ciphers do not authenticate data. Never reuse a key and nonce pair.

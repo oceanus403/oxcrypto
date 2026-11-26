@@ -14,10 +14,12 @@ class RabbitTests(unittest.TestCase):
     def test_state_contract(self):
         check_state_contract(self, RABBIT.RABBIT, bytes(range(16)), bytes(range(8)))
         check_state_contract(self, RABBIT.RABBIT_KEY_ONLY, bytes(range(16)), b"")
-        self.assertFalse(hasattr(RABBIT.RABBIT.new(bytes(16), bytes(8)), "seek"))
+        self.assertFalse(
+            hasattr(RABBIT.RABBIT.from_bytes(bytes(16)).new(bytes(8)), "seek")
+        )
 
     def test_key_only_rejects_nonce(self):
         with self.assertRaisesRegex(ValueError, "nonce must be empty"):
-            RABBIT.RABBIT_KEY_ONLY.apply_keystream(bytes(16), bytes(8), b"")
-        with self.assertRaisesRegex(ValueError, "key must be 16 bytes"):
-            RABBIT.RABBIT_KEY_ONLY.new(bytes(15), b"")
+            RABBIT.RABBIT_KEY_ONLY.from_bytes(bytes(16)).apply_keystream(bytes(8), b"")
+        with self.assertRaisesRegex(ValueError, "invalid key length"):
+            RABBIT.RABBIT_KEY_ONLY.from_bytes(bytes(15)).new(b"")

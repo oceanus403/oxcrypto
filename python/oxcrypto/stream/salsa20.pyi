@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class SalsaCipher:
     @property
@@ -16,7 +18,13 @@ class SALSA:
     XSALSA12: ClassVar[SALSA]
     XSALSA20: ClassVar[SALSA]
 
+    def generate(self) -> SalsaKey: ...
+    def from_bytes(self, key: bytes, /) -> SalsaKey: ...
+    def from_secret(self, key: SecretBytes, /) -> SalsaKey: ...
+
+@final
+class SalsaKey:
     def apply_keystream(
-        self, key: bytes, nonce: bytes, data: bytes, /, *, counter: int = 0
+        self, nonce: bytes, data: bytes, /, *, counter: int = 0
     ) -> bytes: ...
-    def new(self, key: bytes, nonce: bytes, /, *, counter: int = 0) -> SalsaCipher: ...
+    def new(self, nonce: bytes, /, *, counter: int = 0) -> SalsaCipher: ...

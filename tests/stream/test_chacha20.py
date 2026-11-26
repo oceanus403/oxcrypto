@@ -31,7 +31,9 @@ class ChaChaTests(unittest.TestCase):
             with self.subTest(algorithm=algorithm):
                 nonce = bytes(range(1, nonce_size + 1))
                 check_state_contract(self, algorithm, KEY, nonce)
-                self.assertIsInstance(algorithm.new(KEY, nonce), ChaChaCipher)
+                self.assertIsInstance(
+                    algorithm.from_bytes(KEY).new(nonce), ChaChaCipher
+                )
                 max_blocks = (
                     2**64 - 1 if algorithm == CHACHA.CHACHA20_LEGACY else 2**32 - 1
                 )
@@ -40,7 +42,7 @@ class ChaChaTests(unittest.TestCase):
     def test_variants_differ(self):
         nonce = bytes(12)
         outputs = {
-            algorithm.apply_keystream(KEY, nonce, bytes(64))
+            algorithm.from_bytes(KEY).apply_keystream(nonce, bytes(64))
             for algorithm in (CHACHA.CHACHA8, CHACHA.CHACHA12, CHACHA.CHACHA20)
         }
         self.assertEqual(len(outputs), 3)

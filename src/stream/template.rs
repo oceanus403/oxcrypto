@@ -52,11 +52,7 @@ impl<C: StreamCipher + Send> Keystream for Forward<C> {
 pub(super) type BoxedKeystream = Box<dyn Keystream>;
 
 fn length_error<C: KeyIvInit>() -> PyErr {
-    PyValueError::new_err(format!(
-        "key must be {} bytes and nonce {} bytes",
-        C::key_size(),
-        C::iv_size()
-    ))
+    PyValueError::new_err(format!("nonce must be {} bytes", C::iv_size()))
 }
 
 /// Build a seekable cipher from a key and nonce.
@@ -86,12 +82,11 @@ pub(super) fn forward<C: KeyIvInit + StreamCipher + ZeroizeOnDrop + Send + 'stat
 pub(super) fn forward_key_only<C: KeyInit + StreamCipher + ZeroizeOnDrop + Send + 'static>(
     key: &[u8],
     nonce: &[u8],
-    key_error: &str,
 ) -> PyResult<BoxedKeystream> {
     if !nonce.is_empty() {
         return Err(PyValueError::new_err("nonce must be empty"));
     }
-    let cipher = C::new_from_slice(key).map_err(|_| PyValueError::new_err(key_error.to_owned()))?;
+    let cipher = C::new_from_slice(key).map_err(|_| PyValueError::new_err("invalid key length"))?;
     Ok(Box::new(Forward {
         cipher,
         position: 0,
@@ -135,7 +130,7 @@ pub(super) fn seek_block(
 }
 
 macro_rules! stream_cipher {
-    (@selector $(#[$meta:meta])* $name:ident, $python_name:literal, $python_module:literal {
+    (@selector $(#[$meta:meta])* $name:ident, $python_name:literal, $key:ident, $key_name:literal, $key_size:literal, $key_range:expr, $python_module:literal {
         $($variant:ident => $init:expr),+ $(,)?
     }) => {
         $(#[$meta])*
@@ -146,9 +141,41 @@ macro_rules! stream_cipher {
             eq,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(Clone, Copy, PartialEq)]
         pub(super) enum $name {
             $($variant),+
+        }
+
+        #[::pyo3::pyclass(name = $key_name, module = $python_module, frozen)]
+        pub(super) struct $key {
+            algorithm: $name,
+            bytes: ::zeroize::Zeroizing<Vec<u8>>,
+        }
+
+        #[::pyo3::pymethods]
+        impl $name {
+            /// Generate a key from the operating system CSPRNG.
+            fn generate(&self) -> ::pyo3::PyResult<$key> {
+                let mut bytes = ::zeroize::Zeroizing::new(vec![0; $key_size]);
+                ::getrandom::fill(&mut bytes)
+                    .map_err(|error| ::pyo3::exceptions::PyOSError::new_err(error.to_string()))?;
+                Ok($key { algorithm: *self, bytes })
+            }
+
+            /// Import key bytes for this stream cipher.
+            #[pyo3(name = "from_bytes", signature = (key, /))]
+            fn key_from_bytes(&self, key: &[u8]) -> ::pyo3::PyResult<$key> {
+                if !($key_range).contains(&key.len()) {
+                    return Err(::pyo3::exceptions::PyValueError::new_err("invalid key length"));
+                }
+                Ok($key { algorithm: *self, bytes: ::zeroize::Zeroizing::new(key.to_vec()) })
+            }
+
+            /// Import key material held in Rust.
+            #[pyo3(name = "from_secret", signature = (key, /))]
+            fn key_from_secret(&self, key: &$crate::secret::SecretBytes) -> ::pyo3::PyResult<$key> {
+                self.key_from_bytes(&key.0)
+            }
         }
 
         impl $name {
@@ -181,24 +208,24 @@ macro_rules! stream_cipher {
     };
 
     (seekable $(#[$meta:meta])* $name:ident, $python_name:literal,
+        $key:ident, $key_name:literal, $key_size:literal, $key_range:expr,
         $state:ident, $state_name:literal, $python_module:literal { $($body:tt)+ }) => {
-        $crate::stream::template::stream_cipher!(@selector $(#[$meta])* $name, $python_name, $python_module { $($body)+ });
+        $crate::stream::template::stream_cipher!(@selector $(#[$meta])* $name, $python_name, $key, $key_name, $key_size, $key_range, $python_module { $($body)+ });
         $crate::stream::template::stream_cipher!(@state $state, $state_name, $python_module);
 
         #[::pyo3::pymethods]
         #[allow(clippy::new_ret_no_self, clippy::wrong_self_convention)]
-        impl $name {
+        impl $key {
             /// XOR data with the keystream, starting at 64-byte block `counter`.
-            #[pyo3(signature = (key, nonce, data, /, *, counter = None))]
+            #[pyo3(signature = (nonce, data, /, *, counter = None))]
             fn apply_keystream<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
                 nonce: &[u8],
                 data: &[u8],
                 counter: Option<&::pyo3::Bound<'_, ::pyo3::types::PyInt>>,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                let mut keystream = self.keystream(key, nonce)?;
+                let mut keystream = self.algorithm.keystream(&self.bytes, nonce)?;
                 if let Some(counter) = counter {
                     $crate::stream::template::seek_block(&mut *keystream, counter)?;
                 }
@@ -208,14 +235,13 @@ macro_rules! stream_cipher {
             }
 
             /// Create a keystream object positioned at 64-byte block `counter`.
-            #[pyo3(signature = (key, nonce, /, *, counter = None))]
+            #[pyo3(signature = (nonce, /, *, counter = None))]
             fn new(
                 &self,
-                key: &[u8],
                 nonce: &[u8],
                 counter: Option<&::pyo3::Bound<'_, ::pyo3::types::PyInt>>,
             ) -> ::pyo3::PyResult<$state> {
-                let mut keystream = self.keystream(key, nonce)?;
+                let mut keystream = self.algorithm.keystream(&self.bytes, nonce)?;
                 if let Some(counter) = counter {
                     $crate::stream::template::seek_block(&mut *keystream, counter)?;
                 }
@@ -252,32 +278,32 @@ macro_rules! stream_cipher {
     };
 
     (forward $(#[$meta:meta])* $name:ident, $python_name:literal,
+        $key:ident, $key_name:literal, $key_size:literal, $key_range:expr,
         $state:ident, $state_name:literal, $python_module:literal { $($body:tt)+ }) => {
-        $crate::stream::template::stream_cipher!(@selector $(#[$meta])* $name, $python_name, $python_module { $($body)+ });
+        $crate::stream::template::stream_cipher!(@selector $(#[$meta])* $name, $python_name, $key, $key_name, $key_size, $key_range, $python_module { $($body)+ });
         $crate::stream::template::stream_cipher!(@state $state, $state_name, $python_module);
 
         #[::pyo3::pymethods]
         #[allow(clippy::new_ret_no_self, clippy::wrong_self_convention)]
-        impl $name {
+        impl $key {
             /// XOR data with the keystream from its start.
-            #[pyo3(signature = (key, nonce, data, /))]
+            #[pyo3(signature = (nonce, data, /))]
             fn apply_keystream<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
                 nonce: &[u8],
                 data: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                let mut keystream = self.keystream(key, nonce)?;
+                let mut keystream = self.algorithm.keystream(&self.bytes, nonce)?;
                 $crate::stream::template::xor(py, data, |input, output| {
                     keystream.apply(input, output)
                 })
             }
 
             /// Create a keystream object at the start of the keystream.
-            #[pyo3(signature = (key, nonce, /))]
-            fn new(&self, key: &[u8], nonce: &[u8]) -> ::pyo3::PyResult<$state> {
-                Ok($state(::std::sync::Mutex::new(self.keystream(key, nonce)?)))
+            #[pyo3(signature = (nonce, /))]
+            fn new(&self, nonce: &[u8]) -> ::pyo3::PyResult<$state> {
+                Ok($state(::std::sync::Mutex::new(self.algorithm.keystream(&self.bytes, nonce)?)))
             }
         }
 

@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class ChaChaCipher:
     @property
@@ -17,7 +19,13 @@ class CHACHA:
     XCHACHA20: ClassVar[CHACHA]
     CHACHA20_LEGACY: ClassVar[CHACHA]
 
+    def generate(self) -> ChaChaKey: ...
+    def from_bytes(self, key: bytes, /) -> ChaChaKey: ...
+    def from_secret(self, key: SecretBytes, /) -> ChaChaKey: ...
+
+@final
+class ChaChaKey:
     def apply_keystream(
-        self, key: bytes, nonce: bytes, data: bytes, /, *, counter: int = 0
+        self, nonce: bytes, data: bytes, /, *, counter: int = 0
     ) -> bytes: ...
-    def new(self, key: bytes, nonce: bytes, /, *, counter: int = 0) -> ChaChaCipher: ...
+    def new(self, nonce: bytes, /, *, counter: int = 0) -> ChaChaCipher: ...
