@@ -679,8 +679,13 @@ macro_rules! signature_keys {
                 signature: &[u8],
                 message: &[u8],
                 context: &[u8],
-            ) -> bool {
-                py.detach(|| self.key.verify(signature, message, context))
+            ) -> PyResult<bool> {
+                if context.len() > 255 {
+                    return Err(::pyo3::exceptions::PyValueError::new_err(
+                        "context must be at most 255 bytes",
+                    ));
+                }
+                Ok(py.detach(|| self.key.verify(signature, message, context)))
             }
 
             fn to_bytes<'py>(&self, py: Python<'py>) -> Bound<'py, pyo3::types::PyBytes> {

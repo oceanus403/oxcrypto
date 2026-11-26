@@ -57,6 +57,9 @@ def test_sign_and_verify(name):
     assert public.verify(signature, b"message") is False
     assert public.verify(signature, b"other", context=b"context") is False
     assert public.verify(signature[:-1], b"message", context=b"context") is False
+    for candidate in (signature, b""):
+        with pytest.raises(ValueError, match="context"):
+            public.verify(candidate, b"message", context=bytes(256))
     assert public.verify(b"", b"message") is False
     assert algorithm.generate().public_key().verify(signature, b"message") is False
 
