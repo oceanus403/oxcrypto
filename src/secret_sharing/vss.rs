@@ -123,11 +123,13 @@ fn feldman_verify<G: Group + GroupEncoding + Default>(
     data: &[u8],
     verifiers: &[Bytes],
 ) -> PyResult<bool> {
-    let share = parse_share::<G::Scalar>(data)?;
     let verifiers = points::<G>(verifiers)?;
     if verifiers.len() < 2 {
         return Err(PyValueError::new_err("too few verifiers"));
     }
+    let Ok(share) = parse_share::<G::Scalar>(data) else {
+        return Ok(false);
+    };
     Ok(verifiers.verify_share(&share).is_ok())
 }
 
@@ -159,12 +161,16 @@ fn pedersen_verify<G: Group + GroupEncoding + Default>(
     blinder: &[u8],
     verifiers: &[Bytes],
 ) -> PyResult<bool> {
-    let share = parse_share::<G::Scalar>(data)?;
-    let blinder = parse_share::<G::Scalar>(blinder)?;
     let verifiers = points::<G>(verifiers)?;
     if verifiers.len() < 3 {
         return Err(PyValueError::new_err("too few verifiers"));
     }
+    let (Ok(share), Ok(blinder)) = (
+        parse_share::<G::Scalar>(data),
+        parse_share::<G::Scalar>(blinder),
+    ) else {
+        return Ok(false);
+    };
     Ok(share.identifier() == blinder.identifier()
         && verifiers.verify_share_and_blinder(&share, &blinder).is_ok())
 }

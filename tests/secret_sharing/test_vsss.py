@@ -72,10 +72,11 @@ class FeldmanPedersenTests(unittest.TestCase):
                     self.assertIs(alg.verify(tamper(share), verifiers), False)
                 for subset in itertools.combinations(shares, 2):
                     self.assertEqual(alg.combine(list(subset)), SECRET)
+                self.assertIs(alg.verify(b"", verifiers), False)
                 other = alg.split(SECRET, threshold=2, shares=3)[1]
                 self.assertFalse(alg.verify(shares[0], other))
                 with self.assertRaises(ValueError):
-                    alg.verify(shares[0], verifiers[:1])
+                    alg.verify(b"", verifiers[:1])
 
     def test_pedersen(self):
         for alg in (PEDERSEN.P256, PEDERSEN.SECP256K1):
@@ -87,6 +88,8 @@ class FeldmanPedersenTests(unittest.TestCase):
                     self.assertIs(alg.verify(share, blinder, verifiers), True)
                     self.assertFalse(alg.verify(tamper(share), blinder, verifiers))
                     self.assertFalse(alg.verify(share, tamper(blinder), verifiers))
+                self.assertIs(alg.verify(b"", blinders[0], verifiers), False)
+                self.assertIs(alg.verify(shares[0], b"", verifiers), False)
                 self.assertFalse(alg.verify(shares[0], blinders[1], verifiers))
                 for subset in itertools.combinations(shares, 2):
                     self.assertEqual(alg.combine(list(subset)), SECRET)

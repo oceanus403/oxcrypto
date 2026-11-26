@@ -18,7 +18,7 @@ a 32-byte value. `split` returns the shares and the public verifiers: the genera
 by one commitment per polynomial coefficient, as compressed SEC1 points.
 `verify(share, verifiers)` returns whether a share lies on the committed
 polynomial. The commitments reveal `secret * G`, so Feldman hides the secret
-only computationally. Malformed verifiers raise `ValueError`, including the identity point or a first
+only computationally. Malformed shares return `False`. Malformed verifiers raise `ValueError`, including the identity point or a first
 verifier other than the standard generator; a share that
 does not match returns `False`.
 

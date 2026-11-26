@@ -22,7 +22,7 @@ verifiers)` returns whether both lie on the committed polynomials. The
 commitments hide the secret information-theoretically. The second
 generator is a random point that vsss-rs draws for each split from the
 dealer's random source, so verifiers trust that the dealer does not know its
-discrete logarithm. Malformed verifiers raise `ValueError`, including the identity point or a first
+discrete logarithm. Malformed shares return `False`. Malformed verifiers raise `ValueError`, including the identity point or a first
 verifier other than the standard generator; a share that
 does not match returns `False`.
 
