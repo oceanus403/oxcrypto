@@ -268,14 +268,16 @@ pub(super) fn verify(
     let message = PyBytes::new(py, message);
     let signature = PyBytes::new(py, signature);
     let result = match scheme {
-        Scheme::RsaPkcs1(hash) => rsa(py)?
-            .getattr(format!("PKCS1V15_{}", hash.name()))?
-            .call_method1("verify", (key, signature, message))?,
+        Scheme::RsaPkcs1(hash) => {
+            let selector = rsa(py)?.getattr(format!("PKCS1V15_{}", hash.name()))?;
+            let kwargs = [("scheme", selector)].into_py_dict(py)?;
+            key.call_method("verify", (signature, message), Some(&kwargs))?
+        }
         Scheme::RsaPss(hash, salt) => {
-            let kwargs = [("salt_length", salt)].into_py_dict(py)?;
-            rsa(py)?
-                .getattr(format!("PSS_{}", hash.name()))?
-                .call_method("verify", (key, signature, message), Some(&kwargs))?
+            let selector = rsa(py)?.getattr(format!("PSS_{}", hash.name()))?;
+            let kwargs = [("scheme", selector)].into_py_dict(py)?;
+            kwargs.set_item("salt_length", salt)?;
+            key.call_method("verify", (signature, message), Some(&kwargs))?
         }
         Scheme::Ecdsa(hash) => {
             let kwargs = [("hash", hash.selector(py)?)].into_py_dict(py)?;
@@ -471,14 +473,16 @@ impl<'py> Signer<'py> {
         let py = self.key.py();
         let message = PyBytes::new(py, message);
         let signature = match self.scheme {
-            Scheme::RsaPkcs1(hash) => rsa(py)?
-                .getattr(format!("PKCS1V15_{}", hash.name()))?
-                .call_method1("sign", (&self.key, message))?,
+            Scheme::RsaPkcs1(hash) => {
+                let selector = rsa(py)?.getattr(format!("PKCS1V15_{}", hash.name()))?;
+                let kwargs = [("scheme", selector)].into_py_dict(py)?;
+                self.key.call_method("sign", (message,), Some(&kwargs))?
+            }
             Scheme::RsaPss(hash, salt) => {
-                let kwargs = [("salt_length", salt)].into_py_dict(py)?;
-                rsa(py)?
-                    .getattr(format!("PSS_{}", hash.name()))?
-                    .call_method("sign", (&self.key, message), Some(&kwargs))?
+                let selector = rsa(py)?.getattr(format!("PSS_{}", hash.name()))?;
+                let kwargs = [("scheme", selector)].into_py_dict(py)?;
+                kwargs.set_item("salt_length", salt)?;
+                self.key.call_method("sign", (message,), Some(&kwargs))?
             }
             Scheme::Ecdsa(hash) => {
                 let kwargs = [("hash", hash.selector(py)?)].into_py_dict(py)?;

@@ -29,17 +29,23 @@ OPTIONS = {
     ),
     "RSA.generate(bits)": lambda n: RSA.generate(bits=n),
     "RSA.generate(public_exponent)": lambda n: RSA.generate(public_exponent=n),
-    "RSA.sign(salt_length)": lambda n: RSA.PSS_SHA256.sign(
-        rsa_key(), b"m", salt_length=n
+    "RSA.sign(salt_length)": lambda n: rsa_key().sign(
+        b"m", scheme=RSA.PSS_SHA256, salt_length=n
     ),
-    "RSA.sign_prehash(salt_length)": lambda n: RSA.PSS_SHA256.sign_prehash(
-        rsa_key(), bytes(32), salt_length=n
+    "RSA.sign_prehash(salt_length)": lambda n: rsa_key().sign(
+        bytes(32), scheme=RSA.PSS_SHA256, prehashed=True, salt_length=n
     ),
-    "RSA.verify(salt_length)": lambda n: RSA.PSS_SHA256.verify(
-        rsa_key().public_key(), bytes(256), b"m", salt_length=n
+    "RSA.verify(salt_length)": lambda n: (
+        rsa_key()
+        .public_key()
+        .verify(bytes(256), b"m", scheme=RSA.PSS_SHA256, salt_length=n)
     ),
-    "RSA.verify_prehash(salt_length)": lambda n: RSA.PSS_SHA256.verify_prehash(
-        rsa_key().public_key(), bytes(256), bytes(32), salt_length=n
+    "RSA.verify_prehash(salt_length)": lambda n: (
+        rsa_key()
+        .public_key()
+        .verify(
+            bytes(256), bytes(32), scheme=RSA.PSS_SHA256, prehashed=True, salt_length=n
+        )
     ),
 }
 

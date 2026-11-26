@@ -3,12 +3,10 @@ title: Signatures
 description: Sign and verify messages with RSA, DSA, elliptic-curve, post-quantum and stateful hash-based signatures.
 ---
 
-Each selector variant names a signature scheme, and for RSA and DSA its hash,
-for example `RSA.PSS_SHA256` or `ECDSA.P256`. `sign` returns signature bytes
-and `verify` returns `True` or `False`. A signature that does not verify,
-including a malformed one, returns `False`. RSA and DSA also provide
-`sign_prehash` and `verify_prehash`, which take a digest computed with the
-variant's hash instead of the message.
+Call `sign` on a private key to get signature bytes and `verify` on the matching
+public key to get a boolean. For RSA, select the padding and hash with
+`scheme=RSA.PSS_SHA256`. For DSA or ECDSA, pass the hash with `hash=`.
+Set `prehashed=True` to pass a digest to RSA, DSA, or ECDSA.
 
 Keys come from `generate()` or the selector's load functions, and
 `private_key.public_key()` returns the matching public key. Keys serialize

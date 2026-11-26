@@ -54,6 +54,35 @@ fn pkcs1_password(password: Option<&[u8]>) -> PyResult<()> {
 
 #[pymethods]
 impl RsaPrivateKey {
+    /// Sign data using the selected RFC 8017 scheme.
+    #[pyo3(signature = (data, /, *, scheme, prehashed = false, salt_length = None))]
+    fn sign<'py>(
+        &self,
+        py: Python<'py>,
+        data: &[u8],
+        scheme: &Rsa,
+        prehashed: bool,
+        salt_length: Option<&Bound<'_, PyInt>>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let (padding, hash) = scheme.scheme();
+        let signature = with_digest!(hash, D => {
+            if prehashed {
+                support::check_digest::<D>(data)?;
+            }
+            let salt = salt::<D>(&padding, salt_length)?;
+            check_salt(&self.0, salt)?;
+            py.detach(|| {
+                if prehashed {
+                    sign_hashed::<D>(&self.0, &padding, salt, data)
+                } else {
+                    sign_hashed::<D>(&self.0, &padding, salt, &D::digest(data))
+                }
+            })
+        })
+        .map_err(value_error)?;
+        Ok(PyBytes::new(py, &signature))
+    }
+
     /// The matching public key.
     fn public_key(&self) -> RsaPublicKey {
         RsaPublicKey(self.0.to_public_key())
@@ -110,6 +139,33 @@ impl RsaPrivateKey {
 
 #[pymethods]
 impl RsaPublicKey {
+    /// Return whether the signature is valid for the data under the selected scheme.
+    #[pyo3(signature = (signature, data, /, *, scheme, prehashed = false, salt_length = None))]
+    fn verify(
+        &self,
+        py: Python<'_>,
+        signature: &[u8],
+        data: &[u8],
+        scheme: &Rsa,
+        prehashed: bool,
+        salt_length: Option<&Bound<'_, PyInt>>,
+    ) -> PyResult<bool> {
+        let (padding, hash) = scheme.scheme();
+        with_digest!(hash, D => {
+            if prehashed {
+                support::check_digest::<D>(data)?;
+            }
+            let salt = salt::<D>(&padding, salt_length)?;
+            Ok(py.detach(|| {
+                if prehashed {
+                    verify_hashed::<D>(&self.0, &padding, salt, data, signature)
+                } else {
+                    verify_hashed::<D>(&self.0, &padding, salt, &D::digest(data), signature)
+                }
+            }))
+        })
+    }
+
     /// Modulus size in bits.
     #[getter]
     fn key_size(&self) -> u32 {
@@ -404,82 +460,4 @@ pub(crate) fn verify_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
     .is_ok()
 }
 
-rsa_selector!(Rsa {
-    /// Hash `message` and sign it. Signing is blinded with the operating system CSPRNG.
-    #[pyo3(signature = (private_key, message, /, *, salt_length = None))]
-    fn sign<'py>(
-        &self,
-        py: Python<'py>,
-        private_key: &Bound<'py, RsaPrivateKey>,
-        message: &[u8],
-        salt_length: Option<&Bound<'_, PyInt>>,
-    ) -> PyResult<Bound<'py, PyBytes>> {
-        let (padding, hash) = self.scheme();
-        let key = &private_key.get().0;
-        let signature = with_digest!(hash, D => {
-            let salt = salt::<D>(&padding, salt_length)?;
-            check_salt(key, salt)?;
-            py.detach(|| sign_hashed::<D>(key, &padding, salt, &D::digest(message)))
-        })
-        .map_err(value_error)?;
-        Ok(PyBytes::new(py, &signature))
-    }
-
-    /// Sign a digest computed with this variant's hash.
-    #[pyo3(signature = (private_key, digest, /, *, salt_length = None))]
-    fn sign_prehash<'py>(
-        &self,
-        py: Python<'py>,
-        private_key: &Bound<'py, RsaPrivateKey>,
-        digest: &[u8],
-        salt_length: Option<&Bound<'_, PyInt>>,
-    ) -> PyResult<Bound<'py, PyBytes>> {
-        let (padding, hash) = self.scheme();
-        let key = &private_key.get().0;
-        let signature = with_digest!(hash, D => {
-            support::check_digest::<D>(digest)?;
-            let salt = salt::<D>(&padding, salt_length)?;
-            check_salt(key, salt)?;
-            py.detach(|| sign_hashed::<D>(key, &padding, salt, digest))
-        })
-        .map_err(value_error)?;
-        Ok(PyBytes::new(py, &signature))
-    }
-
-    /// Hash `message` and verify `signature` over it.
-    #[pyo3(signature = (public_key, signature, message, /, *, salt_length = None))]
-    fn verify(
-        &self,
-        py: Python<'_>,
-        public_key: &Bound<'_, RsaPublicKey>,
-        signature: &[u8],
-        message: &[u8],
-        salt_length: Option<&Bound<'_, PyInt>>,
-    ) -> PyResult<bool> {
-        let (padding, hash) = self.scheme();
-        let key = &public_key.get().0;
-        with_digest!(hash, D => {
-            let salt = salt::<D>(&padding, salt_length)?;
-            Ok(py.detach(|| verify_hashed::<D>(key, &padding, salt, &D::digest(message), signature)))
-        })
-    }
-
-    /// Verify `signature` over a digest computed with this variant's hash.
-    #[pyo3(signature = (public_key, signature, digest, /, *, salt_length = None))]
-    fn verify_prehash(
-        &self,
-        py: Python<'_>,
-        public_key: &Bound<'_, RsaPublicKey>,
-        signature: &[u8],
-        digest: &[u8],
-        salt_length: Option<&Bound<'_, PyInt>>,
-    ) -> PyResult<bool> {
-        let (padding, hash) = self.scheme();
-        let key = &public_key.get().0;
-        with_digest!(hash, D => {
-            support::check_digest::<D>(digest)?;
-            let salt = salt::<D>(&padding, salt_length)?;
-            Ok(py.detach(|| verify_hashed::<D>(key, &padding, salt, digest, signature)))
-        })
-    }
-});
+rsa_selector!(Rsa {});

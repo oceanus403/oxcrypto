@@ -9,8 +9,8 @@ from oxcrypto.signature.rsa import RSA
 private_key = RSA.generate(bits=3072)
 public_key = private_key.public_key()
 
-signature = RSA.PSS_SHA256.sign(private_key, b"message")
-assert RSA.PSS_SHA256.verify(public_key, signature, b"message")
+signature = private_key.sign(b"message", scheme=RSA.PSS_SHA256)
+assert public_key.verify(signature, b"message", scheme=RSA.PSS_SHA256)
 
 pem = private_key.to_pem(password=b"passphrase")
 assert RSA.load_private_pem(pem, password=b"passphrase") == private_key

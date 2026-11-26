@@ -2,6 +2,16 @@ from typing import ClassVar, Literal, final
 
 @final
 class RSAPublicKey:
+    def verify(
+        self,
+        signature: bytes,
+        data: bytes,
+        /,
+        *,
+        scheme: RSA,
+        prehashed: bool = False,
+        salt_length: int | None = None,
+    ) -> bool: ...
     @property
     def key_size(self) -> int: ...
     def to_der(self, *, format: Literal["spki", "pkcs1"] = "spki") -> bytes: ...
@@ -11,6 +21,15 @@ class RSAPublicKey:
 
 @final
 class RSAPrivateKey:
+    def sign(
+        self,
+        data: bytes,
+        /,
+        *,
+        scheme: RSA,
+        prehashed: bool = False,
+        salt_length: int | None = None,
+    ) -> bytes: ...
     @property
     def key_size(self) -> int: ...
     def public_key(self) -> RSAPublicKey: ...
@@ -81,37 +100,3 @@ class RSA:
     def load_public_pem(
         data: bytes, /, *, format: Literal["spki", "pkcs1"] = "spki"
     ) -> RSAPublicKey: ...
-    def sign(
-        self,
-        private_key: RSAPrivateKey,
-        message: bytes,
-        /,
-        *,
-        salt_length: int | None = None,
-    ) -> bytes: ...
-    def sign_prehash(
-        self,
-        private_key: RSAPrivateKey,
-        digest: bytes,
-        /,
-        *,
-        salt_length: int | None = None,
-    ) -> bytes: ...
-    def verify(
-        self,
-        public_key: RSAPublicKey,
-        signature: bytes,
-        message: bytes,
-        /,
-        *,
-        salt_length: int | None = None,
-    ) -> bool: ...
-    def verify_prehash(
-        self,
-        public_key: RSAPublicKey,
-        signature: bytes,
-        digest: bytes,
-        /,
-        *,
-        salt_length: int | None = None,
-    ) -> bool: ...

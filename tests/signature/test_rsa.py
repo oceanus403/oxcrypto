@@ -55,11 +55,14 @@ def test_wycheproof_verify(group):
         signature = bytes.fromhex(test["sig_hex"])
         expected = test["result"] == "valid"
         assert (
-            algorithm.verify(public_key, signature, message, **options) is expected
+            public_key.verify(signature, message, scheme=algorithm, **options)
+            is expected
         ), test["tc_id"]
         prehash = digest(group["variant"], message)
         assert (
-            algorithm.verify_prehash(public_key, signature, prehash, **options)
+            public_key.verify(
+                signature, prehash, scheme=algorithm, prehashed=True, **options
+            )
             is expected
         ), test["tc_id"]
 
@@ -76,61 +79,73 @@ def test_wycheproof_sign(group):
     for test in group["tests"]:
         message = bytes.fromhex(test["msg_hex"])
         signature = bytes.fromhex(test["sig_hex"])
-        assert algorithm.sign(private_key, message) == signature, test["tc_id"]
+        assert private_key.sign(message, scheme=algorithm) == signature, test["tc_id"]
         prehash = digest(group["variant"], message)
-        assert algorithm.sign_prehash(private_key, prehash) == signature
+        assert private_key.sign(prehash, scheme=algorithm, prehashed=True) == signature
 
 
 @pytest.mark.parametrize("variant", VARIANTS)
 def test_round_trip(key, variant):
     algorithm = getattr(RSA, variant)
     public_key = key.public_key()
-    signature = algorithm.sign(key, b"message")
+    signature = key.sign(b"message", scheme=algorithm)
     assert len(signature) == 256
-    assert algorithm.verify(public_key, signature, b"message")
-    assert not algorithm.verify(public_key, signature, b"other")
-    assert not algorithm.verify(public_key, signature[:-1], b"message")
+    assert public_key.verify(signature, b"message", scheme=algorithm)
+    assert not public_key.verify(signature, b"other", scheme=algorithm)
+    assert not public_key.verify(signature[:-1], b"message", scheme=algorithm)
     prehash = digest(variant, b"message")
-    assert algorithm.verify_prehash(
-        public_key, algorithm.sign_prehash(key, prehash), prehash
+    assert public_key.verify(
+        key.sign(prehash, scheme=algorithm, prehashed=True),
+        prehash,
+        scheme=algorithm,
+        prehashed=True,
     )
     with pytest.raises(ValueError):
-        algorithm.sign_prehash(key, prehash + b"\0")
+        key.sign(prehash + b"\x00", scheme=algorithm, prehashed=True)
     with pytest.raises(ValueError):
-        algorithm.verify_prehash(public_key, signature, prehash[:-1])
+        public_key.verify(signature, prehash[:-1], scheme=algorithm, prehashed=True)
 
 
 def test_pss_salt_length(key):
     public_key = key.public_key()
     algorithm = RSA.PSS_SHA256
-    first = algorithm.sign(key, b"message")
-    assert first != algorithm.sign(key, b"message")
+    first = key.sign(b"message", scheme=algorithm)
+    assert first != key.sign(b"message", scheme=algorithm)
     for salt_length in (0, 20, 64):
-        signature = algorithm.sign(key, b"message", salt_length=salt_length)
-        assert algorithm.verify(
-            public_key, signature, b"message", salt_length=salt_length
+        signature = key.sign(b"message", scheme=algorithm, salt_length=salt_length)
+        assert public_key.verify(
+            signature, b"message", scheme=algorithm, salt_length=salt_length
         )
-        assert not algorithm.verify(public_key, signature, b"message", salt_length=33)
-    assert algorithm.sign(key, b"m", salt_length=0) == algorithm.sign(
-        key, b"m", salt_length=0
+        assert not public_key.verify(
+            signature, b"message", scheme=algorithm, salt_length=33
+        )
+    assert key.sign(b"m", scheme=algorithm, salt_length=0) == key.sign(
+        b"m", scheme=algorithm, salt_length=0
     )
     for bad in (-1, 2**40, 2**64, 1000):
         with pytest.raises(ValueError):
-            algorithm.sign(key, b"message", salt_length=bad)
+            key.sign(b"message", scheme=algorithm, salt_length=bad)
         with pytest.raises(ValueError):
-            algorithm.sign_prehash(key, digest("PSS_SHA256", b"m"), salt_length=bad)
-    assert not algorithm.verify(public_key, first, b"message", salt_length=1000)
+            key.sign(
+                digest("PSS_SHA256", b"m"),
+                scheme=algorithm,
+                prehashed=True,
+                salt_length=bad,
+            )
+    assert not public_key.verify(first, b"message", scheme=algorithm, salt_length=1000)
     with pytest.raises(ValueError):
-        algorithm.verify(public_key, first, b"message", salt_length=-1)
+        public_key.verify(first, b"message", scheme=algorithm, salt_length=-1)
     with pytest.raises(ValueError):
-        RSA.PKCS1V15_SHA256.sign(key, b"message", salt_length=32)
+        key.sign(b"message", scheme=RSA.PKCS1V15_SHA256, salt_length=32)
     with pytest.raises(TypeError):
-        algorithm.sign(key, b"message", salt_length="32")
+        key.sign(b"message", scheme=algorithm, salt_length="32")
 
 
 def test_pkcs1v15_is_deterministic(key):
     algorithm = RSA.PKCS1V15_SHA256
-    assert algorithm.sign(key, b"message") == algorithm.sign(key, b"message")
+    assert key.sign(b"message", scheme=algorithm) == key.sign(
+        b"message", scheme=algorithm
+    )
 
 
 @pytest.mark.parametrize(
@@ -277,16 +292,16 @@ def test_key_objects(key):
         with pytest.raises(TypeError):
             pickle.dumps(value)
     with pytest.raises(TypeError):
-        RSA.PSS_SHA256.sign(public_key, b"message")
+        key.sign(b"message", scheme=public_key)
     with pytest.raises(TypeError):
-        RSA.PSS_SHA256.verify(key, b"", b"message")
+        public_key.verify(b"", b"message", scheme=key)
     for bad in ("text", bytearray(b"m"), memoryview(b"m"), None):
         with pytest.raises(TypeError):
-            RSA.PSS_SHA256.sign(key, bad)
+            key.sign(bad, scheme=RSA.PSS_SHA256)
         with pytest.raises(TypeError):
-            RSA.PSS_SHA256.verify(public_key, bad, b"m")
+            public_key.verify(bad, b"m", scheme=RSA.PSS_SHA256)
     with pytest.raises(TypeError):
-        RSA.PSS_SHA256.sign(private_key=key, message=b"m")
+        key.sign(data=b"m", scheme=RSA.PSS_SHA256)
 
 
 def test_selector():
