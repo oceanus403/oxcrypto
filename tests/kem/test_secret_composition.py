@@ -2,6 +2,8 @@ import pytest
 from oxcrypto import SecretBytes
 from oxcrypto.aead import AEADKey
 from oxcrypto.aead.aes_gcm import AES_GCM
+from oxcrypto.cipher.aes import AES
+from oxcrypto.cipher.ctr import CTR
 from oxcrypto.exchange.bign import BIGN
 from oxcrypto.exchange.ecdh import ECDH
 from oxcrypto.exchange.x448 import X448
@@ -66,3 +68,23 @@ def test_kem_to_mac():
     tag = sender_key.mac(b"message")
     assert recipient_key.verify(b"message", tag) is True
     assert recipient_key.verify(b"other", tag) is False
+
+
+def test_key_exchange_to_block_cipher():
+    alice = X25519.X25519.generate()
+    bob = X25519.X25519.generate()
+    secrets = (
+        alice.exchange_secret(bob.public_key()),
+        bob.exchange_secret(alice.public_key()),
+    )
+    sender_key, recipient_key = (
+        AES.AES256.from_secret(
+            HKDF.SHA256.derive_secret(secret, info=b"cipher key", length=32)
+        )
+        for secret in secrets
+    )
+
+    mode = CTR.CTR128BE
+    iv = bytes(16)
+    ciphertext = mode.encrypt(sender_key, b"message", iv=iv)
+    assert mode.decrypt(recipient_key, ciphertext, iv=iv) == b"message"

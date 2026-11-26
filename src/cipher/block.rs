@@ -5,9 +5,8 @@ use cipher::{
     BlockCipherDecrypt, BlockCipherEncrypt, BlockSizeUser, InnerIvInit, KeyInit, KeySizeUser,
     StreamCipherCoreWrapper,
 };
-use pyo3::exceptions::{PyTypeError, PyValueError};
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3::types::PyBytes;
 
 use super::context::{Blocks, Dec, Enc, Keystream, Seekable};
 use super::ctr::Ctr;
@@ -138,18 +137,28 @@ macro_rules! block_cipher {
                 self.visit($crate::cipher::block::Info).0
             }
 
-            /// Key size in bytes used by `generate_key` (the maximum for variable-length keys).
+            /// Key size in bytes used by `generate` (the maximum for variable-length keys).
             #[getter]
             fn key_size(&self) -> usize {
                 self.visit($crate::cipher::block::Info).1
             }
 
-            /// Generate a random key of `key_size` bytes from the operating system CSPRNG.
-            fn generate_key<'py>(
-                &self,
-                py: ::pyo3::Python<'py>,
-            ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                $crate::cipher::block::random_bytes(py, self.key_size())
+            fn generate(&self) -> ::pyo3::PyResult<$crate::cipher::block::BlockCipherKey> {
+                let mut key = ::zeroize::Zeroizing::new(vec![0; self.key_size()]);
+                ::getrandom::fill(&mut key)
+                    .map_err(|error| ::pyo3::exceptions::PyOSError::new_err(error.to_string()))?;
+                self.key_from_bytes(&key)
+            }
+
+            #[pyo3(name = "from_bytes", signature = (key, /))]
+            fn key_from_bytes(&self, key: &[u8]) -> ::pyo3::PyResult<$crate::cipher::block::BlockCipherKey> {
+                self.visit($crate::cipher::block::CheckKey(key))?;
+                Ok($crate::cipher::block::BlockCipherKey::new((*self).into(), key))
+            }
+
+            #[pyo3(name = "from_secret", signature = (key, /))]
+            fn key_from_secret(&self, key: &$crate::secret::SecretBytes) -> ::pyo3::PyResult<$crate::cipher::block::BlockCipherKey> {
+                self.key_from_bytes(&key.0)
             }
         }
     };
@@ -166,11 +175,29 @@ impl Visit for Info {
     }
 }
 
-pub(crate) fn random_bytes(py: Python<'_>, length: usize) -> PyResult<Bound<'_, PyBytes>> {
-    PyBytes::new_with(py, length, |output| {
-        getrandom::fill(output)
-            .map_err(|error| pyo3::exceptions::PyOSError::new_err(error.to_string()))
-    })
+pub(crate) struct CheckKey<'a>(pub(crate) &'a [u8]);
+
+impl Visit for CheckKey<'_> {
+    type Output = PyResult<()>;
+
+    fn visit<C: Block>(self) -> Self::Output {
+        new_cipher::<C>(self.0).map(drop)
+    }
+}
+
+#[pyclass(module = "oxcrypto.cipher", frozen)]
+pub(crate) struct BlockCipherKey {
+    pub(crate) cipher: Cipher,
+    pub(crate) bytes: zeroize::Zeroizing<Vec<u8>>,
+}
+
+impl BlockCipherKey {
+    pub(crate) fn new(cipher: Cipher, key: &[u8]) -> Self {
+        Self {
+            cipher,
+            bytes: zeroize::Zeroizing::new(key.to_vec()),
+        }
+    }
 }
 
 macro_rules! ciphers {
@@ -181,14 +208,13 @@ macro_rules! ciphers {
             $($variant($selector)),+
         }
 
-        impl Cipher {
-            pub(crate) fn extract(cipher: &Bound<'_, PyAny>) -> PyResult<Self> {
-                $(if let Ok(selector) = cipher.cast::<$selector>() {
-                    return Ok(Self::$variant(*selector.get()));
-                })+
-                Err(PyTypeError::new_err("cipher must be a block cipher selector"))
+        $(impl From<$selector> for Cipher {
+            fn from(selector: $selector) -> Self {
+                Self::$variant(selector)
             }
+        })+
 
+        impl Cipher {
             pub(crate) fn visit<V: Visit>(self, visitor: V) -> V::Output {
                 match self {
                     $(Self::$variant(selector) => selector.visit(visitor)),+

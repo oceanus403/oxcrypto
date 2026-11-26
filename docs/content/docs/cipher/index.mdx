@@ -3,15 +3,15 @@ title: Block ciphers
 description: Encrypt with a block cipher selector and a mode.
 ---
 
-Choose a mode, then pass a block cipher selector as `cipher=`. Inputs are positional `bytes`; options are keyword-only. Wrong lengths raise `ValueError` and wrong types raise `TypeError`. Every selector has `block_size`, `key_size` and `generate_key()`, which uses the operating system CSPRNG.
+Create a `BlockCipherKey` with `generate()`, `from_bytes(key)`, or `from_secret(secret)`. Pass it as the first argument to the mode you choose. Mode options such as the IV and padding are keyword-only.
 
 ```python
 from oxcrypto.cipher.aes import AES
 from oxcrypto.cipher.ctr import CTR
 
-key = AES.AES256.generate_key()
+key = AES.AES256.generate()
 nonce = bytes(16)  # never reuse a key and nonce pair
-ciphertext = CTR.CTR128BE.encrypt(key, b"hello", cipher=AES.AES256, iv=nonce)
+ciphertext = CTR.CTR128BE.encrypt(key, b"hello", iv=nonce)
 ```
 
 These modes do not authenticate data. Use them for interoperability or wrap them with a MAC.

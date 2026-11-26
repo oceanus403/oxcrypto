@@ -55,7 +55,9 @@ class ModeVectorTests(unittest.TestCase):
             ciphertext = bytes.fromhex(vector["ciphertext"])
             options = {}
             if vector["cipher"]:
-                options["cipher"] = CIPHERS[vector["cipher"]]
+                key = CIPHERS[vector["cipher"]].from_bytes(key)
+            elif vector["module"] == "belt_ctr":
+                key = BELT_BLOCK.BELT_BLOCK.from_bytes(key)
             if vector["iv"]:
                 options["iv"] = bytes.fromhex(vector["iv"])
             if "tweak" in vector:
@@ -87,59 +89,59 @@ class PaddingTests(unittest.TestCase):
         for padding, block in expected:
             with self.subTest(padding=padding):
                 ciphertext = ECB.ECB.encrypt(
-                    KEY, b"abc", cipher=AES.AES128, padding=padding
+                    AES.AES128.from_bytes(KEY), b"abc", padding=padding
                 )
                 self.assertEqual(
                     ECB.ECB.decrypt(
-                        KEY, ciphertext, cipher=AES.AES128, padding=Padding.NONE
+                        AES.AES128.from_bytes(KEY), ciphertext, padding=Padding.NONE
                     ),
                     block,
                 )
 
     def test_padded_round_trip_all_lengths(self):
+        key = AES.AES128.from_bytes(KEY)
         paddings = (Padding.PKCS7, Padding.ISO10126, Padding.ISO7816, Padding.ANSI_X923)
         for mode in PADDED:
             for padding in paddings:
                 for length in (0, 1, 15, 16, 17, 32, 33):
                     data = bytes(range(length))
                     options = {
-                        "cipher": AES.AES128,
                         "iv": iv_for(mode),
                         "padding": padding,
                     }
                     with self.subTest(mode=mode, padding=padding, length=length):
-                        ciphertext = mode.encrypt(KEY, data, **options)
+                        ciphertext = mode.encrypt(key, data, **options)
                         self.assertEqual(len(ciphertext), (length // 16 + 1) * 16)
                         self.assertEqual(
-                            chunked(mode.encryptor(KEY, **options), data), ciphertext
+                            chunked(mode.encryptor(key, **options), data), ciphertext
                         )
-                        self.assertEqual(mode.decrypt(KEY, ciphertext, **options), data)
+                        self.assertEqual(mode.decrypt(key, ciphertext, **options), data)
                         self.assertEqual(
-                            chunked(mode.decryptor(KEY, **options), ciphertext), data
+                            chunked(mode.decryptor(key, **options), ciphertext), data
                         )
 
     def test_no_padding_requires_whole_blocks(self):
+        key = AES.AES128.from_bytes(KEY)
         for mode in PADDED:
             options = {
-                "cipher": AES.AES128,
                 "iv": iv_for(mode),
                 "padding": Padding.NONE,
             }
             with self.subTest(mode=mode):
-                self.assertEqual(len(mode.encrypt(KEY, bytes(32), **options)), 32)
+                self.assertEqual(len(mode.encrypt(key, bytes(32), **options)), 32)
                 with self.assertRaises(ValueError):
-                    mode.encrypt(KEY, bytes(17), **options)
+                    mode.encrypt(key, bytes(17), **options)
                 with self.assertRaises(ValueError):
-                    mode.decrypt(KEY, bytes(17), **options)
+                    mode.decrypt(key, bytes(17), **options)
 
     def test_invalid_padding_raises(self):
         ciphertext = CBC.CBC.encrypt(
-            KEY, bytes(16), cipher=AES.AES128, iv=IV, padding=Padding.NONE
+            AES.AES128.from_bytes(KEY), bytes(16), iv=IV, padding=Padding.NONE
         )
         with self.assertRaisesRegex(ValueError, "invalid padding"):
-            CBC.CBC.decrypt(KEY, ciphertext, cipher=AES.AES128, iv=IV)
+            CBC.CBC.decrypt(AES.AES128.from_bytes(KEY), ciphertext, iv=IV)
         with self.assertRaises(ValueError):
-            CBC.CBC.decrypt(KEY, ciphertext[:15], cipher=AES.AES128, iv=IV)
+            CBC.CBC.decrypt(AES.AES128.from_bytes(KEY), ciphertext[:15], iv=IV)
 
 
 class StateTests(unittest.TestCase):
@@ -147,16 +149,16 @@ class StateTests(unittest.TestCase):
         data = bytes(range(37))
         for mode in STREAMS:
             with self.subTest(mode=mode):
-                ciphertext = mode.encrypt(KEY, data, cipher=AES.AES128, iv=IV)
+                ciphertext = mode.encrypt(AES.AES128.from_bytes(KEY), data, iv=IV)
                 self.assertEqual(len(ciphertext), len(data))
-                context = mode.encryptor(KEY, cipher=AES.AES128, iv=IV)
+                context = mode.encryptor(AES.AES128.from_bytes(KEY), iv=IV)
                 self.assertEqual(chunked(context, data, 5), ciphertext)
                 self.assertEqual(
-                    mode.decrypt(KEY, ciphertext, cipher=AES.AES128, iv=IV), data
+                    mode.decrypt(AES.AES128.from_bytes(KEY), ciphertext, iv=IV), data
                 )
 
     def test_context_is_single_use(self):
-        context = CBC.CBC.encryptor(KEY, cipher=AES.AES128, iv=IV)
+        context = CBC.CBC.encryptor(AES.AES128.from_bytes(KEY), iv=IV)
         context.update(b"abc")
         context.finalize()
         with self.assertRaisesRegex(ValueError, "finalized"):
@@ -165,7 +167,7 @@ class StateTests(unittest.TestCase):
             context.finalize()
 
     def test_failed_finalize_closes_context(self):
-        context = CBC.CBC.decryptor(KEY, cipher=AES.AES128, iv=IV)
+        context = CBC.CBC.decryptor(AES.AES128.from_bytes(KEY), iv=IV)
         context.update(bytes(16))
         with self.assertRaises(ValueError):
             context.finalize()
@@ -176,8 +178,8 @@ class StateTests(unittest.TestCase):
         data = bytes(range(100))
         for mode in COUNTERS:
             with self.subTest(mode=mode):
-                ciphertext = mode.encrypt(KEY, data, cipher=AES.AES128, iv=IV)
-                context = mode.decryptor(KEY, cipher=AES.AES128, iv=IV)
+                ciphertext = mode.encrypt(AES.AES128.from_bytes(KEY), data, iv=IV)
+                context = mode.decryptor(AES.AES128.from_bytes(KEY), iv=IV)
                 self.assertIsInstance(context, SeekableContext)
                 self.assertEqual(context.position, 0)
                 context.seek(37)
@@ -188,7 +190,7 @@ class StateTests(unittest.TestCase):
                 self.assertEqual(context.update(ciphertext[3:]), data[3:])
 
     def test_belt_ctr_seek(self):
-        key, iv = bytes(range(32)), bytes(16)
+        key, iv = BELT_BLOCK.BELT_BLOCK.from_bytes(bytes(range(32))), bytes(16)
         ciphertext = BELT_CTR.BELT_CTR.encrypt(key, bytes(40), iv=iv)
         context = BELT_CTR.BELT_CTR.encryptor(key, iv=iv)
         context.seek(20)
@@ -196,7 +198,7 @@ class StateTests(unittest.TestCase):
         self.assertEqual(context.update(bytes(20)), ciphertext[20:])
 
     def test_counter_seek_past_end(self):
-        context = CTR.CTR32BE.encryptor(KEY, cipher=AES.AES128, iv=bytes(16))
+        context = CTR.CTR32BE.encryptor(AES.AES128.from_bytes(KEY), iv=bytes(16))
         with self.assertRaises(ValueError):
             context.seek(16 << 32)
         with self.assertRaises(ValueError):
@@ -206,10 +208,11 @@ class StateTests(unittest.TestCase):
 
     def test_counter_size_must_fit_block(self):
         self.assertEqual(
-            len(CTR.CTR64BE.encrypt(bytes(8), b"abc", cipher=DES.DES, iv=bytes(8))), 3
+            len(CTR.CTR64BE.encrypt(DES.DES.from_bytes(bytes(8)), b"abc", iv=bytes(8))),
+            3,
         )
         with self.assertRaises(ValueError):
-            CTR.CTR128BE.encrypt(bytes(8), b"abc", cipher=DES.DES, iv=bytes(8))
+            CTR.CTR128BE.encrypt(DES.DES.from_bytes(bytes(8)), b"abc", iv=bytes(8))
 
 
 class ValidationTests(unittest.TestCase):
@@ -217,14 +220,14 @@ class ValidationTests(unittest.TestCase):
         for mode in PADDED + STREAMS + COUNTERS:
             with self.subTest(mode=mode):
                 with self.assertRaises(ValueError):
-                    mode.encrypt(KEY, bytes(16), cipher=AES.AES128, iv=bytes(15))
+                    mode.encrypt(AES.AES128.from_bytes(KEY), bytes(16), iv=bytes(15))
                 with self.assertRaises(ValueError):
                     mode.encrypt(
-                        bytes(15), bytes(16), cipher=AES.AES128, iv=iv_for(mode)
+                        AES.AES128.from_bytes(bytes(15)), bytes(16), iv=iv_for(mode)
                     )
                 with self.assertRaises(TypeError):
-                    mode.encrypt(KEY, bytes(16), cipher="AES128", iv=iv_for(mode))
+                    mode.encrypt(KEY, bytes(16), iv=iv_for(mode))
                 with self.assertRaises(TypeError):
                     mode.encrypt(KEY, bytes(16), AES.AES128, iv_for(mode))
         with self.assertRaises(ValueError):
-            BELT_CTR.BELT_CTR.encrypt(bytes(31), b"", iv=bytes(16))
+            BELT_CTR.BELT_CTR.encrypt(AES.AES256.generate(), b"", iv=bytes(16))

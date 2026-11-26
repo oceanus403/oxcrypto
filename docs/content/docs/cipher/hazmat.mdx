@@ -7,10 +7,10 @@ description: Raw block operations and ECB.
 from oxcrypto.cipher.aes import AES
 from oxcrypto.cipher.hazmat import ECB, decrypt_block, encrypt_block
 
-key = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
+key = AES.AES128.from_bytes(bytes.fromhex("000102030405060708090a0b0c0d0e0f"))
 block = bytes.fromhex("00112233445566778899aabbccddeeff")
-assert encrypt_block(key, block, cipher=AES.AES128).hex() == "69c4e0d86a7b0430d8cdb78070b4c55a"
-assert ECB.ECB.encrypt(key, block, cipher=AES.AES128)[:16] == encrypt_block(key, block, cipher=AES.AES128)
+assert encrypt_block(key, block).hex() == "69c4e0d86a7b0430d8cdb78070b4c55a"
+assert ECB.ECB.encrypt(key, block)[:16] == encrypt_block(key, block)
 ```
 
 > [!WARNING]

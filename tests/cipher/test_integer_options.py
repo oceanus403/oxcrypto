@@ -4,7 +4,7 @@ from oxcrypto.cipher.ctr import CTR
 
 OPTIONS = {
     "SeekableContext.seek(offset)": lambda n: CTR.CTR128BE.encryptor(
-        bytes(16), cipher=AES.AES128, iv=bytes(16)
+        AES.AES128.from_bytes(bytes(16)), iv=bytes(16)
     ).seek(n),
 }
 

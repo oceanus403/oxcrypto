@@ -1,6 +1,6 @@
 from typing import ClassVar, final
 
-from . import BlockCipher, SeekableContext
+from . import BlockCipherKey, SeekableContext
 
 @final
 class CTR:
@@ -11,15 +11,7 @@ class CTR:
     CTR32BE: ClassVar[CTR]
     CTR32LE: ClassVar[CTR]
 
-    def encrypt(
-        self, key: bytes, data: bytes, /, *, cipher: BlockCipher, iv: bytes
-    ) -> bytes: ...
-    def decrypt(
-        self, key: bytes, data: bytes, /, *, cipher: BlockCipher, iv: bytes
-    ) -> bytes: ...
-    def encryptor(
-        self, key: bytes, /, *, cipher: BlockCipher, iv: bytes
-    ) -> SeekableContext: ...
-    def decryptor(
-        self, key: bytes, /, *, cipher: BlockCipher, iv: bytes
-    ) -> SeekableContext: ...
+    def encrypt(self, key: BlockCipherKey, data: bytes, /, *, iv: bytes) -> bytes: ...
+    def decrypt(self, key: BlockCipherKey, data: bytes, /, *, iv: bytes) -> bytes: ...
+    def encryptor(self, key: BlockCipherKey, /, *, iv: bytes) -> SeekableContext: ...
+    def decryptor(self, key: BlockCipherKey, /, *, iv: bytes) -> SeekableContext: ...

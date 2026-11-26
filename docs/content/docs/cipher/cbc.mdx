@@ -9,12 +9,12 @@ from oxcrypto.cipher import Padding
 from oxcrypto.cipher.aes import AES
 
 mode = CBC.CBC
-key = AES.AES128.generate_key()
+key = AES.AES128.generate()
 iv = bytes(16)  # use a fresh, unpredictable IV for every message
-ciphertext = mode.encrypt(key, b"hello", cipher=AES.AES128, iv=iv, padding=Padding.PKCS7)
-assert mode.decrypt(key, ciphertext, cipher=AES.AES128, iv=iv, padding=Padding.PKCS7) == b"hello"
+ciphertext = mode.encrypt(key, b"hello", iv=iv, padding=Padding.PKCS7)
+assert mode.decrypt(key, ciphertext, iv=iv, padding=Padding.PKCS7) == b"hello"
 
-encryptor = mode.encryptor(key, cipher=AES.AES128, iv=iv, padding=Padding.PKCS7)
+encryptor = mode.encryptor(key, iv=iv, padding=Padding.PKCS7)
 assert encryptor.update(b"hel") + encryptor.update(b"lo") + encryptor.finalize() == ciphertext
 ```
 

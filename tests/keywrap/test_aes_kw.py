@@ -53,7 +53,7 @@ class AesKwTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             AES_KW.KW_AES128.unwrap(kek, bytes.fromhex("a6a6a6a6a6a6a6a6"))
         forged = encrypt_block(
-            kek, bytes.fromhex("a65959a600000000") + bytes(8), cipher=AES.AES128
+            AES.AES128.from_bytes(kek), bytes.fromhex("a65959a600000000") + bytes(8)
         )
         with self.assertRaises(InvalidTag):
             AES_KW.KWP_AES128.unwrap(kek, forged)

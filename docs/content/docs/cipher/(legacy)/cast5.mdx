@@ -8,9 +8,9 @@ from oxcrypto.cipher.cast5 import CAST5
 from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
 
 cipher = CAST5.CAST5
-key = cipher.generate_key()
+key = cipher.generate()
 block = bytes(cipher.block_size)
-assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+assert decrypt_block(key, encrypt_block(key, block)) == block
 ```
 
 > [!WARNING]
@@ -22,4 +22,4 @@ Standard: RFC 2144.
 
 Accepts keys of 5 to 16 bytes.
 
-Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+Pass the key to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.

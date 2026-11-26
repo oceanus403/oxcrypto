@@ -8,12 +8,12 @@ from oxcrypto.cipher.cfb8 import CFB8
 from oxcrypto.cipher.aes import AES
 
 mode = CFB8.CFB8
-key = AES.AES128.generate_key()
+key = AES.AES128.generate()
 iv = bytes(16)  # use a fresh, unpredictable IV for every message
-ciphertext = mode.encrypt(key, b"hello", cipher=AES.AES128, iv=iv)
-assert mode.decrypt(key, ciphertext, cipher=AES.AES128, iv=iv) == b"hello"
+ciphertext = mode.encrypt(key, b"hello", iv=iv)
+assert mode.decrypt(key, ciphertext, iv=iv) == b"hello"
 
-encryptor = mode.encryptor(key, cipher=AES.AES128, iv=iv)
+encryptor = mode.encryptor(key, iv=iv)
 assert encryptor.update(b"hel") + encryptor.update(b"lo") + encryptor.finalize() == ciphertext
 ```
 

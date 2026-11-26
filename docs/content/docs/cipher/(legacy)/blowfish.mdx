@@ -8,9 +8,9 @@ from oxcrypto.cipher.blowfish import BLOWFISH
 from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
 
 cipher = BLOWFISH.BLOWFISH
-key = cipher.generate_key()
+key = cipher.generate()
 block = bytes(cipher.block_size)
-assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+assert decrypt_block(key, encrypt_block(key, block)) == block
 ```
 
 > [!WARNING]
@@ -22,4 +22,4 @@ Standard: Schneier (1993).
 
  Accepts keys of 4 to 56 bytes; `key_size` is 56.
 
-Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+Pass the key to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.

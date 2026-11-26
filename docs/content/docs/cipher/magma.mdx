@@ -8,9 +8,9 @@ from oxcrypto.cipher.magma import MAGMA
 from oxcrypto.cipher.hazmat import decrypt_block, encrypt_block
 
 cipher = MAGMA.GOST89_CRYPTOPRO_D
-key = cipher.generate_key()
+key = cipher.generate()
 block = bytes(cipher.block_size)
-assert decrypt_block(key, encrypt_block(key, block, cipher=cipher), cipher=cipher) == block
+assert decrypt_block(key, encrypt_block(key, block)) == block
 ```
 
 Variants: `MAGMA.MAGMA`, `MAGMA.GOST89_CRYPTOPRO_A`, `MAGMA.GOST89_CRYPTOPRO_B`, `MAGMA.GOST89_CRYPTOPRO_C`, `MAGMA.GOST89_CRYPTOPRO_D`.
@@ -21,6 +21,6 @@ All variants use the big-endian key and block byte order of GOST R 34.12-2015. C
 
 
 
-Pass the selector as `cipher=` to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
+Pass the key to any [mode](/docs/cipher). Raw single-block functions live in `oxcrypto.cipher.hazmat`.
 
 The RustCrypto block-ciphers README states that this crate is not implemented in constant time and has no published audit. oxcrypto has not verified its timing behavior.

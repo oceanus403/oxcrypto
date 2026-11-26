@@ -11,7 +11,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
-use super::block::{Block, Cipher, Sizes, Visit, inner_iv, new_cipher, value_error};
+use super::block::{Block, BlockCipherKey, Sizes, Visit, inner_iv, new_cipher, value_error};
 use super::ctr::Ctr;
 
 /// A block mode that processes whole blocks.
@@ -429,17 +429,16 @@ impl Visit for BuildCtr<'_> {
 }
 
 pub(crate) fn block_context(
-    cipher: &Bound<'_, PyAny>,
     mode: BlockMode,
     decrypt: bool,
-    key: &[u8],
+    key: &BlockCipherKey,
     iv: &[u8],
     padding: Padding,
 ) -> PyResult<CipherContext> {
-    let mode = Cipher::extract(cipher)?.visit(BuildBlocks {
+    let mode = key.cipher.visit(BuildBlocks {
         mode,
         decrypt,
-        key,
+        key: &key.bytes,
         iv,
     })?;
     Ok(CipherContext(Mutex::new(Some(Engine::Block {
@@ -451,28 +450,30 @@ pub(crate) fn block_context(
 }
 
 pub(crate) fn stream_context(
-    cipher: &Bound<'_, PyAny>,
     mode: StreamMode,
     decrypt: bool,
-    key: &[u8],
+    key: &BlockCipherKey,
     iv: &[u8],
 ) -> PyResult<CipherContext> {
-    let stream = Cipher::extract(cipher)?.visit(BuildStream {
+    let stream = key.cipher.visit(BuildStream {
         mode,
         decrypt,
-        key,
+        key: &key.bytes,
         iv,
     })?;
     Ok(CipherContext(Mutex::new(Some(Engine::Stream(stream)))))
 }
 
 pub(crate) fn ctr_context(
-    cipher: &Bound<'_, PyAny>,
     flavor: Ctr,
-    key: &[u8],
+    key: &BlockCipherKey,
     iv: &[u8],
 ) -> PyResult<SeekableContext> {
-    let stream = Cipher::extract(cipher)?.visit(BuildCtr { flavor, key, iv })?;
+    let stream = key.cipher.visit(BuildCtr {
+        flavor,
+        key: &key.bytes,
+        iv,
+    })?;
     Ok(SeekableContext::new(stream))
 }
 
@@ -489,44 +490,40 @@ macro_rules! block_mode {
         #[::pyo3::pymethods]
         impl $name {
             /// Encrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, cipher, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
+            #[pyo3(signature = (key, data, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
             fn encrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &$crate::cipher::block::BlockCipherKey,
                 data: &[u8],
-                cipher: &::pyo3::Bound<'py, ::pyo3::PyAny>,
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.encryptor(key, cipher, iv, padding)?.one_shot(py, data)
+                self.encryptor(key, iv, padding)?.one_shot(py, data)
             }
 
             /// Decrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, cipher, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
+            #[pyo3(signature = (key, data, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
             fn decrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &$crate::cipher::block::BlockCipherKey,
                 data: &[u8],
-                cipher: &::pyo3::Bound<'py, ::pyo3::PyAny>,
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.decryptor(key, cipher, iv, padding)?.one_shot(py, data)
+                self.decryptor(key, iv, padding)?.one_shot(py, data)
             }
 
             /// Start a single-use encryption context.
-            #[pyo3(signature = (key, /, *, cipher, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
+            #[pyo3(signature = (key, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
             fn encryptor(
                 &self,
-                key: &[u8],
-                cipher: &::pyo3::Bound<'_, ::pyo3::PyAny>,
+                key: &$crate::cipher::block::BlockCipherKey,
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<$crate::cipher::context::CipherContext> {
                 $crate::cipher::context::block_context(
-                    cipher,
                     $crate::cipher::context::BlockMode::$mode,
                     false,
                     key,
@@ -536,16 +533,14 @@ macro_rules! block_mode {
             }
 
             /// Start a single-use decryption context.
-            #[pyo3(signature = (key, /, *, cipher, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
+            #[pyo3(signature = (key, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
             fn decryptor(
                 &self,
-                key: &[u8],
-                cipher: &::pyo3::Bound<'_, ::pyo3::PyAny>,
+                key: &$crate::cipher::block::BlockCipherKey,
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<$crate::cipher::context::CipherContext> {
                 $crate::cipher::context::block_context(
-                    cipher,
                     $crate::cipher::context::BlockMode::$mode,
                     true,
                     key,
@@ -572,41 +567,37 @@ macro_rules! stream_mode {
         #[::pyo3::pymethods]
         impl $name {
             /// Encrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, cipher, iv))]
+            #[pyo3(signature = (key, data, /, *, iv))]
             fn encrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &$crate::cipher::block::BlockCipherKey,
                 data: &[u8],
-                cipher: &::pyo3::Bound<'py, ::pyo3::PyAny>,
                 iv: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.encryptor(key, cipher, iv)?.one_shot(py, data)
+                self.encryptor(key, iv)?.one_shot(py, data)
             }
 
             /// Decrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, cipher, iv))]
+            #[pyo3(signature = (key, data, /, *, iv))]
             fn decrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &$crate::cipher::block::BlockCipherKey,
                 data: &[u8],
-                cipher: &::pyo3::Bound<'py, ::pyo3::PyAny>,
                 iv: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.decryptor(key, cipher, iv)?.one_shot(py, data)
+                self.decryptor(key, iv)?.one_shot(py, data)
             }
 
             /// Start a single-use encryption context.
-            #[pyo3(signature = (key, /, *, cipher, iv))]
+            #[pyo3(signature = (key, /, *, iv))]
             fn encryptor(
                 &self,
-                key: &[u8],
-                cipher: &::pyo3::Bound<'_, ::pyo3::PyAny>,
+                key: &$crate::cipher::block::BlockCipherKey,
                 iv: &[u8],
             ) -> ::pyo3::PyResult<$crate::cipher::context::CipherContext> {
                 $crate::cipher::context::stream_context(
-                    cipher,
                     $crate::cipher::context::StreamMode::$mode,
                     false,
                     key,
@@ -615,15 +606,13 @@ macro_rules! stream_mode {
             }
 
             /// Start a single-use decryption context.
-            #[pyo3(signature = (key, /, *, cipher, iv))]
+            #[pyo3(signature = (key, /, *, iv))]
             fn decryptor(
                 &self,
-                key: &[u8],
-                cipher: &::pyo3::Bound<'_, ::pyo3::PyAny>,
+                key: &$crate::cipher::block::BlockCipherKey,
                 iv: &[u8],
             ) -> ::pyo3::PyResult<$crate::cipher::context::CipherContext> {
                 $crate::cipher::context::stream_context(
-                    cipher,
                     $crate::cipher::context::StreamMode::$mode,
                     true,
                     key,

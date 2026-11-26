@@ -59,14 +59,14 @@ class BlockCipherTests(unittest.TestCase):
             with self.subTest(cipher=cipher, key=vector["key"]):
                 self.assertEqual(len(plaintext), cipher.block_size)
                 self.assertEqual(
-                    encrypt_block(key, plaintext, cipher=cipher), ciphertext
+                    encrypt_block(cipher.from_bytes(key), plaintext), ciphertext
                 )
                 self.assertEqual(
-                    decrypt_block(key, ciphertext, cipher=cipher), plaintext
+                    decrypt_block(cipher.from_bytes(key), ciphertext), plaintext
                 )
                 self.assertEqual(
                     ECB.ECB.encrypt(
-                        key, plaintext, cipher=cipher, padding=Padding.NONE
+                        cipher.from_bytes(key), plaintext, padding=Padding.NONE
                     ),
                     ciphertext,
                 )
@@ -74,12 +74,12 @@ class BlockCipherTests(unittest.TestCase):
     def test_every_cipher_round_trips(self):
         for cipher in all_ciphers():
             with self.subTest(cipher=cipher):
-                key = cipher.generate_key()
-                self.assertNotEqual(key, cipher.generate_key())
+                key = cipher.generate()
+                self.assertIsNot(key, cipher.generate())
                 block = bytes(range(cipher.block_size))
-                ciphertext = encrypt_block(key, block, cipher=cipher)
+                ciphertext = encrypt_block(key, block)
                 self.assertNotEqual(ciphertext, block)
-                self.assertEqual(decrypt_block(key, ciphertext, cipher=cipher), block)
+                self.assertEqual(decrypt_block(key, ciphertext), block)
 
     def test_selector_sizes(self):
         self.assertEqual((AES.AES128.key_size, AES.AES128.block_size), (16, 16))
@@ -88,16 +88,16 @@ class BlockCipherTests(unittest.TestCase):
 
     def test_invalid_lengths(self):
         with self.assertRaises(ValueError):
-            encrypt_block(bytes(15), bytes(16), cipher=AES.AES128)
+            encrypt_block(AES.AES128.from_bytes(bytes(15)), bytes(16))
         with self.assertRaises(ValueError):
-            encrypt_block(bytes(16), bytes(15), cipher=AES.AES128)
+            encrypt_block(AES.AES128.from_bytes(bytes(16)), bytes(15))
         with self.assertRaises(ValueError):
-            decrypt_block(bytes(16), bytes(17), cipher=AES.AES128)
+            decrypt_block(AES.AES128.from_bytes(bytes(16)), bytes(17))
 
     def test_requires_bytes_and_selector(self):
         with self.assertRaises(TypeError):
-            encrypt_block("key", bytes(16), cipher=AES.AES128)
+            encrypt_block(AES.AES128.from_bytes("key"), bytes(16))
         with self.assertRaises(TypeError):
-            encrypt_block(bytes(16), bytes(16), cipher="AES128")
+            encrypt_block(bytes(16), bytes(16))
         with self.assertRaises(TypeError):
             encrypt_block(bytes(16), bytes(16), AES.AES128)

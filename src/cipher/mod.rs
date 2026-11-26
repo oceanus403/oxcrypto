@@ -36,6 +36,7 @@ mod xtea;
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let cipher = PyModule::new(module.py(), "cipher")?;
+    cipher.add_class::<block::BlockCipherKey>()?;
     cipher.add_class::<aes::Aes>()?;
     cipher.add_class::<aria::Aria>()?;
     cipher.add_class::<belt_block::BeltBlock>()?;

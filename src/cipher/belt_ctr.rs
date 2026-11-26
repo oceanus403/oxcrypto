@@ -3,7 +3,7 @@ use cipher::KeyIvInit;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
-use super::block::value_error;
+use super::block::{BlockCipherKey, Cipher, value_error};
 use super::context::{Keystream, SeekableContext};
 
 /// BelT counter mode (STB 34.101.31) over the BelT block cipher.
@@ -21,7 +21,7 @@ impl BeltCtr {
     fn encrypt<'py>(
         &self,
         py: Python<'py>,
-        key: &[u8],
+        key: &BlockCipherKey,
         data: &[u8],
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
@@ -33,7 +33,7 @@ impl BeltCtr {
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
-        key: &[u8],
+        key: &BlockCipherKey,
         data: &[u8],
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
@@ -42,15 +42,18 @@ impl BeltCtr {
 
     /// Start a seekable encryption context.
     #[pyo3(signature = (key, /, *, iv))]
-    fn encryptor(&self, key: &[u8], iv: &[u8]) -> PyResult<SeekableContext> {
-        let stream = Backend::new_from_slices(key, iv)
-            .map_err(|_| value_error("key must be 32 bytes and IV 16 bytes"))?;
+    fn encryptor(&self, key: &BlockCipherKey, iv: &[u8]) -> PyResult<SeekableContext> {
+        if !matches!(key.cipher, Cipher::BeltBlock(_)) {
+            return Err(value_error("BelT-CTR requires a BelT block cipher key"));
+        }
+        let stream = Backend::new_from_slices(&key.bytes, iv)
+            .map_err(|_| value_error("invalid IV length"))?;
         Ok(SeekableContext::new(Box::new(Keystream(stream))))
     }
 
     /// Start a seekable decryption context.
     #[pyo3(signature = (key, /, *, iv))]
-    fn decryptor(&self, key: &[u8], iv: &[u8]) -> PyResult<SeekableContext> {
+    fn decryptor(&self, key: &BlockCipherKey, iv: &[u8]) -> PyResult<SeekableContext> {
         self.encryptor(key, iv)
     }
 }

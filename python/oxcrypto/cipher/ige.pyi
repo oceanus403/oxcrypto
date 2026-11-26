@@ -1,6 +1,6 @@
 from typing import ClassVar, final
 
-from . import BlockCipher, CipherContext, Padding
+from . import BlockCipherKey, CipherContext, Padding
 
 @final
 class IGE:
@@ -8,27 +8,25 @@ class IGE:
 
     def encrypt(
         self,
-        key: bytes,
+        key: BlockCipherKey,
         data: bytes,
         /,
         *,
-        cipher: BlockCipher,
         iv: bytes,
         padding: Padding = ...,
     ) -> bytes: ...
     def decrypt(
         self,
-        key: bytes,
+        key: BlockCipherKey,
         data: bytes,
         /,
         *,
-        cipher: BlockCipher,
         iv: bytes,
         padding: Padding = ...,
     ) -> bytes: ...
     def encryptor(
-        self, key: bytes, /, *, cipher: BlockCipher, iv: bytes, padding: Padding = ...
+        self, key: BlockCipherKey, /, *, iv: bytes, padding: Padding = ...
     ) -> CipherContext: ...
     def decryptor(
-        self, key: bytes, /, *, cipher: BlockCipher, iv: bytes, padding: Padding = ...
+        self, key: BlockCipherKey, /, *, iv: bytes, padding: Padding = ...
     ) -> CipherContext: ...

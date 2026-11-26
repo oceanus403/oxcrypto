@@ -2,7 +2,7 @@ use cipher::array::Array;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
-use super::block::{Block, Cipher, Visit, new_cipher, value_error};
+use super::block::{Block, BlockCipherKey, Visit, new_cipher, value_error};
 
 struct RawBlock<'a> {
     decrypt: bool,
@@ -29,14 +29,13 @@ impl Visit for RawBlock<'_> {
 fn raw_block<'py>(
     py: Python<'py>,
     decrypt: bool,
-    key: &[u8],
+    key: &BlockCipherKey,
     block: &[u8],
-    cipher: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyBytes>> {
     let mut output = zeroize::Zeroizing::new(block.to_vec());
-    Cipher::extract(cipher)?.visit(RawBlock {
+    key.cipher.visit(RawBlock {
         decrypt,
-        key,
+        key: &key.bytes,
         block: &mut output,
     })?;
     Ok(PyBytes::new(py, &output))
@@ -44,24 +43,22 @@ fn raw_block<'py>(
 
 /// Encrypt exactly one block with the raw block cipher.
 #[pyfunction]
-#[pyo3(signature = (key, block, /, *, cipher))]
+#[pyo3(signature = (key, block, /))]
 pub(crate) fn encrypt_block<'py>(
     py: Python<'py>,
-    key: &[u8],
+    key: &BlockCipherKey,
     block: &[u8],
-    cipher: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyBytes>> {
-    raw_block(py, false, key, block, cipher)
+    raw_block(py, false, key, block)
 }
 
 /// Decrypt exactly one block with the raw block cipher.
 #[pyfunction]
-#[pyo3(signature = (key, block, /, *, cipher))]
+#[pyo3(signature = (key, block, /))]
 pub(crate) fn decrypt_block<'py>(
     py: Python<'py>,
-    key: &[u8],
+    key: &BlockCipherKey,
     block: &[u8],
-    cipher: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyBytes>> {
-    raw_block(py, true, key, block, cipher)
+    raw_block(py, true, key, block)
 }

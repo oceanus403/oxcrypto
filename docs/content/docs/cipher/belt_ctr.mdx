@@ -4,10 +4,11 @@ description: BelT counter mode from STB 34.101.31.
 ---
 
 ```python
+from oxcrypto.cipher.belt_block import BELT_BLOCK
 from oxcrypto.cipher.belt_ctr import BELT_CTR
 
 mode = BELT_CTR.BELT_CTR
-key, iv = bytes(32), bytes(16)
+key, iv = BELT_BLOCK.BELT_BLOCK.generate(), bytes(16)
 ciphertext = mode.encrypt(key, b"hello", iv=iv)
 context = mode.decryptor(key, iv=iv)
 context.seek(1)

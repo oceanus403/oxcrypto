@@ -45,6 +45,9 @@ BlockCipher: TypeAlias = (
 )
 
 @final
+class BlockCipherKey: ...
+
+@final
 class Padding:
     PKCS7: ClassVar[Padding]
     ISO10126: ClassVar[Padding]
