@@ -222,16 +222,16 @@ impl PublicKey {
         message: &[u8],
         context: Option<&[u8]>,
     ) -> PyResult<bool> {
+        let context = context.unwrap_or_default();
+        if context.len() > 255 {
+            return Err(PyValueError::new_err("context must be at most 255 bytes"));
+        }
         if signature.len() != 114 || !has_canonical_sign_byte(signature) {
             return Ok(false);
         }
         let Ok(signature) = Signature::try_from(signature) else {
             return Ok(false);
         };
-        let context = context.unwrap_or_default();
-        if context.len() > 255 {
-            return Err(PyValueError::new_err("context must be at most 255 bytes"));
-        }
         Ok(py
             .detach(|| match self.variant {
                 Variant::Pure => self.key.verify_ctx(&signature, context, message),

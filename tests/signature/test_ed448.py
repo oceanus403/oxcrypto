@@ -57,8 +57,9 @@ def test_context():
         key = algorithm.generate()
         with pytest.raises(ValueError):
             key.sign(b"m", context=bytes(256))
-        with pytest.raises(ValueError):
-            key.public_key().verify(bytes(114), b"m", context=bytes(256))
+        for signature in (b"", bytes(114)):
+            with pytest.raises(ValueError, match="context"):
+                key.public_key().verify(signature, b"m", context=bytes(256))
 
 
 def test_verify_rejects_malformed_signatures():
