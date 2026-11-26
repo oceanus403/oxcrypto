@@ -35,6 +35,25 @@ fn check_format(format: &str, expected: &str) -> PyResult<()> {
 
 #[pymethods]
 impl DsaPrivateKey {
+    /// Return a deterministic RFC 6979 DER signature.
+    #[pyo3(signature = (data, /, *, hash, prehashed = false))]
+    fn sign<'py>(
+        &self,
+        py: Python<'py>,
+        data: &[u8],
+        hash: &Dsa,
+        prehashed: bool,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        with_digest!(hash.hash(), D => {
+            if prehashed {
+                support::check_digest::<D>(data)?;
+                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(data)))
+            } else {
+                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(&D::digest(data))))
+            }
+        })
+    }
+
     /// The matching public key.
     fn public_key(&self) -> DsaPublicKey {
         DsaPublicKey(self.0.verifying_key().clone())
@@ -71,6 +90,26 @@ impl DsaPrivateKey {
 
 #[pymethods]
 impl DsaPublicKey {
+    /// Return whether the DER signature is valid for the data.
+    #[pyo3(signature = (signature, data, /, *, hash, prehashed = false))]
+    fn verify(
+        &self,
+        py: Python<'_>,
+        signature: &[u8],
+        data: &[u8],
+        hash: &Dsa,
+        prehashed: bool,
+    ) -> PyResult<bool> {
+        with_digest!(hash.hash(), D => {
+            if prehashed {
+                support::check_digest::<D>(data)?;
+                Ok(py.detach(|| verify_prehash(&self.0, signature, data)))
+            } else {
+                Ok(py.detach(|| verify_prehash(&self.0, signature, &D::digest(data))))
+            }
+        })
+    }
+
     /// Encode as DER SubjectPublicKeyInfo.
     #[pyo3(signature = (*, format = "spki"))]
     fn to_der<'py>(&self, py: Python<'py>, format: &str) -> PyResult<Bound<'py, PyBytes>> {
@@ -281,63 +320,5 @@ impl Dsa {
             return Err(PyValueError::new_err(r#"PEM label must be "PUBLIC KEY""#));
         }
         decode_public(document.as_bytes()).map(DsaPublicKey)
-    }
-
-    /// Hash `message` and sign it deterministically (RFC 6979). Returns a DER signature.
-    #[pyo3(signature = (private_key, message, /))]
-    fn sign<'py>(
-        &self,
-        py: Python<'py>,
-        private_key: &Bound<'py, DsaPrivateKey>,
-        message: &[u8],
-    ) -> PyResult<Bound<'py, PyBytes>> {
-        let key = &private_key.get().0;
-        with_digest!(self.hash(), D => {
-            signed(py, py.detach(|| key.sign_prehashed_rfc6979::<D>(&D::digest(message))))
-        })
-    }
-
-    /// Sign a digest computed with this variant's hash (RFC 6979).
-    #[pyo3(signature = (private_key, digest, /))]
-    fn sign_prehash<'py>(
-        &self,
-        py: Python<'py>,
-        private_key: &Bound<'py, DsaPrivateKey>,
-        digest: &[u8],
-    ) -> PyResult<Bound<'py, PyBytes>> {
-        with_digest!(self.hash(), D => {
-            support::check_digest::<D>(digest)?;
-            let key = &private_key.get().0;
-            signed(py, py.detach(|| key.sign_prehashed_rfc6979::<D>(digest)))
-        })
-    }
-
-    /// Hash `message` and verify a DER `signature` over it.
-    #[pyo3(signature = (public_key, signature, message, /))]
-    fn verify(
-        &self,
-        py: Python<'_>,
-        public_key: &Bound<'_, DsaPublicKey>,
-        signature: &[u8],
-        message: &[u8],
-    ) -> bool {
-        let key = &public_key.get().0;
-        with_digest!(self.hash(), D => {
-            py.detach(|| verify_prehash(key, signature, &D::digest(message)))
-        })
-    }
-
-    /// Verify a DER `signature` over a digest computed with this variant's hash.
-    #[pyo3(signature = (public_key, signature, digest, /))]
-    fn verify_prehash(
-        &self,
-        py: Python<'_>,
-        public_key: &Bound<'_, DsaPublicKey>,
-        signature: &[u8],
-        digest: &[u8],
-    ) -> PyResult<bool> {
-        let key = &public_key.get().0;
-        with_digest!(self.hash(), D => support::check_digest::<D>(digest))?;
-        Ok(py.detach(|| verify_prehash(key, signature, digest)))
     }
 }

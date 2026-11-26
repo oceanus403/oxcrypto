@@ -9,8 +9,8 @@ from oxcrypto.signature.dsa import DSA
 private_key = DSA.generate(l=2048, n=256)
 public_key = private_key.public_key()
 
-signature = DSA.SHA256.sign(private_key, b"message")
-assert DSA.SHA256.verify(public_key, signature, b"message")
+signature = private_key.sign(b"message", hash=DSA.SHA256)
+assert public_key.verify(signature, b"message", hash=DSA.SHA256)
 ```
 
 > [!WARNING]

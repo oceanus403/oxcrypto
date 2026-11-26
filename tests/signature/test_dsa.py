@@ -49,11 +49,14 @@ def test_wycheproof_verify(group):
         message = bytes.fromhex(test["msg_hex"])
         signature = bytes.fromhex(test["sig_hex"])
         expected = test["result"] == "valid"
-        assert algorithm.verify(public_key, signature, message) is expected, test[
+        assert public_key.verify(signature, message, hash=algorithm) is expected, test[
             "tc_id"
         ]
         prehash = HASHES[group["variant"]](message).digest()
-        assert algorithm.verify_prehash(public_key, signature, prehash) is expected
+        assert (
+            public_key.verify(signature, prehash, hash=algorithm, prehashed=True)
+            is expected
+        )
 
 
 @pytest.mark.parametrize("test", DATA["sign"]["tests"], ids=lambda t: t["variant"])
@@ -62,34 +65,34 @@ def test_rfc6979(test):
     private_key = DSA.load_private_der(bytes.fromhex(test["private_key_pkcs8_hex"]))
     message = bytes.fromhex(test["msg_hex"])
     signature = bytes.fromhex(test["sig_hex"])
-    assert algorithm.sign(private_key, message) == signature
+    assert private_key.sign(message, hash=algorithm) == signature
     prehash = HASHES[test["variant"]](message).digest()
-    assert algorithm.sign_prehash(private_key, prehash) == signature
-    assert algorithm.verify(private_key.public_key(), signature, message)
+    assert private_key.sign(prehash, hash=algorithm, prehashed=True) == signature
+    assert private_key.public_key().verify(signature, message, hash=algorithm)
 
 
 @pytest.mark.parametrize("variant", list(HASHES))
 def test_round_trip(key, variant):
     algorithm = getattr(DSA, variant)
     public_key = key.public_key()
-    signature = algorithm.sign(key, b"message")
-    assert signature == algorithm.sign(key, b"message")
-    assert algorithm.verify(public_key, signature, b"message")
-    assert not algorithm.verify(public_key, signature, b"other")
-    assert not algorithm.verify(public_key, b"", b"message")
-    assert not algorithm.verify(public_key, signature + b"\0", b"message")
+    signature = key.sign(b"message", hash=algorithm)
+    assert signature == key.sign(b"message", hash=algorithm)
+    assert public_key.verify(signature, b"message", hash=algorithm)
+    assert not public_key.verify(signature, b"other", hash=algorithm)
+    assert not public_key.verify(b"", b"message", hash=algorithm)
+    assert not public_key.verify(signature + b"\0", b"message", hash=algorithm)
     prehash = HASHES[variant](b"message").digest()
-    assert algorithm.sign_prehash(key, prehash) == signature
+    assert key.sign(prehash, hash=algorithm, prehashed=True) == signature
     with pytest.raises(ValueError):
-        algorithm.sign_prehash(key, prehash[:-1])
+        key.sign(prehash[:-1], hash=algorithm, prehashed=True)
     with pytest.raises(ValueError):
-        algorithm.verify_prehash(public_key, signature, prehash + b"\0")
+        public_key.verify(signature, prehash + b"\0", hash=algorithm, prehashed=True)
 
 
 def test_generate():
     key = DSA.generate(l=2048, n=224)
-    signature = DSA.SHA224.sign(key, b"message")
-    assert DSA.SHA224.verify(key.public_key(), signature, b"message")
+    signature = key.sign(b"message", hash=DSA.SHA224)
+    assert key.public_key().verify(signature, b"message", hash=DSA.SHA224)
     for l, n in ((1024, 160), (2048, 160), (3072, 224), (4096, 256), (-1, 256)):
         with pytest.raises(ValueError):
             DSA.generate(l=l, n=n)
@@ -180,7 +183,7 @@ def test_narrow_generator(key):
     narrow = tlv(0x30, oid + tlv(0x30, integer(p) + integer(q) + integer(4)))
     y = integer(pow(2, (p - 1) // q, p))
     public_key = DSA.load_public_der(tlv(0x30, narrow + tlv(0x03, b"\0" + y)))
-    assert not DSA.SHA256.verify(public_key, DSA.SHA256.sign(key, b"m"), b"m")
+    assert not public_key.verify(key.sign(b"m", hash=DSA.SHA256), b"m", hash=DSA.SHA256)
     _, _, private = elements(key.to_der())
     public = tlv(0x81, b"\0" + y)
     with pytest.raises(ValueError):
@@ -261,7 +264,7 @@ def test_key_objects(key):
             pickle.dumps(value)
     for bad in ("text", bytearray(b"m"), None):
         with pytest.raises(TypeError):
-            DSA.SHA256.sign(key, bad)
+            key.sign(bad, hash=DSA.SHA256)
     with pytest.raises(TypeError):
-        DSA.SHA256.sign(public_key, b"m")
+        key.sign(b"m", hash=public_key)
     assert DSA.SHA256 != DSA.SHA224
