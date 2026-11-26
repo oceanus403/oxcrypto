@@ -65,9 +65,9 @@ def test_errors():
     key = ED25519.ED25519.generate()
     cert = self_signed(key)
     signed = S.sign(b"m", certificate=cert, private_key=key)
+    assert S.verify(b"\x30\x00", certificate=cert) is False
+    assert S.verify(cert.to_der(), certificate=cert) is False
     for bad in (
-        lambda: S.verify(b"\x30\x00", certificate=cert),
-        lambda: S.verify(cert.to_der(), certificate=cert),
         lambda: S.verify(signed, certificate=cert, content=b"m"),
         lambda: S.verify(
             S.sign(b"m", certificate=cert, private_key=key, detached=True),

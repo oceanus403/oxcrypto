@@ -145,8 +145,13 @@ impl Cms {
         certificate: PyRef<'_, Certificate>,
         content: Option<Vec<u8>>,
     ) -> PyResult<bool> {
-        let signed = parse(signed_data)?;
-        let content = match (encapsulated(&signed)?, content) {
+        let Ok(signed) = parse(signed_data) else {
+            return Ok(false);
+        };
+        let Ok(embedded) = encapsulated(&signed) else {
+            return Ok(false);
+        };
+        let content = match (embedded, content) {
             (Some(_), Some(_)) => {
                 return Err(PyValueError::new_err(
                     "content must be None for encapsulated content",

@@ -33,6 +33,7 @@ certificate itself; validate it with [path validation](./path.mdx).
 
 Signers identified by subject key identifier are skipped, and SignedData
 digests other than SHA-256, SHA-384 and SHA-512 do not verify.
+Malformed SignedData returns `False`.
 
 ## Upstream
 
