@@ -19,12 +19,11 @@ assert unverified_footer(token) == b'{"kid":"1"}'
 assert PASETO.V4_LOCAL.decode(token, key) == b'{"sub":"alice"}'
 ```
 
-The selector fixes the version and purpose. A token with another header
-(`v3.local.` decoded as `V4_LOCAL`, a `public` token decoded as `local`)
-raises `InvalidTag`, and a key of the wrong type raises `TypeError`, so a
-public key cannot be used as a local key. A failed MAC, signature, footer or
-implicit-assertion check raises `InvalidTag`; `verify` returns `False`
-instead. A malformed token raises `ValueError`.
+The selector fixes the version and purpose. `verify()` returns `False` for a
+malformed token, an unexpected version or purpose, or a failed authentication
+check. `decode()` raises `InvalidTag` for these cases. Both methods raise
+`TypeError` for an incompatible key type and `ValueError` for an invalid key
+length.
 
 `footer` is authenticated and sent in the clear. When `decode` gets a
 `footer`, the token's footer must equal it (compared in constant time).

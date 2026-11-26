@@ -115,3 +115,19 @@ def test_version_and_purpose_confusion():
         PASETO.V3_PUBLIC.encode(b"m", ECDSA.P256.generate())
     with pytest.raises(ValueError, match="32 bytes"):
         PASETO.V4_LOCAL.encode(b"m", bytes(16))
+
+
+@pytest.mark.parametrize("selector", [PASETO.V3_LOCAL, PASETO.V4_LOCAL])
+def test_verification_distinguishes_token_failure_from_key_error(selector):
+    key = bytes(32)
+    token = selector.encode(b"message", key)
+    malformed = token[: token.index(".", 3) + 1] + "!"
+
+    assert selector.verify(malformed, key) is False
+    with pytest.raises(InvalidTag, match="base64url"):
+        selector.decode(malformed, key)
+    for message in (token, malformed):
+        with pytest.raises(ValueError, match="32 bytes"):
+            selector.verify(message, bytes(16))
+        with pytest.raises(TypeError):
+            selector.verify(message, "key")

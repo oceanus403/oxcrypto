@@ -195,7 +195,7 @@ impl Paseto {
             return Err(failed());
         }
         let body = Base64UrlUnpadded::decode_vec(body)
-            .map_err(|_| PyValueError::new_err("token body is not base64url"))?;
+            .map_err(|_| InvalidTag::new_err("token body is not base64url"))?;
         match local_key {
             Some(key) => {
                 let tag_size = if self == Self::V3Local { 48 } else { 32 };
@@ -319,7 +319,7 @@ impl Paseto {
     ) -> PyResult<bool> {
         match self.open(py, token, key, footer, implicit_assertion) {
             Ok(_) => Ok(true),
-            Err(error) if error.is_instance_of::<PyValueError>(py) => Ok(false),
+            Err(error) if error.is_instance_of::<InvalidTag>(py) => Ok(false),
             Err(error) => Err(error),
         }
     }
