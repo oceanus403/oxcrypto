@@ -21,11 +21,11 @@ class MlKemTests(unittest.TestCase):
             with self.subTest(source=vector["source"]):
                 if vector["valid"]:
                     self.assertEqual(
-                        algorithm.load_public_key(public).to_bytes(), public
+                        algorithm.load_public_bytes(public).to_bytes(), public
                     )
                 else:
                     with self.assertRaises(ValueError):
-                        algorithm.load_public_key(public)
+                        algorithm.load_public_bytes(public)
 
     def test_key_contract(self):
         for algorithm, sizes in [
@@ -41,9 +41,9 @@ class MlKemTests(unittest.TestCase):
 
     def test_parameter_sets_are_distinct(self):
         seed = bytes(range(64))
-        key = ML_KEM.ML_KEM_512.load_private_key(seed)
-        self.assertNotEqual(key, ML_KEM.ML_KEM_768.load_private_key(seed))
+        key = ML_KEM.ML_KEM_512.load_private_bytes(seed)
+        self.assertNotEqual(key, ML_KEM.ML_KEM_768.load_private_bytes(seed))
         ciphertext, _ = key.public_key().encapsulate()
         with self.assertRaises(ValueError):
-            ML_KEM.ML_KEM_768.load_private_key(seed).decapsulate(ciphertext)
+            ML_KEM.ML_KEM_768.load_private_bytes(seed).decapsulate(ciphertext)
         self.assertEqual(repr(ML_KEM.ML_KEM_768), "ML_KEM.ML_KEM_768")

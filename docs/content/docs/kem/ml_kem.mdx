@@ -19,7 +19,7 @@ assert private_key.decapsulate(ciphertext) == shared_secret
 
 Private keys serialize as the 64-byte seed `d || z` from FIPS 203. The
 expanded decapsulation key format is not accepted; the upstream crate
-deprecates it. `load_public_key` applies the FIPS 203 encapsulation key check
+deprecates it. `load_public_bytes` applies the FIPS 203 encapsulation key check
 and raises `ValueError` for a key that fails it.
 
 - Standard: FIPS 203 (August 2024).

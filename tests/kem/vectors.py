@@ -16,7 +16,7 @@ def check_vectors(test, selector, name):
         algorithm = getattr(selector, vector["variant"])
         with test.subTest(source=vector["source"]):
             private = bytes.fromhex(vector["private_key_hex"])
-            key = algorithm.load_private_key(private)
+            key = algorithm.load_private_bytes(private)
             serialized = vector.get(
                 "serialized_private_key_hex", vector["private_key_hex"]
             )
@@ -24,7 +24,7 @@ def check_vectors(test, selector, name):
             if "public_key_hex" in vector:
                 public = bytes.fromhex(vector["public_key_hex"])
                 test.assertEqual(key.public_key().to_bytes(), public)
-                test.assertEqual(algorithm.load_public_key(public), key.public_key())
+                test.assertEqual(algorithm.load_public_bytes(public), key.public_key())
             if "ciphertext_hex" in vector:
                 ciphertext = bytes.fromhex(vector["ciphertext_hex"])
                 shared = bytes.fromhex(vector["shared_secret_hex"])
@@ -49,13 +49,13 @@ def check_key_contract(test, algorithm, private_type, public_type, sizes):
     test.assertEqual(key.decapsulate(ciphertext), shared)
     test.assertNotEqual(public.encapsulate(), (ciphertext, shared))
 
-    loaded = algorithm.load_private_key(key.to_bytes())
+    loaded = algorithm.load_private_bytes(key.to_bytes())
     test.assertEqual(algorithm.load_private_bytes(key.to_bytes()), loaded)
     test.assertEqual(loaded, key)
     test.assertEqual(loaded.decapsulate(ciphertext), shared)
-    test.assertEqual(algorithm.load_public_key(public.to_bytes()), public)
     test.assertEqual(algorithm.load_public_bytes(public.to_bytes()), public)
-    test.assertEqual(hash(algorithm.load_public_key(public.to_bytes())), hash(public))
+    test.assertEqual(algorithm.load_public_bytes(public.to_bytes()), public)
+    test.assertEqual(hash(algorithm.load_public_bytes(public.to_bytes())), hash(public))
     other = algorithm.generate()
     test.assertNotEqual(other, key)
     test.assertNotEqual(other.public_key(), public)
@@ -73,16 +73,16 @@ def check_key_contract(test, algorithm, private_type, public_type, sizes):
 
     for data in (b"", bytes(private_size + 1)):
         with test.assertRaises(ValueError):
-            algorithm.load_private_key(data)
+            algorithm.load_private_bytes(data)
     for data in (b"", bytes(public_size + 1)):
         with test.assertRaises(ValueError):
-            algorithm.load_public_key(data)
+            algorithm.load_public_bytes(data)
     for data in (b"", ciphertext[:-1], ciphertext + b"\0"):
         with test.assertRaises(ValueError):
             key.decapsulate(data)
     for call in (
-        lambda: algorithm.load_private_key(key.to_bytes().hex()),
-        lambda: algorithm.load_public_key(None),
+        lambda: algorithm.load_private_bytes(key.to_bytes().hex()),
+        lambda: algorithm.load_public_bytes(None),
         lambda: key.decapsulate(list(ciphertext)),
         lambda: key.decapsulate(data=ciphertext),
     ):

@@ -146,9 +146,9 @@ macro_rules! ec_keys {
                 let mut point = vec![4u8];
                 point.extend(fixed(&fields.x, "x", size)?);
                 point.extend(fixed(&fields.y, "y", size)?);
-                return Ok(Py::new(py, selector.public_key_from_bytes(&point)?)?.into_any());
+                return Ok(Py::new(py, selector.load_public_bytes(&point)?)?.into_any());
             }
-            let key = selector.private_key_from_bytes(&secret(&fields.d, "d", size)?)?;
+            let key = selector.load_private_bytes(&secret(&fields.d, "d", size)?)?;
             let public = key.0.public().to_bytes(false);
             for (coordinate, name, expected) in [
                 (&fields.x, "x", &public[1..1 + size]),

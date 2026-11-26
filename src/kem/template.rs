@@ -184,16 +184,6 @@ macro_rules! kem {
                 Ok($private { algorithm: *self, key })
             }
 
-            /// Load a private key from its raw `to_bytes()` encoding.
-            #[pyo3(signature = (data, /))]
-            fn load_private_key(
-                &self,
-                py: ::pyo3::Python<'_>,
-                data: &[u8],
-            ) -> ::pyo3::PyResult<$private> {
-                self.load_private_bytes(py, data)
-            }
-
             /// Load a private key from its raw encoding.
             #[pyo3(signature = (data, /))]
             fn load_private_bytes(
@@ -209,16 +199,6 @@ macro_rules! kem {
                     ))
                 })?;
                 Ok($private { algorithm: *self, key })
-            }
-
-            /// Load a public key from its raw `to_bytes()` encoding.
-            #[pyo3(signature = (data, /))]
-            fn load_public_key(
-                &self,
-                py: ::pyo3::Python<'_>,
-                data: &[u8],
-            ) -> ::pyo3::PyResult<$public> {
-                self.load_public_bytes(py, data)
             }
 
             /// Load a public key from its raw encoding.

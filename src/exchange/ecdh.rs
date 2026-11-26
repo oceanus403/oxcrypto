@@ -122,11 +122,7 @@ macro_rules! ecdh_curves {
 
             /// Load a private key from its big-endian scalar bytes.
             #[pyo3(signature = (data, /))]
-            fn load_private_bytes(&self, data: &[u8]) -> PyResult<EcdhPrivateKey> {
-                self.private_key_from_bytes(data)
-            }
-
-            pub(crate) fn private_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdhPrivateKey> {
+            pub(crate) fn load_private_bytes(&self, data: &[u8]) -> PyResult<EcdhPrivateKey> {
                 Ok(EcdhPrivateKey(match self {
                     $(Self::$variant => {
                         if data.len() != FieldBytes::<$curve>::default().len() {
@@ -141,11 +137,7 @@ macro_rules! ecdh_curves {
 
             /// Load a public key from a compressed or uncompressed SEC1 point.
             #[pyo3(signature = (data, /))]
-            fn load_public_bytes(&self, data: &[u8]) -> PyResult<EcdhPublicKey> {
-                self.public_key_from_bytes(data)
-            }
-
-            pub(crate) fn public_key_from_bytes(&self, data: &[u8]) -> PyResult<EcdhPublicKey> {
+            pub(crate) fn load_public_bytes(&self, data: &[u8]) -> PyResult<EcdhPublicKey> {
                 Ok(EcdhPublicKey(match self {
                     $(Self::$variant => Public::$variant(
                         PublicKey::<$curve>::from_sec1_bytes(data).map_err(invalid("invalid public key"))?,

@@ -36,7 +36,7 @@ upstream `DecapsulationKey` wipes it on drop and the upstream key generation
 wipes its seed intermediates.
 
 Short-lived copies not wiped by the upstream crate: the 32-byte private seed
-copies the `kem` trait adapter makes in `generate` and `load_private_key`,
+copies the `kem` trait adapter makes in `generate` and `load_private_bytes`,
 decapsulation intermediates, and the shared-secret array the adapter returns
 before oxcrypto copies it into a wiped buffer.
 

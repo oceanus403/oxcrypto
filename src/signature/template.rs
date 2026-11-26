@@ -487,10 +487,6 @@ macro_rules! signature_keys {
             /// Load a private key from its raw encoding.
             #[pyo3(signature = (data, /))]
             fn load_private_bytes(&self, py: Python<'_>, data: &[u8]) -> PyResult<$private> {
-                self.load_private_key(py, data)
-            }
-
-            fn load_private_key(&self, py: Python<'_>, data: &[u8]) -> PyResult<$private> {
                 let ops = self.ops();
                 let key = py.detach(|| ops.load_private(data))?;
                 Ok($private {
@@ -502,10 +498,6 @@ macro_rules! signature_keys {
             /// Load a public key from its raw encoding.
             #[pyo3(signature = (data, /))]
             fn load_public_bytes(&self, data: &[u8]) -> PyResult<$public> {
-                self.load_public_key(data)
-            }
-
-            fn load_public_key(&self, data: &[u8]) -> PyResult<$public> {
                 Ok($public {
                     variant: *self,
                     key: self.ops().load_public(data)?,

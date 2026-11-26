@@ -422,7 +422,7 @@ fn ecdh_decrypt(
             .get()
             .0
             .to_bytes(false);
-        let peer = private.get().0.curve().public_key_from_bytes(&peer)?;
+        let peer = private.get().0.curve().load_public_bytes(&peer)?;
         private.get().0.exchange(&peer.0)
     } else if let Ok(private) = key.cast::<x25519::PrivateKey>() {
         let peer = Jwk::X25519.load(py, &epk, false)?;

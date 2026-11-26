@@ -32,4 +32,4 @@ class DhKemTests(unittest.TestCase):
             ),
         ):
             with self.assertRaises(ValueError):
-                DHKEM.X25519_HKDF_SHA256.load_public_key(point)
+                DHKEM.X25519_HKDF_SHA256.load_public_bytes(point)
