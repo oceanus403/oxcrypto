@@ -8,7 +8,10 @@ from oxcrypto.exchange.bign import BIGN
 from oxcrypto.exchange.ecdh import ECDH
 from oxcrypto.exchange.x448 import X448
 from oxcrypto.exchange.x25519 import X25519
+from oxcrypto.kdf.ansi_x963_kdf import ANSI_X963_KDF
+from oxcrypto.kdf.bake_kdf import BAKE_KDF, BELT_KEYREP
 from oxcrypto.kdf.hkdf import HKDF
+from oxcrypto.kdf.one_step_kdf import ONE_STEP_KDF
 from oxcrypto.kem.ml_kem import ML_KEM
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
@@ -134,3 +137,25 @@ def test_wrapped_key_composition(wrapper):
     assert (
         receiver_key.decrypt(nonce, sender_key.encrypt(nonce, b"message")) == b"message"
     )
+
+
+@pytest.mark.parametrize(
+    ("kdf", "options"),
+    [
+        (ANSI_X963_KDF.SHA256, {"shared_info": b"context", "length": 32}),
+        (ONE_STEP_KDF.SHA256, {"other_info": b"context", "length": 32}),
+        (BAKE_KDF.BAKE_KDF, {"info": b"context", "number": 1}),
+        (
+            BELT_KEYREP.BELT_KEYREP,
+            {"level": bytes(12), "header": bytes(16), "length": 32},
+        ),
+    ],
+)
+def test_kdf_secret_matches_bytes(kdf, options):
+    alice = X25519.X25519.generate()
+    bob = X25519.X25519.generate()
+    sender = kdf.derive_secret(alice.exchange_secret(bob.public_key()), **options)
+    receiver = kdf.derive(bob.exchange(alice.public_key()), **options)
+
+    tag = HMAC.SHA256.from_secret(sender).mac(b"message")
+    assert HMAC.SHA256.from_bytes(receiver).verify(b"message", tag)

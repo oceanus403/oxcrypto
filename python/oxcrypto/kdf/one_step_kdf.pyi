@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class ONE_STEP_KDF:
     SHA1: ClassVar[ONE_STEP_KDF]
@@ -17,3 +19,6 @@ class ONE_STEP_KDF:
     def derive(
         self, secret: bytes, /, *, other_info: bytes = b"", length: int
     ) -> bytes: ...
+    def derive_secret(
+        self, secret: SecretBytes, /, *, other_info: bytes = b"", length: int
+    ) -> SecretBytes: ...

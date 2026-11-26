@@ -3,7 +3,7 @@ use hkdf::{GenericHkdf, HmacImpl};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
-use zeroize::{Zeroize, Zeroizing};
+use zeroize::Zeroize;
 
 use super::support;
 use crate::secret::SecretBytes;
@@ -57,10 +57,9 @@ fn derive_secret<H: HmacImpl>(
     length: u128,
 ) -> PyResult<SecretBytes> {
     let length = output_length::<H>(length)?;
-    let mut output = Zeroizing::new(vec![0; length]);
-    py.detach(|| GenericHkdf::<H>::new(salt, ikm).expand(info, &mut output))
-        .map_err(|error| PyValueError::new_err(error.to_string()))?;
-    Ok(SecretBytes(output))
+    support::derive_secret(py, length, |output| {
+        GenericHkdf::<H>::new(salt, ikm).expand(info, output)
+    })
 }
 
 macro_rules! hkdf {

@@ -4,6 +4,8 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
+use crate::secret::SecretBytes;
+
 /// bake-kdf (STB 34.101.66-2014 section 8.1.4).
 #[pyclass(name = "BAKE_KDF", module = "oxcrypto.kdf.bake_kdf", frozen, eq)]
 #[derive(PartialEq)]
@@ -26,6 +28,19 @@ impl BakeKdf {
         let output = Zeroizing::new(py.detach(|| bake_kdf(secret, info, number)));
         Ok(PyBytes::new(py, output.as_slice()))
     }
+
+    /// Derive a 32-byte secret without exporting it to Python bytes.
+    #[pyo3(signature = (secret, /, *, info = b"" as &[u8], number = 0))]
+    fn derive_secret(
+        &self,
+        py: Python<'_>,
+        secret: &SecretBytes,
+        info: &[u8],
+        #[pyo3(from_py_with = crate::int::number)] number: u128,
+    ) -> SecretBytes {
+        let output = Zeroizing::new(py.detach(|| bake_kdf(&secret.0, info, number)));
+        SecretBytes(Zeroizing::new(output.to_vec()))
+    }
 }
 
 /// belt-keyrep (STB 34.101.31-2020 section 8.1.3).
@@ -42,15 +57,14 @@ fn sized<const N: usize>(name: &str, value: &[u8]) -> PyResult<[u8; N]> {
         .map_err(|_| PyValueError::new_err(format!("{name} must be {N} bytes")))
 }
 
-fn keyrep<'py, const N: usize, const M: usize>(
-    py: Python<'py>,
+fn keyrep<const N: usize, const M: usize>(
     key: &[u8],
     d: &[u8; 12],
     i: &[u8; 16],
-) -> PyResult<Bound<'py, PyBytes>> {
+) -> PyResult<SecretBytes> {
     let key = Zeroizing::new(sized::<N>("key", key)?);
     let output = Zeroizing::new(belt_keyrep::<N, M>(&key, d, i));
-    Ok(PyBytes::new(py, output.as_slice()))
+    Ok(SecretBytes(Zeroizing::new(output.to_vec())))
 }
 
 #[pymethods]
@@ -65,19 +79,35 @@ impl BeltKeyrep {
         header: &[u8],
         #[pyo3(from_py_with = crate::int::length)] length: u128,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let d = &sized::<12>("level", level)?;
-        let i = &sized::<16>("header", header)?;
-        match (key.len(), length) {
-            (16, 16) => keyrep::<16, 16>(py, key, d, i),
-            (24, 16) => keyrep::<24, 16>(py, key, d, i),
-            (24, 24) => keyrep::<24, 24>(py, key, d, i),
-            (32, 16) => keyrep::<32, 16>(py, key, d, i),
-            (32, 24) => keyrep::<32, 24>(py, key, d, i),
-            (32, 32) => keyrep::<32, 32>(py, key, d, i),
-            (16 | 24 | 32, _) => Err(PyValueError::new_err(
-                "length must be 16, 24 or 32 and at most the key length",
-            )),
-            _ => Err(PyValueError::new_err("key must be 16, 24 or 32 bytes")),
-        }
+        Ok(PyBytes::new(py, &transform(key, level, header, length)?.0))
+    }
+
+    /// Transform Rust-held key material into another secret.
+    #[pyo3(signature = (key, /, *, level, header, length))]
+    fn derive_secret(
+        &self,
+        key: &SecretBytes,
+        level: &[u8],
+        header: &[u8],
+        #[pyo3(from_py_with = crate::int::length)] length: u128,
+    ) -> PyResult<SecretBytes> {
+        transform(&key.0, level, header, length)
+    }
+}
+
+fn transform(key: &[u8], level: &[u8], header: &[u8], length: u128) -> PyResult<SecretBytes> {
+    let d = &sized::<12>("level", level)?;
+    let i = &sized::<16>("header", header)?;
+    match (key.len(), length) {
+        (16, 16) => keyrep::<16, 16>(key, d, i),
+        (24, 16) => keyrep::<24, 16>(key, d, i),
+        (24, 24) => keyrep::<24, 24>(key, d, i),
+        (32, 16) => keyrep::<32, 16>(key, d, i),
+        (32, 24) => keyrep::<32, 24>(key, d, i),
+        (32, 32) => keyrep::<32, 32>(key, d, i),
+        (16 | 24 | 32, _) => Err(PyValueError::new_err(
+            "length must be 16, 24 or 32 and at most the key length",
+        )),
+        _ => Err(PyValueError::new_err("key must be 16, 24 or 32 bytes")),
     }
 }
