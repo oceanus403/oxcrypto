@@ -10,6 +10,9 @@ against the limit of each standard and raise `ValueError` when out of range.
 These functions expect high-entropy input such as a Diffie-Hellman shared
 secret. Use the [password hashing](../password/index.mdx) family for passwords.
 
+Use `KeyDerivationFunction` from `oxcrypto.kdf` in generic functions that
+accept KDF selectors and forward their keyword options.
+
 ## Algorithms
 
 - [HKDF](./hkdf.mdx) Extract-and-expand KDF (RFC 5869) over every fixed-output hash in `oxcrypto.hash`.
