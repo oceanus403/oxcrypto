@@ -6,6 +6,9 @@ use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
 use crate::errors::InvalidTag;
+use crate::secret::SecretBytes;
+
+use super::key_material;
 
 /// AES key wrap (RFC 3394) and key wrap with padding (RFC 5649).
 #[pyclass(name = "AES_KW", module = "oxcrypto.keywrap.aes_kw", frozen, eq)]
@@ -81,7 +84,14 @@ impl AesKw {
 impl AesKw {
     /// Wrap key material under a key-encryption key.
     #[pyo3(signature = (kek, key, /))]
-    fn wrap<'py>(&self, py: Python<'py>, kek: &[u8], key: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
+    fn wrap<'py>(
+        &self,
+        py: Python<'py>,
+        kek: &Bound<'_, PyAny>,
+        key: &Bound<'_, PyAny>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let key = key_material(key)?;
+        let kek = key_material(kek)?;
         if key.len() < self.min_key_len() {
             return Err(error(Error::InvalidDataSize));
         }
@@ -94,14 +104,21 @@ impl AesKw {
         Ok(PyBytes::new(py, &output[..length]))
     }
 
-    /// Unwrap key material; raises `oxcrypto.InvalidTag` if the integrity check fails.
+    /// Unwrap key material into Python bytes.
     #[pyo3(signature = (kek, wrapped, /))]
     fn unwrap<'py>(
         &self,
         py: Python<'py>,
-        kek: &[u8],
+        kek: &Bound<'_, PyAny>,
         wrapped: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
+        Ok(PyBytes::new(py, &self.unwrap_secret(kek, wrapped)?.0))
+    }
+
+    /// Unwrap key material; raises `oxcrypto.InvalidTag` if the integrity check fails.
+    #[pyo3(signature = (kek, wrapped, /))]
+    fn unwrap_secret(&self, kek: &Bound<'_, PyAny>, wrapped: &[u8]) -> PyResult<SecretBytes> {
+        let kek = key_material(kek)?;
         if wrapped.len() < self.min_key_len().div_ceil(8) * 8 + 8 {
             return Err(error(Error::InvalidDataSize));
         }
@@ -114,6 +131,7 @@ impl AesKw {
         if length < self.min_key_len() {
             return Err(error(Error::IntegrityCheckFailed));
         }
-        Ok(PyBytes::new(py, &output[..length]))
+        output.truncate(length);
+        Ok(SecretBytes(output))
     }
 }

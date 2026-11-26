@@ -10,6 +10,8 @@ from oxcrypto.exchange.x448 import X448
 from oxcrypto.exchange.x25519 import X25519
 from oxcrypto.kdf.hkdf import HKDF
 from oxcrypto.kem.ml_kem import ML_KEM
+from oxcrypto.keywrap.aes_kw import AES_KW
+from oxcrypto.keywrap.belt_kwp import BELT_KWP
 from oxcrypto.mac.hmac import HMAC
 from oxcrypto.stream.chacha20 import CHACHA
 
@@ -107,3 +109,28 @@ def test_key_exchange_to_stream_cipher():
     nonce = bytes(12)
     ciphertext = sender_key.apply_keystream(nonce, b"message")
     assert recipient_key.new(nonce).apply_keystream(ciphertext) == b"message"
+
+
+@pytest.mark.parametrize(
+    "wrapper", [AES_KW.KW_AES256, AES_KW.KWP_AES256, BELT_KWP.BELT_KWP]
+)
+def test_wrapped_key_composition(wrapper):
+    recipient = ML_KEM.ML_KEM_768.generate()
+    ciphertext, sender = recipient.public_key().encapsulate_secret()
+    receiver = recipient.decapsulate_secret(ciphertext)
+    sender_kek, receiver_kek = (
+        HKDF.SHA256.derive_secret(secret, info=b"wrapping key", length=32)
+        for secret in (sender, receiver)
+    )
+    material = HKDF.SHA256.derive_secret(sender, info=b"session key", length=32)
+
+    wrapped = wrapper.wrap(sender_kek, material)
+    sender_key = AES_GCM.AES256.from_secret(material)
+    receiver_key = AES_GCM.AES256.from_secret(
+        wrapper.unwrap_secret(receiver_kek, wrapped)
+    )
+
+    nonce = bytes(12)
+    assert (
+        receiver_key.decrypt(nonce, sender_key.encrypt(nonce, b"message")) == b"message"
+    )

@@ -6,6 +6,9 @@ use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
 use crate::errors::InvalidTag;
+use crate::secret::SecretBytes;
+
+use super::key_material;
 
 /// BelT key wrap (STB 34.101.31) with a 16-byte header.
 #[pyclass(name = "BELT_KWP", module = "oxcrypto.keywrap.belt_kwp", frozen, eq)]
@@ -38,30 +41,47 @@ impl BeltKwp {
     fn wrap<'py>(
         &self,
         py: Python<'py>,
-        kek: &[u8],
-        key: &[u8],
+        kek: &Bound<'_, PyAny>,
+        key: &Bound<'_, PyAny>,
         header: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let (kw, header) = setup(kek, header)?;
+        let key = key_material(key)?;
+        let (kw, header) = setup(key_material(kek)?, header)?;
         let mut output = vec![0; key.len() + 16];
         let wrapped = kw.wrap_key(key, &header, &mut output).map_err(error)?;
         Ok(PyBytes::new(py, wrapped))
     }
 
-    /// Unwrap key material; raises `oxcrypto.InvalidTag` if the header does not verify.
+    /// Unwrap key material into Python bytes.
     #[pyo3(signature = (kek, wrapped, /, *, header = [0; 16].as_slice()))]
     fn unwrap<'py>(
         &self,
         py: Python<'py>,
-        kek: &[u8],
+        kek: &Bound<'_, PyAny>,
         wrapped: &[u8],
         header: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let (kw, header) = setup(kek, header)?;
+        Ok(PyBytes::new(
+            py,
+            &self.unwrap_secret(kek, wrapped, header)?.0,
+        ))
+    }
+
+    /// Unwrap key material; raises `oxcrypto.InvalidTag` if the header does not verify.
+    #[pyo3(signature = (kek, wrapped, /, *, header = [0; 16].as_slice()))]
+    fn unwrap_secret(
+        &self,
+        kek: &Bound<'_, PyAny>,
+        wrapped: &[u8],
+        header: &[u8],
+    ) -> PyResult<SecretBytes> {
+        let (kw, header) = setup(key_material(kek)?, header)?;
         let mut output = Zeroizing::new(vec![0; wrapped.len()]);
-        let key = kw
+        let length = kw
             .unwrap_key(wrapped, &header, &mut output)
-            .map_err(error)?;
-        Ok(PyBytes::new(py, key))
+            .map_err(error)?
+            .len();
+        output.truncate(length);
+        Ok(SecretBytes(output))
     }
 }

@@ -3,7 +3,11 @@ title: Key wrapping
 description: Encrypt key material under a key-encryption key.
 ---
 
-`wrap(kek, key)` returns the wrapped key and `unwrap(kek, wrapped)` returns the key. If the integrity check fails, `unwrap` raises `oxcrypto.InvalidTag` and returns nothing.
+`wrap(kek, key)` accepts `bytes` or `SecretBytes` for either key and
+returns the wrapped key as bytes. `unwrap_secret(kek, wrapped)` returns
+`SecretBytes`, ready for a cipher or MAC's `from_secret()`.
+Use `unwrap(kek, wrapped)` when you need Python bytes. Both unwrap methods
+raise `oxcrypto.InvalidTag` when the integrity check fails.
 
 - [AES-KW and AES-KWP](/docs/keywrap/aes_kw) from RFC 3394, RFC 5649 and NIST SP 800-38F.
 - [BelT-KWP](/docs/keywrap/belt_kwp) from STB 34.101.31-2020.
