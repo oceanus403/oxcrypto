@@ -54,6 +54,19 @@ fn pkcs1_password(password: Option<&[u8]>) -> PyResult<()> {
 
 #[pymethods]
 impl RsaPrivateKey {
+    /// Decrypt ciphertext with the selected RSA encryption scheme.
+    #[pyo3(signature = (ciphertext, /, *, scheme, label = None, mgf1_hash = None))]
+    fn decrypt<'py>(
+        &self,
+        py: Python<'py>,
+        ciphertext: &[u8],
+        scheme: &crate::encryption::rsa::Rsa,
+        label: Option<&[u8]>,
+        mgf1_hash: Option<&Bound<'_, crate::encryption::rsa::Rsa>>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        scheme.decrypt(py, &self.0, ciphertext, label, mgf1_hash)
+    }
+
     /// Sign data using the selected RFC 8017 scheme.
     #[pyo3(signature = (data, /, *, scheme, prehashed = false, salt_length = None))]
     fn sign<'py>(
@@ -139,6 +152,19 @@ impl RsaPrivateKey {
 
 #[pymethods]
 impl RsaPublicKey {
+    /// Encrypt plaintext with the selected RSA encryption scheme.
+    #[pyo3(signature = (plaintext, /, *, scheme, label = None, mgf1_hash = None))]
+    fn encrypt<'py>(
+        &self,
+        py: Python<'py>,
+        plaintext: &[u8],
+        scheme: &crate::encryption::rsa::Rsa,
+        label: Option<&[u8]>,
+        mgf1_hash: Option<&Bound<'_, crate::encryption::rsa::Rsa>>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        scheme.encrypt(py, &self.0, plaintext, label, mgf1_hash)
+    }
+
     /// Return whether the signature is valid for the data under the selected scheme.
     #[pyo3(signature = (signature, data, /, *, scheme, prehashed = false, salt_length = None))]
     fn verify(

@@ -1,7 +1,18 @@
 from typing import ClassVar, Literal, final
 
+from oxcrypto.encryption.rsa import RSA as EncryptionScheme
+
 @final
 class RSAPublicKey:
+    def encrypt(
+        self,
+        plaintext: bytes,
+        /,
+        *,
+        scheme: EncryptionScheme,
+        label: bytes | None = None,
+        mgf1_hash: EncryptionScheme | None = None,
+    ) -> bytes: ...
     def verify(
         self,
         signature: bytes,
@@ -21,6 +32,15 @@ class RSAPublicKey:
 
 @final
 class RSAPrivateKey:
+    def decrypt(
+        self,
+        ciphertext: bytes,
+        /,
+        *,
+        scheme: EncryptionScheme,
+        label: bytes | None = None,
+        mgf1_hash: EncryptionScheme | None = None,
+    ) -> bytes: ...
     def sign(
         self,
         data: bytes,

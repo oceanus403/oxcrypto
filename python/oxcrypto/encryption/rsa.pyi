@@ -47,21 +47,3 @@ class RSA:
     def load_public_pem(
         data: bytes, /, *, format: Literal["spki", "pkcs1"] = "spki"
     ) -> RSAPublicKey: ...
-    def encrypt(
-        self,
-        public_key: RSAPublicKey,
-        plaintext: bytes,
-        /,
-        *,
-        label: bytes | None = None,
-        mgf1_hash: RSA | None = None,
-    ) -> bytes: ...
-    def decrypt(
-        self,
-        private_key: RSAPrivateKey,
-        ciphertext: bytes,
-        /,
-        *,
-        label: bytes | None = None,
-        mgf1_hash: RSA | None = None,
-    ) -> bytes: ...

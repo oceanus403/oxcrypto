@@ -9,11 +9,11 @@ from oxcrypto.encryption.rsa import RSA
 private_key = RSA.generate(bits=3072)
 public_key = private_key.public_key()
 
-ciphertext = RSA.OAEP_SHA256.encrypt(public_key, b"secret", label=b"context")
-assert RSA.OAEP_SHA256.decrypt(private_key, ciphertext, label=b"context") == b"secret"
+ciphertext = public_key.encrypt(b'secret', scheme=RSA.OAEP_SHA256, label=b'context')
+assert private_key.decrypt(ciphertext, scheme=RSA.OAEP_SHA256, label=b'context') == b"secret"
 
-legacy = RSA.OAEP_SHA256.encrypt(public_key, b"secret", mgf1_hash=RSA.OAEP_SHA1)
-assert RSA.OAEP_SHA256.decrypt(private_key, legacy, mgf1_hash=RSA.OAEP_SHA1) == b"secret"
+legacy = public_key.encrypt(b'secret', scheme=RSA.OAEP_SHA256, mgf1_hash=RSA.OAEP_SHA1)
+assert private_key.decrypt(legacy, scheme=RSA.OAEP_SHA256, mgf1_hash=RSA.OAEP_SHA1) == b"secret"
 ```
 
 `OAEP_<HASH>` variants use `SHA1`, `SHA224`, `SHA256`, `SHA384`, `SHA512`,

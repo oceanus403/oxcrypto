@@ -5,7 +5,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use rsa::{Oaep, Pkcs1v15Encrypt};
 
-use crate::signature::rsa::{RsaPrivateKey, RsaPublicKey, rsa_selector};
+use crate::signature::rsa::rsa_selector;
 use crate::signature::support::{Hash, value_error, with_digest};
 
 macro_rules! encryption_variants {
@@ -13,7 +13,7 @@ macro_rules! encryption_variants {
         /// RSA encryption schemes (RFC 8017): RSAES-OAEP with MGF1 and legacy RSAES-PKCS1-v1_5.
         #[pyclass(name = "RSA", module = "oxcrypto.encryption.rsa", frozen, eq)]
         #[derive(PartialEq)]
-        pub(super) enum Rsa {
+        pub(crate) enum Rsa {
             $(#[pyo3(name = $python_name)] $variant),+
         }
 
@@ -88,22 +88,24 @@ fn decryption_failed(_: rsa::Error) -> PyErr {
     PyValueError::new_err("decryption failed")
 }
 
-rsa_selector!(Rsa {
+rsa_selector!(Rsa {});
+
+impl Rsa {
     /// Encrypt `plaintext` with the operating system CSPRNG.
-    #[pyo3(signature = (public_key, plaintext, /, *, label = None, mgf1_hash = None))]
-    fn encrypt<'py>(
+    pub(crate) fn encrypt<'py>(
         &self,
         py: Python<'py>,
-        public_key: &Bound<'py, RsaPublicKey>,
+        key: &rsa::PublicKey,
         plaintext: &[u8],
         label: Option<&[u8]>,
         mgf1_hash: Option<&Bound<'_, Rsa>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let key = &public_key.get().0;
         let ciphertext = match oaep(self, label, mgf1_hash)? {
-            Some(OaepParameters { hash, mgf1, label }) => with_digest!(hash, D => with_digest!(mgf1, M => {
-                py.detach(|| key.encrypt(&mut SysRng, padding::<D, M>(label), plaintext))
-            })),
+            Some(OaepParameters { hash, mgf1, label }) => {
+                with_digest!(hash, D => with_digest!(mgf1, M => {
+                    py.detach(|| key.encrypt(&mut SysRng, padding::<D, M>(label), plaintext))
+                }))
+            }
             None => py.detach(|| key.encrypt(&mut SysRng, Pkcs1v15Encrypt, plaintext)),
         }
         .map_err(value_error)?;
@@ -112,25 +114,25 @@ rsa_selector!(Rsa {
 
     /// Decrypt `ciphertext`. PKCS#1 v1.5 uses implicit rejection: invalid padding returns
     /// a deterministic pseudorandom message instead of raising.
-    #[pyo3(signature = (private_key, ciphertext, /, *, label = None, mgf1_hash = None))]
-    fn decrypt<'py>(
+    pub(crate) fn decrypt<'py>(
         &self,
         py: Python<'py>,
-        private_key: &Bound<'py, RsaPrivateKey>,
+        key: &rsa::PrivateKey,
         ciphertext: &[u8],
         label: Option<&[u8]>,
         mgf1_hash: Option<&Bound<'_, Rsa>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let key = &private_key.get().0;
         let plaintext = zeroize::Zeroizing::new(
             match oaep(self, label, mgf1_hash)? {
-                Some(OaepParameters { hash, mgf1, label }) => with_digest!(hash, D => with_digest!(mgf1, M => {
-                    py.detach(|| key.decrypt(padding::<D, M>(label), ciphertext))
-                })),
+                Some(OaepParameters { hash, mgf1, label }) => {
+                    with_digest!(hash, D => with_digest!(mgf1, M => {
+                        py.detach(|| key.decrypt(padding::<D, M>(label), ciphertext))
+                    }))
+                }
                 None => py.detach(|| key.decrypt(Pkcs1v15Encrypt, ciphertext)),
             }
             .map_err(decryption_failed)?,
         );
         Ok(PyBytes::new(py, &plaintext))
     }
-});
+}
