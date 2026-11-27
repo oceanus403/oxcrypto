@@ -8,8 +8,8 @@ from oxcrypto.otp.totp import TOTP
 
 secret = b"12345678901234567890"
 assert TOTP.SHA1.generate(secret, time=59, digits=8) == "94287082"
-assert TOTP.SHA1.verify(secret, "94287082", time=89, digits=8)
-assert TOTP.SHA1.match(secret, "94287082", time=89, digits=8) == 1
+assert TOTP.SHA1.verify("94287082", secret, time=89, digits=8)
+assert TOTP.SHA1.match("94287082", secret, time=89, digits=8) == 1
 ```
 
 `time` is Unix time in seconds and defaults to the system clock. `verify` and
@@ -30,6 +30,6 @@ time to reject reuse. Test the result with `is not None`, because step 0 is
 
 ```python
 generate(secret: bytes, /, *, time: int | None = None, digits: int = 6, period: int = 30) -> str
-verify(secret: bytes, token: str, /, *, time: int | None = None, digits: int = 6, period: int = 30, skew: int = 1) -> bool
-match(secret: bytes, token: str, /, *, time: int | None = None, digits: int = 6, period: int = 30, skew: int = 1) -> int | None
+verify(token: str, secret: bytes, /, *, time: int | None = None, digits: int = 6, period: int = 30, skew: int = 1) -> bool
+match(token: str, secret: bytes, /, *, time: int | None = None, digits: int = 6, period: int = 30, skew: int = 1) -> int | None
 ```

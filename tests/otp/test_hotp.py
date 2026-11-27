@@ -14,9 +14,9 @@ SECRET = RFC4226["secret"].encode()
 @pytest.mark.parametrize("vector", RFC4226["vectors"], ids=lambda v: str(v["counter"]))
 def test_rfc4226(vector):
     assert HOTP.SHA1.generate(SECRET, counter=vector["counter"]) == vector["token"]
-    assert HOTP.SHA1.verify(SECRET, vector["token"], counter=vector["counter"])
+    assert HOTP.SHA1.verify(vector["token"], SECRET, counter=vector["counter"])
     assert (
-        HOTP.SHA1.match(SECRET, vector["token"], counter=vector["counter"])
+        HOTP.SHA1.match(vector["token"], SECRET, counter=vector["counter"])
         == vector["counter"]
     )
 
@@ -27,42 +27,42 @@ def test_rfc6238_counters(vector):
     secret = vector["secret"].encode()
     counter = vector["time"] // 30
     assert algorithm.generate(secret, counter=counter, digits=8) == vector["token"]
-    assert algorithm.verify(secret, vector["token"], counter=counter, digits=8)
+    assert algorithm.verify(vector["token"], secret, counter=counter, digits=8)
     assert (
-        algorithm.match(secret, vector["token"], counter=counter, digits=8) == counter
+        algorithm.match(vector["token"], secret, counter=counter, digits=8) == counter
     )
 
 
 def test_window():
     token = RFC4226["vectors"][5]["token"]
-    assert HOTP.SHA1.match(SECRET, token, counter=2) is None
-    assert HOTP.SHA1.match(SECRET, token, counter=2, window=2) is None
-    assert HOTP.SHA1.match(SECRET, token, counter=2, window=3) == 5
-    assert HOTP.SHA1.match(SECRET, token, counter=6, window=10) is None
-    assert HOTP.SHA1.verify(SECRET, token, counter=2, window=3) is True
-    assert HOTP.SHA1.verify(SECRET, token, counter=6, window=10) is False
+    assert HOTP.SHA1.match(token, SECRET, counter=2) is None
+    assert HOTP.SHA1.match(token, SECRET, counter=2, window=2) is None
+    assert HOTP.SHA1.match(token, SECRET, counter=2, window=3) == 5
+    assert HOTP.SHA1.match(token, SECRET, counter=6, window=10) is None
+    assert HOTP.SHA1.verify(token, SECRET, counter=2, window=3) is True
+    assert HOTP.SHA1.verify(token, SECRET, counter=6, window=10) is False
 
 
 def test_counter_zero():
     token = RFC4226["vectors"][0]["token"]
-    assert HOTP.SHA1.verify(SECRET, token, counter=0) is True
-    assert HOTP.SHA1.match(SECRET, token, counter=0) == 0
-    assert HOTP.SHA1.match(SECRET, token, counter=0) is not None
+    assert HOTP.SHA1.verify(token, SECRET, counter=0) is True
+    assert HOTP.SHA1.match(token, SECRET, counter=0) == 0
+    assert HOTP.SHA1.match(token, SECRET, counter=0) is not None
 
 
 def test_replay():
     token = RFC4226["vectors"][3]["token"]
-    accepted = HOTP.SHA1.match(SECRET, token, counter=0, window=5)
+    accepted = HOTP.SHA1.match(token, SECRET, counter=0, window=5)
     assert accepted == 3
-    assert HOTP.SHA1.match(SECRET, token, counter=accepted + 1, window=5) is None
+    assert HOTP.SHA1.match(token, SECRET, counter=accepted + 1, window=5) is None
 
 
 @pytest.mark.parametrize(
     "token", ["000000", "75522", "7552240", "+55224", "７５５２２４"]
 )
 def test_rejects_wrong_token(token):
-    assert HOTP.SHA1.verify(SECRET, token, counter=0) is False
-    assert HOTP.SHA1.match(SECRET, token, counter=0) is None
+    assert HOTP.SHA1.verify(token, SECRET, counter=0) is False
+    assert HOTP.SHA1.match(token, SECRET, counter=0) is None
 
 
 def test_selectors_differ():
@@ -85,17 +85,17 @@ def test_short_secret():
 
 def test_counter_overflow():
     with pytest.raises(ValueError, match="counter"):
-        HOTP.SHA1.match(SECRET, "755224", counter=2**64 - 1, window=1)
-    assert HOTP.SHA1.match(SECRET, "000000", counter=2**64 - 1) in (None, 2**64 - 1)
+        HOTP.SHA1.match("755224", SECRET, counter=2**64 - 1, window=1)
+    assert HOTP.SHA1.match("000000", SECRET, counter=2**64 - 1) in (None, 2**64 - 1)
 
 
 def test_types():
     with pytest.raises(TypeError):
         HOTP.SHA1.generate("secret" * 3, counter=0)
     with pytest.raises(TypeError):
-        HOTP.SHA1.verify(SECRET, b"755224", counter=0)
+        HOTP.SHA1.verify(b"755224", SECRET, counter=0)
     with pytest.raises(TypeError):
-        HOTP.SHA1.match(SECRET, "755224", 0)
+        HOTP.SHA1.match("755224", SECRET, 0)
     with pytest.raises(TypeError):
         HOTP.SHA1.generate(SECRET, 0)
     with pytest.raises(TypeError):

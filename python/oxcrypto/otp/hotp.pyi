@@ -9,8 +9,8 @@ class HOTP:
     def generate(self, secret: bytes, /, *, counter: int, digits: int = 6) -> str: ...
     def verify(
         self,
-        secret: bytes,
         token: str,
+        secret: bytes,
         /,
         *,
         counter: int,
@@ -19,8 +19,8 @@ class HOTP:
     ) -> bool: ...
     def match(
         self,
-        secret: bytes,
         token: str,
+        secret: bytes,
         /,
         *,
         counter: int,

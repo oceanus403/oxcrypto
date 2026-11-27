@@ -17,8 +17,8 @@ class TOTP:
     ) -> str: ...
     def verify(
         self,
-        secret: bytes,
         token: str,
+        secret: bytes,
         /,
         *,
         time: int | None = None,
@@ -28,8 +28,8 @@ class TOTP:
     ) -> bool: ...
     def match(
         self,
-        secret: bytes,
         token: str,
+        secret: bytes,
         /,
         *,
         time: int | None = None,

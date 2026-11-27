@@ -5,16 +5,16 @@ from oxcrypto.otp.totp import TOTP
 SECRET = bytes(20)
 OPTIONS = {}
 for method in ("generate", "verify", "match"):
-    token = () if method == "generate" else ("000000",)
+    args = (SECRET,) if method == "generate" else ("000000", SECRET)
     hotp = ["counter", "digits"] + ([] if method == "generate" else ["window"])
     totp = ["time", "digits", "period"] + ([] if method == "generate" else ["skew"])
     for option in hotp:
-        OPTIONS[f"HOTP.{method}({option})"] = lambda n, m=method, t=token, o=option: (
-            getattr(HOTP.SHA1, m)(SECRET, *t, **{"counter": 0, o: n})
+        OPTIONS[f"HOTP.{method}({option})"] = lambda n, m=method, a=args, o=option: (
+            getattr(HOTP.SHA1, m)(*a, **{"counter": 0, o: n})
         )
     for option in totp:
-        OPTIONS[f"TOTP.{method}({option})"] = lambda n, m=method, t=token, o=option: (
-            getattr(TOTP.SHA1, m)(SECRET, *t, **{o: n})
+        OPTIONS[f"TOTP.{method}({option})"] = lambda n, m=method, a=args, o=option: (
+            getattr(TOTP.SHA1, m)(*a, **{o: n})
         )
 
 

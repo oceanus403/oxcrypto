@@ -16,7 +16,7 @@ from oxcrypto.random import bytes as random_bytes
 
 secret = random_bytes(20)
 code = TOTP.SHA1.generate(secret)
-assert TOTP.SHA1.verify(secret, code)
+assert TOTP.SHA1.verify(code, secret)
 ```
 
 ## Algorithms

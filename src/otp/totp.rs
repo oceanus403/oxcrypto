@@ -74,28 +74,28 @@ impl Hotp {
     /// Return whether `token` is the value of a counter in `counter..=counter + window`.
     ///
     /// Does not track accepted counters; use `match` to reject reuse.
-    #[pyo3(signature = (secret, token, /, *, counter, digits = 6, window = 0))]
+    #[pyo3(signature = (token, secret, /, *, counter, digits = 6, window = 0))]
     fn verify(
         &self,
-        secret: &[u8],
         token: &str,
+        secret: &[u8],
         #[pyo3(from_py_with = crate::int::counter)] counter: u64,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::window)] window: u16,
     ) -> PyResult<bool> {
         Ok(self
-            .matched(secret, token, counter, digits, window)?
+            .matched(token, secret, counter, digits, window)?
             .is_some())
     }
 
     /// Return the first counter in `counter..=counter + window` whose value equals `token`.
     ///
     /// Store the result and pass a larger `counter` next time to reject reuse.
-    #[pyo3(name = "match", signature = (secret, token, /, *, counter, digits = 6, window = 0))]
+    #[pyo3(name = "match", signature = (token, secret, /, *, counter, digits = 6, window = 0))]
     fn matched(
         &self,
-        secret: &[u8],
         token: &str,
+        secret: &[u8],
         #[pyo3(from_py_with = crate::int::counter)] counter: u64,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::window)] window: u16,
@@ -141,29 +141,29 @@ impl TotpFunction {
     /// Return whether `token` is the value within `skew` steps of `time` (default: now).
     ///
     /// Does not track accepted time steps; use `match` to reject reuse.
-    #[pyo3(signature = (secret, token, /, *, time = None, digits = 6, period = 30, skew = 1))]
+    #[pyo3(signature = (token, secret, /, *, time = None, digits = 6, period = 30, skew = 1))]
     fn verify(
         &self,
-        secret: &[u8],
         token: &str,
+        secret: &[u8],
         #[pyo3(from_py_with = crate::int::time)] time: Option<u64>,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::period)] period: u64,
         #[pyo3(from_py_with = crate::int::skew)] skew: u16,
     ) -> PyResult<bool> {
         Ok(self
-            .matched(secret, token, time, digits, period, skew)?
+            .matched(token, secret, time, digits, period, skew)?
             .is_some())
     }
 
     /// Return the time step within `skew` steps of `time` (default: now) whose value equals `token`.
     ///
     /// Store the result and accept only larger time steps next time to reject reuse.
-    #[pyo3(name = "match", signature = (secret, token, /, *, time = None, digits = 6, period = 30, skew = 1))]
+    #[pyo3(name = "match", signature = (token, secret, /, *, time = None, digits = 6, period = 30, skew = 1))]
     fn matched(
         &self,
-        secret: &[u8],
         token: &str,
+        secret: &[u8],
         #[pyo3(from_py_with = crate::int::time)] time: Option<u64>,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::period)] period: u64,
