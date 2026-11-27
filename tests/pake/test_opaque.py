@@ -8,11 +8,26 @@ import copy
 import json
 import pickle
 import unittest
+from inspect import Parameter, signature
 from pathlib import Path
 
 from oxcrypto import InvalidTag
-from oxcrypto.pake.opaque import OPAQUE, ClientLogin, ServerSetup
+from oxcrypto.pake.opaque import OPAQUE, ClientLogin, ServerLogin, ServerSetup
 from oxcrypto.password.argon2 import Parameters
+
+
+def test_positional_only_inputs():
+    for method, argument in (
+        (OPAQUE.load_server_setup, "data"),
+        (OPAQUE.start_registration, "password"),
+        (OPAQUE.start_login, "password"),
+        (OPAQUE.load_client_registration, "data"),
+        (OPAQUE.load_client_login, "data"),
+        (OPAQUE.load_server_login, "data"),
+        (ServerLogin.finish, "ke3"),
+    ):
+        assert signature(method).parameters[argument].kind is Parameter.POSITIONAL_ONLY
+
 
 VECTORS = json.loads(
     (

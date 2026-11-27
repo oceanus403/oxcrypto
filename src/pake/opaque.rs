@@ -232,6 +232,7 @@ impl Opaque {
         }
     }
 
+    #[pyo3(signature = (data, /))]
     fn load_server_setup(&self, data: &[u8]) -> PyResult<ServerSetup> {
         let setup: Boxed = with_suite!(self, |CS| Box::new(parse!(
             opaque_ke::ServerSetup<CS>,
@@ -244,6 +245,7 @@ impl Opaque {
     }
 
     /// Client registration round 1: returns the state and the request for the server.
+    #[pyo3(signature = (password, /))]
     fn start_registration<'py>(
         &self,
         py: Python<'py>,
@@ -261,6 +263,7 @@ impl Opaque {
     }
 
     /// Client login round 1: returns the state and KE1 for the server.
+    #[pyo3(signature = (password, /))]
     fn start_login<'py>(
         &self,
         py: Python<'py>,
@@ -277,6 +280,7 @@ impl Opaque {
         })
     }
 
+    #[pyo3(signature = (data, /))]
     fn load_client_registration(&self, data: &[u8]) -> PyResult<ClientRegistration> {
         let round = with_suite!(self, |CS| Round::new(parse!(
             opaque_ke::ClientRegistration<CS>,
@@ -288,6 +292,7 @@ impl Opaque {
         })
     }
 
+    #[pyo3(signature = (data, /))]
     fn load_client_login(&self, data: &[u8]) -> PyResult<ClientLogin> {
         let round = with_suite!(self, |CS| Round::new(parse!(
             opaque_ke::ClientLogin<CS>,
@@ -299,6 +304,7 @@ impl Opaque {
         })
     }
 
+    #[pyo3(signature = (data, /))]
     fn load_server_login(&self, data: &[u8]) -> PyResult<ServerLogin> {
         let round = with_suite!(self, |CS| Round::new(parse!(
             opaque_ke::ServerLogin<CS>,
@@ -536,6 +542,7 @@ pub(super) struct ServerLogin {
 #[pymethods]
 impl ServerLogin {
     /// Finish login with the client's KE3: returns the session key or raises `InvalidTag`.
+    #[pyo3(signature = (ke3, /))]
     fn finish<'py>(&self, py: Python<'py>, ke3: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
         with_suite!(self.suite, |CS| {
             let state = self.round.take::<opaque_ke::ServerLogin<CS>>()?;
