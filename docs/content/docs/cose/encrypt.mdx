@@ -19,7 +19,7 @@ assert COSE_ENC.A256GCM.decrypt0(message, key, external_aad=b"ctx") == b"secret"
 | `CHACHA20_POLY1305` | 24 | 32 bytes |
 
 `encrypt0` writes a random 12-byte IV to the unprotected header. Messages
-using `Partial IV` are rejected with `ValueError`. The AEAD implementations
+using `Partial IV` are rejected with `InvalidTag`. The AEAD implementations
 are the oxcrypto [AES-GCM](../aead/index.mdx) and ChaCha20-Poly1305 ones.
 
 > [!IMPORTANT]

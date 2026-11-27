@@ -22,12 +22,14 @@ token cannot pick its own verification algorithm:
   matching family. A public key can therefore not be used as an HMAC secret.
 - An ECDSA key on a different curve than the selector, an RSA key under 2048
   bits or an HMAC key shorter than the hash output raises `ValueError`.
-- A `crit` header raises `ValueError`; no critical extensions are supported.
+- A `crit` header raises `InvalidTag` when reading a token and `ValueError`
+  when constructing one.
 
-Failed signature, MAC or decryption checks raise `InvalidTag`; malformed
-tokens, headers and keys raise `ValueError`; inputs of the wrong type raise
-`TypeError`. `unverified_header(token)` returns the protected header without
-checking anything, for choosing a key by `kid`.
+Malformed compact serialization, invalid protected headers and failed
+authentication raise `InvalidTag` during JWS decoding or JWE decryption.
+Invalid key parameters raise `ValueError`. Inputs of the wrong type raise
+`TypeError`. `unverified_header(token)` reads the protected header so callers
+can select a key by `kid` before verification.
 
 ## Formats
 
@@ -58,4 +60,5 @@ Zeroization does not cover:
 Treat zeroization as defense in depth. It does not guarantee that secrets are
 gone from process memory.
 
-JWS and JWE use compact serialization. A JWE `zip` header raises `ValueError`.
+JWS and JWE use compact serialization. A JWE `zip` header raises `InvalidTag`
+during decryption.

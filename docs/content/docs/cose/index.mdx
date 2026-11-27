@@ -12,15 +12,14 @@ Each operation takes the algorithm as a selector. Decoding requires that:
 
 - the message carries the expected CBOR tag (`COSE_Sign1` 18, `COSE_Sign` 98,
   `COSE_Mac0` 17, `COSE_Encrypt0` 16);
-- `alg` is in the protected header and equals the selector; an `alg` in the
-  unprotected header, a missing `alg` or a `crit` header raises `ValueError`,
-  and a different `alg` raises `InvalidTag`;
-- the payload or ciphertext is attached; detached content raises
-  `ValueError`.
+- the protected header supplies the selector's `alg` and contains no `crit`
+  parameters;
+- the payload or ciphertext is attached.
 
-A key of the wrong type for the selector raises `TypeError`. A failed
-signature, MAC or decryption raises `InvalidTag`, and `verify*` returns
-`False` instead. Malformed CBOR raises `ValueError`. Optional `kid` values
+A key of the wrong type for the selector raises `TypeError`. Invalid key
+parameters raise `ValueError`. Malformed CBOR, invalid message headers and
+failed authentication raise `InvalidTag` during decoding or decryption.
+The `verify*` methods return `False` in these cases. Optional `kid` values
 are written to the unprotected header, and `external_aad` is bound into the
 `Sig_structure`, `MAC_structure` or `Enc_structure`.
 
