@@ -9,7 +9,7 @@ use coset::{
 };
 use pyo3::exceptions::{PyOSError, PyTypeError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::PyBytes;
+use pyo3::types::{PyBytes, PyGenericAlias, PyType};
 use serde::ser::{Serialize, SerializeMap, Serializer};
 use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
@@ -696,6 +696,14 @@ impl CoseKeyType {
 
 #[pymethods]
 impl CoseKeyType {
+    #[classmethod]
+    fn __class_getitem__<'py>(
+        cls: &Bound<'py, PyType>,
+        key: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, PyGenericAlias>> {
+        PyGenericAlias::new(cls.py(), cls.as_any(), key)
+    }
+
     /// Load a private key (or a symmetric key as `bytes`) from a CBOR COSE_Key.
     #[pyo3(signature = (data, /))]
     fn load_private(&self, py: Python<'_>, data: &[u8]) -> PyResult<Py<PyAny>> {

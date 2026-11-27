@@ -2,8 +2,19 @@ from ast import ClassDef, FunctionDef, Name, parse, walk
 from importlib import import_module
 from inspect import Parameter, getattr_static, signature
 from pathlib import Path
+from typing import get_args, get_origin
 
 import oxcrypto
+from oxcrypto.cose.key import COSE_KEY
+from oxcrypto.jose.jwk import JWK
+from oxcrypto.signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+
+
+def test_key_codec_runtime_type_parameters():
+    for codec in (JWK, COSE_KEY):
+        alias = codec[Ed25519PrivateKey, Ed25519PublicKey]
+        assert get_origin(alias) is codec
+        assert get_args(alias) == (Ed25519PrivateKey, Ed25519PublicKey)
 
 
 def test_verify_returns_bool_in_public_stubs():

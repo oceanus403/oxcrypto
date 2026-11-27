@@ -6,10 +6,12 @@ from oxcrypto import SecretBytes
 from oxcrypto.aead import AEADKey
 from oxcrypto.aead.aes_gcm import AesGcmKey
 from oxcrypto.aead.aes_siv import AesSivKey
+from oxcrypto.cose.key import COSE_KEY
 from oxcrypto.exchange import KeyExchangePrivateKey
 from oxcrypto.exchange.x25519 import X25519PrivateKey, X25519PublicKey
 from oxcrypto.hash import HashAlgorithm, HashState
 from oxcrypto.hash.sha2 import SHA2
+from oxcrypto.jose.jwk import JWK
 from oxcrypto.kdf import KeyDerivationFunction
 from oxcrypto.kdf.hkdf import HKDF
 from oxcrypto.kem import DecapsulationKey, EncapsulationKey
@@ -103,3 +105,10 @@ def check_passwords(password: bytes, legacy_record: str) -> tuple[bool, bool]:
 def check_macs(secret: SecretBytes) -> list[bytes]:
     algorithms: tuple[MacAlgorithm, ...] = (HMAC.SHA256, CMAC.AES128)
     return [algorithm.from_secret(secret).mac(b"data") for algorithm in algorithms]
+
+
+def check_key_codecs(jwk: str, cose_key: bytes) -> bool:
+    signer = JWK.ED25519.load_private(jwk)
+    verifier = COSE_KEY.ED25519.load_public(cose_key)
+    message = b"data"
+    return verifier.verify(signer.sign(message), message)
