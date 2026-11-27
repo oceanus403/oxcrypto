@@ -17,7 +17,7 @@ package = suite.signing_package({i: c for i, (_, c) in rounds.items()}, b"hello"
 # Round 2: each signer signs the package; the coordinator aggregates.
 signature_shares = {i: nonces.sign(package) for i, (nonces, _) in rounds.items()}
 signature = public.aggregate(package, signature_shares)
-assert suite.verify(public.verifying_key, signature, b"hello")
+assert suite.verify(signature, b"hello", verifying_key=public.verifying_key)
 ```
 
 FROST (Flexible Round-Optimized Schnorr Threshold signatures) is specified in

@@ -63,14 +63,20 @@ class FrostTests(unittest.TestCase):
                 key = bytes.fromhex(vector["verifying_key"])
                 message = bytes.fromhex(vector["message"])
                 signature = bytes.fromhex(vector["signature"])
-                self.assertTrue(suite.verify(key, signature, message))
-                self.assertFalse(suite.verify(key, signature, message + b"!"))
+                self.assertTrue(suite.verify(signature, message, verifying_key=key))
+                self.assertFalse(
+                    suite.verify(signature, message + b"!", verifying_key=key)
+                )
                 tampered = bytearray(signature)
                 tampered[-1] ^= 1
-                self.assertFalse(suite.verify(key, bytes(tampered), message))
-                self.assertFalse(suite.verify(key, signature[:-1], message))
+                self.assertFalse(
+                    suite.verify(bytes(tampered), message, verifying_key=key)
+                )
+                self.assertFalse(
+                    suite.verify(signature[:-1], message, verifying_key=key)
+                )
                 with self.assertRaises(ValueError):
-                    suite.verify(b"\x00" * len(key), signature, message)
+                    suite.verify(signature, message, verifying_key=b"\x00" * len(key))
 
     def test_trusted_dealer(self):
         for suite in SUITES:
@@ -85,10 +91,14 @@ class FrostTests(unittest.TestCase):
                 signers = {i: keys[i] for i in (1, 3)}
                 signature = sign(suite, signers, public, b"message")
                 self.assertTrue(
-                    suite.verify(public.verifying_key, signature, b"message")
+                    suite.verify(
+                        signature, b"message", verifying_key=public.verifying_key
+                    )
                 )
                 self.assertFalse(
-                    suite.verify(public.verifying_key, signature, b"other")
+                    suite.verify(
+                        signature, b"other", verifying_key=public.verifying_key
+                    )
                 )
 
     def test_dkg(self):
@@ -101,7 +111,9 @@ class FrostTests(unittest.TestCase):
                     self.assertEqual(other.verifying_key, public.verifying_key)
                     self.assertEqual(key.verifying_key, public.verifying_key)
                 signature = sign(suite, {i: keys[i] for i in (2, 3)}, public, b"msg")
-                self.assertTrue(suite.verify(public.verifying_key, signature, b"msg"))
+                self.assertTrue(
+                    suite.verify(signature, b"msg", verifying_key=public.verifying_key)
+                )
 
     def test_serialization_round_trip(self):
         for suite in SUITES:
@@ -114,7 +126,9 @@ class FrostTests(unittest.TestCase):
                     self.assertEqual(key.to_bytes(), keys[i].to_bytes())
                 public = suite.load_public_key_package(public.to_bytes())
                 signature = sign(suite, {1: loaded[1], 2: loaded[2]}, public, b"m")
-                self.assertTrue(suite.verify(public.verifying_key, signature, b"m"))
+                self.assertTrue(
+                    suite.verify(signature, b"m", verifying_key=public.verifying_key)
+                )
 
     def test_states_are_single_use(self):
         suite = FROST.ED25519
@@ -191,7 +205,7 @@ class FrostTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             suite.signing_package({"1": b"commitment"}, b"m")
         with self.assertRaises(TypeError):
-            suite.verify(b"k", b"s", "m")
+            suite.verify(b"s", "m", verifying_key=b"k")
         with self.assertRaises(TypeError):
             suite.generate_with_dealer(2, 3)
 

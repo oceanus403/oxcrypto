@@ -19,7 +19,7 @@ class FROST:
         self, commitments: dict[int, bytes], message: bytes, /
     ) -> bytes: ...
     def verify(
-        self, verifying_key: bytes, signature: bytes, message: bytes, /
+        self, signature: bytes, message: bytes, /, *, verifying_key: bytes
     ) -> bool: ...
 
 @final

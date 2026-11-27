@@ -28,18 +28,33 @@ def public(name):
 def test_vectors(name):
     signature = SIGS["signatures"][name].encode()
     key = public(name)
-    assert SSHSIG.SHA512.verify(key, signature, MESSAGE, namespace="file") is True
-    assert SSHSIG.SHA256.verify(key, signature, MESSAGE, namespace="file") is False
-    assert SSHSIG.SHA512.verify(key, signature, MESSAGE, namespace="git") is False
     assert (
-        SSHSIG.SHA512.verify(key, signature, MESSAGE + b"x", namespace="file") is False
+        SSHSIG.SHA512.verify(signature, MESSAGE, public_key=key, namespace="file")
+        is True
     )
     assert (
-        SSHSIG.SHA512.verify(public("ecdsa384"), signature, MESSAGE, namespace="file")
+        SSHSIG.SHA256.verify(signature, MESSAGE, public_key=key, namespace="file")
         is False
     )
     assert (
-        SSHSIG.SHA512.verify(key, signature[:-40], MESSAGE, namespace="file") is False
+        SSHSIG.SHA512.verify(signature, MESSAGE, public_key=key, namespace="git")
+        is False
+    )
+    assert (
+        SSHSIG.SHA512.verify(
+            signature, MESSAGE + b"x", public_key=key, namespace="file"
+        )
+        is False
+    )
+    assert (
+        SSHSIG.SHA512.verify(
+            signature, MESSAGE, public_key=public("ecdsa384"), namespace="file"
+        )
+        is False
+    )
+    assert (
+        SSHSIG.SHA512.verify(signature[:-40], MESSAGE, public_key=key, namespace="file")
+        is False
     )
 
 
@@ -57,9 +72,11 @@ def test_round_trip(variant, generate):
     private = generate()
     signature = variant.sign(private, b"data", namespace="file")
     assert signature.startswith(b"-----BEGIN SSH SIGNATURE-----\n")
-    assert variant.verify(private.public_key(), signature, b"data", namespace="file")
+    assert variant.verify(
+        signature, b"data", public_key=private.public_key(), namespace="file"
+    )
     assert not variant.verify(
-        private.public_key(), signature, b"datA", namespace="file"
+        signature, b"datA", public_key=private.public_key(), namespace="file"
     )
 
 
@@ -68,11 +85,11 @@ def test_errors():
     with pytest.raises(ValueError, match="namespace"):
         SSHSIG.SHA512.sign(private, b"m", namespace="")
     with pytest.raises(ValueError, match="namespace"):
-        SSHSIG.SHA512.verify(private.public_key(), b"", b"m", namespace="")
+        SSHSIG.SHA512.verify(b"", b"m", public_key=private.public_key(), namespace="")
     with pytest.raises(TypeError):
         SSHSIG.SHA512.sign(private.public_key(), b"m", namespace="file")
     with pytest.raises(TypeError):
-        SSHSIG.SHA512.verify(private, b"", b"m", namespace="file")
+        SSHSIG.SHA512.verify(b"", b"m", public_key=private, namespace="file")
     with pytest.raises(ValueError, match="ED25519PH"):
         SSHSIG.SHA512.sign(ED25519.ED25519PH.generate(), b"m", namespace="file")
     dsa = O.load_private_key(DATA["keys"]["dsa"]["private"].encode())

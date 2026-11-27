@@ -370,13 +370,13 @@ impl Suite {
         ))
     }
 
-    #[pyo3(signature = (verifying_key, signature, message, /))]
+    #[pyo3(signature = (signature, message, /, *, verifying_key))]
     fn verify(
         &self,
         py: Python<'_>,
-        verifying_key: &[u8],
         signature: &[u8],
         message: &[u8],
+        verifying_key: &[u8],
     ) -> PyResult<bool> {
         py.detach(|| self.ops().verify(verifying_key, signature, message))
     }

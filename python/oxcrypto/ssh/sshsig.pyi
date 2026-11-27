@@ -20,10 +20,10 @@ class SSHSIG:
     ) -> bytes: ...
     def verify(
         self,
-        public_key: PublicKey,
         signature: bytes,
         message: bytes,
         /,
         *,
+        public_key: PublicKey,
         namespace: str,
     ) -> bool: ...

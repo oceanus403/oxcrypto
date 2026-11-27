@@ -55,13 +55,13 @@ impl Variant {
 
     /// Return whether `signature` is a valid signature by `public_key` over `message`
     /// in `namespace` using this variant's hash.
-    #[pyo3(signature = (public_key, signature, message, /, *, namespace))]
+    #[pyo3(signature = (signature, message, /, *, public_key, namespace))]
     fn verify(
         &self,
         py: Python<'_>,
-        public_key: &Bound<'_, PyAny>,
         signature: &[u8],
         message: &[u8],
+        public_key: &Bound<'_, PyAny>,
         namespace: &str,
     ) -> PyResult<bool> {
         check_namespace(namespace)?;

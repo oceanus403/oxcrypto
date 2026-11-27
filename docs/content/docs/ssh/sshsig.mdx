@@ -13,7 +13,7 @@ from oxcrypto.ssh.sshsig import SSHSIG
 private_key = ED25519.ED25519.generate()
 signature = SSHSIG.SHA512.sign(private_key, b"message", namespace="file")
 assert SSHSIG.SHA512.verify(
-    private_key.public_key(), signature, b"message", namespace="file"
+    signature, b"message", public_key=private_key.public_key(), namespace="file"
 )
 ```
 
