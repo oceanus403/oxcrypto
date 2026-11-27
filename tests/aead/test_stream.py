@@ -60,11 +60,12 @@ class StreamTests(unittest.TestCase):
         key = CHACHA20_POLY1305.CHACHA20.generate()
         nonce = bytes(7)
         sealed = seal(key, nonce, [b"a", b"b", b"c"])
+        tampered = sealed[0][:-1] + bytes([sealed[0][-1] ^ 1])
         attacks = [
             lambda d: d.decrypt_next(sealed[1], associated_data=b"ad"),
             lambda d: d.decrypt_last(sealed[0], associated_data=b"ad"),
             lambda d: d.decrypt_next(sealed[0], associated_data=b"AD"),
-            lambda d: d.decrypt_next(sealed[0][:-1] + b"\0", associated_data=b"ad"),
+            lambda d: d.decrypt_next(tampered, associated_data=b"ad"),
         ]
         for attack in attacks:
             decryptor = key.decryptor(nonce)
