@@ -11,7 +11,7 @@ signature = key.sign(b"message")
 assert key.public_key().verify(signature, b"message")
 ```
 
-`sign(data, *, aux_rand=None)` returns a 64-byte signature. BIP 340 signs the
+`sign(message, *, aux_rand=None)` returns a 64-byte signature. BIP 340 signs the
 message itself, of any length, without hashing it first. `aux_rand` is the 32
 bytes of auxiliary randomness from BIP 340; when it is omitted, oxcrypto draws
 fresh bytes from the operating system CSPRNG. Pass it only to reproduce test

@@ -72,11 +72,11 @@ impl SchnorrPrivateKey {
     }
 
     /// Sign a message. `aux_rand` defaults to 32 fresh bytes from the OS CSPRNG.
-    #[pyo3(signature = (data, /, *, aux_rand = None))]
+    #[pyo3(signature = (message, /, *, aux_rand = None))]
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        message: &[u8],
         aux_rand: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let mut aux = Zeroizing::new([0u8; 32]);
@@ -86,7 +86,7 @@ impl SchnorrPrivateKey {
             None => getrandom::fill(aux.as_mut_slice()).map_err(os_error)?,
         }
         let signature = py
-            .detach(|| self.0.sign_raw(data, &aux))
+            .detach(|| self.0.sign_raw(message, &aux))
             .map_err(invalid("signing failed"))?;
         Ok(PyBytes::new(py, &signature.to_bytes()))
     }
@@ -128,10 +128,10 @@ impl SchnorrPublicKey {
     }
 
     /// Verify a 64-byte signature over a message.
-    #[pyo3(signature = (signature, data, /))]
-    fn verify(&self, py: Python<'_>, signature: &[u8], data: &[u8]) -> bool {
+    #[pyo3(signature = (signature, message, /))]
+    fn verify(&self, py: Python<'_>, signature: &[u8], message: &[u8]) -> bool {
         Signature::try_from(signature)
-            .is_ok_and(|signature| py.detach(|| self.0.verify_raw(data, &signature).is_ok()))
+            .is_ok_and(|signature| py.detach(|| self.0.verify_raw(message, &signature).is_ok()))
     }
 
     /// Return the 32-byte x-only public key.
