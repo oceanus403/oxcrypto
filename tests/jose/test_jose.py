@@ -171,11 +171,44 @@ def test_jwe_round_trip(alg, encrypt_key, decrypt_key, enc):
         alg.decrypt(token, decrypt_key, enc=other)
 
 
+def test_jwe_ecdh_header_errors():
+    private = ECDH.P256.generate()
+    header = {"alg": "ECDH-ES", "enc": "A128GCM"}
+    with pytest.raises(InvalidTag, match="epk"):
+        JWE.ECDH_ES.decrypt(forge(header, b"") + "..", private, enc=JWE_ENC.A128GCM)
+
+    peer = ECDH.P384.generate().public_key()
+    header["epk"] = json.loads(JWK.ECDH.dump(peer))
+    with pytest.raises(InvalidTag, match="different curve"):
+        JWE.ECDH_ES.decrypt(forge(header, b"") + "..", private, enc=JWE_ENC.A128GCM)
+
+    header["epk"] = json.loads(JWK.ECDH.dump(private.public_key()))
+    header["apu"] = 1
+    token = b64(json.dumps(header).encode()) + "...."
+    with pytest.raises(InvalidTag, match="apu"):
+        JWE.ECDH_ES.decrypt(token, private, enc=JWE_ENC.A128GCM)
+    with pytest.raises(TypeError):
+        JWE.ECDH_ES.decrypt(token, b"key", enc=JWE_ENC.A128GCM)
+
+
 def test_jwe_rejections():
     with pytest.raises(InvalidTag, match="five segments"):
         JWE.DIR.decrypt("a.b", bytes(16), enc=JWE_ENC.A128GCM)
     with pytest.raises(InvalidTag, match="base64url"):
         JWE.DIR.decrypt("!....", bytes(16), enc=JWE_ENC.A128GCM)
+    direct_header = {"alg": "dir", "enc": "A128GCM"}
+    with pytest.raises(InvalidTag, match="empty encrypted key"):
+        JWE.DIR.decrypt(forge(direct_header) + "..", bytes(16), enc=JWE_ENC.A128GCM)
+    pbes2_header = {"alg": "PBES2-HS256+A128KW", "enc": "A128GCM", "p2c": 1}
+    with pytest.raises(InvalidTag, match="p2s"):
+        JWE.PBES2_HS256_A128KW.decrypt(
+            forge(pbes2_header) + "..", b"pw", enc=JWE_ENC.A128GCM
+        )
+    pbes2_header["p2s"] = b64(bytes(8))
+    with pytest.raises(InvalidTag, match="p2c"):
+        JWE.PBES2_HS256_A128KW.decrypt(
+            forge(pbes2_header) + "..", b"pw", enc=JWE_ENC.A128GCM
+        )
     token = JWE.A128KW.encrypt(b"m", bytes(16), enc=JWE_ENC.A128GCM)
     with pytest.raises(InvalidTag, match="not the expected"):
         JWE.DIR.decrypt(token, bytes(16), enc=JWE_ENC.A128GCM)

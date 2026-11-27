@@ -412,33 +412,30 @@ fn ecdh_decrypt(
 ) -> PyResult<Zeroizing<Vec<u8>>> {
     let epk = header
         .get("epk")
-        .ok_or_else(|| PyValueError::new_err("JWE header has no epk"))?;
+        .ok_or_else(|| InvalidTag::new_err("JWE header has no epk"))?;
     let epk = epk.to_string();
+    let peer_error = |error| invalid_token(py, error);
     if let Ok(private) = key.cast::<EcdhPrivateKey>() {
-        let peer = Jwk::Ecdh.load(py, &epk, false)?;
-        let peer = peer
-            .bind(py)
-            .cast::<EcdhPublicKey>()?
-            .get()
-            .0
-            .to_bytes(false);
-        let peer = private.get().0.curve().load_public_bytes(&peer)?;
-        private.get().0.exchange(&peer.0)
+        let peer = Jwk::Ecdh.load(py, &epk, false).map_err(peer_error)?;
+        let peer = peer.bind(py).cast::<EcdhPublicKey>()?.get();
+        private.get().0.exchange(&peer.0).map_err(peer_error)
     } else if let Ok(private) = key.cast::<x25519::PrivateKey>() {
-        let peer = Jwk::X25519.load(py, &epk, false)?;
+        let peer = Jwk::X25519.load(py, &epk, false).map_err(peer_error)?;
         Ok(Zeroizing::new(
             private
                 .get()
-                .shared(peer.bind(py).cast::<x25519::PublicKey>()?.get())?
+                .shared(peer.bind(py).cast::<x25519::PublicKey>()?.get())
+                .map_err(peer_error)?
                 .as_bytes()
                 .to_vec(),
         ))
     } else if let Ok(private) = key.cast::<x448::PrivateKey>() {
-        let peer = Jwk::X448.load(py, &epk, false)?;
+        let peer = Jwk::X448.load(py, &epk, false).map_err(peer_error)?;
         Ok(Zeroizing::new(
             private
                 .get()
-                .shared(peer.bind(py).cast::<x448::PublicKey>()?.get())?
+                .shared(peer.bind(py).cast::<x448::PublicKey>()?.get())
+                .map_err(peer_error)?
                 .to_vec(),
         ))
     } else {
@@ -584,15 +581,17 @@ impl Jwe {
             if wrapped.is_empty() {
                 Ok(())
             } else {
-                Err(PyValueError::new_err(format!(
+                Err(InvalidTag::new_err(format!(
                     "{alg} uses an empty encrypted key"
                 )))
             }
         };
         let text = |name: &str| -> PyResult<Vec<u8>> {
             match header.get(name) {
-                Some(Value::String(value)) => unb64(value),
-                _ => Err(PyValueError::new_err(format!("JWE header needs {name}"))),
+                Some(Value::String(value)) => {
+                    unb64(value).map_err(|error| invalid_token(py, error))
+                }
+                _ => Err(InvalidTag::new_err(format!("JWE header needs {name}"))),
             }
         };
         match self {
@@ -610,6 +609,7 @@ impl Jwe {
                     enc.key_size(),
                     header,
                 )
+                .map_err(|error| invalid_token(py, error))
             }
             Self::Rsa1_5 | Self::RsaOaep | Self::RsaOaep256 => {
                 let key = key
@@ -647,14 +647,17 @@ impl Jwe {
                 let iterations = header
                     .get("p2c")
                     .and_then(Value::as_u64)
-                    .ok_or_else(|| PyValueError::new_err("JWE header needs an integer p2c"))?;
+                    .ok_or_else(|| InvalidTag::new_err("JWE header needs an integer p2c"))?;
                 kw_unwrap(
-                    &self.pbes2_key(py, password, &text("p2s")?, iterations)?,
+                    &self
+                        .pbes2_key(py, password, &text("p2s")?, iterations)
+                        .map_err(|error| invalid_token(py, error))?,
                     wrapped,
                 )
             }
             _ => kw_unwrap(
-                &concat_kdf(&ecdh_decrypt(py, key, header)?, alg, self.kw_size(), header)?,
+                &concat_kdf(&ecdh_decrypt(py, key, header)?, alg, self.kw_size(), header)
+                    .map_err(|error| invalid_token(py, error))?,
                 wrapped,
             ),
         }

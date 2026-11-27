@@ -38,9 +38,9 @@ unwrap raises `InvalidTag`.
 ECDH-ES writes an ephemeral `epk` and derives the key with the Concat KDF from
 RFC 7518 section 4.6, including `apu` and `apv` from `header` when present.
 PBES2 uses a random 16-byte `p2s` and 600,000 PBKDF2 iterations unless
-`header` sets `p2c`; `p2c` outside 1,000 to 1,000,000 raises `ValueError`
-when encrypting and decrypting, which bounds the work an attacker-supplied
-token can cause. X448 is experimental, see [X448](../exchange/x448.mdx).
+`header` sets `p2c`. Counts outside 1,000 to 1,000,000 raise `ValueError`
+when encrypting and `InvalidTag` when decrypting. This bounds the work an
+attacker-supplied token can cause. X448 is experimental, see [X448](../exchange/x448.mdx).
 
 ## RSA1_5
 
