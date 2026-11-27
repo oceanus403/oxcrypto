@@ -8,6 +8,9 @@ Create a `MacKey` with `generate()`, `from_bytes(key)`, or
 `key.verify(tag, data)` for a boolean. `key.verify_or_raise(tag, data)`
 raises `oxcrypto.InvalidTag` on a mismatch.
 
+Use `MacAlgorithm` from `oxcrypto.mac` to accept MAC selectors in generic
+code, including flows that pass `SecretBytes` to `from_secret()`.
+
 ```python
 from oxcrypto.mac.hmac import HMAC
 

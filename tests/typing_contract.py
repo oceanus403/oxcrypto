@@ -17,6 +17,9 @@ from oxcrypto.kem.ml_kem import MlKemPrivateKey
 from oxcrypto.keywrap import KeyWrapAlgorithm
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
+from oxcrypto.mac import MacAlgorithm
+from oxcrypto.mac.cmac import CMAC
+from oxcrypto.mac.hmac import HMAC
 from oxcrypto.password import PasswordHasher, PasswordVerifier
 from oxcrypto.password.argon2 import ARGON2
 from oxcrypto.password.legacy_crypt import LEGACY_CRYPT
@@ -95,3 +98,8 @@ def check_passwords(password: bytes, legacy_record: str) -> tuple[bool, bool]:
     return hasher.verify(password, hasher.hash(password)), legacy.verify(
         password, legacy_record
     )
+
+
+def check_macs(secret: SecretBytes) -> list[bytes]:
+    algorithms: tuple[MacAlgorithm, ...] = (HMAC.SHA256, CMAC.AES128)
+    return [algorithm.from_secret(secret).mac(b"data") for algorithm in algorithms]

@@ -21,6 +21,8 @@ from oxcrypto.kem.ml_kem import ML_KEM
 from oxcrypto.keywrap import KeyWrapAlgorithm
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
+from oxcrypto.mac import MacAlgorithm
+from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
 from oxcrypto.stream.chacha20 import CHACHA
 
@@ -90,12 +92,13 @@ def test_key_exchange_to_aead_matches_bytes_api(algorithm):
     )
 
 
-def test_kem_to_mac():
+@pytest.mark.parametrize("algorithm", [HMAC.SHA256, CMAC.AES256])
+def test_kem_to_mac(algorithm: MacAlgorithm):
     recipient = ML_KEM.ML_KEM_768.generate()
     ciphertext, sender_secret = recipient.public_key().encapsulate_secret()
     recipient_secret = recipient.decapsulate_secret(ciphertext)
     sender_key, recipient_key = (
-        HMAC.SHA256.from_secret(
+        algorithm.from_secret(
             HKDF.SHA256.derive_secret(secret, info=b"authentication key", length=32)
         )
         for secret in (sender_secret, recipient_secret)

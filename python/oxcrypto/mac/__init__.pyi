@@ -1,5 +1,7 @@
 from typing import final
 
+from ._protocols import MacAlgorithm as MacAlgorithm
+
 @final
 class MacState:
     def update(self, data: bytes, /) -> None: ...
