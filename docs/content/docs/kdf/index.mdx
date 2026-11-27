@@ -17,6 +17,9 @@ HKDF, ANSI X9.63 KDF, One-step KDF, bake-kdf and belt-keyrep also provide
 `derive_secret()`. It takes `SecretBytes`, keeps the same algorithm options
 and returns `SecretBytes` for a cipher or MAC's `from_secret()`.
 
+KBKDF provides the same contract through `counter_secret()`,
+`feedback_secret()` and `double_pipeline_secret()`.
+
 ## Algorithms
 
 - [HKDF](./hkdf.mdx) Extract-and-expand KDF (RFC 5869) over every fixed-output hash in `oxcrypto.hash`.

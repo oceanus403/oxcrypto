@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class KBKDF:
     CMAC_AES128: ClassVar[KBKDF]
@@ -56,3 +58,42 @@ class KBKDF:
         use_l: bool = True,
         use_separator: bool = True,
     ) -> bytes: ...
+    def counter_secret(
+        self,
+        key: SecretBytes,
+        /,
+        *,
+        label: bytes = b"",
+        context: bytes = b"",
+        length: int,
+        counter_bits: int = 32,
+        use_l: bool = True,
+        use_separator: bool = True,
+    ) -> SecretBytes: ...
+    def feedback_secret(
+        self,
+        key: SecretBytes,
+        /,
+        *,
+        label: bytes = b"",
+        context: bytes = b"",
+        length: int,
+        iv: bytes | None = None,
+        counter_bits: int = 32,
+        use_counter: bool = True,
+        use_l: bool = True,
+        use_separator: bool = True,
+    ) -> SecretBytes: ...
+    def double_pipeline_secret(
+        self,
+        key: SecretBytes,
+        /,
+        *,
+        label: bytes = b"",
+        context: bytes = b"",
+        length: int,
+        counter_bits: int = 32,
+        use_counter: bool = True,
+        use_l: bool = True,
+        use_separator: bool = True,
+    ) -> SecretBytes: ...

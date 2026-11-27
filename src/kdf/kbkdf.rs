@@ -77,8 +77,36 @@ where
     }
 }
 
+trait OutputBuffer<'py>: Sized {
+    fn derive<E: std::fmt::Display>(
+        py: Python<'py>,
+        length: usize,
+        fill: impl FnOnce(&mut [u8]) -> Result<(), E> + Send,
+    ) -> PyResult<Self>;
+}
+
+impl<'py> OutputBuffer<'py> for Bound<'py, PyBytes> {
+    fn derive<E: std::fmt::Display>(
+        py: Python<'py>,
+        length: usize,
+        fill: impl FnOnce(&mut [u8]) -> Result<(), E> + Send,
+    ) -> PyResult<Self> {
+        support::derive(py, length, fill)
+    }
+}
+
+impl<'py> OutputBuffer<'py> for crate::secret::SecretBytes {
+    fn derive<E: std::fmt::Display>(
+        py: Python<'py>,
+        length: usize,
+        fill: impl FnOnce(&mut [u8]) -> Result<(), E> + Send,
+    ) -> PyResult<Self> {
+        support::derive_secret(py, length, fill)
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
-fn derive<'py, Prf>(
+fn derive<'py, Prf, O: OutputBuffer<'py>>(
     py: Python<'py>,
     mode: Mode<'_>,
     key: &[u8],
@@ -89,7 +117,7 @@ fn derive<'py, Prf>(
     use_counter: bool,
     use_l: bool,
     use_separator: bool,
-) -> PyResult<Bound<'py, PyBytes>>
+) -> PyResult<O>
 where
     Prf: Mac + KeyInit,
     Prf::OutputSize: ArraySize + Mul<U8>,
@@ -137,7 +165,7 @@ where
     } else {
         (label, context, use_l, use_separator)
     };
-    support::derive(py, length as usize, |output| {
+    O::derive(py, length as usize, |output| {
         let params = Params::builder(key)
             .with_label(label)
             .with_context(context)
@@ -191,8 +219,33 @@ macro_rules! kbkdf {
                 use_separator: bool,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
-                    $(Self::$variant => derive::<$prf>(
+                    $(Self::$variant => derive::<$prf, _>(
                         py, Mode::Counter, key, label, context, length, counter_bits,
+                        true, use_l, use_separator,
+                    )),+
+                }
+            }
+
+            /// Counter mode: `PRF(key, [i]_r || label || 0x00 || context || [L]_32)`.
+            #[pyo3(signature = (
+                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
+                counter_bits = 32, use_l = true, use_separator = true
+            ))]
+            #[allow(clippy::too_many_arguments)]
+            fn counter_secret<'py>(
+                &self,
+                py: Python<'py>,
+                key: &crate::secret::SecretBytes,
+                label: &[u8],
+                context: &[u8],
+                #[pyo3(from_py_with = $crate::int::length)] length: u128,
+                #[pyo3(from_py_with = $crate::int::counter_bits)] counter_bits: u128,
+                use_l: bool,
+                use_separator: bool,
+            ) -> PyResult<crate::secret::SecretBytes> {
+                match self {
+                    $(Self::$variant => derive::<$prf, _>(
+                        py, Mode::Counter, &key.0, label, context, length, counter_bits,
                         true, use_l, use_separator,
                     )),+
                 }
@@ -218,8 +271,35 @@ macro_rules! kbkdf {
                 use_separator: bool,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
-                    $(Self::$variant => derive::<$prf>(
+                    $(Self::$variant => derive::<$prf, _>(
                         py, Mode::Feedback(iv), key, label, context, length, counter_bits,
+                        use_counter, use_l, use_separator,
+                    )),+
+                }
+            }
+
+            /// Feedback mode: `K(i) = PRF(key, K(i-1) || [i]_r || fixed input)`, with `K(0) = iv`.
+            #[pyo3(signature = (
+                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length, iv = None,
+                counter_bits = 32, use_counter = true, use_l = true, use_separator = true
+            ))]
+            #[allow(clippy::too_many_arguments)]
+            fn feedback_secret<'py>(
+                &self,
+                py: Python<'py>,
+                key: &crate::secret::SecretBytes,
+                label: &[u8],
+                context: &[u8],
+                #[pyo3(from_py_with = $crate::int::length)] length: u128,
+                iv: Option<&[u8]>,
+                #[pyo3(from_py_with = $crate::int::counter_bits)] counter_bits: u128,
+                use_counter: bool,
+                use_l: bool,
+                use_separator: bool,
+            ) -> PyResult<crate::secret::SecretBytes> {
+                match self {
+                    $(Self::$variant => derive::<$prf, _>(
+                        py, Mode::Feedback(iv), &key.0, label, context, length, counter_bits,
                         use_counter, use_l, use_separator,
                     )),+
                 }
@@ -244,8 +324,34 @@ macro_rules! kbkdf {
                 use_separator: bool,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
-                    $(Self::$variant => derive::<$prf>(
+                    $(Self::$variant => derive::<$prf, _>(
                         py, Mode::DoublePipeline, key, label, context, length, counter_bits,
+                        use_counter, use_l, use_separator,
+                    )),+
+                }
+            }
+
+            /// Double-pipeline mode: `K(i) = PRF(key, A(i) || [i]_r || fixed input)`.
+            #[pyo3(signature = (
+                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
+                counter_bits = 32, use_counter = true, use_l = true, use_separator = true
+            ))]
+            #[allow(clippy::too_many_arguments)]
+            fn double_pipeline_secret<'py>(
+                &self,
+                py: Python<'py>,
+                key: &crate::secret::SecretBytes,
+                label: &[u8],
+                context: &[u8],
+                #[pyo3(from_py_with = $crate::int::length)] length: u128,
+                #[pyo3(from_py_with = $crate::int::counter_bits)] counter_bits: u128,
+                use_counter: bool,
+                use_l: bool,
+                use_separator: bool,
+            ) -> PyResult<crate::secret::SecretBytes> {
+                match self {
+                    $(Self::$variant => derive::<$prf, _>(
+                        py, Mode::DoublePipeline, &key.0, label, context, length, counter_bits,
                         use_counter, use_l, use_separator,
                     )),+
                 }

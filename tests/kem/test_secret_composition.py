@@ -11,6 +11,7 @@ from oxcrypto.exchange.x25519 import X25519
 from oxcrypto.kdf.ansi_x963_kdf import ANSI_X963_KDF
 from oxcrypto.kdf.bake_kdf import BAKE_KDF, BELT_KEYREP
 from oxcrypto.kdf.hkdf import HKDF
+from oxcrypto.kdf.kbkdf import KBKDF
 from oxcrypto.kdf.one_step_kdf import ONE_STEP_KDF
 from oxcrypto.kem.ml_kem import ML_KEM
 from oxcrypto.keywrap.aes_kw import AES_KW
@@ -156,6 +157,20 @@ def test_kdf_secret_matches_bytes(kdf, options):
     bob = X25519.X25519.generate()
     sender = kdf.derive_secret(alice.exchange_secret(bob.public_key()), **options)
     receiver = kdf.derive(bob.exchange(alice.public_key()), **options)
+
+    tag = HMAC.SHA256.from_secret(sender).mac(b"message")
+    assert HMAC.SHA256.from_bytes(receiver).verify(b"message", tag)
+
+
+@pytest.mark.parametrize("mode", ["counter", "feedback", "double_pipeline"])
+def test_kbkdf_secret_matches_bytes(mode):
+    alice = X25519.X25519.generate()
+    bob = X25519.X25519.generate()
+    kdf = KBKDF.HMAC_SHA256
+    sender = getattr(kdf, mode + "_secret")(
+        alice.exchange_secret(bob.public_key()), length=32
+    )
+    receiver = getattr(kdf, mode)(bob.exchange(alice.public_key()), length=32)
 
     tag = HMAC.SHA256.from_secret(sender).mac(b"message")
     assert HMAC.SHA256.from_bytes(receiver).verify(b"message", tag)
