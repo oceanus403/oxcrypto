@@ -23,11 +23,10 @@ and a non-empty list of private keys, tried in order. It returns the
 plaintext only once every STREAM chunk has authenticated, and never returns a
 partial payload. It raises:
 
-- `ValueError` for malformed armor, a malformed or unsupported header, an
-  empty identity list, or a file encrypted to an scrypt passphrase;
-- `oxcrypto.InvalidTag` when no identity unwraps the file key, the header MAC
-  does not match, or the payload does not authenticate, including truncation
-  and trailing data.
+- `ValueError` for an empty identity list or a file encrypted to an scrypt
+  passphrase.
+- `oxcrypto.InvalidTag` for malformed armor, malformed or unsupported headers,
+  unmatched identities, invalid authentication tags, truncation, or trailing data.
 
 Files with an scrypt recipient are rejected before any key derivation, so
 work factors read from the header never run. The X25519 stanza is unwrapped

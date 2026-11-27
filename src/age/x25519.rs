@@ -83,7 +83,7 @@ fn header_error(error: DecryptError) -> PyErr {
         | DecryptError::InvalidMac
         | DecryptError::KeyDecryptionFailed
         | DecryptError::NoMatchingKeys => InvalidTag::new_err("age header did not authenticate"),
-        error => PyValueError::new_err(format!("invalid age header: {error}")),
+        error => InvalidTag::new_err(format!("invalid age header: {error}")),
     }
 }
 
@@ -129,7 +129,7 @@ impl Variant {
             let mut file = Vec::new();
             ArmoredReader::new(data)
                 .read_to_end(&mut file)
-                .map_err(|error| PyValueError::new_err(format!("invalid age armor: {error}")))?;
+                .map_err(|error| InvalidTag::new_err(format!("invalid age armor: {error}")))?;
             let decryptor = Decryptor::new(file.as_slice()).map_err(header_error)?;
             if decryptor.is_scrypt() {
                 return Err(PyValueError::new_err("scrypt recipients are not supported"));

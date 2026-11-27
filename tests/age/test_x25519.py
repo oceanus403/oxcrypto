@@ -27,13 +27,6 @@ DATA = json.loads(
 ALGORITHM = AGE.X25519
 SECRET = "AGE-SECRET-KEY-1GQ9778VQXMMJVE8SK7J6VT8UJ4HDQAJUVSFCWCM02D8GEWQ72PVQ2Y5J33"
 PUBLIC = "age1t7rxyev2z3rw82stdlrrepyc39nvn86l5078zqkf5uasdy86jp6svpy7pa"
-ERRORS = {
-    "armor failure": ValueError,
-    "header failure": ValueError,
-    "no match": InvalidTag,
-    "HMAC failure": InvalidTag,
-    "payload failure": InvalidTag,
-}
 # Rejects armor with leading whitespace; accepts stanzas without a final short line.
 DEVIATIONS = {
     "armor_whitespace_outside": "header failure",
@@ -56,10 +49,8 @@ def test_cctv(vector):
         if "payload" in vector:
             assert hashlib.sha256(plaintext).hexdigest() == vector["payload"]
     else:
-        with pytest.raises(ERRORS[expect]) as error:
+        with pytest.raises(InvalidTag):
             ALGORITHM.decrypt(file(vector), identities)
-        if ERRORS[expect] is ValueError:
-            assert error.type is ValueError
 
 
 def test_keys():
@@ -120,6 +111,12 @@ def test_invalid_parameters():
     with pytest.raises(ValueError, match="scrypt") as error:
         ALGORITHM.decrypt(scrypt, [ALGORITHM.load_identity(SECRET)])
     assert error.type is ValueError
+
+
+def test_invalid_encrypted_file():
+    identity = ALGORITHM.load_identity(SECRET)
+    with pytest.raises(InvalidTag, match="age armor"):
+        ALGORITHM.decrypt(b"age-encryption.org/v1\n", [identity])
 
 
 def test_identity_order():
