@@ -1,12 +1,17 @@
+from typing import ParamSpec
+
 import pytest
 from oxcrypto import SecretBytes
+from oxcrypto.aead import AEADKey
 from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
+from oxcrypto.aead.aes_siv import AES_SIV
 from oxcrypto.cipher.aes import AES
 from oxcrypto.cipher.ctr import CTR
 from oxcrypto.exchange.bign import BIGN
 from oxcrypto.exchange.ecdh import ECDH
 from oxcrypto.exchange.x448 import X448
 from oxcrypto.exchange.x25519 import X25519
+from oxcrypto.kdf import KeyDerivationFunction
 from oxcrypto.kdf.ansi_x963_kdf import ANSI_X963_KDF
 from oxcrypto.kdf.bake_kdf import BAKE_KDF, BELT_KEYREP
 from oxcrypto.kdf.hkdf import HKDF
@@ -18,9 +23,25 @@ from oxcrypto.keywrap.belt_kwp import BELT_KWP
 from oxcrypto.mac.hmac import HMAC
 from oxcrypto.stream.chacha20 import CHACHA
 
+P = ParamSpec("P")
+
+
+def derive_key(
+    kdf: KeyDerivationFunction[P],
+    secret: SecretBytes,
+    /,
+    *args: P.args,
+    **kwargs: P.kwargs,
+) -> SecretBytes:
+    return kdf.derive_secret(secret, *args, **kwargs)
+
+
+def seal(key: AEADKey[P], /, *args: P.args, **kwargs: P.kwargs) -> bytes:
+    return key.encrypt(*args, **kwargs)
+
 
 def session_key(secret: SecretBytes) -> AesGcmKey:
-    material = HKDF.SHA256.derive_secret(secret, info=b"session key", length=32)
+    material = derive_key(HKDF.SHA256, secret, info=b"session key", length=32)
     return AES_GCM.AES256.from_secret(material)
 
 
@@ -33,9 +54,17 @@ def test_kem_to_aead():
     nonce = bytes(12)
 
     assert (
-        recipient_key.decrypt(nonce, sender_key.encrypt(nonce, b"message"))
-        == b"message"
+        recipient_key.decrypt(nonce, seal(sender_key, nonce, b"message")) == b"message"
     )
+    sender_siv = AES_SIV.AES256.from_secret(
+        derive_key(HKDF.SHA256, sender_secret, info=b"SIV session key", length=64)
+    )
+    recipient_siv = AES_SIV.AES256.from_secret(
+        derive_key(HKDF.SHA256, recipient_secret, info=b"SIV session key", length=64)
+    )
+    associated_data = (b"header",)
+    sealed = seal(sender_siv, b"message", associated_data=associated_data)
+    assert recipient_siv.decrypt(sealed, associated_data=associated_data) == b"message"
     with pytest.raises(TypeError):
         bytes(sender_secret)
     with pytest.raises(ValueError, match="ciphertext"):
