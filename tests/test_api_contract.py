@@ -1,4 +1,6 @@
-from ast import FunctionDef, Name, parse, walk
+from ast import ClassDef, FunctionDef, Name, parse, walk
+from importlib import import_module
+from inspect import Parameter, signature
 from pathlib import Path
 
 import oxcrypto
@@ -20,4 +22,69 @@ def test_verify_returns_bool_in_public_stubs():
         for stub, node in signatures
         if not isinstance(node.returns, Name) or node.returns.id != "bool"
     ]
+    assert mismatches == []
+
+
+def test_public_call_signatures_match_stubs():
+    package = Path(oxcrypto.__file__).parent
+    mismatches = []
+    for stub in sorted(package.rglob("*.pyi")):
+        parts = stub.relative_to(package).with_suffix("").parts
+        parts = tuple(part for part in parts if part != "__init__")
+        if any(part.startswith("_") for part in parts):
+            continue
+        module = import_module(".".join(("oxcrypto", *parts)))
+        tree = parse(stub.read_text(encoding="utf-8"), filename=str(stub))
+        classes = [
+            (getattr(module, node.name, None), node.body)
+            for node in tree.body
+            if isinstance(node, ClassDef) and not node.name.startswith("_")
+        ]
+        for owner, nodes in [(module, tree.body), *classes]:
+            for node in nodes:
+                if not isinstance(node, FunctionDef) or node.name.startswith("_"):
+                    continue
+                if any(
+                    isinstance(decorator, Name) and decorator.id == "property"
+                    for decorator in node.decorator_list
+                ):
+                    continue
+                method = getattr(owner, node.name)
+                args = node.args
+                positional = args.posonlyargs + args.args
+                optional = {
+                    arg.arg
+                    for arg in positional[len(positional) - len(args.defaults) :]
+                } | {
+                    arg.arg
+                    for arg, default in zip(
+                        args.kwonlyargs, args.kw_defaults, strict=True
+                    )
+                    if default is not None
+                }
+                expected = [
+                    (arg.arg, kind, arg.arg in optional)
+                    for group, kind in (
+                        (args.posonlyargs, Parameter.POSITIONAL_ONLY),
+                        (args.args, Parameter.POSITIONAL_OR_KEYWORD),
+                        (
+                            (args.vararg,) if args.vararg else (),
+                            Parameter.VAR_POSITIONAL,
+                        ),
+                        (args.kwonlyargs, Parameter.KEYWORD_ONLY),
+                        ((args.kwarg,) if args.kwarg else (), Parameter.VAR_KEYWORD),
+                    )
+                    for arg in group
+                    if arg.arg not in {"self", "cls"}
+                ]
+                actual = [
+                    (arg.name, arg.kind, arg.default is not Parameter.empty)
+                    for arg in signature(method).parameters.values()
+                    if arg.name not in {"self", "cls"}
+                ]
+                if actual != expected:
+                    mismatches.append(
+                        (stub.relative_to(package), node.lineno, expected, actual)
+                    )
+
     assert mismatches == []
