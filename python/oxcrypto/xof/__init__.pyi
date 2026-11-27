@@ -1,5 +1,7 @@
 from typing import final
 
+from ._protocols import XofAlgorithm as XofAlgorithm
+
 @final
 class XofHasher:
     def update(self, data: bytes, /) -> None: ...
