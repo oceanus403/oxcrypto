@@ -125,7 +125,7 @@ impl Variant {
 
     /// Encrypt anonymously to `public_key` (crypto_box_seal).
     #[pyo3(signature = (public_key, plaintext, /))]
-    fn seal<'py>(
+    fn encrypt_sealed<'py>(
         &self,
         py: Python<'py>,
         public_key: &PublicKey,
@@ -141,7 +141,7 @@ impl Variant {
 
     /// Decrypt a sealed box (crypto_box_seal_open).
     #[pyo3(signature = (private_key, ciphertext, /))]
-    fn seal_open<'py>(
+    fn decrypt_sealed<'py>(
         &self,
         py: Python<'py>,
         private_key: &PrivateKey,

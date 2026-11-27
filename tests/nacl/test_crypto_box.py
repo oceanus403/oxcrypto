@@ -40,26 +40,26 @@ def test_seal_vector():
     assert key.public_key().to_bytes().hex() == seal["public_key"]
     plaintext = bytes.fromhex(seal["plaintext"])
     ciphertext = bytes.fromhex(seal["ciphertext"])
-    assert algorithm.seal_open(key, ciphertext) == plaintext
-    sealed = algorithm.seal(key.public_key(), plaintext)
+    assert algorithm.decrypt_sealed(key, ciphertext) == plaintext
+    sealed = algorithm.encrypt_sealed(key.public_key(), plaintext)
     assert len(sealed) == len(plaintext) + 48
-    assert sealed != algorithm.seal(key.public_key(), plaintext)
-    assert algorithm.seal_open(key, sealed) == plaintext
+    assert sealed != algorithm.encrypt_sealed(key.public_key(), plaintext)
+    assert algorithm.decrypt_sealed(key, sealed) == plaintext
     with pytest.raises(InvalidTag):
-        algorithm.seal_open(algorithm.generate(), sealed)
+        algorithm.decrypt_sealed(algorithm.generate(), sealed)
     with pytest.raises(InvalidTag):
-        algorithm.seal_open(key, sealed[:-1] + bytes([sealed[-1] ^ 1]))
+        algorithm.decrypt_sealed(key, sealed[:-1] + bytes([sealed[-1] ^ 1]))
     with pytest.raises(InvalidTag):
-        algorithm.seal_open(key, sealed[:47])
+        algorithm.decrypt_sealed(key, sealed[:47])
 
 
 def test_seal_requires_xsalsa20poly1305():
     algorithm = CRYPTO_BOX.XCHACHA20POLY1305
     key = algorithm.generate()
     with pytest.raises(ValueError):
-        algorithm.seal(key.public_key(), b"data")
+        algorithm.encrypt_sealed(key.public_key(), b"data")
     with pytest.raises(ValueError):
-        algorithm.seal_open(key, bytes(64))
+        algorithm.decrypt_sealed(key, bytes(64))
 
 
 @pytest.mark.parametrize("algorithm", VARIANTS)
