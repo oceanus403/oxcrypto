@@ -39,18 +39,18 @@ test = [
 ]
 
 [tool.pyright]
-include = ["python/oxcrypto"]
+include = ["python/oxcrypto", "tests/typing_contract.py"]
 extraPaths = ["python"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
 
 [tool.pyrefly]
-project-includes = ["python/oxcrypto"]
+project-includes = ["python/oxcrypto", "tests/typing_contract.py"]
 search-path = ["python"]
 python-version = "3.11"
 preset = "strict"
 
 [tool.mypy]
-files = ["python/oxcrypto"]
+files = ["python/oxcrypto", "tests/typing_contract.py"]
 python_version = "3.11"
 strict = true

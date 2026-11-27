@@ -14,6 +14,7 @@ def main() -> int:
             for file in package.rglob("*.py")
             if not file.with_suffix(".pyi").exists()
         ]
+        + [Path("tests/typing_contract.py")]
     )
     commands = {"pyright": ["pyright"], "ty": ["ty", "check", "--error", "all"]}
     command = commands[sys.argv[1]]
