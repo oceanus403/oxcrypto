@@ -1,6 +1,6 @@
 from ast import ClassDef, FunctionDef, Name, parse, walk
 from importlib import import_module
-from inspect import Parameter, signature
+from inspect import Parameter, getattr_static, signature
 from pathlib import Path
 
 import oxcrypto
@@ -25,7 +25,7 @@ def test_verify_returns_bool_in_public_stubs():
     assert mismatches == []
 
 
-def test_public_call_signatures_match_stubs():
+def test_public_members_match_stubs():
     package = Path(oxcrypto.__file__).parent
     mismatches = []
     for stub in sorted(package.rglob("*.pyi")):
@@ -48,6 +48,10 @@ def test_public_call_signatures_match_stubs():
                     isinstance(decorator, Name) and decorator.id == "property"
                     for decorator in node.decorator_list
                 ):
+                    descriptor = getattr_static(owner, node.name)
+                    assert hasattr(type(descriptor), "__get__") and not callable(
+                        descriptor
+                    ), f"{stub.relative_to(package)}:{node.lineno} {node.name}"
                     continue
                 method = getattr(owner, node.name)
                 args = node.args
