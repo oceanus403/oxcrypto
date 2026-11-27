@@ -15,6 +15,7 @@ from oxcrypto.hpke import (
     ReceiverContext,
     SenderContext,
 )
+from oxcrypto.mac.hmac import HMAC
 
 # Vectors: RFC 9180 Appendix A (CFRG test-vectors.json at commit 5f503c5) and
 # draft-ietf-hpke-pq (test-vectors at commit 6433c8f), as vendored by rust-hpke 0.15.1.
@@ -254,6 +255,23 @@ def test_export_only_context():
     enc, sender = suite.setup_sender(recipient.public_key())
     receiver = suite.setup_receiver(recipient, enc)
     assert sender.export(b"", 64) == receiver.export(b"", 64)
+    algorithm = HMAC.SHA256
+    sender_key = algorithm.from_secret(sender.export_secret(b"authentication", 32))
+    receiver_key = algorithm.from_secret(receiver.export_secret(b"authentication", 32))
+    tag = sender_key.mac(b"message")
+    assert receiver_key.verify(tag, b"message")
+    assert algorithm.from_bytes(sender.export(b"authentication", 32)).verify(
+        tag, b"message"
+    )
+    enc, sender_secret = suite.send_export_secret(
+        recipient.public_key(), b"authentication", 32
+    )
+    receiver_secret = suite.receive_export_secret(recipient, enc, b"authentication", 32)
+    tag = algorithm.from_secret(sender_secret).mac(b"message")
+    assert algorithm.from_secret(receiver_secret).verify(tag, b"message")
+    assert algorithm.from_bytes(
+        suite.receive_export(recipient, enc, b"authentication", 32)
+    ).verify(tag, b"message")
     with pytest.raises(ValueError):
         sender.encrypt(b"m")
     with pytest.raises(ValueError):

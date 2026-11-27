@@ -9,6 +9,7 @@ use zeroize::{ZeroizeOnDrop, Zeroizing};
 
 use super::keys::{PrivateKey, PublicKey};
 use super::{Aead, Kdf, Kem, hpke_error, with_aead, with_kdf, with_kem};
+use crate::secret::SecretBytes;
 
 // Contexts keep the AEAD key schedule for their lifetime, so it must be wiped on drop.
 const _: fn() = || {
@@ -157,27 +158,43 @@ where
     Ok(Box::new(context))
 }
 
-fn export<'py>(
-    py: Python<'py>,
-    exporter_context: &[u8],
-    length: usize,
-    export: impl FnOnce(&[u8], &mut [u8]) -> HpkeResult<()>,
-) -> PyResult<Bound<'py, PyBytes>> {
+fn check_export_length(length: usize) -> PyResult<()> {
     // No supported KDF exports more than 65535 bytes; checking first avoids a huge allocation.
     if length > u16::MAX.into() {
         return Err(PyValueError::new_err(
             "export length must be at most 65535 bytes",
         ));
     }
+    Ok(())
+}
+
+fn export<'py>(
+    py: Python<'py>,
+    exporter_context: &[u8],
+    length: usize,
+    export: impl FnOnce(&[u8], &mut [u8]) -> HpkeResult<()>,
+) -> PyResult<Bound<'py, PyBytes>> {
+    check_export_length(length)?;
     PyBytes::new_with(py, length, |output| {
         export(exporter_context, output).map_err(hpke_error)
     })
 }
 
+fn export_secret(
+    exporter_context: &[u8],
+    length: usize,
+    export: impl FnOnce(&[u8], &mut [u8]) -> HpkeResult<()>,
+) -> PyResult<SecretBytes> {
+    check_export_length(length)?;
+    let mut output = Zeroizing::new(vec![0; length]);
+    export(exporter_context, &mut output).map_err(hpke_error)?;
+    Ok(SecretBytes(output))
+}
+
 fn require_encryption(aead: Aead) -> PyResult<()> {
     if aead == Aead::ExportOnly {
         return Err(PyValueError::new_err(
-            "EXPORT_ONLY suites cannot seal or open",
+            "EXPORT_ONLY suites cannot encrypt or decrypt",
         ));
     }
     Ok(())
@@ -369,6 +386,43 @@ impl CipherSuite {
         self.receiver(py, private_key, enc, mode)?
             .export(py, exporter_context, length)
     }
+
+    /// Return the encapsulation and an opaque exported secret.
+    #[pyo3(signature = (public_key, exporter_context, length, /, *, info = b"".as_slice(), psk = None, psk_id = None, sender_key = None))]
+    #[allow(clippy::too_many_arguments)]
+    fn send_export_secret<'py>(
+        &self,
+        py: Python<'py>,
+        public_key: &PublicKey,
+        exporter_context: &[u8],
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
+        info: &[u8],
+        psk: Option<&[u8]>,
+        psk_id: Option<&[u8]>,
+        sender_key: Option<PyRef<'_, PrivateKey>>,
+    ) -> PyResult<(Bound<'py, PyBytes>, SecretBytes)> {
+        let (enc, context) = self.setup_sender(py, public_key, info, psk, psk_id, sender_key)?;
+        Ok((enc, context.export_secret(exporter_context, length)?))
+    }
+
+    /// Recover the opaque secret from `send_export_secret`.
+    #[pyo3(signature = (private_key, enc, exporter_context, length, /, *, info = b"".as_slice(), psk = None, psk_id = None, sender_public_key = None))]
+    #[allow(clippy::too_many_arguments)]
+    fn receive_export_secret(
+        &self,
+        py: Python<'_>,
+        private_key: &PrivateKey,
+        enc: &[u8],
+        exporter_context: &[u8],
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
+        info: &[u8],
+        psk: Option<&[u8]>,
+        psk_id: Option<&[u8]>,
+        sender_public_key: Option<PyRef<'_, PublicKey>>,
+    ) -> PyResult<SecretBytes> {
+        self.setup_receiver(py, private_key, enc, info, psk, psk_id, sender_public_key)?
+            .export_secret(exporter_context, length)
+    }
 }
 
 /// The sender's encryption context. It cannot be copied or pickled.
@@ -417,6 +471,19 @@ impl SenderContext {
             context.export(info, output)
         })
     }
+
+    /// Derive an opaque secret for use by another cryptographic operation.
+    #[pyo3(signature = (exporter_context, length, /))]
+    fn export_secret(
+        &self,
+        exporter_context: &[u8],
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
+    ) -> PyResult<SecretBytes> {
+        let context = self.context.lock().expect("HPKE context lock poisoned");
+        export_secret(exporter_context, length, |info, output| {
+            context.export(info, output)
+        })
+    }
 }
 
 #[pymethods]
@@ -452,6 +519,19 @@ impl ReceiverContext {
     ) -> PyResult<Bound<'py, PyBytes>> {
         let context = self.context.lock().expect("HPKE context lock poisoned");
         export(py, exporter_context, length, |info, output| {
+            context.export(info, output)
+        })
+    }
+
+    /// Derive an opaque secret for use by another cryptographic operation.
+    #[pyo3(signature = (exporter_context, length, /))]
+    fn export_secret(
+        &self,
+        exporter_context: &[u8],
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
+    ) -> PyResult<SecretBytes> {
+        let context = self.context.lock().expect("HPKE context lock poisoned");
+        export_secret(exporter_context, length, |info, output| {
             context.export(info, output)
         })
     }

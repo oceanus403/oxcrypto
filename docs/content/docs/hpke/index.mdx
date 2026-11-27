@@ -58,6 +58,9 @@ the suite's KEM.
 - `SenderContext.encrypt(plaintext, *, associated_data=b"")`,
   `ReceiverContext.decrypt(ciphertext, *, associated_data=b"")` and `export(exporter_context,
   length)` on both contexts.
+- `export_secret(exporter_context, length)` on either context returns an opaque
+  `SecretBytes` for use with another operation such as a MAC's `from_secret()`.
+  Use `send_export_secret` and `receive_export_secret` for single-shot export.
 
 ## State contract
 

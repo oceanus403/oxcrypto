@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class KEM:
     DHKEM_X25519_HKDF_SHA256: ClassVar[KEM]
@@ -53,6 +55,7 @@ class SenderContext:
         self, plaintext: bytes, /, *, associated_data: bytes = b""
     ) -> bytes: ...
     def export(self, exporter_context: bytes, length: int, /) -> bytes: ...
+    def export_secret(self, exporter_context: bytes, length: int, /) -> SecretBytes: ...
 
 @final
 class ReceiverContext:
@@ -60,6 +63,7 @@ class ReceiverContext:
         self, ciphertext: bytes, /, *, associated_data: bytes = b""
     ) -> bytes: ...
     def export(self, exporter_context: bytes, length: int, /) -> bytes: ...
+    def export_secret(self, exporter_context: bytes, length: int, /) -> SecretBytes: ...
 
 @final
 class CipherSuite:
@@ -141,3 +145,28 @@ class CipherSuite:
         psk_id: bytes | None = None,
         sender_public_key: HpkePublicKey | None = None,
     ) -> bytes: ...
+    def send_export_secret(
+        self,
+        public_key: HpkePublicKey,
+        exporter_context: bytes,
+        length: int,
+        /,
+        *,
+        info: bytes = b"",
+        psk: bytes | None = None,
+        psk_id: bytes | None = None,
+        sender_key: HpkePrivateKey | None = None,
+    ) -> tuple[bytes, SecretBytes]: ...
+    def receive_export_secret(
+        self,
+        private_key: HpkePrivateKey,
+        enc: bytes,
+        exporter_context: bytes,
+        length: int,
+        /,
+        *,
+        info: bytes = b"",
+        psk: bytes | None = None,
+        psk_id: bytes | None = None,
+        sender_public_key: HpkePublicKey | None = None,
+    ) -> SecretBytes: ...
