@@ -96,7 +96,8 @@ impl Jws {
                 unb64(signature)?,
             ))
         })();
-        let (input, payload, signature) = parsed?;
+        let (input, payload, signature) =
+            parsed.map_err(|error: PyErr| InvalidTag::new_err(error.value(py).to_string()))?;
         if self
             .sig()
             .verify(py, self.alg(), key, &token.as_bytes()[..input], &signature)?
@@ -131,10 +132,9 @@ impl Jws {
     /// Return whether `token` carries this algorithm and a valid signature by `key`.
     #[pyo3(signature = (token, key, /))]
     fn verify(&self, py: Python<'_>, token: &str, key: &Bound<'_, PyAny>) -> PyResult<bool> {
-        self.sig().check_key(py, self.alg(), key)?;
         match self.open(py, token, key) {
             Ok(_) => Ok(true),
-            Err(error) if error.is_instance_of::<PyValueError>(py) => Ok(false),
+            Err(error) if error.is_instance_of::<InvalidTag>(py) => Ok(false),
             Err(error) => Err(error),
         }
     }

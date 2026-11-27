@@ -117,14 +117,17 @@ def test_header_rules():
     token = JWS.HS512.sign(b"x", SECRET, header={"kid": "a"})
     assert unverified_header(token) == {"alg": "HS512", "kid": "a"}
     crit = forge({"alg": "HS512", "crit": ["exp"], "exp": 1})
-    with pytest.raises(ValueError, match="critical"):
+    with pytest.raises(InvalidTag, match="critical"):
         JWS.HS512.decode(crit, SECRET)
     with pytest.raises(ValueError):
         JWS.HS512.sign(b"x", SECRET, header={"alg": "none"})
     with pytest.raises(ValueError, match="at least 64"):
         JWS.HS512.sign(b"x", b"short")
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidTag, match="three segments"):
         JWS.HS256.decode("a.b", SECRET)
+    assert JWS.HS256.verify("a.b", SECRET) is False
+    with pytest.raises(ValueError, match="at least 32"):
+        JWS.HS256.verify("a.b", b"short")
 
 
 def test_eddsa_ed448():
