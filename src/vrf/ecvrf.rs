@@ -5,6 +5,8 @@ use subtle::ConstantTimeEq;
 use vrf_r255::{Proof, PublicKey, SecretKey};
 use zeroize::Zeroizing;
 
+use crate::errors::InvalidTag;
+
 /// RFC 9381 ECVRF ciphersuites.
 #[pyclass(name = "ECVRF", module = "oxcrypto.vrf.ecvrf", frozen, eq)]
 #[derive(Clone, Copy, PartialEq)]
@@ -146,16 +148,20 @@ impl EcvrfPublicKey {
             .is_some()
     }
 
-    /// Verify the proof and return its 64-byte output.
+    /// Verify the proof and return its 64-byte output. Invalid proofs raise `InvalidTag`.
     #[pyo3(signature = (proof, alpha, /))]
     fn verify_and_hash<'py>(
         &self,
         py: Python<'py>,
         proof: &[u8],
         alpha: &[u8],
-    ) -> Option<Bound<'py, PyBytes>> {
-        self.output(py, alpha, proof.try_into().ok()?)
-            .map(|beta| PyBytes::new(py, &beta))
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let beta = proof
+            .try_into()
+            .ok()
+            .and_then(|proof| self.output(py, alpha, proof))
+            .ok_or_else(|| InvalidTag::new_err("VRF proof did not verify"))?;
+        Ok(PyBytes::new(py, &beta))
     }
 
     fn __eq__(&self, other: PyRef<'_, Self>) -> bool {

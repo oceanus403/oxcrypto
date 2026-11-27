@@ -11,12 +11,11 @@ key = algorithm.generate()
 
 proof = key.prove(b"alpha")
 beta = key.public_key().verify_and_hash(proof, b"alpha")
-assert beta is not None and len(beta) == 64
+assert len(beta) == 64
 ```
 
-`verify(proof, alpha)` returns a boolean. Use `verify_and_hash()` to retrieve
-the output previously returned by `verify()`.
+`verify(proof, alpha)` returns `True` for a valid proof and `False` otherwise.
 
 `prove` is deterministic and returns an 80-byte proof. `verify_and_hash` returns the
-64-byte output, or `None` if the proof is invalid. Private keys are 32-byte
+64-byte output or raises `InvalidTag` if the proof is invalid. Private keys are 32-byte
 canonical nonzero scalars; public keys are 32-byte ristretto255 encodings.

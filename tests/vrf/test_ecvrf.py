@@ -4,6 +4,7 @@ import pickle
 import unittest
 from pathlib import Path
 
+from oxcrypto import InvalidTag
 from oxcrypto.vrf.ecvrf import ECVRF
 
 # Vectors: C2SP vrf-r255 (https://c2sp.org/vrf-r255) "Test vector" section, the
@@ -30,10 +31,12 @@ class EcvrfTests(unittest.TestCase):
             )
             self.assertTrue(key.public_key().verify(pi, alpha))
             self.assertFalse(key.public_key().verify(pi, alpha + b"x"))
-            self.assertIsNone(key.public_key().verify_and_hash(pi, alpha + b"x"))
+            with self.assertRaises(InvalidTag):
+                key.public_key().verify_and_hash(pi, alpha + b"x")
             tampered = bytearray(pi)
             tampered[40] ^= 1
-            self.assertIsNone(key.public_key().verify_and_hash(bytes(tampered), alpha))
+            with self.assertRaises(InvalidTag):
+                key.public_key().verify_and_hash(bytes(tampered), alpha)
 
     def test_contract(self):
         algorithm = ECVRF.RISTRETTO255_SHA512
@@ -49,9 +52,8 @@ class EcvrfTests(unittest.TestCase):
         self.assertEqual(proof, key.prove(b"alpha"))
         self.assertEqual(len(proof), 80)
         self.assertEqual(len(public.verify_and_hash(proof, b"alpha")), 64)
-        self.assertIsNone(
+        with self.assertRaises(InvalidTag):
             algorithm.generate().public_key().verify_and_hash(proof, b"alpha")
-        )
         self.assertEqual(len(key.prove(b"")), 80)
         with self.assertRaises(TypeError):
             copy.copy(key)
@@ -72,9 +74,11 @@ class EcvrfTests(unittest.TestCase):
             algorithm.load_public_bytes(bytes(31))
         with self.assertRaisesRegex(ValueError, "invalid"):
             algorithm.load_public_bytes(b"\xff" * 32)
-        self.assertIsNone(public.verify_and_hash(b"\xff" * 80, b"a"))
+        with self.assertRaises(InvalidTag):
+            public.verify_and_hash(b"\xff" * 80, b"a")
         self.assertFalse(public.verify(bytes(79), b"a"))
-        self.assertIsNone(public.verify_and_hash(bytes(79), b"a"))
+        with self.assertRaises(InvalidTag):
+            public.verify_and_hash(bytes(79), b"a")
         for bad in ("text", bytearray(32), memoryview(bytes(32)), None):
             with self.subTest(bad=type(bad)):
                 with self.assertRaises(TypeError):
