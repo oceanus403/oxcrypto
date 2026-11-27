@@ -18,6 +18,7 @@ from oxcrypto.kdf.hkdf import HKDF
 from oxcrypto.kdf.kbkdf import KBKDF
 from oxcrypto.kdf.one_step_kdf import ONE_STEP_KDF
 from oxcrypto.kem.ml_kem import ML_KEM
+from oxcrypto.keywrap import KeyWrapAlgorithm
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
 from oxcrypto.mac.hmac import HMAC
@@ -146,7 +147,7 @@ def test_key_exchange_to_stream_cipher():
 @pytest.mark.parametrize(
     "wrapper", [AES_KW.KW_AES256, AES_KW.KWP_AES256, BELT_KWP.BELT_KWP]
 )
-def test_wrapped_key_composition(wrapper):
+def test_wrapped_key_composition(wrapper: KeyWrapAlgorithm[[]]):
     recipient = ML_KEM.ML_KEM_768.generate()
     ciphertext, sender = recipient.public_key().encapsulate_secret()
     receiver = recipient.decapsulate_secret(ciphertext)
