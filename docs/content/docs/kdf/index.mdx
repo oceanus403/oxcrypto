@@ -11,7 +11,8 @@ These functions expect high-entropy input such as a Diffie-Hellman shared
 secret. Use the [password hashing](../password/index.mdx) family for passwords.
 
 Use `KeyDerivationFunction` from `oxcrypto.kdf` in generic functions that
-accept KDF selectors and forward their keyword options.
+accept KDF selectors and forward their keyword options to `derive()` or
+`derive_secret()`.
 
 HKDF, ANSI X9.63 KDF, One-step KDF, bake-kdf and belt-keyrep also provide
 `derive_secret()`. It takes `SecretBytes`, keeps the same algorithm options
