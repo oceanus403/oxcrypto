@@ -56,12 +56,14 @@ def test_examples(vector):
         decode, verify = selector.decrypt0, None
     if vector["fail"]:
         with pytest.raises(ValueError):
-            decode(message, key, external_aad=aad)
+            decode(message, key, associated_data=aad)
         return
-    assert decode(message, key, external_aad=aad) == bytes.fromhex(vector["plaintext"])
+    assert decode(message, key, associated_data=aad) == bytes.fromhex(
+        vector["plaintext"]
+    )
     if verify:
-        assert verify(message, key, external_aad=aad) is True
-        assert verify(message, key, external_aad=aad + b"x") is False
+        assert verify(message, key, associated_data=aad) is True
+        assert verify(message, key, associated_data=aad + b"x") is False
 
 
 @pytest.mark.parametrize(
@@ -74,9 +76,9 @@ def test_examples(vector):
 )
 def test_sign_round_trip(selector, private):
     public = private.public_key()
-    message = selector.sign1(b"payload", private, external_aad=b"aad", kid=b"1")
+    message = selector.sign1(b"payload", private, associated_data=b"aad", kid=b"1")
     assert message[0] == 0xD2
-    assert selector.decode1(message, public, external_aad=b"aad") == b"payload"
+    assert selector.decode1(message, public, associated_data=b"aad") == b"payload"
     assert selector.verify1(message, public) is False
     multi = sign(
         b"payload",
@@ -132,14 +134,14 @@ def test_encrypt_round_trip(selector):
         : {1: 16, 2: 24, 3: 32}.get(selector.value, 32)
     ]
     key = key.ljust({1: 16, 2: 24, 3: 32}.get(selector.value, 32), b"\x01")
-    message = selector.encrypt0(b"secret", key, external_aad=b"a", kid=b"k")
+    message = selector.encrypt0(b"secret", key, associated_data=b"a", kid=b"k")
     assert message[0] == 0xD0
-    assert selector.decrypt0(message, key, external_aad=b"a") == b"secret"
+    assert selector.decrypt0(message, key, associated_data=b"a") == b"secret"
     with pytest.raises(InvalidTag):
         selector.decrypt0(message, key)
     with pytest.raises(InvalidTag):
         selector.decrypt0(
-            message[:-1] + bytes([message[-1] ^ 1]), key, external_aad=b"a"
+            message[:-1] + bytes([message[-1] ^ 1]), key, associated_data=b"a"
         )
     with pytest.raises(TypeError):
         selector.encrypt0(b"x", "key")

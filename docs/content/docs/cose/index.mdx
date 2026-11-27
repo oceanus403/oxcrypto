@@ -20,7 +20,7 @@ A key of the wrong type for the selector raises `TypeError`. Invalid key
 parameters raise `ValueError`. Malformed CBOR, invalid message headers and
 failed authentication raise `InvalidTag` during decoding or decryption.
 The `verify*` methods return `False` in these cases. Optional `kid` values
-are written to the unprotected header, and `external_aad` is bound into the
+are written to the unprotected header, and `associated_data` is bound into the
 `Sig_structure`, `MAC_structure` or `Enc_structure`.
 
 ## Formats

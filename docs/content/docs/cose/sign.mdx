@@ -9,8 +9,8 @@ from oxcrypto.signature.ecdsa import ECDSA
 from oxcrypto.signature.ed25519 import ED25519
 
 key = ECDSA.P256.generate()
-message = COSE_SIGN.ES256.sign1(b"payload", key, external_aad=b"ctx", kid=b"1")
-assert COSE_SIGN.ES256.decode1(message, key.public_key(), external_aad=b"ctx") == b"payload"
+message = COSE_SIGN.ES256.sign1(b"payload", key, associated_data=b"ctx", kid=b"1")
+assert COSE_SIGN.ES256.decode1(message, key.public_key(), associated_data=b"ctx") == b"payload"
 
 other = ED25519.ED25519.generate()
 multi = sign(b"payload", [(COSE_SIGN.ES256, key, b"1"), (COSE_SIGN.EDDSA, other, None)])

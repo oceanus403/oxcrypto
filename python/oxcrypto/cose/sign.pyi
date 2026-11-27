@@ -30,20 +30,20 @@ class COSE_SIGN:
         key: SigningKey,
         /,
         *,
-        external_aad: bytes = b"",
+        associated_data: bytes = b"",
         kid: bytes | None = None,
     ) -> bytes: ...
     def verify1(
-        self, message: bytes, key: VerifyingKey, /, *, external_aad: bytes = b""
+        self, message: bytes, key: VerifyingKey, /, *, associated_data: bytes = b""
     ) -> bool: ...
     def decode1(
-        self, message: bytes, key: VerifyingKey, /, *, external_aad: bytes = b""
+        self, message: bytes, key: VerifyingKey, /, *, associated_data: bytes = b""
     ) -> bytes: ...
     def verify(
-        self, message: bytes, key: VerifyingKey, /, *, external_aad: bytes = b""
+        self, message: bytes, key: VerifyingKey, /, *, associated_data: bytes = b""
     ) -> bool: ...
     def decode(
-        self, message: bytes, key: VerifyingKey, /, *, external_aad: bytes = b""
+        self, message: bytes, key: VerifyingKey, /, *, associated_data: bytes = b""
     ) -> bytes: ...
 
 def sign(
@@ -51,5 +51,5 @@ def sign(
     signers: list[tuple[COSE_SIGN, SigningKey, bytes | None]],
     /,
     *,
-    external_aad: bytes = b"",
+    associated_data: bytes = b"",
 ) -> bytes: ...

@@ -15,9 +15,9 @@ class COSE_ENC:
         key: bytes,
         /,
         *,
-        external_aad: bytes = b"",
+        associated_data: bytes = b"",
         kid: bytes | None = None,
     ) -> bytes: ...
     def decrypt0(
-        self, message: bytes, key: bytes, /, *, external_aad: bytes = b""
+        self, message: bytes, key: bytes, /, *, associated_data: bytes = b""
     ) -> bytes: ...

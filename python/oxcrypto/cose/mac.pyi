@@ -15,12 +15,12 @@ class COSE_MAC:
         key: bytes,
         /,
         *,
-        external_aad: bytes = b"",
+        associated_data: bytes = b"",
         kid: bytes | None = None,
     ) -> bytes: ...
     def verify0(
-        self, message: bytes, key: bytes, /, *, external_aad: bytes = b""
+        self, message: bytes, key: bytes, /, *, associated_data: bytes = b""
     ) -> bool: ...
     def decode0(
-        self, message: bytes, key: bytes, /, *, external_aad: bytes = b""
+        self, message: bytes, key: bytes, /, *, associated_data: bytes = b""
     ) -> bytes: ...

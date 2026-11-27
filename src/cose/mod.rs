@@ -194,20 +194,20 @@ impl CoseSignAlg {
     }
 
     /// Sign `payload` and return a tagged COSE_Sign1 message.
-    #[pyo3(signature = (payload, key, /, *, external_aad = b"".as_slice(), kid = None))]
+    #[pyo3(signature = (payload, key, /, *, associated_data = b"".as_slice(), kid = None))]
     fn sign1<'py>(
         &self,
         py: Python<'py>,
         payload: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
         kid: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let message = CoseSign1Builder::new()
             .protected(protected(self.alg()))
             .unprotected(unprotected(kid))
             .payload(payload.to_vec())
-            .try_create_signature(external_aad, |data| {
+            .try_create_signature(associated_data, |data| {
                 self.sig().sign(py, self.label(), key, data)
             })?
             .build();
@@ -218,56 +218,56 @@ impl CoseSignAlg {
     }
 
     /// Return whether `message` is a COSE_Sign1 with this algorithm and a valid signature by `key`.
-    #[pyo3(signature = (message, key, /, *, external_aad = b"".as_slice()))]
+    #[pyo3(signature = (message, key, /, *, associated_data = b"".as_slice()))]
     fn verify1(
         &self,
         py: Python<'_>,
         message: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<bool> {
-        as_bool(py, self.open1(py, message, key, external_aad))
+        as_bool(py, self.open1(py, message, key, associated_data))
     }
 
     /// Verify a COSE_Sign1 message and return its payload; raises `InvalidTag` if it does not verify.
-    #[pyo3(signature = (message, key, /, *, external_aad = b"".as_slice()))]
+    #[pyo3(signature = (message, key, /, *, associated_data = b"".as_slice()))]
     fn decode1<'py>(
         &self,
         py: Python<'py>,
         message: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         Ok(PyBytes::new(
             py,
-            &self.open1(py, message, key, external_aad)?,
+            &self.open1(py, message, key, associated_data)?,
         ))
     }
 
     /// Return whether a COSE_Sign message has a signature with this algorithm that verifies under `key`.
-    #[pyo3(signature = (message, key, /, *, external_aad = b"".as_slice()))]
+    #[pyo3(signature = (message, key, /, *, associated_data = b"".as_slice()))]
     fn verify(
         &self,
         py: Python<'_>,
         message: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<bool> {
-        as_bool(py, self.open(py, message, key, external_aad))
+        as_bool(py, self.open(py, message, key, associated_data))
     }
 
     /// Verify a COSE_Sign message and return its payload; raises `InvalidTag` if no signature verifies.
-    #[pyo3(signature = (message, key, /, *, external_aad = b"".as_slice()))]
+    #[pyo3(signature = (message, key, /, *, associated_data = b"".as_slice()))]
     fn decode<'py>(
         &self,
         py: Python<'py>,
         message: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         Ok(PyBytes::new(
             py,
-            &self.open(py, message, key, external_aad)?,
+            &self.open(py, message, key, associated_data)?,
         ))
     }
 }
@@ -276,12 +276,12 @@ type Signer<'py> = (Bound<'py, CoseSignAlg>, Bound<'py, PyAny>, Option<Vec<u8>>)
 
 /// Sign `payload` with each `(algorithm, key, kid)` signer and return a tagged COSE_Sign message.
 #[pyfunction]
-#[pyo3(signature = (payload, signers, /, *, external_aad = b"".as_slice()))]
+#[pyo3(signature = (payload, signers, /, *, associated_data = b"".as_slice()))]
 fn sign<'py>(
     py: Python<'py>,
     payload: &[u8],
     signers: Vec<Signer<'py>>,
-    external_aad: &[u8],
+    associated_data: &[u8],
 ) -> PyResult<Bound<'py, PyBytes>> {
     if signers.is_empty() {
         return Err(PyValueError::new_err("COSE_Sign needs at least one signer"));
@@ -293,7 +293,7 @@ fn sign<'py>(
             .protected(protected(alg.alg()))
             .unprotected(unprotected(kid.as_deref()))
             .build();
-        builder = builder.try_add_created_signature(signature, external_aad, |data| {
+        builder = builder.try_add_created_signature(signature, associated_data, |data| {
             alg.sig().sign(py, alg.label(), key, data)
         })?;
     }
@@ -352,13 +352,13 @@ impl CoseMacAlg {
     }
 
     /// Authenticate `payload` and return a tagged COSE_Mac0 message.
-    #[pyo3(signature = (payload, key, /, *, external_aad = b"".as_slice(), kid = None))]
+    #[pyo3(signature = (payload, key, /, *, associated_data = b"".as_slice(), kid = None))]
     fn mac0<'py>(
         &self,
         py: Python<'py>,
         payload: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
         kid: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let key = hmac_key(self.label(), self.hash().0, key)?;
@@ -366,7 +366,7 @@ impl CoseMacAlg {
             .protected(protected(self.alg()))
             .unprotected(unprotected(kid))
             .payload(payload.to_vec())
-            .create_tag(external_aad, |data| self.tag(key, data))
+            .create_tag(associated_data, |data| self.tag(key, data))
             .build();
         Ok(PyBytes::new(
             py,
@@ -375,27 +375,30 @@ impl CoseMacAlg {
     }
 
     /// Return whether `message` is a COSE_Mac0 with this algorithm and a valid tag under `key`.
-    #[pyo3(signature = (message, key, /, *, external_aad = b"".as_slice()))]
+    #[pyo3(signature = (message, key, /, *, associated_data = b"".as_slice()))]
     fn verify0(
         &self,
         py: Python<'_>,
         message: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<bool> {
-        as_bool(py, self.open0(message, key, external_aad))
+        as_bool(py, self.open0(message, key, associated_data))
     }
 
     /// Verify a COSE_Mac0 message and return its payload; raises `InvalidTag` if it does not verify.
-    #[pyo3(signature = (message, key, /, *, external_aad = b"".as_slice()))]
+    #[pyo3(signature = (message, key, /, *, associated_data = b"".as_slice()))]
     fn decode0<'py>(
         &self,
         py: Python<'py>,
         message: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        Ok(PyBytes::new(py, &self.open0(message, key, external_aad)?))
+        Ok(PyBytes::new(
+            py,
+            &self.open0(message, key, associated_data)?,
+        ))
     }
 }
 
@@ -465,13 +468,13 @@ impl CoseEncAlg {
     }
 
     /// Encrypt `plaintext` under a random 96-bit IV and return a tagged COSE_Encrypt0 message.
-    #[pyo3(signature = (plaintext, key, /, *, external_aad = b"".as_slice(), kid = None))]
+    #[pyo3(signature = (plaintext, key, /, *, associated_data = b"".as_slice(), kid = None))]
     fn encrypt0<'py>(
         &self,
         py: Python<'py>,
         plaintext: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
         kid: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let key = self.key(key)?;
@@ -483,7 +486,7 @@ impl CoseEncAlg {
             CoseEncrypt0Builder::new()
                 .protected(protected(self.alg()))
                 .unprotected(header)
-                .try_create_ciphertext(plaintext, external_aad, |data, aad| {
+                .try_create_ciphertext(plaintext, associated_data, |data, aad| {
                     self.seal(key, &iv, aad, data)
                 })
         })?;
@@ -494,13 +497,13 @@ impl CoseEncAlg {
     }
 
     /// Decrypt a COSE_Encrypt0 message; raises `InvalidTag` if it does not authenticate.
-    #[pyo3(signature = (message, key, /, *, external_aad = b"".as_slice()))]
+    #[pyo3(signature = (message, key, /, *, associated_data = b"".as_slice()))]
     fn decrypt0<'py>(
         &self,
         py: Python<'py>,
         message: &[u8],
         key: &Bound<'_, PyAny>,
-        external_aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         let key = self.key(key)?;
         let message: CoseEncrypt0 = parse(message)?;
@@ -524,7 +527,7 @@ impl CoseEncAlg {
         let plaintext = py
             .detach(|| {
                 message.decrypt_ciphertext(
-                    external_aad,
+                    associated_data,
                     || InvalidTag::new_err("detached ciphertexts are not supported"),
                     |data, aad| self.open(key, iv, aad, data).map(|plain| plain.to_vec()),
                 )

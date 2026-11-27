@@ -9,8 +9,8 @@ from secrets import token_bytes
 from oxcrypto.cose.encrypt import COSE_ENC
 
 key = token_bytes(32)
-message = COSE_ENC.A256GCM.encrypt0(b"secret", key, external_aad=b"ctx")
-assert COSE_ENC.A256GCM.decrypt0(message, key, external_aad=b"ctx") == b"secret"
+message = COSE_ENC.A256GCM.encrypt0(b"secret", key, associated_data=b"ctx")
+assert COSE_ENC.A256GCM.decrypt0(message, key, associated_data=b"ctx") == b"secret"
 ```
 
 | Selector | Value | Key size |
