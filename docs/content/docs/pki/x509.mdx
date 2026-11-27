@@ -36,9 +36,9 @@ assert crl.verify(ca.public_key())
 
 ## Loading and encoding
 
-`X509.RFC5280` loads DER and PEM with `load_der_certificate`,
-`load_pem_certificate`, `load_der_csr`, `load_pem_csr`, `load_der_crl` and
-`load_pem_crl`. PEM input must carry the `CERTIFICATE`,
+`X509.RFC5280` loads DER and PEM with `load_certificate_der`,
+`load_certificate_pem`, `load_csr_der`, `load_csr_pem`, `load_crl_der` and
+`load_crl_pem`. PEM input must carry the `CERTIFICATE`,
 `CERTIFICATE REQUEST` or `X509 CRL` label. Every object has `to_der()` and
 `to_pem()`, compares equal by its DER encoding and is hashable.
 

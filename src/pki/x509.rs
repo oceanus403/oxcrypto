@@ -462,37 +462,37 @@ pub(super) enum X509 {
 #[pymethods]
 impl X509 {
     #[pyo3(signature = (data, /))]
-    fn load_der_certificate(&self, py: Python<'_>, data: &[u8]) -> PyResult<Certificate> {
+    fn load_certificate_der(&self, py: Python<'_>, data: &[u8]) -> PyResult<Certificate> {
         let (inner, der) = load(py, data, false)?;
         Ok(Certificate { inner, der })
     }
 
     #[pyo3(signature = (data, /))]
-    fn load_pem_certificate(&self, py: Python<'_>, data: &[u8]) -> PyResult<Certificate> {
+    fn load_certificate_pem(&self, py: Python<'_>, data: &[u8]) -> PyResult<Certificate> {
         let (inner, der) = load(py, data, true)?;
         Ok(Certificate { inner, der })
     }
 
     #[pyo3(signature = (data, /))]
-    fn load_der_csr(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateSigningRequest> {
+    fn load_csr_der(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateSigningRequest> {
         let (inner, der) = load(py, data, false)?;
         Ok(CertificateSigningRequest { inner, der })
     }
 
     #[pyo3(signature = (data, /))]
-    fn load_pem_csr(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateSigningRequest> {
+    fn load_csr_pem(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateSigningRequest> {
         let (inner, der) = load(py, data, true)?;
         Ok(CertificateSigningRequest { inner, der })
     }
 
     #[pyo3(signature = (data, /))]
-    fn load_der_crl(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateRevocationList> {
+    fn load_crl_der(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateRevocationList> {
         let (inner, der) = load(py, data, false)?;
         Ok(CertificateRevocationList { inner, der })
     }
 
     #[pyo3(signature = (data, /))]
-    fn load_pem_crl(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateRevocationList> {
+    fn load_crl_pem(&self, py: Python<'_>, data: &[u8]) -> PyResult<CertificateRevocationList> {
         let (inner, der) = load(py, data, true)?;
         Ok(CertificateRevocationList { inner, der })
     }

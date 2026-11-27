@@ -30,8 +30,8 @@ def test_pkits_signatures():
     assert ee.verify(root.public_key()) is False
     assert pkits("InvalidEESignatureTest3EE.crt").verify(good.public_key()) is False
     assert pkits("InvalidCASignatureTest2EE.crt").verify(bad.public_key()) is True
-    assert X.load_pem_certificate(ee.to_pem()) == ee
-    assert X.load_der_certificate(ee.to_der()).to_der() == read(
+    assert X.load_certificate_pem(ee.to_pem()) == ee
+    assert X.load_certificate_der(ee.to_der()).to_der() == read(
         "ValidCertificatePathTest1EE.crt"
     )
     assert "2.5.29.19" in [oid for oid, _, _ in good.extensions]
@@ -50,14 +50,14 @@ def test_pkits_crls():
     revoked = pkits("InvalidRevokedEETest3EE.crt").serial_number
     assert revoked in [serial for serial, _ in crl.revoked_certificates]
     assert crl.next_update == dt.datetime(2030, 12, 31, 8, 30, tzinfo=dt.UTC)
-    assert X.load_pem_crl(crl.to_pem()) == crl
+    assert X.load_crl_pem(crl.to_pem()) == crl
 
 
 def test_upstream_csr():
-    csr = X.load_pem_csr(read("rsa2048-csr.pem"))
+    csr = X.load_csr_pem(read("rsa2048-csr.pem"))
     assert csr.verify() is True
     assert isinstance(csr.public_key(), type(RSA.generate(bits=2048).public_key()))
-    assert X.load_der_csr(csr.to_der()) == csr
+    assert X.load_csr_der(csr.to_der()) == csr
 
 
 def test_build_roundtrip(signer):
@@ -68,7 +68,7 @@ def test_build_roundtrip(signer):
     leaf_key = ED25519.ED25519.generate()
     csr = X.build_csr(leaf_key, subject="CN=leaf.example", dns_names=["leaf.example"])
     assert csr.verify() is True
-    assert X.load_pem_csr(csr.to_pem()) == csr
+    assert X.load_csr_pem(csr.to_pem()) == csr
     leaf = X.build_certificate(
         csr.public_key(),
         key,
@@ -86,8 +86,8 @@ def test_build_roundtrip(signer):
     assert leaf.signature_algorithm == root.signature_algorithm
     assert leaf.verify(root.public_key()) is True
     assert leaf.verify(leaf_key.public_key()) is False
-    assert X.load_der_certificate(leaf.to_der()) == leaf
-    assert hash(X.load_der_certificate(leaf.to_der())) == hash(leaf)
+    assert X.load_certificate_der(leaf.to_der()) == leaf
+    assert hash(X.load_certificate_der(leaf.to_der())) == hash(leaf)
     crl = X.build_crl(
         root,
         key,
@@ -100,14 +100,14 @@ def test_build_roundtrip(signer):
     assert crl.verify(key.public_key()) is True
     assert crl.verify(leaf_key.public_key()) is False
     assert crl.revoked_certificates == [(leaf.serial_number, NOW)]
-    assert X.load_der_crl(crl.to_der()) == crl
+    assert X.load_crl_der(crl.to_der()) == crl
 
 
 def test_tampered_signature():
     key = ECDSA.P256.generate()
     der = bytearray(self_signed(key).to_der())
     der[-1] ^= 1
-    assert X.load_der_certificate(bytes(der)).verify(key.public_key()) is False
+    assert X.load_certificate_der(bytes(der)).verify(key.public_key()) is False
 
 
 def test_algorithm_selection():
@@ -125,9 +125,9 @@ def test_errors():
     root = self_signed(key)
     other = ED25519.ED25519.generate()
     for bad in (
-        lambda: X.load_der_certificate(b"\x30\x00"),
-        lambda: X.load_pem_certificate(root.to_der()),
-        lambda: X.load_pem_crl(root.to_pem()),
+        lambda: X.load_certificate_der(b"\x30\x00"),
+        lambda: X.load_certificate_pem(root.to_der()),
+        lambda: X.load_crl_pem(root.to_pem()),
         lambda: self_signed(key, subject="not a name"),
         lambda: self_signed(key, serial_number=0),
         lambda: self_signed(key, serial_number=2**160),
@@ -160,7 +160,7 @@ def test_errors():
         with pytest.raises(ValueError):
             bad()
     for bad in (
-        lambda: X.load_der_certificate("x"),
+        lambda: X.load_certificate_der("x"),
         lambda: root.verify(b"key"),
         lambda: X.build_csr(key.public_key(), subject="CN=x"),
         lambda: X.build_csr(object(), subject="CN=x"),

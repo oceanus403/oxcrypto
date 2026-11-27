@@ -23,7 +23,7 @@ def pkits(name):
     """NIST PKITS (2011 edition) certificate or CRL by file name."""
     data = read(name)
     return (
-        X.load_der_crl(data) if name.endswith(".crl") else X.load_der_certificate(data)
+        X.load_crl_der(data) if name.endswith(".crl") else X.load_certificate_der(data)
     )
 
 
