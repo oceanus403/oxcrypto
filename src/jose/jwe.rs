@@ -15,7 +15,7 @@ use zeroize::Zeroizing;
 
 use super::jwk::Jwk;
 use super::sig::Hash;
-use super::{b64, check_alg, header_map, parse_header, unb64};
+use super::{b64, check_alg, header_map, invalid_token, parse_header, unb64};
 use crate::errors::InvalidTag;
 use crate::exchange::ecdh::{EcdhPrivateKey, EcdhPublicKey};
 use crate::exchange::{x448, x25519};
@@ -714,18 +714,22 @@ impl Jwe {
         let enc = *enc.get();
         let [protected, wrapped, iv, ciphertext, tag] = token.split('.').collect::<Vec<_>>()[..]
         else {
-            return Err(PyValueError::new_err("a compact JWE has five segments"));
+            return Err(InvalidTag::new_err("a compact JWE has five segments"));
         };
-        let header = parse_header(protected)?;
-        check_alg(&header, "alg", self.alg())?;
-        check_alg(&header, "enc", enc.name())?;
+        let parse_error = |error| invalid_token(py, error);
+        let header = parse_header(protected).map_err(parse_error)?;
+        check_alg(&header, "alg", self.alg()).map_err(parse_error)?;
+        check_alg(&header, "enc", enc.name()).map_err(parse_error)?;
         if header.contains_key("zip") {
-            return Err(PyValueError::new_err(
-                "compressed JWE (zip) is not supported",
-            ));
+            return Err(InvalidTag::new_err("compressed JWE (zip) is not supported"));
         }
-        let (wrapped, iv, ciphertext, tag) =
-            (unb64(wrapped)?, unb64(iv)?, unb64(ciphertext)?, unb64(tag)?);
+        let decode = |segment| unb64(segment).map_err(parse_error);
+        let (wrapped, iv, ciphertext, tag) = (
+            decode(wrapped)?,
+            decode(iv)?,
+            decode(ciphertext)?,
+            decode(tag)?,
+        );
         let cek = self.unwrap(py, key, enc, &header, &wrapped)?;
         let plaintext =
             py.detach(|| enc.open(&cek, protected.as_bytes(), &iv, &ciphertext, &tag))?;

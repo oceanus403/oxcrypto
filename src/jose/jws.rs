@@ -4,7 +4,7 @@ use pyo3::types::{PyBytes, PyDict};
 use serde_json::Value;
 
 use super::sig::{Hash, Sig};
-use super::{b64, check_alg, header_map, parse_header, unb64};
+use super::{b64, check_alg, header_map, invalid_token, parse_header, unb64};
 use crate::errors::InvalidTag;
 
 macro_rules! jws_algorithms {
@@ -96,8 +96,7 @@ impl Jws {
                 unb64(signature)?,
             ))
         })();
-        let (input, payload, signature) =
-            parsed.map_err(|error: PyErr| InvalidTag::new_err(error.value(py).to_string()))?;
+        let (input, payload, signature) = parsed.map_err(|error| invalid_token(py, error))?;
         if self
             .sig()
             .verify(py, self.alg(), key, &token.as_bytes()[..input], &signature)?

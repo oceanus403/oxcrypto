@@ -172,6 +172,10 @@ def test_jwe_round_trip(alg, encrypt_key, decrypt_key, enc):
 
 
 def test_jwe_rejections():
+    with pytest.raises(InvalidTag, match="five segments"):
+        JWE.DIR.decrypt("a.b", bytes(16), enc=JWE_ENC.A128GCM)
+    with pytest.raises(InvalidTag, match="base64url"):
+        JWE.DIR.decrypt("!....", bytes(16), enc=JWE_ENC.A128GCM)
     token = JWE.A128KW.encrypt(b"m", bytes(16), enc=JWE_ENC.A128GCM)
     with pytest.raises(InvalidTag, match="not the expected"):
         JWE.DIR.decrypt(token, bytes(16), enc=JWE_ENC.A128GCM)

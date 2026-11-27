@@ -13,6 +13,10 @@ mod jws;
 mod jwt;
 pub(crate) mod sig;
 
+fn invalid_token(py: Python<'_>, error: PyErr) -> PyErr {
+    InvalidTag::new_err(error.value(py).to_string())
+}
+
 pub(crate) fn b64(data: &[u8]) -> String {
     Base64UrlUnpadded::encode_string(data)
 }
