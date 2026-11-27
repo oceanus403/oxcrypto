@@ -29,9 +29,10 @@ fn parse<T: CborSerializable + TaggedCborSerializable>(data: &[u8]) -> PyResult<
     match T::from_tagged_slice(data) {
         Ok(message) => Ok(message),
         Err(_) if data.first().is_some_and(|byte| byte >> 5 == 6) => {
-            Err(PyValueError::new_err(format!("CBOR tag is not {}", T::TAG)))
+            Err(InvalidTag::new_err(format!("CBOR tag is not {}", T::TAG)))
         }
-        Err(_) => T::from_slice(data).map_err(malformed),
+        Err(_) => T::from_slice(data)
+            .map_err(|error| InvalidTag::new_err(format!("malformed COSE structure: {error:?}"))),
     }
 }
 
@@ -54,10 +55,10 @@ fn check_alg(
     expected: iana::Algorithm,
 ) -> PyResult<()> {
     if unprotected.alg.is_some() {
-        return Err(PyValueError::new_err("alg must be in the protected header"));
+        return Err(InvalidTag::new_err("alg must be in the protected header"));
     }
     if !protected.header.crit.is_empty() {
-        return Err(PyValueError::new_err(
+        return Err(InvalidTag::new_err(
             "no critical header parameters are supported",
         ));
     }
@@ -66,19 +67,18 @@ fn check_alg(
         Some(alg) => Err(InvalidTag::new_err(format!(
             "message alg {alg:?} is not the expected {expected:?}"
         ))),
-        None => Err(PyValueError::new_err("protected header has no alg")),
+        None => Err(InvalidTag::new_err("protected header has no alg")),
     }
 }
 
 fn payload(payload: Option<Vec<u8>>) -> PyResult<Vec<u8>> {
-    payload.ok_or_else(|| PyValueError::new_err("detached payloads are not supported"))
+    payload.ok_or_else(|| InvalidTag::new_err("detached payloads are not supported"))
 }
 
-/// Map `ValueError` (including `InvalidTag`) to `False`; key type errors still raise.
 fn as_bool(py: Python<'_>, result: PyResult<Vec<u8>>) -> PyResult<bool> {
     match result {
         Ok(_) => Ok(true),
-        Err(error) if error.is_instance_of::<PyValueError>(py) => Ok(false),
+        Err(error) if error.is_instance_of::<InvalidTag>(py) => Ok(false),
         Err(error) => Err(error),
     }
 }
@@ -161,7 +161,7 @@ impl CoseSignAlg {
         self.sig().check_key(py, self.label(), key)?;
         let message: CoseSign = parse(message)?;
         if !message.protected.header.crit.is_empty() {
-            return Err(PyValueError::new_err(
+            return Err(InvalidTag::new_err(
                 "no critical header parameters are supported",
             ));
         }
@@ -226,7 +226,6 @@ impl CoseSignAlg {
         key: &Bound<'_, PyAny>,
         external_aad: &[u8],
     ) -> PyResult<bool> {
-        self.sig().check_key(py, self.label(), key)?;
         as_bool(py, self.open1(py, message, key, external_aad))
     }
 
@@ -254,7 +253,6 @@ impl CoseSignAlg {
         key: &Bound<'_, PyAny>,
         external_aad: &[u8],
     ) -> PyResult<bool> {
-        self.sig().check_key(py, self.label(), key)?;
         as_bool(py, self.open(py, message, key, external_aad))
     }
 
@@ -335,7 +333,7 @@ impl CoseMacAlg {
         check_alg(&message.protected, &message.unprotected, self.alg())?;
         message.verify_payload_tag(
             aad,
-            || PyValueError::new_err("detached payloads are not supported"),
+            || InvalidTag::new_err("detached payloads are not supported"),
             |tag, data| match bool::from(self.tag(key, data).ct_eq(tag)) {
                 true => Ok(()),
                 false => Err(InvalidTag::new_err("COSE_Mac0 tag did not verify")),
@@ -385,7 +383,6 @@ impl CoseMacAlg {
         key: &Bound<'_, PyAny>,
         external_aad: &[u8],
     ) -> PyResult<bool> {
-        hmac_key(self.label(), self.hash().0, key)?;
         as_bool(py, self.open0(message, key, external_aad))
     }
 
@@ -511,7 +508,7 @@ impl CoseEncAlg {
         if !message.unprotected.partial_iv.is_empty()
             || !message.protected.header.partial_iv.is_empty()
         {
-            return Err(PyValueError::new_err("partial IVs are not supported"));
+            return Err(InvalidTag::new_err("partial IVs are not supported"));
         }
         let iv = match (
             message.protected.header.iv.is_empty(),
@@ -519,16 +516,16 @@ impl CoseEncAlg {
         ) {
             (true, false) => &message.unprotected.iv,
             (false, true) => &message.protected.header.iv,
-            _ => return Err(PyValueError::new_err("COSE_Encrypt0 needs exactly one IV")),
+            _ => return Err(InvalidTag::new_err("COSE_Encrypt0 needs exactly one IV")),
         };
         if iv.len() != 12 {
-            return Err(PyValueError::new_err("the IV must be 12 bytes"));
+            return Err(InvalidTag::new_err("the IV must be 12 bytes"));
         }
         let plaintext = py
             .detach(|| {
                 message.decrypt_ciphertext(
                     external_aad,
-                    || PyValueError::new_err("detached ciphertexts are not supported"),
+                    || InvalidTag::new_err("detached ciphertexts are not supported"),
                     |data, aad| self.open(key, iv, aad, data).map(|plain| plain.to_vec()),
                 )
             })

@@ -83,8 +83,9 @@ def test_sign_round_trip(selector, private):
         [(selector, private, b"1"), (COSE_SIGN.ES256, ECDSA.P256.generate(), None)],
     )
     assert selector.decode(multi, public) == b"payload"
-    with pytest.raises(ValueError, match="tag"):
+    with pytest.raises(InvalidTag, match="tag"):
         selector.decode1(multi, public)
+    assert selector.verify1(multi, public) is False
 
 
 def test_algorithm_confusion():
@@ -99,8 +100,11 @@ def test_algorithm_confusion():
     with pytest.raises(TypeError):
         COSE_SIGN.EDDSA.verify1(signed, ecdsa.public_key())
     # A signature over the same structure must not pass as a MAC (different context string).
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidTag):
         COSE_MAC.HMAC_256_256.decode0(signed, KEY)
+    assert COSE_MAC.HMAC_256_256.verify0(signed, KEY) is False
+    with pytest.raises(ValueError, match="at least 32"):
+        COSE_MAC.HMAC_256_256.verify0(signed, b"short")
     with pytest.raises(ValueError, match="P-384"):
         COSE_SIGN.ES384.sign1(b"p", ecdsa)
 
@@ -115,7 +119,7 @@ def test_unprotected_alg_rejected():
         '{"kty":"EC","crv":"P-256","x":"usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",'
         '"y":"IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"}'
     )
-    with pytest.raises(ValueError, match="protected"):
+    with pytest.raises(InvalidTag, match="protected"):
         COSE_SIGN.ES256.decode1(message, key)
 
 
