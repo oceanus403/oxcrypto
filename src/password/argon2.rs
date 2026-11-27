@@ -155,21 +155,23 @@ impl Argon2Variant {
         encoded: &str,
         secret: Option<&Bound<'_, PyBytes>>,
     ) -> PyResult<bool> {
-        let hash = PasswordHash::new(encoded).map_err(value_error)?;
+        let Ok(hash) = PasswordHash::new(encoded) else {
+            return Ok(false);
+        };
         if hash.algorithm != self.algorithm().ident() {
             return Ok(false);
         }
         let (Some(salt), Some(expected)) = (&hash.salt, &hash.hash) else {
             return Ok(false);
         };
-        let version = hash
-            .version
-            .map(Version::try_from)
-            .transpose()
-            .map_err(value_error)?
-            // Records without `v=` predate version 0x13 in the reference format.
-            .unwrap_or(Version::V0x10);
-        let params = Params::try_from(&hash).map_err(value_error)?;
+        let Ok(version) = hash.version.map(Version::try_from).transpose() else {
+            return Ok(false);
+        };
+        // Records without v= predate version 0x13 in the reference format.
+        let version = version.unwrap_or(Version::V0x10);
+        let Ok(params) = Params::try_from(&hash) else {
+            return Ok(false);
+        };
         let hasher = self.hasher(secret, version, params)?;
         let mut output = vec![0; expected.len()];
         let bytes = password.as_bytes();

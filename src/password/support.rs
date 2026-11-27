@@ -29,7 +29,16 @@ pub(super) fn verify(
     let bytes = password.as_bytes();
     match password.py().detach(|| verify(bytes)) {
         Ok(()) => Ok(true),
-        Err(Error::PasswordInvalid) => Ok(false),
+        Err(
+            Error::PasswordInvalid
+            | Error::Algorithm
+            | Error::EncodingInvalid
+            | Error::OutputSize
+            | Error::ParamInvalid { .. }
+            | Error::ParamsInvalid
+            | Error::SaltInvalid
+            | Error::Version,
+        ) => Ok(false),
         Err(error) => Err(value_error(error)),
     }
 }

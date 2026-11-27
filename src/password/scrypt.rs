@@ -53,10 +53,14 @@ impl Variant {
     /// Verify a password using the salt and cost parameters in the encoded string.
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         if encoded.starts_with("$7$") {
-            let hash = mcf::PasswordHashRef::new(encoded).map_err(support::value_error)?;
+            let Ok(hash) = mcf::PasswordHashRef::new(encoded) else {
+                return Ok(false);
+            };
             return support::verify(password, |bytes| Scrypt::new().verify_password(bytes, hash));
         }
-        let hash = PasswordHash::new(encoded).map_err(support::value_error)?;
+        let Ok(hash) = PasswordHash::new(encoded) else {
+            return Ok(false);
+        };
         if hash.algorithm.as_str() != "scrypt" {
             return Ok(false);
         }

@@ -86,7 +86,9 @@ impl Variant {
     /// The digest is not part of the PHC string, so pass the one used by `hash`.
     #[pyo3(signature = (password, encoded, *, digest="sha256"))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str, digest: &str) -> PyResult<bool> {
-        let hash = PasswordHash::new(encoded).map_err(support::value_error)?;
+        let Ok(hash) = PasswordHash::new(encoded) else {
+            return Ok(false);
+        };
         if hash.algorithm != self.algorithm().ident() {
             return Ok(false);
         }

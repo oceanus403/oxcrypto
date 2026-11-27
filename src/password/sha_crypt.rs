@@ -31,7 +31,9 @@ impl Variant {
 
     /// Verify a password using the salt and cost parameters in the encoded string.
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
-        let hash = PasswordHashRef::new(encoded).map_err(support::value_error)?;
+        let Ok(hash) = PasswordHashRef::new(encoded) else {
+            return Ok(false);
+        };
         if hash.id() != self.algorithm().to_str() {
             return Ok(false);
         }

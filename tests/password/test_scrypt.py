@@ -68,5 +68,4 @@ def test_hash_rejects_invalid_options(options):
 
 
 def test_verify_rejects_invalid_mcf():
-    with pytest.raises(ValueError):
-        SCRYPT.SCRYPT.verify(b"password", "$7$invalid")
+    assert SCRYPT.SCRYPT.verify(b"password", "$7$invalid") is False

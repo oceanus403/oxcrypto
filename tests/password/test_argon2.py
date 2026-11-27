@@ -49,8 +49,7 @@ class Argon2Tests(unittest.TestCase):
         )
 
     def test_invalid_phc(self):
-        with self.assertRaises(ValueError):
-            ARGON2.ARGON2ID.verify(b"password", "invalid PHC string")
+        assert ARGON2.ARGON2ID.verify(b"password", "invalid PHC string") is False
 
     def test_derive_validates_length_and_costs(self):
         algorithm = ARGON2.ARGON2ID

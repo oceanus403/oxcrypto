@@ -45,8 +45,7 @@ def test_verify_only():
     ],
 )
 def test_invalid_records(name, encoded):
-    with pytest.raises(ValueError):
-        getattr(LEGACY_CRYPT, name).verify(b"password", encoded)
+    assert getattr(LEGACY_CRYPT, name).verify(b"password", encoded) is False
 
 
 def test_wrong_types():

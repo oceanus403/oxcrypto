@@ -22,8 +22,7 @@ if LEGACY_CRYPT.MD5_CRYPT.verify(b"U*U*U*U*", stored):
 - `DES_CRYPT` reads 13-character traditional Unix `crypt(3)` records.
 - `BSDI_CRYPT` reads `_` records (BSDi extended DES crypt with rounds).
 
-`verify` returns `False` for a wrong password and raises `ValueError` for a
-string the selected format cannot read, such as another selector's record.
+`verify` returns `False` for a password mismatch or a record outside the selected format.
 
 None of these formats has RFC or NIST status. The implementation is the
 `pw_hash` crate 0.1.3 (MIT, no declared MSRV, builds on Rust 1.88), a

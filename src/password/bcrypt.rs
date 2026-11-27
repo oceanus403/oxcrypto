@@ -35,15 +35,20 @@ impl Variant {
 
     /// Verify a password using the salt and cost in the encoded string.
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
-        encoded.parse::<HashParts>().map_err(support::value_error)?;
+        if encoded.parse::<HashParts>().is_err() {
+            return Ok(false);
+        }
         if encoded.get(1..3) != Some(self.version().to_string().as_str()) {
             return Ok(false);
         }
         let bytes = password.as_bytes();
-        password
-            .py()
-            .detach(|| ::bcrypt::verify(bytes, encoded))
-            .map_err(support::value_error)
+        match password.py().detach(|| ::bcrypt::verify(bytes, encoded)) {
+            Ok(matches) => Ok(matches),
+            Err(
+                ::bcrypt::BcryptError::InvalidHash(_) | ::bcrypt::BcryptError::CostNotAllowed(_),
+            ) => Ok(false),
+            Err(error) => Err(support::value_error(error)),
+        }
     }
 }
 

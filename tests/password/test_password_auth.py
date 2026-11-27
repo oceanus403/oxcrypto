@@ -77,8 +77,7 @@ def test_old_argon2_version_needs_rehash():
 
 @pytest.mark.parametrize("encoded", ["", "not a PHC string", "$5$rounds=5000$x$y"])
 def test_invalid_records(encoded):
-    with pytest.raises(ValueError):
-        AUTH.verify(PASSWORD, encoded)
+    assert AUTH.verify(PASSWORD, encoded) is False
     with pytest.raises(ValueError):
         AUTH.needs_rehash(encoded)
 

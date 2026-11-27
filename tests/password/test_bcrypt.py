@@ -60,8 +60,7 @@ def test_other_version_does_not_verify():
     ["", "not a bcrypt record", "$5$rounds=5000$x$y", "$2b$04$short"],
 )
 def test_invalid_records(encoded):
-    with pytest.raises(ValueError):
-        BCRYPT.BCRYPT_2B.verify(b"password", encoded)
+    assert BCRYPT.BCRYPT_2B.verify(b"password", encoded) is False
 
 
 def test_wrong_types():

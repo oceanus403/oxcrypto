@@ -13,8 +13,7 @@ assert algorithm.verify(b"example password", encoded)
 
 `BCRYPT_2A`, `BCRYPT_2B` and `BCRYPT_2Y` write the `$2a$`, `$2b$` and `$2y$`
 prefixes. The hash computation is the same for all three. `verify` returns
-`False` for a record with another prefix and raises `ValueError` for a string
-that is not a bcrypt record.
+`False` for a malformed record or a record with another prefix.
 
 `hash` takes a keyword-only `cost` from 4 to 31 (default 12). Each step
 doubles the work, and the record carries the cost:

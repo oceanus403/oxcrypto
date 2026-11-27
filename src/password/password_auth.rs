@@ -31,8 +31,7 @@ impl Variant {
         let bytes = password.as_bytes();
         match password.py().detach(|| verify_password(bytes, encoded)) {
             Ok(()) => Ok(true),
-            Err(VerifyError::PasswordInvalid) => Ok(false),
-            Err(error) => Err(support::value_error(error)),
+            Err(VerifyError::PasswordInvalid | VerifyError::Parse(_)) => Ok(false),
         }
     }
 
