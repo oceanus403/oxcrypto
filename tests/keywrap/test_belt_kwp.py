@@ -43,7 +43,12 @@ class BeltKwpTests(unittest.TestCase):
             KW.wrap(kek, bytes(15))
         with self.assertRaises(ValueError):
             KW.wrap(kek, bytes(32), header=bytes(15))
-        with self.assertRaises(ValueError):
+        with self.assertRaises(InvalidTag):
             KW.unwrap(kek, bytes(31))
+        with self.assertRaises(InvalidTag):
+            KW.unwrap_secret(kek, bytes(31))
+        with self.assertRaises(ValueError) as invalid_header:
+            KW.unwrap(kek, bytes(32), header=bytes(15))
+        self.assertIs(type(invalid_header.exception), ValueError)
         with self.assertRaises(TypeError):
             KW.wrap(kek, bytes(32), bytes(16))

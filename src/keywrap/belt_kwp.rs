@@ -1,4 +1,4 @@
-use belt_kwp::{BeltKwp as Backend, Error};
+use belt_kwp::BeltKwp as Backend;
 use cipher::KeyInit;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -16,13 +16,6 @@ use super::key_material;
 pub(crate) enum BeltKwp {
     #[pyo3(name = "BELT_KWP")]
     BeltKwp,
-}
-
-fn error(error: Error) -> PyErr {
-    match error {
-        Error::IntegrityCheckFailed => InvalidTag::new_err("key unwrap integrity check failed"),
-        _ => PyValueError::new_err("invalid key or wrapped key length"),
-    }
 }
 
 fn setup(kek: &[u8], header: &[u8]) -> PyResult<(Backend, [u8; 16])> {
@@ -48,7 +41,9 @@ impl BeltKwp {
         let key = key_material(key)?;
         let (kw, header) = setup(key_material(kek)?, header)?;
         let mut output = vec![0; key.len() + 16];
-        let wrapped = kw.wrap_key(key, &header, &mut output).map_err(error)?;
+        let wrapped = kw
+            .wrap_key(key, &header, &mut output)
+            .map_err(|_| PyValueError::new_err("invalid key length"))?;
         Ok(PyBytes::new(py, wrapped))
     }
 
@@ -79,7 +74,7 @@ impl BeltKwp {
         let mut output = Zeroizing::new(vec![0; wrapped.len()]);
         let length = kw
             .unwrap_key(wrapped, &header, &mut output)
-            .map_err(error)?
+            .map_err(|_| InvalidTag::new_err("wrapped key could not be authenticated"))?
             .len();
         output.truncate(length);
         Ok(SecretBytes(output))

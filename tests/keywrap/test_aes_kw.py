@@ -50,7 +50,7 @@ class AesKwTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             AES_KW.KWP_AES128.wrap(kek, b"")
         # The bare RFC 3394 IV would otherwise unwrap to an empty key without the KEK.
-        with self.assertRaises(ValueError):
+        with self.assertRaises(InvalidTag):
             AES_KW.KW_AES128.unwrap(kek, bytes.fromhex("a6a6a6a6a6a6a6a6"))
         forged = encrypt_block(
             AES.AES128.from_bytes(kek), bytes.fromhex("a65959a600000000") + bytes(8)
@@ -66,7 +66,12 @@ class AesKwTests(unittest.TestCase):
             AES_KW.KW_AES192.wrap(kek, bytes(16))
         with self.assertRaises(ValueError):
             AES_KW.KW_AES128.wrap(kek, bytes(15))
-        with self.assertRaises(ValueError):
+        with self.assertRaises(InvalidTag):
             AES_KW.KW_AES128.unwrap(kek, bytes(23))
+        with self.assertRaises(InvalidTag):
+            AES_KW.KW_AES128.unwrap_secret(kek, bytes(23))
+        with self.assertRaises(ValueError) as invalid_kek:
+            AES_KW.KW_AES128.unwrap(bytes(15), bytes(24))
+        self.assertIs(type(invalid_kek.exception), ValueError)
         with self.assertRaises(TypeError):
             AES_KW.KW_AES128.wrap(kek, "key")

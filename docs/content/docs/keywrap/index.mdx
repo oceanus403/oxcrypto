@@ -7,7 +7,7 @@ description: Encrypt key material under a key-encryption key.
 returns the wrapped key as bytes. `unwrap_secret(kek, wrapped)` returns
 `SecretBytes`, ready for a cipher or MAC's `from_secret()`.
 Use `unwrap(kek, wrapped)` when you need Python bytes. Both unwrap methods
-raise `oxcrypto.InvalidTag` when the integrity check fails.
+raise `oxcrypto.InvalidTag` for malformed wrapped keys or failed integrity checks.
 
 Use `KeyWrapAlgorithm` from `oxcrypto.keywrap` to accept either algorithm
 in generic code while preserving algorithm-specific options such as BelT's

@@ -14,4 +14,7 @@ assert len(wrapped) == len(key) + 16
 assert kw.unwrap(kek, wrapped, header=header) == key
 ```
 
-Standard: STB 34.101.31-2020 section 6.7. The key-encryption key is 32 bytes, key material at least 16 bytes, and `header=` is 16 bytes (default zero). A wrong header, key or tampered data raises `oxcrypto.InvalidTag`.
+STB 34.101.31-2020 section 6.7 requires a 32-byte key-encryption key, at least
+16 bytes of key material and a 16-byte `header` (zero bytes by default).
+Incorrect key or header lengths raise `ValueError`. Invalid wrapped data or
+a mismatch with a correctly sized key or header raises `oxcrypto.InvalidTag`.

@@ -1,4 +1,4 @@
-use aes_kw::{Error, KwAes128, KwAes192, KwAes256, KwpAes128, KwpAes192, KwpAes256};
+use aes_kw::{KwAes128, KwAes192, KwAes256, KwpAes128, KwpAes192, KwpAes256};
 use cipher::KeyInit;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -28,11 +28,8 @@ pub(crate) enum AesKw {
     KwpAes256,
 }
 
-fn error(error: Error) -> PyErr {
-    match error {
-        Error::IntegrityCheckFailed => InvalidTag::new_err("key unwrap integrity check failed"),
-        _ => PyValueError::new_err("invalid key or wrapped key length"),
-    }
+fn invalid_wrapped_key() -> PyErr {
+    InvalidTag::new_err("wrapped key could not be authenticated")
 }
 
 fn new<C: KeyInit>(kek: &[u8]) -> PyResult<C> {
@@ -93,13 +90,13 @@ impl AesKw {
         let key = key_material(key)?;
         let kek = key_material(kek)?;
         if key.len() < self.min_key_len() {
-            return Err(error(Error::InvalidDataSize));
+            return Err(PyValueError::new_err("invalid key length"));
         }
         // KWP pads to 8 bytes; both variants add one 8-byte integrity block.
         let mut output = vec![0; key.len().div_ceil(8) * 8 + 8];
         let length = run!(*self, kek, |kw| kw
             .wrap_key(key, &mut output)
-            .map_err(error)?
+            .map_err(|_| PyValueError::new_err("invalid key length"))?
             .len());
         Ok(PyBytes::new(py, &output[..length]))
     }
@@ -120,16 +117,16 @@ impl AesKw {
     fn unwrap_secret(&self, kek: &Bound<'_, PyAny>, wrapped: &[u8]) -> PyResult<SecretBytes> {
         let kek = key_material(kek)?;
         if wrapped.len() < self.min_key_len().div_ceil(8) * 8 + 8 {
-            return Err(error(Error::InvalidDataSize));
+            return Err(invalid_wrapped_key());
         }
         let mut output = Zeroizing::new(vec![0; wrapped.len()]);
         let length = run!(*self, kek, |kw| kw
             .unwrap_key(wrapped, &mut output)
-            .map_err(error)?
+            .map_err(|_| invalid_wrapped_key())?
             .len());
         // A KWP blob that encodes an empty key passes upstream's check.
         if length < self.min_key_len() {
-            return Err(error(Error::IntegrityCheckFailed));
+            return Err(invalid_wrapped_key());
         }
         output.truncate(length);
         Ok(SecretBytes(output))
