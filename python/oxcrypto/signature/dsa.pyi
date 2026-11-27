@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from typing_extensions import override
+
 @final
 class DSAPublicKey:
     def verify(
@@ -7,6 +9,7 @@ class DSAPublicKey:
     ) -> bool: ...
     def to_der(self, *, format: Literal["spki"] = "spki") -> bytes: ...
     def to_pem(self, *, format: Literal["spki"] = "spki") -> bytes: ...
+    @override
     def __eq__(self, other: object) -> bool: ...
 
 @final
@@ -19,6 +22,7 @@ class DSAPrivateKey:
     def to_pem(
         self, *, format: Literal["pkcs8"] = "pkcs8", password: bytes | None = None
     ) -> bytes: ...
+    @override
     def __eq__(self, other: object) -> bool: ...
 
 @final

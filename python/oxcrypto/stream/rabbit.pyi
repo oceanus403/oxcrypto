@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -10,8 +10,8 @@ class RabbitCipher:
 
 @final
 class RABBIT:
-    RABBIT: ClassVar[RABBIT]
-    RABBIT_KEY_ONLY: ClassVar[RABBIT]
+    RABBIT: ClassVar[Self]
+    RABBIT_KEY_ONLY: ClassVar[Self]
 
     def generate(self) -> RabbitKey: ...
     def from_bytes(self, key: bytes, /) -> RabbitKey: ...

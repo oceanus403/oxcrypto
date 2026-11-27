@@ -1,9 +1,9 @@
-from typing import ClassVar, Literal, final
+from typing import ClassVar, Literal, Self, final
 
 @final
 class ED448:
-    ED448: ClassVar[ED448]
-    ED448PH: ClassVar[ED448]
+    ED448: ClassVar[Self]
+    ED448PH: ClassVar[Self]
 
     def generate(self) -> Ed448PrivateKey: ...
     def load_private_bytes(self, data: bytes, /) -> Ed448PrivateKey: ...

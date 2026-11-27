@@ -1,4 +1,4 @@
-from typing import ClassVar, Literal, TypeAlias, final
+from typing import ClassVar, Literal, Self, TypeAlias, final
 
 _Digest: TypeAlias = Literal[
     "sha256", "sha384", "sha512", "sha3-256", "sha3-384", "sha3-512"
@@ -6,8 +6,8 @@ _Digest: TypeAlias = Literal[
 
 @final
 class BALLOON:
-    BALLOON: ClassVar[BALLOON]
-    BALLOON_M: ClassVar[BALLOON]
+    BALLOON: ClassVar[Self]
+    BALLOON_M: ClassVar[Self]
 
     def hash(
         self,

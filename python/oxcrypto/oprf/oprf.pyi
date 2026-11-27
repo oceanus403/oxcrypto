@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from typing_extensions import override
+
 @final
 class OprfClient:
     @property
@@ -15,6 +17,7 @@ class OprfPrivateKey:
     def to_bytes(self) -> bytes: ...
     def blind_evaluate(self, blinded_element: bytes, /) -> bytes: ...
     def evaluate(self, input: bytes, /) -> bytes: ...
+    @override
     def __eq__(self, other: object, /) -> bool: ...
 
 @final

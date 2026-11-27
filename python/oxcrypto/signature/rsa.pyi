@@ -1,5 +1,7 @@
 from typing import ClassVar, Literal, final
 
+from typing_extensions import override
+
 from oxcrypto.encryption.rsa import RSA as EncryptionScheme
 
 @final
@@ -27,7 +29,9 @@ class RSAPublicKey:
     def key_size(self) -> int: ...
     def to_der(self, *, format: Literal["spki", "pkcs1"] = "spki") -> bytes: ...
     def to_pem(self, *, format: Literal["spki", "pkcs1"] = "spki") -> bytes: ...
+    @override
     def __eq__(self, other: object) -> bool: ...
+    @override
     def __hash__(self) -> int: ...
 
 @final
@@ -65,6 +69,7 @@ class RSAPrivateKey:
         format: Literal["pkcs8", "pkcs1"] = "pkcs8",
         password: bytes | None = None,
     ) -> bytes: ...
+    @override
     def __eq__(self, other: object) -> bool: ...
 
 @final

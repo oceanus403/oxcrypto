@@ -1,10 +1,11 @@
+import builtins
 from typing import ClassVar, final
 
 from typing_extensions import Buffer
 
 @final
 class ChaChaRng:
-    def bytes(self, n: int, /) -> bytes: ...
+    def bytes(self, n: int, /) -> builtins.bytes: ...
     def fill(self, buffer: Buffer, /) -> None: ...
 
 @final

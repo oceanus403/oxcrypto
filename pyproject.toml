@@ -27,9 +27,30 @@ cache-keys = [
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
+    "pyrefly>=1.5.0",
+    "pyright>=1.1.414",
     "ruff==0.17.6",
+    "ty>=0.0.112",
 ]
 test = [
     "pytest>=9.2.0",
     "pytest-xdist>=3.8.0",
 ]
+
+[tool.pyright]
+include = ["python/oxcrypto"]
+extraPaths = ["python"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+
+[tool.pyrefly]
+project-includes = ["python/oxcrypto"]
+search-path = ["python"]
+python-version = "3.11"
+preset = "strict"
+
+[tool.mypy]
+files = ["python/oxcrypto"]
+python_version = "3.11"
+strict = true

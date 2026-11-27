@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -6,11 +6,11 @@ from . import BlockCipherKey
 
 @final
 class DES:
-    DES: ClassVar[DES]
-    TDES_EDE2: ClassVar[DES]
-    TDES_EDE3: ClassVar[DES]
-    TDES_EEE2: ClassVar[DES]
-    TDES_EEE3: ClassVar[DES]
+    DES: ClassVar[Self]
+    TDES_EDE2: ClassVar[Self]
+    TDES_EDE3: ClassVar[Self]
+    TDES_EEE2: ClassVar[Self]
+    TDES_EEE3: ClassVar[Self]
 
     @property
     def block_size(self) -> int: ...

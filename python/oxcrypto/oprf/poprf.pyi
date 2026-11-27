@@ -1,10 +1,13 @@
 from typing import ClassVar, final
 
+from typing_extensions import override
+
 @final
 class PoprfPublicKey:
     @property
     def algorithm(self) -> POPRF: ...
     def to_bytes(self) -> bytes: ...
+    @override
     def __eq__(self, other: object, /) -> bool: ...
 
 @final
@@ -33,6 +36,7 @@ class PoprfPrivateKey:
         self, blinded_element: bytes, /, *, info: bytes = b""
     ) -> tuple[bytes, bytes]: ...
     def evaluate(self, input: bytes, /, *, info: bytes = b"") -> bytes: ...
+    @override
     def __eq__(self, other: object, /) -> bool: ...
 
 @final

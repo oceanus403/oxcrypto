@@ -1,6 +1,8 @@
 from collections.abc import Mapping, Sequence
 from typing import ClassVar, Literal, TypeAlias, final
 
+from typing_extensions import override
+
 from ..signature.dsa import DSAPrivateKey, DSAPublicKey
 from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
 from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
@@ -60,6 +62,7 @@ class AuthorizedKey:
     @property
     def comment(self) -> str: ...
     def public_key(self) -> PublicKey: ...
+    @override
     def __eq__(self, other: object) -> bool: ...
 
 @final
@@ -75,6 +78,7 @@ class KnownHost:
     @property
     def comment(self) -> str: ...
     def public_key(self) -> PublicKey: ...
+    @override
     def __eq__(self, other: object) -> bool: ...
 
 @final
@@ -107,4 +111,5 @@ class Certificate:
         self, ca_public_key: PublicKey, /, *, timestamp: int | None = None
     ) -> bool: ...
     def to_bytes(self) -> bytes: ...
+    @override
     def __eq__(self, other: object) -> bool: ...

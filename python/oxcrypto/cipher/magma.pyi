@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -6,11 +6,11 @@ from . import BlockCipherKey
 
 @final
 class MAGMA:
-    MAGMA: ClassVar[MAGMA]
-    GOST89_CRYPTOPRO_A: ClassVar[MAGMA]
-    GOST89_CRYPTOPRO_B: ClassVar[MAGMA]
-    GOST89_CRYPTOPRO_C: ClassVar[MAGMA]
-    GOST89_CRYPTOPRO_D: ClassVar[MAGMA]
+    MAGMA: ClassVar[Self]
+    GOST89_CRYPTOPRO_A: ClassVar[Self]
+    GOST89_CRYPTOPRO_B: ClassVar[Self]
+    GOST89_CRYPTOPRO_C: ClassVar[Self]
+    GOST89_CRYPTOPRO_D: ClassVar[Self]
 
     @property
     def block_size(self) -> int: ...
