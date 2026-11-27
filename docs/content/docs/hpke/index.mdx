@@ -9,7 +9,7 @@ description: Hybrid Public Key Encryption (RFC 9180) with classical and post-qua
 > outputs can still change.
 
 `oxcrypto.hpke` wraps the [`hpke`](https://github.com/rozbb/rust-hpke) crate
-0.15.1. Pick a KEM, KDF and AEAD, then seal to a recipient's public key.
+0.15.1. Pick a KEM, KDF and AEAD, then encrypt to a recipient's public key.
 
 ```python
 from oxcrypto.hpke import AEAD, KDF, KEM, CipherSuite
@@ -18,14 +18,14 @@ kem = KEM.DHKEM_X25519_HKDF_SHA256
 suite = CipherSuite(kem, KDF.HKDF_SHA256, AEAD.CHACHA20_POLY1305)
 recipient = kem.generate()
 
-enc, ciphertext = suite.seal(recipient.public_key(), b"hello", info=b"app v1")
-assert suite.open(recipient, enc, ciphertext, info=b"app v1") == b"hello"
+enc, ciphertext = suite.encrypt(recipient.public_key(), b"hello", info=b"app v1")
+assert suite.decrypt(recipient, enc, ciphertext, info=b"app v1") == b"hello"
 
 enc, sender = suite.setup_sender(recipient.public_key(), info=b"app v1")
 receiver = suite.setup_receiver(recipient, enc, info=b"app v1")
-first, second = sender.seal(b"one"), sender.seal(b"two")
-assert receiver.open(first) == b"one"
-assert receiver.open(second) == b"two"
+first, second = sender.encrypt(b"one"), sender.encrypt(b"two")
+assert receiver.decrypt(first) == b"one"
+assert receiver.decrypt(second) == b"two"
 assert sender.export(b"label", 32) == receiver.export(b"label", 32)
 ```
 
@@ -52,27 +52,27 @@ the suite's KEM.
   `HpkePublicKey` objects. Both have `kem` and `to_bytes()`, and the private
   key has `public_key()`. Bytes use the RFC 9180 `SerializePrivateKey` and
   `SerializePublicKey` encodings; X25519 private keys come back clamped.
-- `CipherSuite(kem, kdf, aead)` has single-shot `seal`, `open`, `send_export`
+- `CipherSuite(kem, kdf, aead)` has single-shot `encrypt`, `decrypt`, `send_export`
   and `receive_export`, and `setup_sender` and `setup_receiver`, which return
   `(enc, SenderContext)` and a `ReceiverContext`.
-- `SenderContext.seal(plaintext, *, aad=b"")`,
-  `ReceiverContext.open(ciphertext, *, aad=b"")` and `export(exporter_context,
+- `SenderContext.encrypt(plaintext, *, associated_data=b"")`,
+  `ReceiverContext.decrypt(ciphertext, *, associated_data=b"")` and `export(exporter_context,
   length)` on both contexts.
 
 ## State contract
 
 > [!IMPORTANT]
-> Each `seal` and each successful `open` advances the context's sequence
+> Each `encrypt` and each successful `decrypt` advances the context's sequence
 > number, so messages must be opened in the order they were sealed.
 
-A context holds the key schedule secrets and a sequence number. A failed `open` raises
+A context holds the key schedule secrets and a sequence number. A failed `decrypt` raises
 `oxcrypto.InvalidTag` and leaves the context unchanged, so the next message can
 still be opened. `export` does not change the sequence number.
 `hpke` 0.15.1 counts with a 64-bit sequence number, so the context raises
 `ValueError` after 2^64 − 1 messages. Contexts cannot be copied or pickled, and
 concurrent calls on one context are serialized.
 
-With `AEAD.EXPORT_ONLY`, `seal` and `open` raise `ValueError` and only export
+With `AEAD.EXPORT_ONLY`, `encrypt` and `decrypt` raise `ValueError` and only export
 works. Export lengths above the KDF limit (255 times the hash size for HKDF)
 raise `ValueError`. Export lengths above 65535 bytes, and `info`, `psk` or `psk_id` longer than
 65535 bytes with a SHAKE or TurboSHAKE KDF, raise `ValueError` (`hpke` 0.15.1

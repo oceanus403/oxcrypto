@@ -285,7 +285,7 @@ impl CipherSuite {
     }
 
     /// Encrypt one message to `public_key` and return `(enc, ciphertext)`.
-    #[pyo3(signature = (public_key, plaintext, /, *, info = b"".as_slice(), aad = b"".as_slice(), psk = None, psk_id = None, sender_key = None))]
+    #[pyo3(name = "encrypt", signature = (public_key, plaintext, /, *, info = b"".as_slice(), associated_data = b"".as_slice(), psk = None, psk_id = None, sender_key = None))]
     #[allow(clippy::too_many_arguments)]
     fn seal<'py>(
         &self,
@@ -293,7 +293,7 @@ impl CipherSuite {
         public_key: &PublicKey,
         plaintext: &[u8],
         info: &[u8],
-        aad: &[u8],
+        associated_data: &[u8],
         psk: Option<&[u8]>,
         psk_id: Option<&[u8]>,
         sender_key: Option<PyRef<'_, PrivateKey>>,
@@ -301,11 +301,14 @@ impl CipherSuite {
         require_encryption(self.aead)?;
         let mode = mode(self, info, psk, psk_id, sender_key.as_deref())?;
         let (enc, context) = self.sender(py, public_key, mode)?;
-        Ok((PyBytes::new(py, &enc), context.seal(py, plaintext, aad)?))
+        Ok((
+            PyBytes::new(py, &enc),
+            context.seal(py, plaintext, associated_data)?,
+        ))
     }
 
     /// Decrypt one message sealed to `private_key`.
-    #[pyo3(signature = (private_key, enc, ciphertext, /, *, info = b"".as_slice(), aad = b"".as_slice(), psk = None, psk_id = None, sender_public_key = None))]
+    #[pyo3(name = "decrypt", signature = (private_key, enc, ciphertext, /, *, info = b"".as_slice(), associated_data = b"".as_slice(), psk = None, psk_id = None, sender_public_key = None))]
     #[allow(clippy::too_many_arguments)]
     fn open<'py>(
         &self,
@@ -314,7 +317,7 @@ impl CipherSuite {
         enc: &[u8],
         ciphertext: &[u8],
         info: &[u8],
-        aad: &[u8],
+        associated_data: &[u8],
         psk: Option<&[u8]>,
         psk_id: Option<&[u8]>,
         sender_public_key: Option<PyRef<'_, PublicKey>>,
@@ -322,7 +325,7 @@ impl CipherSuite {
         require_encryption(self.aead)?;
         let mode = mode(self, info, psk, psk_id, sender_public_key.as_deref())?;
         self.receiver(py, private_key, enc, mode)?
-            .open(py, ciphertext, aad)
+            .open(py, ciphertext, associated_data)
     }
 
     /// Derive an exported secret for `public_key` and return `(enc, secret)` (SendExport).
@@ -385,18 +388,18 @@ pub(crate) struct ReceiverContext {
 #[pymethods]
 impl SenderContext {
     /// Encrypt the next message in sequence.
-    #[pyo3(signature = (plaintext, /, *, aad = b"".as_slice()))]
+    #[pyo3(name = "encrypt", signature = (plaintext, /, *, associated_data = b"".as_slice()))]
     fn seal<'py>(
         &self,
         py: Python<'py>,
         plaintext: &[u8],
-        aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         require_encryption(self.aead)?;
         let mut guard = self.context.lock().expect("HPKE context lock poisoned");
         let context = &mut **guard;
         let ciphertext = py
-            .detach(|| context.seal(plaintext, aad))
+            .detach(|| context.seal(plaintext, associated_data))
             .map_err(hpke_error)?;
         Ok(PyBytes::new(py, &ciphertext))
     }
@@ -419,18 +422,22 @@ impl SenderContext {
 #[pymethods]
 impl ReceiverContext {
     /// Decrypt the next message in sequence. A failed open does not advance the sequence.
-    #[pyo3(signature = (ciphertext, /, *, aad = b"".as_slice()))]
+    #[pyo3(name = "decrypt", signature = (ciphertext, /, *, associated_data = b"".as_slice()))]
     fn open<'py>(
         &self,
         py: Python<'py>,
         ciphertext: &[u8],
-        aad: &[u8],
+        associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         require_encryption(self.aead)?;
         let mut guard = self.context.lock().expect("HPKE context lock poisoned");
         let context = &mut **guard;
         let plaintext = py
-            .detach(|| context.open(ciphertext, aad).map(Zeroizing::new))
+            .detach(|| {
+                context
+                    .open(ciphertext, associated_data)
+                    .map(Zeroizing::new)
+            })
             .map_err(hpke_error)?;
         Ok(PyBytes::new(py, &plaintext))
     }

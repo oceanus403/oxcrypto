@@ -95,14 +95,16 @@ def test_vectors(vector):
     for encryption in vector["encryptions"]:
         ciphertext = bytes.fromhex(encryption["ct"])
         aad = bytes.fromhex(encryption["aad"])
-        assert context.open(ciphertext, aad=aad).hex() == encryption["pt"]
+        assert (
+            context.decrypt(ciphertext, associated_data=aad).hex() == encryption["pt"]
+        )
     first = vector["encryptions"][:1]
     for encryption in first:
-        opened = suite.open(
+        opened = suite.decrypt(
             private,
             enc,
             bytes.fromhex(encryption["ct"]),
-            aad=bytes.fromhex(encryption["aad"]),
+            associated_data=bytes.fromhex(encryption["aad"]),
             **options,
         )
         assert opened.hex() == encryption["pt"]
@@ -170,20 +172,40 @@ def test_round_trip(kem, kdf, aead):
         )
         if aead == AEAD.EXPORT_ONLY:
             with pytest.raises(ValueError):
-                suite.seal(recipient.public_key(), b"m", **send)
+                suite.encrypt(recipient.public_key(), b"m", **send)
             continue
-        enc, ciphertext = suite.seal(
-            recipient.public_key(), b"message", info=b"info", aad=b"aad", **send
+        enc, ciphertext = suite.encrypt(
+            recipient.public_key(),
+            b"message",
+            info=b"info",
+            associated_data=b"aad",
+            **send,
         )
         assert (
-            suite.open(recipient, enc, ciphertext, info=b"info", aad=b"aad", **receive)
+            suite.decrypt(
+                recipient,
+                enc,
+                ciphertext,
+                info=b"info",
+                associated_data=b"aad",
+                **receive,
+            )
             == b"message"
         )
         with pytest.raises(InvalidTag):
-            suite.open(recipient, enc, ciphertext, info=b"other", aad=b"aad", **receive)
+            suite.decrypt(
+                recipient,
+                enc,
+                ciphertext,
+                info=b"other",
+                associated_data=b"aad",
+                **receive,
+            )
         if receive:
             with pytest.raises(InvalidTag):
-                suite.open(recipient, enc, ciphertext, info=b"info", aad=b"aad")
+                suite.decrypt(
+                    recipient, enc, ciphertext, info=b"info", associated_data=b"aad"
+                )
 
 
 def test_context_contract():
@@ -194,17 +216,21 @@ def test_context_contract():
     assert isinstance(sender, SenderContext)
     receiver = suite.setup_receiver(recipient, enc, info=b"info")
     assert isinstance(receiver, ReceiverContext)
-    messages = [sender.seal(b"m%d" % i, aad=b"a") for i in range(3)]
+    messages = [sender.encrypt(b"m%d" % i, associated_data=b"a") for i in range(3)]
     assert len(set(messages)) == 3
     with pytest.raises(InvalidTag):
-        receiver.open(messages[1], aad=b"a")
+        receiver.decrypt(messages[1], associated_data=b"a")
     with pytest.raises(InvalidTag):
-        receiver.open(messages[0], aad=b"b")
+        receiver.decrypt(messages[0], associated_data=b"b")
     with pytest.raises(InvalidTag):
-        receiver.open(messages[0][:-1], aad=b"a")
-    assert [receiver.open(m, aad=b"a") for m in messages] == [b"m0", b"m1", b"m2"]
+        receiver.decrypt(messages[0][:-1], associated_data=b"a")
+    assert [receiver.decrypt(m, associated_data=b"a") for m in messages] == [
+        b"m0",
+        b"m1",
+        b"m2",
+    ]
     with pytest.raises(InvalidTag):
-        receiver.open(messages[2], aad=b"a")
+        receiver.decrypt(messages[2], associated_data=b"a")
     assert sender.export(b"x", 32) == receiver.export(b"x", 32)
     assert sender.export(b"x", 0) == b""
     with pytest.raises(ValueError):
@@ -216,9 +242,9 @@ def test_context_contract():
             pickle.dumps(context)
         assert not hasattr(context, "copy")
     with pytest.raises(TypeError):
-        sender.seal(b"m", b"a")
+        sender.encrypt(b"m", b"a")
     with pytest.raises(TypeError):
-        sender.seal(bytearray(b"m"))
+        sender.encrypt(bytearray(b"m"))
 
 
 def test_export_only_context():
@@ -229,9 +255,9 @@ def test_export_only_context():
     receiver = suite.setup_receiver(recipient, enc)
     assert sender.export(b"", 64) == receiver.export(b"", 64)
     with pytest.raises(ValueError):
-        sender.seal(b"m")
+        sender.encrypt(b"m")
     with pytest.raises(ValueError):
-        receiver.open(bytes(32))
+        receiver.decrypt(bytes(32))
 
 
 @pytest.mark.parametrize("kem", KEMS.values())
@@ -270,9 +296,9 @@ def test_validation():
     public = recipient.public_key()
     other = KEM.DHKEM_P256_HKDF_SHA256.generate()
     with pytest.raises(ValueError):
-        suite.seal(other.public_key(), b"m")
+        suite.encrypt(other.public_key(), b"m")
     with pytest.raises(ValueError):
-        suite.seal(public, b"m", sender_key=other)
+        suite.encrypt(public, b"m", sender_key=other)
     for psk, psk_id in (
         (b"p", None),
         (None, b"i"),
@@ -281,13 +307,13 @@ def test_validation():
         (b"", b""),
     ):
         with pytest.raises(ValueError):
-            suite.seal(public, b"m", psk=psk, psk_id=psk_id)
+            suite.encrypt(public, b"m", psk=psk, psk_id=psk_id)
     with pytest.raises(ValueError):
-        suite.open(recipient, b"short", bytes(32))
+        suite.decrypt(recipient, b"short", bytes(32))
     pq = CipherSuite(KEM.ML_KEM_768, KDF.HKDF_SHA256, AEAD.AES_128_GCM)
     pq_key = KEM.ML_KEM_768.generate()
     with pytest.raises(ValueError):
-        pq.seal(pq_key.public_key(), b"m", sender_key=pq_key)
+        pq.encrypt(pq_key.public_key(), b"m", sender_key=pq_key)
     with pytest.raises(ValueError):
         pq.setup_receiver(pq_key, bytes(1088), sender_public_key=pq_key.public_key())
     with pytest.raises(ValueError):
@@ -304,11 +330,11 @@ def test_validation():
     enc, _ = shake.setup_sender(public, info=bytes(65535))
     assert shake.setup_receiver(recipient, enc, info=bytes(65535))
     with pytest.raises(TypeError):
-        suite.seal(public, b"m", b"info")
+        suite.encrypt(public, b"m", b"info")
     with pytest.raises(TypeError):
-        suite.seal(public, b"m", info=bytearray(b"info"))
+        suite.encrypt(public, b"m", info=bytearray(b"info"))
     with pytest.raises(TypeError):
-        suite.seal(public.to_bytes(), b"m")
+        suite.encrypt(public.to_bytes(), b"m")
     with pytest.raises(TypeError):
         CipherSuite(kem, KDF.HKDF_SHA256, "AES_128_GCM")
     assert suite == CipherSuite(kem, KDF.HKDF_SHA256, AEAD.AES_128_GCM)

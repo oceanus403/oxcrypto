@@ -49,12 +49,16 @@ class HpkePublicKey:
 
 @final
 class SenderContext:
-    def seal(self, plaintext: bytes, /, *, aad: bytes = b"") -> bytes: ...
+    def encrypt(
+        self, plaintext: bytes, /, *, associated_data: bytes = b""
+    ) -> bytes: ...
     def export(self, exporter_context: bytes, length: int, /) -> bytes: ...
 
 @final
 class ReceiverContext:
-    def open(self, ciphertext: bytes, /, *, aad: bytes = b"") -> bytes: ...
+    def decrypt(
+        self, ciphertext: bytes, /, *, associated_data: bytes = b""
+    ) -> bytes: ...
     def export(self, exporter_context: bytes, length: int, /) -> bytes: ...
 
 @final
@@ -87,19 +91,19 @@ class CipherSuite:
         psk_id: bytes | None = None,
         sender_public_key: HpkePublicKey | None = None,
     ) -> ReceiverContext: ...
-    def seal(
+    def encrypt(
         self,
         public_key: HpkePublicKey,
         plaintext: bytes,
         /,
         *,
         info: bytes = b"",
-        aad: bytes = b"",
+        associated_data: bytes = b"",
         psk: bytes | None = None,
         psk_id: bytes | None = None,
         sender_key: HpkePrivateKey | None = None,
     ) -> tuple[bytes, bytes]: ...
-    def open(
+    def decrypt(
         self,
         private_key: HpkePrivateKey,
         enc: bytes,
@@ -107,7 +111,7 @@ class CipherSuite:
         /,
         *,
         info: bytes = b"",
-        aad: bytes = b"",
+        associated_data: bytes = b"",
         psk: bytes | None = None,
         psk_id: bytes | None = None,
         sender_public_key: HpkePublicKey | None = None,
