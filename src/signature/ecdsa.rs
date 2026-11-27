@@ -259,11 +259,11 @@ macro_rules! ecdsa_curves {
             }
 
             /// Recover the public key from a signature and its recovery ID.
-            #[pyo3(signature = (signature, data, /, *, recovery_id, hash, prehashed = false, encoding = "der"))]
+            #[pyo3(signature = (signature, message, /, *, recovery_id, hash, prehashed = false, encoding = "der"))]
             fn recover_public_key(
                 &self,
                 signature: &[u8],
-                data: &[u8],
+                message: &[u8],
                 recovery_id: &Bound<'_, PyInt>,
                 hash: &Bound<'_, PyAny>,
                 prehashed: bool,
@@ -279,7 +279,7 @@ macro_rules! ecdsa_curves {
                     .ok_or_else(|| PyValueError::new_err("recovery_id must be 0, 1, 2 or 3"))?;
                 Ok(EcdsaPublicKey(py.detach(|| -> PyResult<Public> { Ok(match self {
                     $(Self::$variant => with_digest!(hash, D => {
-                        let z = message_digest::<D>(data, prehashed)?;
+                        let z = message_digest::<D>(message, prehashed)?;
                         let signature = if der {
                             Signature::<$curve>::from_der(signature)
                         } else {
@@ -331,27 +331,27 @@ impl EcdsaPrivateKey {
     }
 
     /// Sign data, hashing it with `hash` unless `prehashed` is set.
-    #[pyo3(signature = (data, /, *, hash, prehashed = false, encoding = "der", deterministic = true))]
+    #[pyo3(signature = (message, /, *, hash, prehashed = false, encoding = "der", deterministic = true))]
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        message: &[u8],
         hash: &Bound<'py, PyAny>,
         prehashed: bool,
         encoding: &str,
         deterministic: bool,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let (signature, _) =
-            self.sign_recoverable(py, data, hash, prehashed, encoding, deterministic)?;
+            self.sign_recoverable(py, message, hash, prehashed, encoding, deterministic)?;
         Ok(PyBytes::new(py, &signature))
     }
 
     /// Sign data and also return the public key recovery ID.
-    #[pyo3(signature = (data, /, *, hash, prehashed = false, encoding = "der", deterministic = true))]
+    #[pyo3(signature = (message, /, *, hash, prehashed = false, encoding = "der", deterministic = true))]
     fn sign_recoverable(
         &self,
         py: Python<'_>,
-        data: &[u8],
+        message: &[u8],
         hash: &Bound<'_, PyAny>,
         prehashed: bool,
         encoding: &str,
@@ -359,7 +359,7 @@ impl EcdsaPrivateKey {
     ) -> PyResult<(Vec<u8>, u8)> {
         let hash = HashKind::extract(hash)?;
         let der = der_signature(encoding)?;
-        py.detach(|| self.0.sign(hash, data, prehashed, deterministic, der))
+        py.detach(|| self.0.sign(hash, message, prehashed, deterministic, der))
     }
 
     /// Return the big-endian private scalar.
@@ -424,19 +424,19 @@ impl EcdsaPublicKey {
     }
 
     /// Verify a signature over data, hashing it with `hash` unless `prehashed` is set.
-    #[pyo3(signature = (signature, data, /, *, hash, prehashed = false, encoding = "der"))]
+    #[pyo3(signature = (signature, message, /, *, hash, prehashed = false, encoding = "der"))]
     fn verify(
         &self,
         py: Python<'_>,
         signature: &[u8],
-        data: &[u8],
+        message: &[u8],
         hash: &Bound<'_, PyAny>,
         prehashed: bool,
         encoding: &str,
     ) -> PyResult<bool> {
         let hash = HashKind::extract(hash)?;
         let der = der_signature(encoding)?;
-        py.detach(|| self.0.verify(hash, signature, data, prehashed, der))
+        py.detach(|| self.0.verify(hash, signature, message, prehashed, der))
     }
 
     /// Return the SEC1 point encoding.

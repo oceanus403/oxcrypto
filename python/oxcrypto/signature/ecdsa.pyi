@@ -13,7 +13,7 @@ class ECDSAPublicKey:
     def verify(
         self,
         signature: bytes,
-        data: bytes,
+        message: bytes,
         /,
         *,
         hash: SHA2 | SHA3,
@@ -35,7 +35,7 @@ class ECDSAPrivateKey:
     def public_key(self) -> ECDSAPublicKey: ...
     def sign(
         self,
-        data: bytes,
+        message: bytes,
         /,
         *,
         hash: SHA2 | SHA3,
@@ -45,7 +45,7 @@ class ECDSAPrivateKey:
     ) -> bytes: ...
     def sign_recoverable(
         self,
-        data: bytes,
+        message: bytes,
         /,
         *,
         hash: SHA2 | SHA3,
@@ -97,7 +97,7 @@ class ECDSA:
     def recover_public_key(
         self,
         signature: bytes,
-        data: bytes,
+        message: bytes,
         /,
         *,
         recovery_id: int,

@@ -36,20 +36,20 @@ fn check_format(format: &str, expected: &str) -> PyResult<()> {
 #[pymethods]
 impl DsaPrivateKey {
     /// Return a deterministic RFC 6979 DER signature.
-    #[pyo3(signature = (data, /, *, hash, prehashed = false))]
+    #[pyo3(signature = (message, /, *, hash, prehashed = false))]
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        message: &[u8],
         hash: &Dsa,
         prehashed: bool,
     ) -> PyResult<Bound<'py, PyBytes>> {
         with_digest!(hash.hash(), D => {
             if prehashed {
-                support::check_digest::<D>(data)?;
-                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(data)))
+                support::check_digest::<D>(message)?;
+                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(message)))
             } else {
-                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(&D::digest(data))))
+                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(&D::digest(message))))
             }
         })
     }
@@ -91,21 +91,21 @@ impl DsaPrivateKey {
 #[pymethods]
 impl DsaPublicKey {
     /// Return whether the DER signature is valid for the data.
-    #[pyo3(signature = (signature, data, /, *, hash, prehashed = false))]
+    #[pyo3(signature = (signature, message, /, *, hash, prehashed = false))]
     fn verify(
         &self,
         py: Python<'_>,
         signature: &[u8],
-        data: &[u8],
+        message: &[u8],
         hash: &Dsa,
         prehashed: bool,
     ) -> PyResult<bool> {
         with_digest!(hash.hash(), D => {
             if prehashed {
-                support::check_digest::<D>(data)?;
-                Ok(py.detach(|| verify_prehash(&self.0, signature, data)))
+                support::check_digest::<D>(message)?;
+                Ok(py.detach(|| verify_prehash(&self.0, signature, message)))
             } else {
-                Ok(py.detach(|| verify_prehash(&self.0, signature, &D::digest(data))))
+                Ok(py.detach(|| verify_prehash(&self.0, signature, &D::digest(message))))
             }
         })
     }

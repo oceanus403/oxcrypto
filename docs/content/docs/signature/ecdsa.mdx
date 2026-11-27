@@ -17,7 +17,7 @@ assert key.public_key().verify(signature, b"message", hash=SHA2.SHA256)
 
 ## Signing and verification
 
-`sign(data, *, hash, prehashed=False, encoding="der", deterministic=True)`
+`sign(message, *, hash, prehashed=False, encoding="der", deterministic=True)`
 hashes `data` with a SHA-2 or SHA-3 selector from `oxcrypto.hash`. With
 `prehashed=True`, `data` must already be a digest of that hash's length.
 `encoding` is `"der"` (ASN.1 `Ecdsa-Sig-Value`) or `"raw"` (fixed-size
@@ -28,7 +28,7 @@ field size are drawn from the operating system CSPRNG and mixed into the RFC 697
 derivation as additional data (RFC 6979 section 3.6), so every signature is
 different and a nonce does not depend on randomness alone.
 
-`verify(signature, data, *, hash, prehashed=False, encoding="der")` accepts
+`verify(signature, message, *, hash, prehashed=False, encoding="der")` accepts
 both low-S and high-S signatures, except on secp256k1, where the upstream
 `k256` crate produces and accepts only low-S signatures (BIP 146).
 `ECDSA.<curve>.normalize_s(signature, *, encoding="der")` returns the low-S
@@ -37,7 +37,7 @@ form.
 ## Public-key recovery
 
 `sign_recoverable` returns `(signature, recovery_id)`, and
-`ECDSA.<curve>.recover_public_key(signature, data, *, recovery_id, hash,
+`ECDSA.<curve>.recover_public_key(signature, message, *, recovery_id, hash,
 prehashed=False, encoding="der")` returns the public key that produced the
 signature. `recovery_id` is 0 to 3. Recovery is used with secp256k1 (Ethereum
 and Bitcoin message signing) and works on every listed curve.

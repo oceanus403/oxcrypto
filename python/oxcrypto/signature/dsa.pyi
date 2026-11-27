@@ -5,7 +5,7 @@ from typing_extensions import override
 @final
 class DSAPublicKey:
     def verify(
-        self, signature: bytes, data: bytes, /, *, hash: DSA, prehashed: bool = False
+        self, signature: bytes, message: bytes, /, *, hash: DSA, prehashed: bool = False
     ) -> bool: ...
     def to_der(self, *, format: Literal["spki"] = "spki") -> bytes: ...
     def to_pem(self, *, format: Literal["spki"] = "spki") -> bytes: ...
@@ -14,7 +14,9 @@ class DSAPublicKey:
 
 @final
 class DSAPrivateKey:
-    def sign(self, data: bytes, /, *, hash: DSA, prehashed: bool = False) -> bytes: ...
+    def sign(
+        self, message: bytes, /, *, hash: DSA, prehashed: bool = False
+    ) -> bytes: ...
     def public_key(self) -> DSAPublicKey: ...
     def to_der(
         self, *, format: Literal["pkcs8"] = "pkcs8", password: bytes | None = None

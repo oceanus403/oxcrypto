@@ -11,7 +11,7 @@ class SigningKey(Protocol[_Options]):
     """Private key that signs bytes using the supplied scheme options."""
 
     def sign(
-        self, data: bytes, /, *args: _Options.args, **kwargs: _Options.kwargs
+        self, message: bytes, /, *args: _Options.args, **kwargs: _Options.kwargs
     ) -> bytes: ...
 
 
@@ -21,7 +21,7 @@ class VerifyingKey(Protocol[_Options]):
     def verify(
         self,
         signature: bytes,
-        data: bytes,
+        message: bytes,
         /,
         *args: _Options.args,
         **kwargs: _Options.kwargs,

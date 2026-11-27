@@ -18,7 +18,7 @@ class RSAPublicKey:
     def verify(
         self,
         signature: bytes,
-        data: bytes,
+        message: bytes,
         /,
         *,
         scheme: RSA,
@@ -47,7 +47,7 @@ class RSAPrivateKey:
     ) -> bytes: ...
     def sign(
         self,
-        data: bytes,
+        message: bytes,
         /,
         *,
         scheme: RSA,

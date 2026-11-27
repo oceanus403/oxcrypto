@@ -68,11 +68,11 @@ impl RsaPrivateKey {
     }
 
     /// Sign data using the selected RFC 8017 scheme.
-    #[pyo3(signature = (data, /, *, scheme, prehashed = false, salt_length = None))]
+    #[pyo3(signature = (message, /, *, scheme, prehashed = false, salt_length = None))]
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        message: &[u8],
         scheme: &Rsa,
         prehashed: bool,
         salt_length: Option<&Bound<'_, PyInt>>,
@@ -80,15 +80,15 @@ impl RsaPrivateKey {
         let (padding, hash) = scheme.scheme();
         let signature = with_digest!(hash, D => {
             if prehashed {
-                support::check_digest::<D>(data)?;
+                support::check_digest::<D>(message)?;
             }
             let salt = salt::<D>(&padding, salt_length)?;
             check_salt(&self.0, salt)?;
             py.detach(|| {
                 if prehashed {
-                    sign_hashed::<D>(&self.0, &padding, salt, data)
+                    sign_hashed::<D>(&self.0, &padding, salt, message)
                 } else {
-                    sign_hashed::<D>(&self.0, &padding, salt, &D::digest(data))
+                    sign_hashed::<D>(&self.0, &padding, salt, &D::digest(message))
                 }
             })
         })
@@ -166,12 +166,12 @@ impl RsaPublicKey {
     }
 
     /// Return whether the signature is valid for the data under the selected scheme.
-    #[pyo3(signature = (signature, data, /, *, scheme, prehashed = false, salt_length = None))]
+    #[pyo3(signature = (signature, message, /, *, scheme, prehashed = false, salt_length = None))]
     fn verify(
         &self,
         py: Python<'_>,
         signature: &[u8],
-        data: &[u8],
+        message: &[u8],
         scheme: &Rsa,
         prehashed: bool,
         salt_length: Option<&Bound<'_, PyInt>>,
@@ -179,14 +179,14 @@ impl RsaPublicKey {
         let (padding, hash) = scheme.scheme();
         with_digest!(hash, D => {
             if prehashed {
-                support::check_digest::<D>(data)?;
+                support::check_digest::<D>(message)?;
             }
             let salt = salt::<D>(&padding, salt_length)?;
             Ok(py.detach(|| {
                 if prehashed {
-                    verify_hashed::<D>(&self.0, &padding, salt, data, signature)
+                    verify_hashed::<D>(&self.0, &padding, salt, message, signature)
                 } else {
-                    verify_hashed::<D>(&self.0, &padding, salt, &D::digest(data), signature)
+                    verify_hashed::<D>(&self.0, &padding, salt, &D::digest(message), signature)
                 }
             }))
         })
