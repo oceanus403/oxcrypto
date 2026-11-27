@@ -17,6 +17,9 @@ from oxcrypto.kem.ml_kem import MlKemPrivateKey
 from oxcrypto.keywrap import KeyWrapAlgorithm
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
+from oxcrypto.password import PasswordHasher, PasswordVerifier
+from oxcrypto.password.argon2 import ARGON2
+from oxcrypto.password.legacy_crypt import LEGACY_CRYPT
 from oxcrypto.signature import SigningKey, VerifyingKey
 from oxcrypto.signature.ed25519 import Ed25519PrivateKey
 from oxcrypto.xof import XofAlgorithm
@@ -84,3 +87,11 @@ def check_hashes() -> tuple[bytes, bytes]:
     state.update(b"data")
     xof: XofAlgorithm = SHAKE.SHAKE256
     return state.digest(), xof.digest_chunks([b"data"], 32)
+
+
+def check_passwords(password: bytes, legacy_record: str) -> tuple[bool, bool]:
+    hasher: PasswordHasher = ARGON2.ARGON2ID
+    legacy: PasswordVerifier = LEGACY_CRYPT.MD5_CRYPT
+    return hasher.verify(password, hasher.hash(password)), legacy.verify(
+        password, legacy_record
+    )

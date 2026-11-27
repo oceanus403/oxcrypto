@@ -4,6 +4,10 @@ description: Store and verify password hashes or derive key bytes.
 ---
 
 `verify(password, encoded)` returns `False` for a password mismatch or malformed hash record.
+
+Use `PasswordVerifier` to type code that checks existing records and
+`PasswordHasher` when it also creates records with default options. Both are
+available from `oxcrypto.password`.
 Use `hash` to create a salted password record and `verify` to check a
 password against it. Use `derive` for raw key bytes. The algorithm page
 shows the methods and record format available for each selector.
