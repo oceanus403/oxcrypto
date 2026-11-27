@@ -27,8 +27,8 @@ def test_every_variant_round_trips(algorithm):
     assert isinstance(key, MacKey)
     message = bytes(range(100))
     tag = key.mac(message)
-    assert algorithm.generate().verify(message, tag) is False
-    key.verify_or_raise(message, tag)
+    assert algorithm.generate().verify(tag, message) is False
+    key.verify_or_raise(tag, message)
 
     state = key.new()
     state.update(message[:33])
@@ -47,7 +47,7 @@ def test_selectors_are_frozen_enums():
 def test_hmac_accepts_any_key_length():
     for key in (b"", b"k", bytes(1000)):
         mac_key = HMAC.SHA256.from_bytes(key)
-        mac_key.verify_or_raise(b"data", mac_key.mac(b"data"))
+        mac_key.verify_or_raise(mac_key.mac(b"data"), b"data")
 
 
 def test_hmac_selector_excludes_incompatible_hashes():
@@ -78,7 +78,7 @@ def test_wrong_tag_length_raises_invalid_tag():
     tag = key.mac(b"data")
     for bad in (b"", tag[:-1], tag + b"\0"):
         with pytest.raises(oxcrypto.InvalidTag):
-            key.verify_or_raise(b"data", bad)
+            key.verify_or_raise(bad, b"data")
 
 
 def test_inputs_require_bytes():

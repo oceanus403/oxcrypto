@@ -37,9 +37,9 @@ def test_vector(vector):
 
     key = algorithm.from_bytes(key)
     assert key.mac(message) == tag
-    key.verify_or_raise(message, tag)
-    assert key.verify(message, tag) is True
-    assert key.verify(message, bytes([tag[0] ^ 1]) + tag[1:]) is False
+    key.verify_or_raise(tag, message)
+    assert key.verify(tag, message) is True
+    assert key.verify(bytes([tag[0] ^ 1]) + tag[1:], message) is False
 
     for size in (1, 5, 16, 17):
         state = key.new()
@@ -49,7 +49,7 @@ def test_vector(vector):
         state.verify_or_raise(tag)
 
     with pytest.raises(oxcrypto.InvalidTag):
-        key.verify_or_raise(message, bytes([tag[0] ^ 1]) + tag[1:])
+        key.verify_or_raise(bytes([tag[0] ^ 1]) + tag[1:], message)
 
 
 @pytest.mark.parametrize("algorithm", [GHASH.GHASH, POLYVAL.POLYVAL])

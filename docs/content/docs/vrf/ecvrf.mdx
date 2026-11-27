@@ -10,11 +10,11 @@ algorithm = ECVRF.RISTRETTO255_SHA512
 key = algorithm.generate()
 
 proof = key.prove(b"alpha")
-beta = key.public_key().verify_and_hash(b"alpha", proof)
+beta = key.public_key().verify_and_hash(proof, b"alpha")
 assert beta is not None and len(beta) == 64
 ```
 
-`verify(alpha, proof)` returns a boolean. Use `verify_and_hash()` to retrieve
+`verify(proof, alpha)` returns a boolean. Use `verify_and_hash()` to retrieve
 the output previously returned by `verify()`.
 
 `prove` is deterministic and returns an 80-byte proof. `verify_and_hash` returns the

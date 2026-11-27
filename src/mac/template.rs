@@ -102,15 +102,15 @@ impl MacKey {
     }
 
     /// Return whether the tag matches.
-    #[pyo3(signature = (data, tag, /))]
-    fn verify(&self, data: &Bound<'_, PyBytes>, tag: &[u8]) -> bool {
+    #[pyo3(signature = (tag, data, /))]
+    fn verify(&self, tag: &[u8], data: &Bound<'_, PyBytes>) -> bool {
         check(self.0.boxed_clone(), data, tag)
     }
 
     /// Raise InvalidTag on a mismatch.
-    #[pyo3(signature = (data, tag, /))]
-    fn verify_or_raise(&self, data: &Bound<'_, PyBytes>, tag: &[u8]) -> PyResult<()> {
-        require_valid(self.verify(data, tag))
+    #[pyo3(signature = (tag, data, /))]
+    fn verify_or_raise(&self, tag: &[u8], data: &Bound<'_, PyBytes>) -> PyResult<()> {
+        require_valid(self.verify(tag, data))
     }
 
     /// Start an incremental MAC computation.

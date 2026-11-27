@@ -137,8 +137,8 @@ impl EcvrfPublicKey {
     }
 
     /// Return whether the proof verifies.
-    #[pyo3(signature = (alpha, proof, /))]
-    fn verify(&self, py: Python<'_>, alpha: &[u8], proof: &[u8]) -> bool {
+    #[pyo3(signature = (proof, alpha, /))]
+    fn verify(&self, py: Python<'_>, proof: &[u8], alpha: &[u8]) -> bool {
         proof
             .try_into()
             .ok()
@@ -147,12 +147,12 @@ impl EcvrfPublicKey {
     }
 
     /// Verify the proof and return its 64-byte output.
-    #[pyo3(signature = (alpha, proof, /))]
+    #[pyo3(signature = (proof, alpha, /))]
     fn verify_and_hash<'py>(
         &self,
         py: Python<'py>,
-        alpha: &[u8],
         proof: &[u8],
+        alpha: &[u8],
     ) -> Option<Bound<'py, PyBytes>> {
         self.output(py, alpha, proof.try_into().ok()?)
             .map(|beta| PyBytes::new(py, &beta))

@@ -73,8 +73,8 @@ def test_kem_to_mac():
     )
 
     tag = sender_key.mac(b"message")
-    assert recipient_key.verify(b"message", tag) is True
-    assert recipient_key.verify(b"other", tag) is False
+    assert recipient_key.verify(tag, b"message") is True
+    assert recipient_key.verify(tag, b"other") is False
 
 
 def test_key_exchange_to_block_cipher():
@@ -159,7 +159,7 @@ def test_kdf_secret_matches_bytes(kdf, options):
     receiver = kdf.derive(bob.exchange(alice.public_key()), **options)
 
     tag = HMAC.SHA256.from_secret(sender).mac(b"message")
-    assert HMAC.SHA256.from_bytes(receiver).verify(b"message", tag)
+    assert HMAC.SHA256.from_bytes(receiver).verify(tag, b"message")
 
 
 @pytest.mark.parametrize("mode", ["counter", "feedback", "double_pipeline"])
@@ -173,4 +173,4 @@ def test_kbkdf_secret_matches_bytes(mode):
     receiver = getattr(kdf, mode)(bob.exchange(alice.public_key()), length=32)
 
     tag = HMAC.SHA256.from_secret(sender).mac(b"message")
-    assert HMAC.SHA256.from_bytes(receiver).verify(b"message", tag)
+    assert HMAC.SHA256.from_bytes(receiver).verify(tag, b"message")
