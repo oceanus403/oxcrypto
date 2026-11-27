@@ -82,7 +82,7 @@ class HKDF:
     def expand(self, prk: bytes, /, *, info: bytes = b"", length: int) -> bytes: ...
     def derive(
         self,
-        ikm: bytes,
+        secret: bytes,
         /,
         *,
         salt: bytes | None = None,
@@ -91,7 +91,7 @@ class HKDF:
     ) -> bytes: ...
     def derive_secret(
         self,
-        ikm: SecretBytes,
+        secret: SecretBytes,
         /,
         *,
         salt: bytes | None = None,

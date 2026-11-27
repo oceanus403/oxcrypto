@@ -70,28 +70,31 @@ fn keyrep<const N: usize, const M: usize>(
 #[pymethods]
 impl BeltKeyrep {
     /// Transform a 16, 24 or 32-byte `key` into a `length`-byte key of the same or lower size.
-    #[pyo3(signature = (key, /, *, level, header, length))]
+    #[pyo3(signature = (secret, /, *, level, header, length))]
     fn derive<'py>(
         &self,
         py: Python<'py>,
-        key: &[u8],
+        secret: &[u8],
         level: &[u8],
         header: &[u8],
         #[pyo3(from_py_with = crate::int::length)] length: u128,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        Ok(PyBytes::new(py, &transform(key, level, header, length)?.0))
+        Ok(PyBytes::new(
+            py,
+            &transform(secret, level, header, length)?.0,
+        ))
     }
 
     /// Transform Rust-held key material into another secret.
-    #[pyo3(signature = (key, /, *, level, header, length))]
+    #[pyo3(signature = (secret, /, *, level, header, length))]
     fn derive_secret(
         &self,
-        key: &SecretBytes,
+        secret: &SecretBytes,
         level: &[u8],
         header: &[u8],
         #[pyo3(from_py_with = crate::int::length)] length: u128,
     ) -> PyResult<SecretBytes> {
-        transform(&key.0, level, header, length)
+        transform(&secret.0, level, header, length)
     }
 }
 

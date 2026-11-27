@@ -18,8 +18,8 @@ class BELT_KEYREP:
     BELT_KEYREP: ClassVar[BELT_KEYREP]
 
     def derive(
-        self, key: bytes, /, *, level: bytes, header: bytes, length: int
+        self, secret: bytes, /, *, level: bytes, header: bytes, length: int
     ) -> bytes: ...
     def derive_secret(
-        self, key: SecretBytes, /, *, level: bytes, header: bytes, length: int
+        self, secret: SecretBytes, /, *, level: bytes, header: bytes, length: int
     ) -> SecretBytes: ...

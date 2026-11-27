@@ -103,32 +103,32 @@ macro_rules! hkdf {
             }
 
             /// HKDF-Extract followed by HKDF-Expand.
-            #[pyo3(signature = (ikm, /, *, salt = None, info = b"" as &[u8], length))]
+            #[pyo3(signature = (secret, /, *, salt = None, info = b"" as &[u8], length))]
             fn derive<'py>(
                 &self,
                 py: Python<'py>,
-                ikm: &[u8],
+                secret: &[u8],
                 salt: Option<&[u8]>,
                 info: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
             ) -> PyResult<Bound<'py, PyBytes>> {
                 match self {
-                    $(Self::$variant => derive::<$hmac>(py, ikm, salt, info, length)),+
+                    $(Self::$variant => derive::<$hmac>(py, secret, salt, info, length)),+
                 }
             }
 
             /// Derive key material into a Rust-owned buffer.
-            #[pyo3(signature = (ikm, /, *, salt = None, info = b"" as &[u8], length))]
+            #[pyo3(signature = (secret, /, *, salt = None, info = b"" as &[u8], length))]
             fn derive_secret(
                 &self,
                 py: Python<'_>,
-                ikm: &SecretBytes,
+                secret: &SecretBytes,
                 salt: Option<&[u8]>,
                 info: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
             ) -> PyResult<SecretBytes> {
                 match self {
-                    $(Self::$variant => derive_secret::<$hmac>(py, &ikm.0, salt, info, length)),+
+                    $(Self::$variant => derive_secret::<$hmac>(py, &secret.0, salt, info, length)),+
                 }
             }
         }
