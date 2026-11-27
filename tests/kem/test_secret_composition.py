@@ -1,7 +1,6 @@
 import pytest
 from oxcrypto import SecretBytes
-from oxcrypto.aead import AEADKey
-from oxcrypto.aead.aes_gcm import AES_GCM
+from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
 from oxcrypto.cipher.aes import AES
 from oxcrypto.cipher.ctr import CTR
 from oxcrypto.exchange.bign import BIGN
@@ -20,7 +19,7 @@ from oxcrypto.mac.hmac import HMAC
 from oxcrypto.stream.chacha20 import CHACHA
 
 
-def session_key(secret: SecretBytes) -> AEADKey:
+def session_key(secret: SecretBytes) -> AesGcmKey:
     material = HKDF.SHA256.derive_secret(secret, info=b"session key", length=32)
     return AES_GCM.AES256.from_secret(material)
 

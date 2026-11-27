@@ -9,6 +9,10 @@ Choose an algorithm, then encrypt with a key, a nonce and the plaintext.
 not match. `encrypt_detached` returns `(ciphertext, tag)` and
 `decrypt_detached` takes them separately.
 
+Use `AEADKey` from `oxcrypto.aead` to type code that forwards an algorithm's
+arguments to `encrypt()` or `decrypt()`, including AES-SIV's associated data
+sequence.
+
 ```python
 import os
 
