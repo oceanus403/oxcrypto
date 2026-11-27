@@ -16,9 +16,7 @@ class ANSI_X963_KDF:
     SHA512_224: ClassVar[ANSI_X963_KDF]
     SHA512_256: ClassVar[ANSI_X963_KDF]
 
-    def derive(
-        self, secret: bytes, /, *, shared_info: bytes = b"", length: int
-    ) -> bytes: ...
+    def derive(self, secret: bytes, /, *, info: bytes = b"", length: int) -> bytes: ...
     def derive_secret(
-        self, secret: SecretBytes, /, *, shared_info: bytes = b"", length: int
+        self, secret: SecretBytes, /, *, info: bytes = b"", length: int
     ) -> SecretBytes: ...

@@ -143,8 +143,8 @@ def test_wrapped_key_composition(wrapper):
 @pytest.mark.parametrize(
     ("kdf", "options"),
     [
-        (ANSI_X963_KDF.SHA256, {"shared_info": b"context", "length": 32}),
-        (ONE_STEP_KDF.SHA256, {"other_info": b"context", "length": 32}),
+        (ANSI_X963_KDF.SHA256, {"info": b"context", "length": 32}),
+        (ONE_STEP_KDF.SHA256, {"info": b"context", "length": 32}),
         (BAKE_KDF.BAKE_KDF, {"info": b"context", "number": 1}),
         (
             BELT_KEYREP.BELT_KEYREP,

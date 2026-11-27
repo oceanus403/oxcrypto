@@ -2,7 +2,7 @@ use super::support::digest_kdf;
 
 digest_kdf! {
     /// ANSI X9.63 KDF (SEC 1 v2.0 section 3.6.1) over SHA-1, SHA-2 and SHA-3.
-    AnsiX963Kdf, "ANSI_X963_KDF", "oxcrypto.kdf.ansi_x963_kdf", ansi_x963_kdf, shared_info {
+    AnsiX963Kdf, "ANSI_X963_KDF", "oxcrypto.kdf.ansi_x963_kdf", ansi_x963_kdf {
         Sha1 => sha1::Sha1,
         Sha224 => sha2::Sha224,
         Sha256 => sha2::Sha256,

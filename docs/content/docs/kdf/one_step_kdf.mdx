@@ -6,12 +6,12 @@ description: Hash-based one-step key derivation from NIST SP 800-56C with SHA-1,
 ```python
 from oxcrypto.kdf.one_step_kdf import ONE_STEP_KDF
 
-key = ONE_STEP_KDF.SHA256.derive(shared_secret, other_info=fixed_info, length=32)
+key = ONE_STEP_KDF.SHA256.derive(shared_secret, info=fixed_info, length=32)
 ```
 
 The output is `Hash(counter || Z || FixedInfo)` blocks with a 32-bit counter
 starting at 1 (SP 800-56C option 1). Pass the encoded `FixedInfo` as
-`other_info`. `shared_secret` must not be empty and `length` must be at least 1
+`info`. `shared_secret` must not be empty and `length` must be at least 1
 and less than `HashLen * (2^32 - 1)` bytes. Selectors: `SHA1`, `SHA224`,
 `SHA256`, `SHA384`, `SHA512`, `SHA512_224`, `SHA512_256`, `SHA3_224`,
 `SHA3_256`, `SHA3_384` and `SHA3_512`. The HMAC and KMAC options are not provided by

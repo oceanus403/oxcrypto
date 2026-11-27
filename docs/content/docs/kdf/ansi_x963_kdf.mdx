@@ -6,7 +6,7 @@ description: Hash-based key derivation from ANSI X9.63 and SEC 1 with SHA-1, SHA
 ```python
 from oxcrypto.kdf.ansi_x963_kdf import ANSI_X963_KDF
 
-key = ANSI_X963_KDF.SHA256.derive(shared_secret, shared_info=b"context", length=32)
+key = ANSI_X963_KDF.SHA256.derive(shared_secret, info=b"context", length=32)
 ```
 
 The output is `Hash(Z || counter || SharedInfo)` blocks with a 32-bit counter

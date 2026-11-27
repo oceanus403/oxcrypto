@@ -2,7 +2,7 @@ use super::support::digest_kdf;
 
 digest_kdf! {
     /// One-step KDF (NIST SP 800-56C Rev. 2 section 4.1, option 1) over SHA-1, SHA-2 and SHA-3.
-    OneStepKdf, "ONE_STEP_KDF", "oxcrypto.kdf.one_step_kdf", one_step_kdf, other_info {
+    OneStepKdf, "ONE_STEP_KDF", "oxcrypto.kdf.one_step_kdf", one_step_kdf {
         Sha1 => sha1::Sha1,
         Sha224 => sha2::Sha224,
         Sha256 => sha2::Sha256,
