@@ -58,19 +58,26 @@ def test_opaque_keys_in_jose_and_cose():
     recipient = ML_KEM.ML_KEM_768.generate()
     encapsulation, sender = recipient.public_key().encapsulate_secret()
     receiver = recipient.decapsulate_secret(encapsulation)
-    sender, receiver = (
-        HKDF.SHA256.derive_secret(secret, info=b"container interoperability", length=32)
-        for secret in (sender, receiver)
-    )
+
+    def keys(info: bytes) -> tuple[SecretBytes, SecretBytes]:
+        return (
+            HKDF.SHA256.derive_secret(sender, info=info, length=32),
+            HKDF.SHA256.derive_secret(receiver, info=info, length=32),
+        )
+
     payload = b"message"
-    signed = JWS.HS256.sign(payload, sender)
-    assert JWS.HS256.verify(signed, receiver)
-    token = JWE.DIR.encrypt(payload, sender, enc=JWE_ENC.A256GCM)
-    assert JWE.DIR.decrypt(token, receiver, enc=JWE_ENC.A256GCM) == payload
-    tagged = COSE_MAC.HMAC_256_256.mac0(payload, sender)
-    assert COSE_MAC.HMAC_256_256.verify0(tagged, receiver)
-    encrypted = COSE_ENC.A256GCM.encrypt0(payload, sender)
-    assert COSE_ENC.A256GCM.decrypt0(encrypted, receiver) == payload
+    outgoing, incoming = keys(b"JWS HS256")
+    signed = JWS.HS256.sign(payload, outgoing)
+    assert JWS.HS256.verify(signed, incoming)
+    outgoing, incoming = keys(b"JWE A256GCM")
+    token = JWE.DIR.encrypt(payload, outgoing, enc=JWE_ENC.A256GCM)
+    assert JWE.DIR.decrypt(token, incoming, enc=JWE_ENC.A256GCM) == payload
+    outgoing, incoming = keys(b"COSE HMAC 256/256")
+    tagged = COSE_MAC.HMAC_256_256.mac0(payload, outgoing)
+    assert COSE_MAC.HMAC_256_256.verify0(tagged, incoming)
+    outgoing, incoming = keys(b"COSE A256GCM")
+    encrypted = COSE_ENC.A256GCM.encrypt0(payload, outgoing)
+    assert COSE_ENC.A256GCM.decrypt0(encrypted, incoming) == payload
 
 
 def test_opaque_otp_secrets():
