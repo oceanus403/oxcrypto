@@ -343,7 +343,7 @@ def test_validation():
     ):
         with pytest.raises(ValueError):
             suite.encrypt(public, b"m", psk=psk, psk_id=psk_id)
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidTag, match="encapsulated key"):
         suite.decrypt(recipient, b"short", bytes(32))
     pq = CipherSuite(KEM.ML_KEM_768, KDF.HKDF_SHA256, AEAD.AES_128_GCM)
     pq_key = KEM.ML_KEM_768.generate()

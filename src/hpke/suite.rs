@@ -9,6 +9,7 @@ use zeroize::{ZeroizeOnDrop, Zeroizing};
 
 use super::keys::{PrivateKey, PublicKey};
 use super::{Aead, Kdf, Kem, hpke_error, with_aead, with_kdf, with_kem};
+use crate::errors::InvalidTag;
 use crate::secret::{SecretBytes, key_material};
 
 // Contexts keep the AEAD key schedule for their lifetime, so it must be wiped on drop.
@@ -143,7 +144,8 @@ where
     AeadCtxR<A, F, K>: Send + 'static,
 {
     let (recipient, _) = private_key.keypair::<K>(kem)?;
-    let enc = K::EncappedKey::from_bytes(enc).map_err(hpke_error)?;
+    let enc = K::EncappedKey::from_bytes(enc)
+        .map_err(|_| InvalidTag::new_err("invalid encapsulated key"))?;
     let identity = mode
         .identity
         .map(|key| key.get::<K>(kem).cloned())
@@ -154,8 +156,13 @@ where
         (Some(identity), None) => OpModeR::Auth(identity),
         (Some(identity), Some(psk)) => OpModeR::AuthPsk(identity, psk),
     };
-    let context = hpke::setup_receiver::<A, F, K>(&op_mode, recipient, &enc, mode.info)
-        .map_err(hpke_error)?;
+    let context =
+        hpke::setup_receiver::<A, F, K>(&op_mode, recipient, &enc, mode.info).map_err(|error| {
+            match error {
+                hpke::HpkeError::DecapError => InvalidTag::new_err("invalid encapsulated key"),
+                error => hpke_error(error),
+            }
+        })?;
     Ok(Box::new(context))
 }
 

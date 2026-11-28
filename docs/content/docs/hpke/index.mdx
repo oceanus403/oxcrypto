@@ -80,8 +80,8 @@ With `AEAD.EXPORT_ONLY`, `encrypt` and `decrypt` raise `ValueError` and only exp
 works. Export lengths above the KDF limit (255 times the hash size for HKDF)
 raise `ValueError`. Export lengths above 65535 bytes, and `info`, `psk` or `psk_id` longer than
 65535 bytes with a SHAKE or TurboSHAKE KDF, raise `ValueError` (`hpke` 0.15.1
-would panic on the latter). Wrong key or `enc` lengths, invalid points and
-mismatched KEMs raise `ValueError`; non-`bytes` inputs raise `TypeError`.
+would panic on the latter). Invalid encapsulations raise `InvalidTag`.
+Invalid key encodings and mismatched KEMs raise `ValueError`.
 
 ## Algorithms
 
