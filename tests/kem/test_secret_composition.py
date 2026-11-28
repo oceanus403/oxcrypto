@@ -1,7 +1,7 @@
 from typing import ParamSpec
 
 import pytest
-from oxcrypto import SecretBytes
+from oxcrypto import InvalidTag, SecretBytes
 from oxcrypto.aead import AEADKey
 from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
 from oxcrypto.aead.aes_siv import AES_SIV
@@ -129,7 +129,7 @@ def test_kem_to_aead():
     assert recipient_siv.decrypt(sealed, associated_data=associated_data) == b"message"
     with pytest.raises(TypeError):
         bytes(sender_secret)
-    with pytest.raises(ValueError, match="ciphertext"):
+    with pytest.raises(InvalidTag, match="ciphertext"):
         recipient.decapsulate_secret(b"")
     with pytest.raises(ValueError, match="key"):
         AES_GCM.AES256.from_secret(HKDF.SHA256.derive_secret(sender_secret, length=16))

@@ -39,6 +39,8 @@ decapsulation and key loading release the GIL.
 ## Derive an encryption key from a shared secret
 
 `encapsulate_secret()` and `decapsulate_secret()` return `SecretBytes`.
+Explicit decapsulation failures raise `InvalidTag`. KEMs with implicit
+rejection may instead return a substitute secret as specified by the algorithm.
 Pass it through HKDF to create an AEAD key. The shared secret and derived key
 material stay in Rust-owned buffers that are wiped when dropped.
 

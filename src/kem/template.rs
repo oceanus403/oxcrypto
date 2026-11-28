@@ -249,7 +249,7 @@ macro_rules! kem {
                 ciphertext: &[u8],
             ) -> ::pyo3::PyResult<$crate::secret::SecretBytes> {
                 py.detach(|| self.key.decapsulate(ciphertext)).map($crate::secret::SecretBytes).ok_or_else(|| {
-                    ::pyo3::exceptions::PyValueError::new_err(format!(
+                    $crate::errors::InvalidTag::new_err(format!(
                         "invalid {} ciphertext",
                         self.algorithm.label()
                     ))
