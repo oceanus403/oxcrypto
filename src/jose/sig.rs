@@ -33,10 +33,7 @@ fn wrong_key(alg: &str, expected: &str) -> PyErr {
 
 /// RFC 7518 §3.2: an HMAC key must be at least as long as the hash output.
 pub(crate) fn hmac_key<'a>(alg: &str, hash: Hash, key: &'a Bound<'_, PyAny>) -> PyResult<&'a [u8]> {
-    let key: &[u8] = key
-        .cast::<pyo3::types::PyBytes>()
-        .map_err(|_| wrong_key(alg, "a bytes key"))?
-        .as_bytes();
+    let key = crate::secret::key_material(key)?;
     if key.len() < hash.size() {
         return Err(PyValueError::new_err(format!(
             "{alg} keys must be at least {} bytes",

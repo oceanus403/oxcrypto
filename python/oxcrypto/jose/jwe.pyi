@@ -1,15 +1,22 @@
 from typing import Any, ClassVar, TypeAlias, final
 
+from oxcrypto import SecretBytes
+
 from ..exchange.ecdh import ECDHPrivateKey, ECDHPublicKey
 from ..exchange.x448 import X448PrivateKey, X448PublicKey
 from ..exchange.x25519 import X25519PrivateKey, X25519PublicKey
 from ..signature.rsa import RSAPrivateKey, RSAPublicKey
 
 EncryptionKey: TypeAlias = (
-    bytes | RSAPublicKey | ECDHPublicKey | X25519PublicKey | X448PublicKey
+    bytes | SecretBytes | RSAPublicKey | ECDHPublicKey | X25519PublicKey | X448PublicKey
 )
 DecryptionKey: TypeAlias = (
-    bytes | RSAPrivateKey | ECDHPrivateKey | X25519PrivateKey | X448PrivateKey
+    bytes
+    | SecretBytes
+    | RSAPrivateKey
+    | ECDHPrivateKey
+    | X25519PrivateKey
+    | X448PrivateKey
 )
 
 @final

@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class COSE_ENC:
     A128GCM: ClassVar[COSE_ENC]
@@ -12,12 +14,17 @@ class COSE_ENC:
     def encrypt0(
         self,
         plaintext: bytes,
-        key: bytes,
+        key: bytes | SecretBytes,
         /,
         *,
         associated_data: bytes = b"",
         kid: bytes | None = None,
     ) -> bytes: ...
     def decrypt0(
-        self, message: bytes, key: bytes, /, *, associated_data: bytes = b""
+        self,
+        message: bytes,
+        key: bytes | SecretBytes,
+        /,
+        *,
+        associated_data: bytes = b"",
     ) -> bytes: ...

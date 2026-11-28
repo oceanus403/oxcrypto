@@ -7,10 +7,14 @@ from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
 from oxcrypto.aead.aes_siv import AES_SIV
 from oxcrypto.cipher.aes import AES
 from oxcrypto.cipher.ctr import CTR
+from oxcrypto.cose.encrypt import COSE_ENC
+from oxcrypto.cose.mac import COSE_MAC
 from oxcrypto.exchange.bign import BIGN
 from oxcrypto.exchange.ecdh import ECDH
 from oxcrypto.exchange.x448 import X448
 from oxcrypto.exchange.x25519 import X25519
+from oxcrypto.jose.jwe import JWE, JWE_ENC
+from oxcrypto.jose.jws import JWS
 from oxcrypto.kdf import KeyDerivationFunction
 from oxcrypto.kdf.ansi_x963_kdf import ANSI_X963_KDF
 from oxcrypto.kdf.bake_kdf import BAKE_KDF, BELT_KEYREP
@@ -46,6 +50,25 @@ def seal(key: AEADKey[P], /, *args: P.args, **kwargs: P.kwargs) -> bytes:
 def session_key(secret: SecretBytes) -> AesGcmKey:
     material = derive_key(HKDF.SHA256, secret, info=b"session key", length=32)
     return AES_GCM.AES256.from_secret(material)
+
+
+def test_opaque_keys_in_jose_and_cose():
+    recipient = ML_KEM.ML_KEM_768.generate()
+    encapsulation, sender = recipient.public_key().encapsulate_secret()
+    receiver = recipient.decapsulate_secret(encapsulation)
+    sender, receiver = (
+        HKDF.SHA256.derive_secret(secret, info=b"container interoperability", length=32)
+        for secret in (sender, receiver)
+    )
+    payload = b"message"
+    signed = JWS.HS256.sign(payload, sender)
+    assert JWS.HS256.verify(signed, receiver)
+    token = JWE.DIR.encrypt(payload, sender, enc=JWE_ENC.A256GCM)
+    assert JWE.DIR.decrypt(token, receiver, enc=JWE_ENC.A256GCM) == payload
+    tagged = COSE_MAC.HMAC_256_256.mac0(payload, sender)
+    assert COSE_MAC.HMAC_256_256.verify0(tagged, receiver)
+    encrypted = COSE_ENC.A256GCM.encrypt0(payload, sender)
+    assert COSE_ENC.A256GCM.decrypt0(encrypted, receiver) == payload
 
 
 def test_kem_to_aead():

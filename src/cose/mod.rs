@@ -7,7 +7,7 @@ use coset::{
     HeaderBuilder, KeyType, Label, ProtectedHeader, RegisteredLabelWithPrivate,
     TaggedCborSerializable, iana,
 };
-use pyo3::exceptions::{PyOSError, PyTypeError, PyValueError};
+use pyo3::exceptions::{PyOSError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyGenericAlias, PyType};
 use serde::ser::{Serialize, SerializeMap, Serializer};
@@ -418,10 +418,7 @@ impl CoseEncAlg {
             Self::A192Gcm => 24,
             _ => 32,
         };
-        let key = key
-            .cast::<PyBytes>()
-            .map_err(|_| PyTypeError::new_err(format!("{} requires a bytes key", self.label())))?
-            .as_bytes();
+        let key = crate::secret::key_material(key)?;
         if key.len() != size {
             return Err(PyValueError::new_err(format!(
                 "{} keys are {size} bytes",

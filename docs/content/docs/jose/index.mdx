@@ -27,6 +27,7 @@ token cannot pick its own verification algorithm:
 
 Malformed compact serialization, invalid protected headers and failed
 authentication raise `InvalidTag` during JWS decoding or JWE decryption.
+JWS HMAC and JWE symmetric selectors accept `SecretBytes` as key material.
 Invalid key parameters raise `ValueError`. Inputs of the wrong type raise
 `TypeError`. `unverified_header(token)` reads the protected header so callers
 can select a key by `kid` before verification.

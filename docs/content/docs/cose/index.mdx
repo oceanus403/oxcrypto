@@ -23,6 +23,8 @@ The `verify*` methods return `False` in these cases. Optional `kid` values
 are written to the unprotected header, and `associated_data` is bound into the
 `Sig_structure`, `MAC_structure` or `Enc_structure`.
 
+`COSE_Mac0` and `COSE_Encrypt0` accept `SecretBytes` as the key.
+
 ## Formats
 
 - [COSE_Sign1 and COSE_Sign](./sign.mdx) with ECDSA, EdDSA and RSA-PSS.

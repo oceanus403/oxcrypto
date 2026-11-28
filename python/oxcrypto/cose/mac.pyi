@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class COSE_MAC:
     HMAC_256_64: ClassVar[COSE_MAC]
@@ -12,15 +14,25 @@ class COSE_MAC:
     def mac0(
         self,
         payload: bytes,
-        key: bytes,
+        key: bytes | SecretBytes,
         /,
         *,
         associated_data: bytes = b"",
         kid: bytes | None = None,
     ) -> bytes: ...
     def verify0(
-        self, message: bytes, key: bytes, /, *, associated_data: bytes = b""
+        self,
+        message: bytes,
+        key: bytes | SecretBytes,
+        /,
+        *,
+        associated_data: bytes = b"",
     ) -> bool: ...
     def decode0(
-        self, message: bytes, key: bytes, /, *, associated_data: bytes = b""
+        self,
+        message: bytes,
+        key: bytes | SecretBytes,
+        /,
+        *,
+        associated_data: bytes = b"",
     ) -> bytes: ...

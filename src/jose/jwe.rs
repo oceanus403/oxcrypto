@@ -36,10 +36,7 @@ fn failed() -> PyErr {
 }
 
 fn key_bytes<'a>(alg: &str, key: &'a Bound<'_, PyAny>, size: Option<usize>) -> PyResult<&'a [u8]> {
-    let key = key
-        .cast::<PyBytes>()
-        .map_err(|_| PyTypeError::new_err(format!("{alg} requires a bytes key")))?
-        .as_bytes();
+    let key = crate::secret::key_material(key)?;
     match size {
         Some(size) if key.len() != size => Err(PyValueError::new_err(format!(
             "{alg} keys are {size} bytes"

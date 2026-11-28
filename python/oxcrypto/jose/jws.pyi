@@ -1,15 +1,27 @@
 from typing import Any, ClassVar, TypeAlias, final
 
+from oxcrypto import SecretBytes
+
 from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
 from ..signature.ed448 import Ed448PrivateKey, Ed448PublicKey
 from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from ..signature.rsa import RSAPrivateKey, RSAPublicKey
 
 SigningKey: TypeAlias = (
-    bytes | RSAPrivateKey | ECDSAPrivateKey | Ed25519PrivateKey | Ed448PrivateKey
+    bytes
+    | SecretBytes
+    | RSAPrivateKey
+    | ECDSAPrivateKey
+    | Ed25519PrivateKey
+    | Ed448PrivateKey
 )
 VerifyingKey: TypeAlias = (
-    bytes | RSAPublicKey | ECDSAPublicKey | Ed25519PublicKey | Ed448PublicKey
+    bytes
+    | SecretBytes
+    | RSAPublicKey
+    | ECDSAPublicKey
+    | Ed25519PublicKey
+    | Ed448PublicKey
 )
 
 @final
