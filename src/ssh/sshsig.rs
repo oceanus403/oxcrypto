@@ -35,12 +35,12 @@ impl Variant {
 #[pymethods]
 impl Variant {
     /// Sign `message` in `namespace`. Returns an armored `SSH SIGNATURE` PEM block.
-    #[pyo3(signature = (private_key, message, /, *, namespace))]
+    #[pyo3(signature = (message, /, *, private_key, namespace))]
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        private_key: &Bound<'py, PyAny>,
         message: &[u8],
+        private_key: &Bound<'py, PyAny>,
         namespace: &str,
     ) -> PyResult<Bound<'py, PyBytes>> {
         check_namespace(namespace)?;

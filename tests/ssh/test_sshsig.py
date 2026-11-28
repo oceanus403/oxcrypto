@@ -70,7 +70,7 @@ def test_vectors(name):
 )
 def test_round_trip(variant, generate):
     private = generate()
-    signature = variant.sign(private, b"data", namespace="file")
+    signature = variant.sign(b"data", private_key=private, namespace="file")
     assert signature.startswith(b"-----BEGIN SSH SIGNATURE-----\n")
     assert variant.verify(
         signature, b"data", public_key=private.public_key(), namespace="file"
@@ -83,18 +83,20 @@ def test_round_trip(variant, generate):
 def test_errors():
     private = ED25519.ED25519.generate()
     with pytest.raises(ValueError, match="namespace"):
-        SSHSIG.SHA512.sign(private, b"m", namespace="")
+        SSHSIG.SHA512.sign(b"m", private_key=private, namespace="")
     with pytest.raises(ValueError, match="namespace"):
         SSHSIG.SHA512.verify(b"", b"m", public_key=private.public_key(), namespace="")
     with pytest.raises(TypeError):
-        SSHSIG.SHA512.sign(private.public_key(), b"m", namespace="file")
+        SSHSIG.SHA512.sign(b"m", private_key=private.public_key(), namespace="file")
     with pytest.raises(TypeError):
         SSHSIG.SHA512.verify(b"", b"m", public_key=private, namespace="file")
     with pytest.raises(ValueError, match="ED25519PH"):
-        SSHSIG.SHA512.sign(ED25519.ED25519PH.generate(), b"m", namespace="file")
+        SSHSIG.SHA512.sign(
+            b"m", private_key=ED25519.ED25519PH.generate(), namespace="file"
+        )
     dsa = O.load_private_key(DATA["keys"]["dsa"]["private"].encode())
     with pytest.raises(ValueError, match="DSA"):
-        SSHSIG.SHA512.sign(dsa, b"m", namespace="file")
+        SSHSIG.SHA512.sign(b"m", private_key=dsa, namespace="file")
 
 
 @pytest.mark.skipif(SSH_KEYGEN is None, reason="ssh-keygen not installed")
@@ -111,7 +113,7 @@ def test_ssh_keygen_verifies(tmp_path, generate):
     signers = tmp_path / "allowed_signers"
     signers.write_bytes(b"me " + O.encode_public_key(private.public_key()) + b"\n")
     sig = tmp_path / "sig"
-    sig.write_bytes(SSHSIG.SHA512.sign(private, b"data", namespace="file"))
+    sig.write_bytes(SSHSIG.SHA512.sign(b"data", private_key=private, namespace="file"))
     subprocess.run(
         [
             SSH_KEYGEN,

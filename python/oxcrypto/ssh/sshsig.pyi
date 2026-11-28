@@ -12,10 +12,10 @@ class SSHSIG:
 
     def sign(
         self,
-        private_key: Ed25519PrivateKey | ECDSAPrivateKey | RSAPrivateKey,
         message: bytes,
         /,
         *,
+        private_key: Ed25519PrivateKey | ECDSAPrivateKey | RSAPrivateKey,
         namespace: str,
     ) -> bytes: ...
     def verify(

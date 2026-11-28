@@ -11,7 +11,7 @@ from oxcrypto.signature.ed25519 import ED25519
 from oxcrypto.ssh.sshsig import SSHSIG
 
 private_key = ED25519.ED25519.generate()
-signature = SSHSIG.SHA512.sign(private_key, b"message", namespace="file")
+signature = SSHSIG.SHA512.sign(b"message", private_key=private_key, namespace="file")
 assert SSHSIG.SHA512.verify(
     signature, b"message", public_key=private_key.public_key(), namespace="file"
 )
