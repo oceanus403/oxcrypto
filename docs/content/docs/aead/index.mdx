@@ -7,7 +7,8 @@ Choose an algorithm, then encrypt with a key, a nonce and the plaintext.
 `encrypt` returns the ciphertext followed by the tag, and `decrypt` raises
 `oxcrypto.InvalidTag` when the ciphertext, tag, nonce or associated data do
 not match. `encrypt_detached` returns `(ciphertext, tag)` and
-`decrypt_detached` takes them separately.
+`decrypt_detached` takes them separately and raises `InvalidTag` for a tag of
+the wrong length.
 
 Use `AEADKey` from `oxcrypto.aead` to type code that forwards an algorithm's
 arguments to `encrypt()` or `decrypt()`, including AES-SIV's associated data

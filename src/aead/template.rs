@@ -125,8 +125,8 @@ impl Backend {
             },
             decrypt_detached: |key, iv, data, tag, aad| {
                 let (cipher, iv) = (new_cipher::<A>(key)?, nonce::<A>(iv)?);
-                let tag =
-                    Tag::<A>::try_from(tag).map_err(|_| length_error("tag", A::TagSize::USIZE))?;
+                let tag = Tag::<A>::try_from(tag)
+                    .map_err(|_| InvalidTag::new_err("invalid authentication tag length"))?;
                 let mut buffer = Zeroizing::new(data.to_vec());
                 let result =
                     cipher.decrypt_inout_detached(&iv, aad, buffer.as_mut_slice().into(), &tag);
@@ -381,8 +381,8 @@ macro_rules! aead_family {
                 tag: &[u8],
                 associated_data: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                if let Some(expected) = self.tag_length.filter(|&length| length != tag.len()) {
-                    return Err($crate::aead::template::length_error("tag", expected));
+                if self.tag_length.is_some_and(|expected| expected != tag.len()) {
+                    return Err($crate::errors::InvalidTag::new_err("invalid authentication tag length"));
                 }
                 let backend = self.algorithm.backend(self.tag_length, Some(nonce.len()))?;
                 let output = py.detach(|| {

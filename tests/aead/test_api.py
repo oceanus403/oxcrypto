@@ -74,7 +74,10 @@ class AeadApiTests(unittest.TestCase):
                     key.decrypt(nonce, sealed[: tag_length - 1])
                 with self.assertRaises(InvalidTag):
                     key.decrypt_detached(
-                        nonce, ct, bytes(tag_length), associated_data=b"ad"
+                        nonce,
+                        ct,
+                        tag[:-1] + bytes([tag[-1] ^ 1]),
+                        associated_data=b"ad",
                     )
 
     def test_invalid_lengths(self):
@@ -92,9 +95,13 @@ class AeadApiTests(unittest.TestCase):
                         key.encrypt(bytes(bad), b"x")
                     with self.assertRaises(ValueError):
                         key.decrypt(bytes(bad), bytes(tag_length + 1))
-                with self.assertRaises(ValueError):
+                with self.assertRaises(InvalidTag):
                     key.decrypt_detached(
                         bytes(nonce_length), b"x", bytes(tag_length + 1)
+                    )
+                with self.assertRaises(InvalidTag):
+                    algorithm.decrypt_detached(
+                        raw, bytes(nonce_length), b"x", bytes(tag_length + 1)
                     )
 
     def test_types(self):
