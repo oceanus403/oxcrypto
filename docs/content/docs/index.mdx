@@ -34,6 +34,19 @@ digest = SHA2.SHA256.digest(b"hello")
 print(digest.hex())
 ```
 
+## Verify and authenticate
+
+Use `verify()` to check a signature, MAC, password record, or proof. It returns
+`True` on success and `False` when the check fails. Operations that return
+authenticated data, such as AEAD `decrypt()` or JWS `decode()`, raise
+`oxcrypto.InvalidTag` when authentication fails. Invalid argument types raise
+`TypeError`, and invalid configuration values raise `ValueError`.
+
+Use `SecretBytes` to pass key material directly between operations. For example,
+`encapsulate_secret()` produces key material for `derive_secret()`, and a cipher
+or MAC can import the result with `from_secret()`. See the full example under
+[Key encapsulation](./kem/index.mdx#derive-an-encryption-key-from-a-shared-secret).
+
 ## API reference
 
 - [Hashes](./hashes/index.mdx)
