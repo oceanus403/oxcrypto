@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
 from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
@@ -13,7 +15,7 @@ class PASETO:
     def encode(
         self,
         message: bytes,
-        key: bytes | ECDSAPrivateKey | Ed25519PrivateKey,
+        key: bytes | SecretBytes | ECDSAPrivateKey | Ed25519PrivateKey,
         /,
         *,
         footer: bytes = b"",
@@ -22,7 +24,7 @@ class PASETO:
     def decode(
         self,
         token: str,
-        key: bytes | ECDSAPublicKey | Ed25519PublicKey,
+        key: bytes | SecretBytes | ECDSAPublicKey | Ed25519PublicKey,
         /,
         *,
         footer: bytes | None = None,
@@ -31,7 +33,7 @@ class PASETO:
     def verify(
         self,
         token: str,
-        key: bytes | ECDSAPublicKey | Ed25519PublicKey,
+        key: bytes | SecretBytes | ECDSAPublicKey | Ed25519PublicKey,
         /,
         *,
         footer: bytes | None = None,

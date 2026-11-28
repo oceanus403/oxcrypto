@@ -25,6 +25,9 @@ check. `decode()` raises `InvalidTag` for these cases. Both methods raise
 `TypeError` for an incompatible key type and `ValueError` for an invalid key
 length.
 
+Local selectors accept a 32-byte `SecretBytes` as the key, including material
+returned by `derive_secret()` or `unwrap_secret()`.
+
 `footer` is authenticated and sent in the clear. When `decode` gets a
 `footer`, the token's footer must equal it (compared in constant time).
 `implicit_assertion` is authenticated but not sent, and must be passed again

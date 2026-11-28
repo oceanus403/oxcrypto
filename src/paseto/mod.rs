@@ -1,3 +1,4 @@
+use crate::secret::key_material;
 use base64ct::{Base64UrlUnpadded, Encoding};
 use blake2::Blake2bMac;
 use blake2::digest::Mac;
@@ -73,16 +74,8 @@ impl Paseto {
         }
     }
 
-    fn local_key<'a>(self, key: &'a Bound<'_, PyAny>) -> PyResult<&'a [u8]> {
-        let key = key
-            .cast::<PyBytes>()
-            .map_err(|_| {
-                PyTypeError::new_err(format!(
-                    "{} requires a bytes key",
-                    self.header().trim_end_matches('.')
-                ))
-            })?
-            .as_bytes();
+    fn local_key<'a>(key: &'a Bound<'_, PyAny>) -> PyResult<&'a [u8]> {
+        let key = key_material(key)?;
         if key.len() != 32 {
             return Err(PyValueError::new_err("PASETO local keys are 32 bytes"));
         }
@@ -175,7 +168,7 @@ impl Paseto {
         implicit: &[u8],
     ) -> PyResult<Zeroizing<Vec<u8>>> {
         let (local_key, prefix) = match self.is_local() {
-            true => (Some(self.local_key(key)?), Vec::new()),
+            true => (Some(Self::local_key(key)?), Vec::new()),
             false => (None, self.public_prefix(key, false)?),
         };
         let header = self.header();
@@ -254,7 +247,7 @@ impl Paseto {
     ) -> PyResult<String> {
         let header = self.header();
         let body = if self.is_local() {
-            let key = self.local_key(key)?;
+            let key = Self::local_key(key)?;
             let mut nonce = [0; 32];
             getrandom::fill(&mut nonce).map_err(|error| PyOSError::new_err(error.to_string()))?;
             py.detach(|| {

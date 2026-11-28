@@ -3,11 +3,26 @@ from pathlib import Path
 
 import pytest
 from oxcrypto import InvalidTag
+from oxcrypto.kdf.hkdf import HKDF
+from oxcrypto.kem.ml_kem import ML_KEM
 from oxcrypto.paseto import PASETO, unverified_footer
 from oxcrypto.signature.ecdsa import ECDSA
 from oxcrypto.signature.ed25519 import ED25519
 
 DATA = Path(__file__).parents[1] / "data"
+
+
+@pytest.mark.parametrize("selector", [PASETO.V3_LOCAL, PASETO.V4_LOCAL])
+def test_local_opaque_keys(selector):
+    recipient = ML_KEM.ML_KEM_768.generate()
+    ciphertext, shared = recipient.public_key().encapsulate_secret()
+    sender_key = HKDF.SHA256.derive_secret(shared, info=b"token", length=32)
+    recipient_key = HKDF.SHA256.derive_secret(
+        recipient.decapsulate_secret(ciphertext), info=b"token", length=32
+    )
+    token = selector.encode(b"message", sender_key)
+    assert selector.verify(token, recipient_key)
+    assert selector.decode(token, recipient_key) == b"message"
 
 
 def pair(key):
