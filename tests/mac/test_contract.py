@@ -1,6 +1,5 @@
 import pickle
 
-import oxcrypto
 import pytest
 from oxcrypto.mac import MacKey, MacState
 from oxcrypto.mac.cbc_mac import CBC_MAC
@@ -28,7 +27,7 @@ def test_every_variant_round_trips(algorithm):
     message = bytes(range(100))
     tag = key.mac(message)
     assert algorithm.generate().verify(tag, message) is False
-    key.verify_or_raise(tag, message)
+    assert key.verify(tag, message) is True
 
     state = key.new()
     state.update(message[:33])
@@ -47,7 +46,7 @@ def test_selectors_are_frozen_enums():
 def test_hmac_accepts_any_key_length():
     for key in (b"", b"k", bytes(1000)):
         mac_key = HMAC.SHA256.from_bytes(key)
-        mac_key.verify_or_raise(mac_key.mac(b"data"), b"data")
+        assert mac_key.verify(mac_key.mac(b"data"), b"data") is True
 
 
 def test_hmac_selector_excludes_incompatible_hashes():
@@ -73,12 +72,11 @@ def test_invalid_key_length_raises_value_error():
             algorithm.from_bytes(key)
 
 
-def test_wrong_tag_length_raises_invalid_tag():
+def test_wrong_tag_length_returns_false():
     key = CMAC.AES128.from_bytes(bytes(16))
     tag = key.mac(b"data")
     for bad in (b"", tag[:-1], tag + b"\0"):
-        with pytest.raises(oxcrypto.InvalidTag):
-            key.verify_or_raise(bad, b"data")
+        assert key.verify(bad, b"data") is False
 
 
 def test_inputs_require_bytes():
@@ -107,14 +105,10 @@ def test_state_contract():
         lambda: state.update(b""),
         state.finalize,
         state.copy,
-        lambda: state.verify_or_raise(b""),
+        lambda: state.verify(b""),
     ):
         with pytest.raises(ValueError, match="finalized"):
             finished()
-
-    state.reset()
-    state.update(b"abc")
-    state.verify_or_raise(key.mac(b"abc"))
 
     state.reset()
     state.update(b"abc")
@@ -122,12 +116,6 @@ def test_state_contract():
 
     state.reset()
     assert state.verify(bytes(32)) is False
-    with pytest.raises(ValueError, match="finalized"):
-        state.finalize()
-
-    state.reset()
-    with pytest.raises(oxcrypto.InvalidTag):
-        state.verify_or_raise(bytes(32))
     with pytest.raises(ValueError, match="finalized"):
         state.finalize()
 

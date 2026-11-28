@@ -10,7 +10,6 @@ pyca/cryptography (OpenSSL).
 import json
 from pathlib import Path
 
-import oxcrypto
 import pytest
 from oxcrypto.mac.cbc_mac import CBC_MAC
 from oxcrypto.mac.cmac import CMAC
@@ -44,7 +43,6 @@ def test_vector(selector, vector):
 
     key = algorithm.from_bytes(key)
     assert key.mac(message) == tag
-    key.verify_or_raise(tag, message)
     assert key.verify(tag, message) is True
     assert key.verify(bytes([tag[0] ^ 1]) + tag[1:], message) is False
 
@@ -52,7 +50,4 @@ def test_vector(selector, vector):
     for start in range(0, len(message), 7):
         state.update(message[start : start + 7])
     assert state.copy().finalize() == tag
-    state.verify_or_raise(tag)
-
-    with pytest.raises(oxcrypto.InvalidTag):
-        key.verify_or_raise(bytes([tag[0] ^ 1]) + tag[1:], message)
+    assert state.verify(tag) is True

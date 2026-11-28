@@ -9,7 +9,6 @@ pyca/cryptography (OpenSSL).
 import json
 from pathlib import Path
 
-import oxcrypto
 import pytest
 from oxcrypto.universal_hash.ghash import GHASH
 from oxcrypto.universal_hash.poly1305 import POLY1305
@@ -37,7 +36,6 @@ def test_vector(vector):
 
     key = algorithm.from_bytes(key)
     assert key.mac(message) == tag
-    key.verify_or_raise(tag, message)
     assert key.verify(tag, message) is True
     assert key.verify(bytes([tag[0] ^ 1]) + tag[1:], message) is False
 
@@ -46,10 +44,7 @@ def test_vector(vector):
         for start in range(0, len(message), size):
             state.update(message[start : start + size])
         assert state.copy().finalize() == tag
-        state.verify_or_raise(tag)
-
-    with pytest.raises(oxcrypto.InvalidTag):
-        key.verify_or_raise(bytes([tag[0] ^ 1]) + tag[1:], message)
+        assert state.verify(tag) is True
 
 
 @pytest.mark.parametrize("algorithm", [GHASH.GHASH, POLYVAL.POLYVAL])

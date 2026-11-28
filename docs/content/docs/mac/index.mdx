@@ -5,8 +5,7 @@ description: Authenticate messages with a secret key.
 
 Create a `MacKey` with `generate()`, `from_bytes(key)`, or
 `from_secret(secret)`. Call `key.mac(data)` for a tag or
-`key.verify(tag, data)` for a boolean. `key.verify_or_raise(tag, data)`
-raises `oxcrypto.InvalidTag` on a mismatch.
+`key.verify(tag, data)` to check whether it matches.
 
 Use `MacAlgorithm` from `oxcrypto.mac` to accept MAC selectors in generic
 code, including flows that pass `SecretBytes` to `from_secret()`.
@@ -26,7 +25,7 @@ assert state.verify(tag)
 ```
 
 `key.new()` returns a `MacState` with `update(data)`, `copy()`, `finalize()`,
-`verify(tag)`, `verify_or_raise(tag)` and `reset()`. Finalization and
+`verify(tag)` and `reset()`. Finalization and
 verification finish the state. Using it afterwards raises `ValueError` until
 you call `reset()`, which
 restarts from the keyed initial state. States cannot be pickled. See
@@ -35,7 +34,7 @@ restarts from the keyed initial state. States cannot be pickled. See
 > [!IMPORTANT]
 > Replace `algorithm.generate_key()` with `algorithm.generate()`. Import
 > existing key bytes with `algorithm.from_bytes(key)`, then call MAC methods
-> on the returned key. Use `verify_or_raise()` when a mismatch must raise.
+> on the returned key.
 
 ## Algorithms
 

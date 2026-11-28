@@ -6,8 +6,6 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
-use crate::errors::InvalidTag;
-
 /// Object-safe view of a keyed `digest::Mac` state.
 pub(crate) trait DynMac: Send + Sync {
     fn update(&mut self, data: &[u8]);
@@ -83,12 +81,6 @@ pub(crate) fn check(mut state: Box<dyn DynMac>, data: &Bound<'_, PyBytes>, tag: 
     })
 }
 
-pub(crate) fn require_valid(valid: bool) -> PyResult<()> {
-    valid
-        .then_some(())
-        .ok_or_else(|| InvalidTag::new_err("MAC check failed"))
-}
-
 /// An initialized MAC key.
 #[pyclass(name = "MacKey", module = "oxcrypto.mac", frozen)]
 pub(crate) struct MacKey(pub(crate) Box<dyn DynMac>);
@@ -105,12 +97,6 @@ impl MacKey {
     #[pyo3(signature = (tag, data, /))]
     fn verify(&self, tag: &[u8], data: &Bound<'_, PyBytes>) -> bool {
         check(self.0.boxed_clone(), data, tag)
-    }
-
-    /// Raise InvalidTag on a mismatch.
-    #[pyo3(signature = (tag, data, /))]
-    fn verify_or_raise(&self, tag: &[u8], data: &Bound<'_, PyBytes>) -> PyResult<()> {
-        require_valid(self.verify(tag, data))
     }
 
     /// Start an incremental MAC computation.
@@ -176,12 +162,6 @@ impl MacState {
     /// Return the tag and finish the state.
     fn finalize<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {
         Ok(PyBytes::new(py, &self.take()?.finalize()))
-    }
-
-    /// Finish the state and raise `InvalidTag` unless `tag` matches.
-    #[pyo3(signature = (tag, /))]
-    fn verify_or_raise(&self, tag: &[u8]) -> PyResult<()> {
-        require_valid(self.verify(tag)?)
     }
 
     /// Finish the state and return whether `tag` matches.
