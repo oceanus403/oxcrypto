@@ -1,0 +1,27 @@
+---
+title: Batch operations
+description: Hash, sign, or verify independent messages in input order.
+---
+
+Use `oxcrypto.batch` when each record needs its own result. A batch accepts
+any iterable and returns a list in the same order.
+
+```python
+from oxcrypto.batch import digest_many, sign_many, verify_many
+from oxcrypto.hash.sha2 import SHA2
+from oxcrypto.signature.ed25519 import ED25519
+
+messages = [b"record 1", b"record 2"]
+digests = digest_many(SHA2.SHA256, messages)
+
+signer = ED25519.ED25519.generate()
+signatures = sign_many(signer, messages)
+results = verify_many(signer.public_key(), zip(signatures, messages, strict=True))
+assert results == [True, True]
+```
+
+An empty batch returns an empty list. Verification returns one boolean for each
+pair, so a failed signature gives `False` at that position. Invalid API arguments
+raise the same exceptions as the corresponding single-record operation.
+Signature options are forwarded to each operation. For several chunks of one
+message, use the hash algorithm's `digest_chunks()`.

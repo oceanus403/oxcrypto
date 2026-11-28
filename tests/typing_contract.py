@@ -4,6 +4,7 @@ from oxcrypto import SecretBytes
 from oxcrypto.aead import AEADKey
 from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
 from oxcrypto.aead.aes_siv import AesSivKey
+from oxcrypto.batch import digest_many, sign_many, verify_many
 from oxcrypto.cose.key import COSE_KEY
 from oxcrypto.exchange import KeyExchangePrivateKey
 from oxcrypto.exchange.x25519 import X25519PrivateKey, X25519PublicKey
@@ -134,3 +135,12 @@ def check_key_codecs(jwk: str, cose_key: bytes) -> bool:
     verifier = COSE_KEY.ED25519.load_public(cose_key)
     message = b"data"
     return verifier.verify(signer.sign(message), message)
+
+
+def check_batch(signer: Ed25519PrivateKey) -> tuple[list[bytes], list[bool]]:
+    messages = [b"message"]
+    signed = sign_many(signer, messages, context=b"records")
+    return (
+        digest_many(SHA2.SHA256, messages),
+        verify_many(signer.public_key(), zip(signed, messages), context=b"records"),
+    )
