@@ -16,7 +16,11 @@ def main() -> int:
         ]
         + [Path("tests/typing_contract.py")]
     )
-    commands = {"pyright": ["pyright"], "ty": ["ty", "check", "--error", "all"]}
+    commands = {
+        "pyrefly": ["pyrefly", "check"],
+        "pyright": ["pyright"],
+        "ty": ["ty", "check", "--error", "all"],
+    }
     command = commands[sys.argv[1]]
     return subprocess.run([*command, *map(str, sources)], check=False).returncode
 

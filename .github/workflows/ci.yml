@@ -58,7 +58,7 @@ jobs:
       - run: uv run --locked --only-group dev ruff check .
       - run: uv run --locked --only-group dev ruff format --check .
       - run: uv run --locked --only-group dev python scripts/check_types.py pyright
-      - run: uv run --locked --only-group dev pyrefly check
+      - run: uv run --locked --only-group dev python scripts/check_types.py pyrefly
       - run: uv run --locked --only-group dev mypy
       - run: uv run --locked --only-group dev python scripts/check_types.py ty
         continue-on-error: true
