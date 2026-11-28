@@ -9,7 +9,7 @@ class PCBC:
     def encrypt(
         self,
         key: BlockCipherKey,
-        data: bytes,
+        plaintext: bytes,
         /,
         *,
         iv: bytes,
@@ -18,7 +18,7 @@ class PCBC:
     def decrypt(
         self,
         key: BlockCipherKey,
-        data: bytes,
+        ciphertext: bytes,
         /,
         *,
         iv: bytes,

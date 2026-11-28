@@ -9,7 +9,7 @@ class IGE:
     def encrypt(
         self,
         key: BlockCipherKey,
-        data: bytes,
+        plaintext: bytes,
         /,
         *,
         iv: bytes,
@@ -18,7 +18,7 @@ class IGE:
     def decrypt(
         self,
         key: BlockCipherKey,
-        data: bytes,
+        ciphertext: bytes,
         /,
         *,
         iv: bytes,

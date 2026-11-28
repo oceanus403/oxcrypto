@@ -17,27 +17,27 @@ pub(crate) enum BeltCtr {
 #[pymethods]
 impl BeltCtr {
     /// Encrypt data in one call.
-    #[pyo3(signature = (key, data, /, *, iv))]
+    #[pyo3(signature = (key, plaintext, /, *, iv))]
     fn encrypt<'py>(
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        data: &[u8],
+        plaintext: &[u8],
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.encryptor(key, iv)?.one_shot(py, data)
+        self.encryptor(key, iv)?.one_shot(py, plaintext)
     }
 
     /// Decrypt data in one call.
-    #[pyo3(signature = (key, data, /, *, iv))]
+    #[pyo3(signature = (key, ciphertext, /, *, iv))]
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        data: &[u8],
+        ciphertext: &[u8],
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.encrypt(py, key, data, iv)
+        self.encrypt(py, key, ciphertext, iv)
     }
 
     /// Start a seekable encryption context.

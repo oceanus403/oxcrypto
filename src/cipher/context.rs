@@ -490,29 +490,29 @@ macro_rules! block_mode {
         #[::pyo3::pymethods]
         impl $name {
             /// Encrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
+            #[pyo3(signature = (key, plaintext, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
             fn encrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                data: &[u8],
+                plaintext: &[u8],
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.encryptor(key, iv, padding)?.one_shot(py, data)
+                self.encryptor(key, iv, padding)?.one_shot(py, plaintext)
             }
 
             /// Decrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
+            #[pyo3(signature = (key, ciphertext, /, *, iv, padding = $crate::cipher::context::Padding::Pkcs7))]
             fn decrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                data: &[u8],
+                ciphertext: &[u8],
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.decryptor(key, iv, padding)?.one_shot(py, data)
+                self.decryptor(key, iv, padding)?.one_shot(py, ciphertext)
             }
 
             /// Start a single-use encryption context.
@@ -567,27 +567,27 @@ macro_rules! stream_mode {
         #[::pyo3::pymethods]
         impl $name {
             /// Encrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, iv))]
+            #[pyo3(signature = (key, plaintext, /, *, iv))]
             fn encrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                data: &[u8],
+                plaintext: &[u8],
                 iv: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.encryptor(key, iv)?.one_shot(py, data)
+                self.encryptor(key, iv)?.one_shot(py, plaintext)
             }
 
             /// Decrypt data in one call.
-            #[pyo3(signature = (key, data, /, *, iv))]
+            #[pyo3(signature = (key, ciphertext, /, *, iv))]
             fn decrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                data: &[u8],
+                ciphertext: &[u8],
                 iv: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.decryptor(key, iv)?.one_shot(py, data)
+                self.decryptor(key, iv)?.one_shot(py, ciphertext)
             }
 
             /// Start a single-use encryption context.

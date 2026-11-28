@@ -15,27 +15,27 @@ pub(crate) enum Ecb {
 #[pymethods]
 impl Ecb {
     /// Encrypt data in one call.
-    #[pyo3(signature = (key, data, /, *, padding = Padding::Pkcs7))]
+    #[pyo3(signature = (key, plaintext, /, *, padding = Padding::Pkcs7))]
     fn encrypt<'py>(
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        data: &[u8],
+        plaintext: &[u8],
         padding: Padding,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.encryptor(key, padding)?.one_shot(py, data)
+        self.encryptor(key, padding)?.one_shot(py, plaintext)
     }
 
     /// Decrypt data in one call.
-    #[pyo3(signature = (key, data, /, *, padding = Padding::Pkcs7))]
+    #[pyo3(signature = (key, ciphertext, /, *, padding = Padding::Pkcs7))]
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        data: &[u8],
+        ciphertext: &[u8],
         padding: Padding,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.decryptor(key, padding)?.one_shot(py, data)
+        self.decryptor(key, padding)?.one_shot(py, ciphertext)
     }
 
     /// Start a single-use encryption context.
