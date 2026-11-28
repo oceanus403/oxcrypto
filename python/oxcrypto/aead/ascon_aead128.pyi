@@ -13,7 +13,7 @@ class ASCON_AEAD128:
     def from_secret(self, key: SecretBytes, /) -> AsconAead128Key: ...
     def encrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -22,7 +22,7 @@ class ASCON_AEAD128:
     ) -> bytes: ...
     def decrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -31,7 +31,7 @@ class ASCON_AEAD128:
     ) -> bytes: ...
     def encrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -40,7 +40,7 @@ class ASCON_AEAD128:
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         tag: bytes,

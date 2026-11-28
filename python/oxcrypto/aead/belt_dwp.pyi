@@ -13,7 +13,7 @@ class BELT_DWP:
     def from_secret(self, key: SecretBytes, /) -> BeltDwpKey: ...
     def encrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -22,7 +22,7 @@ class BELT_DWP:
     ) -> bytes: ...
     def decrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -31,7 +31,7 @@ class BELT_DWP:
     ) -> bytes: ...
     def encrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -40,7 +40,7 @@ class BELT_DWP:
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         tag: bytes,

@@ -16,7 +16,7 @@ class DEOXYS:
     def from_secret(self, key: SecretBytes, /) -> DeoxysKey: ...
     def encrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -25,7 +25,7 @@ class DEOXYS:
     ) -> bytes: ...
     def decrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -34,7 +34,7 @@ class DEOXYS:
     ) -> bytes: ...
     def encrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -43,7 +43,7 @@ class DEOXYS:
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         tag: bytes,

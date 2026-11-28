@@ -101,6 +101,16 @@ def test_kem_to_aead():
     assert (
         recipient_key.decrypt(nonce, seal(sender_key, nonce, b"message")) == b"message"
     )
+    selector = AES_GCM.AES256
+    sender_material, recipient_material = (
+        derive_key(HKDF.SHA256, secret, info=b"detached session key", length=32)
+        for secret in (sender_secret, recipient_secret)
+    )
+    ciphertext, tag = selector.encrypt_detached(sender_material, nonce, b"detached")
+    assert (
+        selector.decrypt_detached(recipient_material, nonce, ciphertext, tag)
+        == b"detached"
+    )
     sender_siv = AES_SIV.AES256.from_secret(
         derive_key(HKDF.SHA256, sender_secret, info=b"SIV session key", length=64)
     )

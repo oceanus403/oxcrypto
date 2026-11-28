@@ -28,7 +28,7 @@ except InvalidTag:
     ...
 ```
 
-The selector methods take the raw key bytes as the first argument
+The selector methods take `bytes` or `SecretBytes` as the first argument
 (`AES_GCM.AES256.encrypt(key_bytes, nonce, data)`). Key objects come from
 `generate()` or `from_bytes()`, export with `to_bytes()`, compare with
 `subtle::ConstantTimeEq` (written to run in constant time), hold their bytes in

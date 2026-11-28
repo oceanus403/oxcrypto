@@ -15,7 +15,7 @@ class AES_GCM:
     def from_secret(self, key: SecretBytes, /) -> AesGcmKey: ...
     def encrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -24,7 +24,7 @@ class AES_GCM:
     ) -> bytes: ...
     def decrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -33,7 +33,7 @@ class AES_GCM:
     ) -> bytes: ...
     def encrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -42,7 +42,7 @@ class AES_GCM:
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         tag: bytes,

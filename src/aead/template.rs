@@ -217,12 +217,13 @@ macro_rules! aead_family {
             fn encrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
                 data: &[u8],
                 associated_data: &[u8],
                 $(#[pyo3(from_py_with = $crate::int::$tag)] $tag: usize)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
+                let key = $crate::secret::key_material(key)?;
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
                 let output = py.detach(|| (backend.encrypt)(key, nonce, data, associated_data))?;
@@ -234,12 +235,13 @@ macro_rules! aead_family {
             fn decrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
                 data: &[u8],
                 associated_data: &[u8],
                 $(#[pyo3(from_py_with = $crate::int::$tag)] $tag: usize)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
+                let key = $crate::secret::key_material(key)?;
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
                 let output = py.detach(|| (backend.decrypt)(key, nonce, data, associated_data))?;
@@ -251,7 +253,7 @@ macro_rules! aead_family {
             fn encrypt_detached<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
                 data: &[u8],
                 associated_data: &[u8],
@@ -260,6 +262,7 @@ macro_rules! aead_family {
                 ::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
                 ::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
             )> {
+                let key = $crate::secret::key_material(key)?;
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
                 let (output, tag) =
@@ -272,12 +275,13 @@ macro_rules! aead_family {
             fn decrypt_detached<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                key: &[u8],
+                key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
                 data: &[u8],
                 tag: &[u8],
                 associated_data: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
+                let key = $crate::secret::key_material(key)?;
                 let tag_length: Option<usize> = None $(.or(Some({ let $tag = tag.len(); $tag })))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
                 let output =

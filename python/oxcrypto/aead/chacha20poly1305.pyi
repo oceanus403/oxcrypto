@@ -18,7 +18,7 @@ class CHACHA20_POLY1305:
     def from_secret(self, key: SecretBytes, /) -> ChaCha20Poly1305Key: ...
     def encrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -27,7 +27,7 @@ class CHACHA20_POLY1305:
     ) -> bytes: ...
     def decrypt(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -36,7 +36,7 @@ class CHACHA20_POLY1305:
     ) -> bytes: ...
     def encrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         /,
@@ -45,7 +45,7 @@ class CHACHA20_POLY1305:
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
         self,
-        key: bytes,
+        key: bytes | SecretBytes,
         nonce: bytes,
         data: bytes,
         tag: bytes,
