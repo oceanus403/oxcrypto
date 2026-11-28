@@ -23,9 +23,9 @@ assert restored == private_key
 ```
 
 `to_bytes()` returns the raw key encoding listed on each algorithm page, and
-`load_private_bytes()` and `load_public_bytes()` read it back. Wrong key or
-ciphertext lengths, and keys or ciphertexts the upstream crate rejects, raise
-`ValueError`. Inputs that are not `bytes` raise `TypeError`.
+`load_private_bytes()` and `load_public_bytes()` read it back. Invalid key
+encodings raise `ValueError`. Invalid ciphertext lengths and explicit
+decapsulation failures raise `InvalidTag`. These methods require `bytes`.
 
 Lattice and code-based KEMs use implicit rejection: a modified ciphertext of
 the right length decapsulates to an unrelated pseudorandom secret instead of
@@ -39,8 +39,6 @@ decapsulation and key loading release the GIL.
 ## Derive an encryption key from a shared secret
 
 `encapsulate_secret()` and `decapsulate_secret()` return `SecretBytes`.
-Explicit decapsulation failures raise `InvalidTag`. KEMs with implicit
-rejection may instead return a substitute secret as specified by the algorithm.
 Pass it through HKDF to create an AEAD key. The shared secret and derived key
 material stay in Rust-owned buffers that are wiped when dropped.
 

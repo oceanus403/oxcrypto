@@ -3,6 +3,8 @@ import json
 import pickle
 from pathlib import Path
 
+from oxcrypto import InvalidTag
+
 DATA = Path(__file__).resolve().parents[1] / "data" / "kem"
 
 
@@ -78,8 +80,10 @@ def check_key_contract(test, algorithm, private_type, public_type, sizes):
         with test.assertRaises(ValueError):
             algorithm.load_public_bytes(data)
     for data in (b"", ciphertext[:-1], ciphertext + b"\0"):
-        with test.assertRaises(ValueError):
+        with test.assertRaises(InvalidTag):
             key.decapsulate(data)
+        with test.assertRaises(InvalidTag):
+            key.decapsulate_secret(data)
     for call in (
         lambda: algorithm.load_private_bytes(key.to_bytes().hex()),
         lambda: algorithm.load_public_bytes(None),

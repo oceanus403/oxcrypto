@@ -15,7 +15,7 @@ assert private_key.decapsulate(ciphertext) == shared_secret
 | --- | --- | --- | --- | --- |
 | `X_WING` | 32 bytes | 1216 bytes | 1120 bytes | 32 bytes |
 
-Private keys serialize as the 32-byte seed. Decapsulation raises `ValueError`
+Private keys serialize as the 32-byte seed. Decapsulation raises `InvalidTag`
 when the X25519 share is non-contributory (the X25519 output is all zeros);
 this uses the upstream `DecapsulationKeyRejectNonContrib` type.
 

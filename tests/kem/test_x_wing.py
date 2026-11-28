@@ -1,5 +1,6 @@
 import unittest
 
+from oxcrypto import InvalidTag
 from oxcrypto.kem.x_wing import X_WING, XWingPrivateKey, XWingPublicKey
 
 from .vectors import check_implicit_rejection, check_key_contract, check_vectors
@@ -20,5 +21,5 @@ class XWingTests(unittest.TestCase):
     def test_rejects_non_contributory_x25519_share(self):
         key = X_WING.X_WING.generate()
         ciphertext, _ = key.public_key().encapsulate()
-        with self.assertRaises(ValueError):
+        with self.assertRaises(InvalidTag):
             key.decapsulate(ciphertext[:-32] + bytes(32))
