@@ -143,7 +143,7 @@ impl Cms {
         py: Python<'_>,
         signed_data: &[u8],
         certificate: PyRef<'_, Certificate>,
-        content: Option<Vec<u8>>,
+        content: Option<&Bound<'_, PyBytes>>,
     ) -> PyResult<bool> {
         let Ok(signed) = parse(signed_data) else {
             return Ok(false);
@@ -151,7 +151,7 @@ impl Cms {
         let Ok(embedded) = encapsulated(&signed) else {
             return Ok(false);
         };
-        let content = match (embedded, content) {
+        let content = match (embedded.as_deref(), content.map(|bytes| bytes.as_bytes())) {
             (Some(_), Some(_)) => {
                 return Err(PyValueError::new_err(
                     "content must be None for encapsulated content",
@@ -173,7 +173,7 @@ impl Cms {
             if sid.issuer != *tbs.issuer() || sid.serial_number != *tbs.serial_number() {
                 continue;
             }
-            let Some(message) = py.detach(|| signed_message(&signed, info, &content)) else {
+            let Some(message) = py.detach(|| signed_message(&signed, info, content)) else {
                 continue;
             };
             let algorithm =
