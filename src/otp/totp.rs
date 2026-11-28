@@ -4,6 +4,8 @@ use pyo3::types::PyString;
 use totp_rs::{Algorithm, Builder, Totp};
 use zeroize::Zeroizing;
 
+use crate::secret::key_material;
+
 /// RFC 4226 HOTP with HMAC-SHA-1, HMAC-SHA-256 or HMAC-SHA-512.
 #[pyclass(
     name = "HOTP",
@@ -61,13 +63,13 @@ impl Hotp {
     fn generate<'py>(
         &self,
         py: Python<'py>,
-        secret: &[u8],
+        secret: &Bound<'_, PyAny>,
         #[pyo3(from_py_with = crate::int::counter)] counter: u64,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
     ) -> PyResult<Bound<'py, PyString>> {
         // RFC 6238 defines TOTP as HOTP over a time counter, so a 1-second step at time
         // `counter` is RFC 4226 HOTP.
-        let otp = build(self.algorithm(), secret, digits, 1, 0)?;
+        let otp = build(self.algorithm(), key_material(secret)?, digits, 1, 0)?;
         Ok(token(py, otp.generate(counter)))
     }
 
@@ -78,7 +80,7 @@ impl Hotp {
     fn verify(
         &self,
         token: &str,
-        secret: &[u8],
+        secret: &Bound<'_, PyAny>,
         #[pyo3(from_py_with = crate::int::counter)] counter: u64,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::window)] window: u16,
@@ -95,7 +97,7 @@ impl Hotp {
     fn matched(
         &self,
         token: &str,
-        secret: &[u8],
+        secret: &Bound<'_, PyAny>,
         #[pyo3(from_py_with = crate::int::counter)] counter: u64,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::window)] window: u16,
@@ -103,7 +105,7 @@ impl Hotp {
         let last = counter
             .checked_add(window.into())
             .ok_or_else(|| overflow("counter + window"))?;
-        let otp = build(self.algorithm(), secret, digits, 1, 0)?;
+        let otp = build(self.algorithm(), key_material(secret)?, digits, 1, 0)?;
         Ok((counter..=last).find(|&value| otp.check(token, value).is_some()))
     }
 }
@@ -125,12 +127,12 @@ impl TotpFunction {
     fn generate<'py>(
         &self,
         py: Python<'py>,
-        secret: &[u8],
+        secret: &Bound<'_, PyAny>,
         #[pyo3(from_py_with = crate::int::time)] time: Option<u64>,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::period)] period: u64,
     ) -> PyResult<Bound<'py, PyString>> {
-        let otp = build(self.algorithm(), secret, digits, period, 0)?;
+        let otp = build(self.algorithm(), key_material(secret)?, digits, period, 0)?;
         let value = match time {
             Some(time) => otp.generate(time),
             None => otp.generate_current(),
@@ -145,7 +147,7 @@ impl TotpFunction {
     fn verify(
         &self,
         token: &str,
-        secret: &[u8],
+        secret: &Bound<'_, PyAny>,
         #[pyo3(from_py_with = crate::int::time)] time: Option<u64>,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::period)] period: u64,
@@ -163,13 +165,19 @@ impl TotpFunction {
     fn matched(
         &self,
         token: &str,
-        secret: &[u8],
+        secret: &Bound<'_, PyAny>,
         #[pyo3(from_py_with = crate::int::time)] time: Option<u64>,
         #[pyo3(from_py_with = crate::int::digits)] digits: u64,
         #[pyo3(from_py_with = crate::int::period)] period: u64,
         #[pyo3(from_py_with = crate::int::skew)] skew: u16,
     ) -> PyResult<Option<u64>> {
-        let otp = build(self.algorithm(), secret, digits, period, skew)?;
+        let otp = build(
+            self.algorithm(),
+            key_material(secret)?,
+            digits,
+            period,
+            skew,
+        )?;
         Ok(match time {
             Some(time) => {
                 (time / period)

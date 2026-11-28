@@ -8,7 +8,8 @@ check one, or `match` to find the counter or time step it belongs to. Codes
 are strings of decimal digits, so leading zeros are kept. `verify` returns
 `bool`. `match` returns the matching counter or time step, or `None` if no
 value matches; test it with `is not None`, because a match at counter 0 is
-`0`. Generate secrets with `oxcrypto.random`.
+`0`. Generate secrets with `oxcrypto.random` or pass `SecretBytes` from a
+key derivation or key unwrapping operation.
 
 ```python
 from oxcrypto.otp.totp import TOTP

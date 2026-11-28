@@ -28,6 +28,8 @@ from oxcrypto.keywrap.belt_kwp import BELT_KWP
 from oxcrypto.mac import MacAlgorithm
 from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
+from oxcrypto.otp.hotp import HOTP
+from oxcrypto.otp.totp import TOTP
 from oxcrypto.stream.chacha20 import CHACHA
 
 P = ParamSpec("P")
@@ -69,6 +71,23 @@ def test_opaque_keys_in_jose_and_cose():
     assert COSE_MAC.HMAC_256_256.verify0(tagged, receiver)
     encrypted = COSE_ENC.A256GCM.encrypt0(payload, sender)
     assert COSE_ENC.A256GCM.decrypt0(encrypted, receiver) == payload
+
+
+def test_opaque_otp_secrets():
+    alice, bob = X25519.X25519.generate(), X25519.X25519.generate()
+    sender, receiver = (
+        HKDF.SHA256.derive_secret(shared, info=b"otp seed", length=32)
+        for shared in (
+            alice.exchange_secret(bob.public_key()),
+            bob.exchange_secret(alice.public_key()),
+        )
+    )
+    hotp = HOTP.SHA256.generate(sender, counter=7)
+    assert HOTP.SHA256.verify(hotp, receiver, counter=7)
+    assert HOTP.SHA256.match(hotp, receiver, counter=7) == 7
+    totp = TOTP.SHA256.generate(sender, time=210)
+    assert TOTP.SHA256.verify(totp, receiver, time=210, skew=0)
+    assert TOTP.SHA256.match(totp, receiver, time=210, skew=0) == 7
 
 
 def test_kem_to_aead():

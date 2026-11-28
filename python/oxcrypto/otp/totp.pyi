@@ -1,5 +1,7 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class TOTP:
     SHA1: ClassVar[TOTP]
@@ -8,7 +10,7 @@ class TOTP:
 
     def generate(
         self,
-        secret: bytes,
+        secret: bytes | SecretBytes,
         /,
         *,
         time: int | None = None,
@@ -18,7 +20,7 @@ class TOTP:
     def verify(
         self,
         token: str,
-        secret: bytes,
+        secret: bytes | SecretBytes,
         /,
         *,
         time: int | None = None,
@@ -29,7 +31,7 @@ class TOTP:
     def match(
         self,
         token: str,
-        secret: bytes,
+        secret: bytes | SecretBytes,
         /,
         *,
         time: int | None = None,

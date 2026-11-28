@@ -1,16 +1,20 @@
 from typing import ClassVar, final
 
+from oxcrypto import SecretBytes
+
 @final
 class HOTP:
     SHA1: ClassVar[HOTP]
     SHA256: ClassVar[HOTP]
     SHA512: ClassVar[HOTP]
 
-    def generate(self, secret: bytes, /, *, counter: int, digits: int = 6) -> str: ...
+    def generate(
+        self, secret: bytes | SecretBytes, /, *, counter: int, digits: int = 6
+    ) -> str: ...
     def verify(
         self,
         token: str,
-        secret: bytes,
+        secret: bytes | SecretBytes,
         /,
         *,
         counter: int,
@@ -20,7 +24,7 @@ class HOTP:
     def match(
         self,
         token: str,
-        secret: bytes,
+        secret: bytes | SecretBytes,
         /,
         *,
         counter: int,
