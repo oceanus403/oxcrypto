@@ -119,30 +119,30 @@ impl AesSivKey {
     }
 
     /// Return the RFC 5297 synthetic IV followed by ciphertext.
-    #[pyo3(signature = (data, /, *, associated_data = Vec::new()))]
+    #[pyo3(signature = (plaintext, /, *, associated_data = Vec::new()))]
     fn encrypt<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        plaintext: &[u8],
         associated_data: Vec<Vec<u8>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         Ok(PyBytes::new(
             py,
-            &self.crypt(py, data, associated_data, false)?,
+            &self.crypt(py, plaintext, associated_data, false)?,
         ))
     }
 
     /// Authenticate and decrypt the synthetic IV and ciphertext.
-    #[pyo3(signature = (data, /, *, associated_data = Vec::new()))]
+    #[pyo3(signature = (ciphertext, /, *, associated_data = Vec::new()))]
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        ciphertext: &[u8],
         associated_data: Vec<Vec<u8>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         Ok(PyBytes::new(
             py,
-            &self.crypt(py, data, associated_data, true)?,
+            &self.crypt(py, ciphertext, associated_data, true)?,
         ))
     }
 }

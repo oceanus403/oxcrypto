@@ -213,49 +213,49 @@ macro_rules! aead_family {
             }
 
             /// Encrypt and return the ciphertext with its tag.
-            #[pyo3(signature = (key, nonce, data, /, *, associated_data = b"" as &[u8] $(, $tag = $default)?))]
+            #[pyo3(signature = (key, nonce, plaintext, /, *, associated_data = b"" as &[u8] $(, $tag = $default)?))]
             fn encrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
-                data: &[u8],
+                plaintext: &[u8],
                 associated_data: &[u8],
                 $(#[pyo3(from_py_with = $crate::int::$tag)] $tag: usize)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let key = $crate::secret::key_material(key)?;
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
-                let output = py.detach(|| (backend.encrypt)(key, nonce, data, associated_data))?;
+                let output = py.detach(|| (backend.encrypt)(key, nonce, plaintext, associated_data))?;
                 Ok(::pyo3::types::PyBytes::new(py, &output))
             }
 
             /// Decrypt a ciphertext with its tag, raising InvalidTag if it does not verify.
-            #[pyo3(signature = (key, nonce, data, /, *, associated_data = b"" as &[u8] $(, $tag = $default)?))]
+            #[pyo3(signature = (key, nonce, ciphertext, /, *, associated_data = b"" as &[u8] $(, $tag = $default)?))]
             fn decrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
-                data: &[u8],
+                ciphertext: &[u8],
                 associated_data: &[u8],
                 $(#[pyo3(from_py_with = $crate::int::$tag)] $tag: usize)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let key = $crate::secret::key_material(key)?;
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
-                let output = py.detach(|| (backend.decrypt)(key, nonce, data, associated_data))?;
+                let output = py.detach(|| (backend.decrypt)(key, nonce, ciphertext, associated_data))?;
                 Ok(::pyo3::types::PyBytes::new(py, &output))
             }
 
             /// Encrypt and return the ciphertext and the tag separately.
-            #[pyo3(signature = (key, nonce, data, /, *, associated_data = b"" as &[u8] $(, $tag = $default)?))]
+            #[pyo3(signature = (key, nonce, plaintext, /, *, associated_data = b"" as &[u8] $(, $tag = $default)?))]
             fn encrypt_detached<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
-                data: &[u8],
+                plaintext: &[u8],
                 associated_data: &[u8],
                 $(#[pyo3(from_py_with = $crate::int::$tag)] $tag: usize)?
             ) -> ::pyo3::PyResult<(
@@ -266,18 +266,18 @@ macro_rules! aead_family {
                 let tag_length: Option<usize> = None $(.or(Some($tag)))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
                 let (output, tag) =
-                    py.detach(|| (backend.encrypt_detached)(key, nonce, data, associated_data))?;
+                    py.detach(|| (backend.encrypt_detached)(key, nonce, plaintext, associated_data))?;
                 Ok((::pyo3::types::PyBytes::new(py, &output), ::pyo3::types::PyBytes::new(py, &tag)))
             }
 
             /// Decrypt a ciphertext with a separate tag, raising InvalidTag if it does not verify.
-            #[pyo3(signature = (key, nonce, data, tag, /, *, associated_data = b"" as &[u8]))]
+            #[pyo3(signature = (key, nonce, ciphertext, tag, /, *, associated_data = b"" as &[u8]))]
             fn decrypt_detached<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &::pyo3::Bound<'_, ::pyo3::PyAny>,
                 nonce: &[u8],
-                data: &[u8],
+                ciphertext: &[u8],
                 tag: &[u8],
                 associated_data: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
@@ -285,7 +285,7 @@ macro_rules! aead_family {
                 let tag_length: Option<usize> = None $(.or(Some({ let $tag = tag.len(); $tag })))?;
                 let backend = self.backend(tag_length, Some(nonce.len()))?;
                 let output =
-                    py.detach(|| (backend.decrypt_detached)(key, nonce, data, tag, associated_data))?;
+                    py.detach(|| (backend.decrypt_detached)(key, nonce, ciphertext, tag, associated_data))?;
                 Ok(::pyo3::types::PyBytes::new(py, &output))
             }
         }
@@ -323,42 +323,42 @@ macro_rules! aead_family {
             }
 
             /// Encrypt and return the ciphertext with its tag.
-            #[pyo3(signature = (nonce, data, /, *, associated_data = b"" as &[u8]))]
+            #[pyo3(signature = (nonce, plaintext, /, *, associated_data = b"" as &[u8]))]
             fn encrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 nonce: &[u8],
-                data: &[u8],
+                plaintext: &[u8],
                 associated_data: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let backend = self.algorithm.backend(self.tag_length, Some(nonce.len()))?;
                 let output =
-                    py.detach(|| (backend.encrypt)(&self.key, nonce, data, associated_data))?;
+                    py.detach(|| (backend.encrypt)(&self.key, nonce, plaintext, associated_data))?;
                 Ok(::pyo3::types::PyBytes::new(py, &output))
             }
 
             /// Decrypt a ciphertext with its tag, raising InvalidTag if it does not verify.
-            #[pyo3(signature = (nonce, data, /, *, associated_data = b"" as &[u8]))]
+            #[pyo3(signature = (nonce, ciphertext, /, *, associated_data = b"" as &[u8]))]
             fn decrypt<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 nonce: &[u8],
-                data: &[u8],
+                ciphertext: &[u8],
                 associated_data: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let backend = self.algorithm.backend(self.tag_length, Some(nonce.len()))?;
                 let output =
-                    py.detach(|| (backend.decrypt)(&self.key, nonce, data, associated_data))?;
+                    py.detach(|| (backend.decrypt)(&self.key, nonce, ciphertext, associated_data))?;
                 Ok(::pyo3::types::PyBytes::new(py, &output))
             }
 
             /// Encrypt and return the ciphertext and the tag separately.
-            #[pyo3(signature = (nonce, data, /, *, associated_data = b"" as &[u8]))]
+            #[pyo3(signature = (nonce, plaintext, /, *, associated_data = b"" as &[u8]))]
             fn encrypt_detached<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 nonce: &[u8],
-                data: &[u8],
+                plaintext: &[u8],
                 associated_data: &[u8],
             ) -> ::pyo3::PyResult<(
                 ::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
@@ -366,18 +366,18 @@ macro_rules! aead_family {
             )> {
                 let backend = self.algorithm.backend(self.tag_length, Some(nonce.len()))?;
                 let (output, tag) = py.detach(|| {
-                    (backend.encrypt_detached)(&self.key, nonce, data, associated_data)
+                    (backend.encrypt_detached)(&self.key, nonce, plaintext, associated_data)
                 })?;
                 Ok((::pyo3::types::PyBytes::new(py, &output), ::pyo3::types::PyBytes::new(py, &tag)))
             }
 
             /// Decrypt a ciphertext with a separate tag, raising InvalidTag if it does not verify.
-            #[pyo3(signature = (nonce, data, tag, /, *, associated_data = b"" as &[u8]))]
+            #[pyo3(signature = (nonce, ciphertext, tag, /, *, associated_data = b"" as &[u8]))]
             fn decrypt_detached<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
                 nonce: &[u8],
-                data: &[u8],
+                ciphertext: &[u8],
                 tag: &[u8],
                 associated_data: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
@@ -386,7 +386,7 @@ macro_rules! aead_family {
                 }
                 let backend = self.algorithm.backend(self.tag_length, Some(nonce.len()))?;
                 let output = py.detach(|| {
-                    (backend.decrypt_detached)(&self.key, nonce, data, tag, associated_data)
+                    (backend.decrypt_detached)(&self.key, nonce, ciphertext, tag, associated_data)
                 })?;
                 Ok(::pyo3::types::PyBytes::new(py, &output))
             }

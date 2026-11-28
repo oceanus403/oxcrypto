@@ -110,27 +110,27 @@ impl StreamEncryptor {
 #[pymethods]
 impl StreamEncryptor {
     /// Encrypt a segment that is not the last one.
-    #[pyo3(signature = (data, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (plaintext, /, *, associated_data = b"" as &[u8]))]
     fn encrypt_next<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        plaintext: &[u8],
         associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, data, associated_data, false, encryption_failure)
+            .process(py, plaintext, associated_data, false, encryption_failure)
     }
 
     /// Encrypt the last segment and finish the stream.
-    #[pyo3(signature = (data, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (plaintext, /, *, associated_data = b"" as &[u8]))]
     fn encrypt_last<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        plaintext: &[u8],
         associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, data, associated_data, true, encryption_failure)
+            .process(py, plaintext, associated_data, true, encryption_failure)
     }
 }
 
@@ -147,27 +147,27 @@ impl StreamDecryptor {
 #[pymethods]
 impl StreamDecryptor {
     /// Decrypt a segment that is not the last one, raising InvalidTag if it does not verify.
-    #[pyo3(signature = (data, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (ciphertext, /, *, associated_data = b"" as &[u8]))]
     fn decrypt_next<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        ciphertext: &[u8],
         associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, data, associated_data, false, decryption_failure)
+            .process(py, ciphertext, associated_data, false, decryption_failure)
     }
 
     /// Decrypt the last segment and finish the stream.
-    #[pyo3(signature = (data, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (ciphertext, /, *, associated_data = b"" as &[u8]))]
     fn decrypt_last<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        ciphertext: &[u8],
         associated_data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, data, associated_data, true, decryption_failure)
+            .process(py, ciphertext, associated_data, true, decryption_failure)
     }
 }
 

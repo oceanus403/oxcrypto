@@ -20,7 +20,7 @@ class CHACHA20_POLY1305:
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        data: bytes,
+        plaintext: bytes,
         /,
         *,
         associated_data: bytes = b"",
@@ -29,7 +29,7 @@ class CHACHA20_POLY1305:
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        data: bytes,
+        ciphertext: bytes,
         /,
         *,
         associated_data: bytes = b"",
@@ -38,7 +38,7 @@ class CHACHA20_POLY1305:
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        data: bytes,
+        plaintext: bytes,
         /,
         *,
         associated_data: bytes = b"",
@@ -47,7 +47,7 @@ class CHACHA20_POLY1305:
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        data: bytes,
+        ciphertext: bytes,
         tag: bytes,
         /,
         *,
@@ -60,16 +60,22 @@ class ChaCha20Poly1305Key:
     def algorithm(self) -> CHACHA20_POLY1305: ...
     def to_bytes(self) -> bytes: ...
     def encrypt(
-        self, nonce: bytes, data: bytes, /, *, associated_data: bytes = b""
+        self, nonce: bytes, plaintext: bytes, /, *, associated_data: bytes = b""
     ) -> bytes: ...
     def decrypt(
-        self, nonce: bytes, data: bytes, /, *, associated_data: bytes = b""
+        self, nonce: bytes, ciphertext: bytes, /, *, associated_data: bytes = b""
     ) -> bytes: ...
     def encrypt_detached(
-        self, nonce: bytes, data: bytes, /, *, associated_data: bytes = b""
+        self, nonce: bytes, plaintext: bytes, /, *, associated_data: bytes = b""
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
-        self, nonce: bytes, data: bytes, tag: bytes, /, *, associated_data: bytes = b""
+        self,
+        nonce: bytes,
+        ciphertext: bytes,
+        tag: bytes,
+        /,
+        *,
+        associated_data: bytes = b"",
     ) -> bytes: ...
     def encryptor(
         self, nonce: bytes, /, *, counter: Literal["be32", "le31"] = "be32"
