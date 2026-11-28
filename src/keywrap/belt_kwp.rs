@@ -6,9 +6,7 @@ use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
 use crate::errors::InvalidTag;
-use crate::secret::SecretBytes;
-
-use super::key_material;
+use crate::secret::{SecretBytes, key_material};
 
 /// BelT key wrap (STB 34.101.31) with a 16-byte header.
 #[pyclass(name = "BELT_KWP", module = "oxcrypto.keywrap.belt_kwp", frozen, eq)]

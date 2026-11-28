@@ -6,9 +6,7 @@ use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
 use crate::errors::InvalidTag;
-use crate::secret::SecretBytes;
-
-use super::key_material;
+use crate::secret::{SecretBytes, key_material};
 
 /// AES key wrap (RFC 3394) and key wrap with padding (RFC 5649).
 #[pyclass(name = "AES_KW", module = "oxcrypto.keywrap.aes_kw", frozen, eq)]

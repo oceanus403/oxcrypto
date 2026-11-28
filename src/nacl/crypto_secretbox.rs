@@ -3,6 +3,8 @@ use crypto_secretbox::aead::{Aead, KeyInit};
 use crypto_secretbox::{XChaCha20Poly1305, XSalsa20Poly1305};
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
+
+use crate::secret::key_material;
 use zeroize::Zeroizing;
 
 use super::support::{KEY_SIZE, aead_error, array};
@@ -73,11 +75,11 @@ impl Variant {
     fn encrypt<'py>(
         &self,
         py: Python<'py>,
-        key: &[u8],
+        key: &Bound<'_, PyAny>,
         nonce: &[u8],
         plaintext: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.run(py, key, nonce, plaintext, true)
+        self.run(py, key_material(key)?, nonce, plaintext, true)
     }
 
     /// Verify and decrypt a tag followed by a ciphertext.
@@ -85,10 +87,10 @@ impl Variant {
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
-        key: &[u8],
+        key: &Bound<'_, PyAny>,
         nonce: &[u8],
         ciphertext: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.run(py, key, nonce, ciphertext, false)
+        self.run(py, key_material(key)?, nonce, ciphertext, false)
     }
 }

@@ -1,5 +1,7 @@
 import pytest
 from oxcrypto import InvalidTag
+from oxcrypto.exchange.x25519 import X25519
+from oxcrypto.kdf.hkdf import HKDF
 from oxcrypto.nacl.crypto_secretbox import CRYPTO_SECRETBOX
 
 from .vectors import VECTORS
@@ -11,6 +13,22 @@ KEY = bytes.fromhex(V["key"])
 NONCE = bytes.fromhex(V["nonce"])
 PLAINTEXT = bytes.fromhex(V["plaintext"])
 VARIANTS = [CRYPTO_SECRETBOX.XSALSA20POLY1305, CRYPTO_SECRETBOX.XCHACHA20POLY1305]
+
+
+@pytest.mark.parametrize("box", VARIANTS)
+def test_opaque_key_round_trip(box):
+    alice, bob = X25519.X25519.generate(), X25519.X25519.generate()
+    sender = HKDF.SHA256.derive_secret(
+        alice.exchange_secret(bob.public_key()), length=32
+    )
+    recipient = HKDF.SHA256.derive_secret(
+        bob.exchange_secret(alice.public_key()), length=32
+    )
+    nonce = bytes(24)
+    assert (
+        box.decrypt(recipient, nonce, box.encrypt(sender, nonce, b"message"))
+        == b"message"
+    )
 
 
 @pytest.mark.parametrize("name", ["XSALSA20POLY1305", "XCHACHA20POLY1305"])
