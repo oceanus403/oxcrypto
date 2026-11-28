@@ -1,10 +1,10 @@
 """Static interoperability checks for the public structural types."""
 
-from typing import ParamSpec
+from typing import ParamSpec, TypeVar
 
 from oxcrypto import SecretBytes
 from oxcrypto.aead import AEADKey
-from oxcrypto.aead.aes_gcm import AesGcmKey
+from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
 from oxcrypto.aead.aes_siv import AesSivKey
 from oxcrypto.cose.key import COSE_KEY
 from oxcrypto.exchange import KeyExchangePrivateKey
@@ -19,18 +19,33 @@ from oxcrypto.kem.ml_kem import MlKemPrivateKey
 from oxcrypto.keywrap import KeyWrapAlgorithm
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
-from oxcrypto.mac import MacAlgorithm
+from oxcrypto.mac import MacAlgorithm, MacKey
 from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
 from oxcrypto.password import PasswordHasher, PasswordVerifier
 from oxcrypto.password.argon2 import ARGON2
 from oxcrypto.password.legacy_crypt import LEGACY_CRYPT
+from oxcrypto.secret import SecretKeyFactory
 from oxcrypto.signature import SigningKey, VerifyingKey
 from oxcrypto.signature.ed25519 import Ed25519PrivateKey
+from oxcrypto.stream.chacha20 import CHACHA, ChaChaKey
 from oxcrypto.xof import XofAlgorithm
 from oxcrypto.xof.shake import SHAKE
 
 P = ParamSpec("P")
+K = TypeVar("K")
+
+
+def import_key(factory: SecretKeyFactory[K], secret: SecretBytes) -> K:
+    return factory.from_secret(secret)
+
+
+def check_key_factories(secret: SecretBytes) -> tuple[AesGcmKey, MacKey, ChaChaKey]:
+    return (
+        import_key(AES_GCM.AES256, secret),
+        import_key(HMAC.SHA256, secret),
+        import_key(CHACHA.CHACHA20, secret),
+    )
 
 
 def derive(
