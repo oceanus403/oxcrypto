@@ -7,16 +7,18 @@ description: Key-based key derivation from NIST SP 800-108 in counter, feedback 
 from oxcrypto.kdf.kbkdf import KBKDF
 
 algorithm = KBKDF.HMAC_SHA256
-key = algorithm.counter(key_in, label=b"label", context=b"context", length=32)
-key = algorithm.feedback(key_in, label=b"label", context=b"context", length=32, iv=iv)
-key = algorithm.double_pipeline(key_in, label=b"label", context=b"context", length=32)
+key = algorithm.counter.derive(key_in, label=b"label", context=b"context", length=32)
+key = algorithm.feedback.derive(key_in, label=b"label", context=b"context", length=32, iv=iv)
+key = algorithm.double_pipeline.derive(key_in, label=b"label", context=b"context", length=32)
 ```
 
-Each mode method derives `length` bytes from the key `key_in` with the PRF of
+Each mode's `derive()` derives `length` bytes from `key_in` with the PRF of
 the selector. The fixed input data is `label || 0x00 || context || [L]_32`,
 where `L` is the output length in bits. Set `use_separator=False` to drop the
 zero byte and `use_l=False` to drop the length field, for example to pass a
 fully encoded fixed input as `label`.
+
+Use the same mode's `derive_secret()` to pass in and return `SecretBytes`.
 
 - `counter`: `K(i) = PRF(key_in, [i]_r || fixed input)`.
 - `feedback`: `K(i) = PRF(key_in, K(i-1) || [i]_r || fixed input)`. `K(0)` is

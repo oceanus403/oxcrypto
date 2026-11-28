@@ -251,10 +251,10 @@ def test_kbkdf_secret_matches_bytes(mode):
     alice = X25519.X25519.generate()
     bob = X25519.X25519.generate()
     kdf = KBKDF.HMAC_SHA256
-    sender = getattr(kdf, mode + "_secret")(
+    sender = getattr(kdf, mode).derive_secret(
         alice.exchange_secret(bob.public_key()), length=32
     )
-    receiver = getattr(kdf, mode)(bob.exchange(alice.public_key()), length=32)
+    receiver = getattr(kdf, mode).derive(bob.exchange(alice.public_key()), length=32)
 
     tag = HMAC.SHA256.from_secret(sender).mac(b"message")
     assert HMAC.SHA256.from_bytes(receiver).verify(tag, b"message")

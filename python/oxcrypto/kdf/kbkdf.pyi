@@ -19,9 +19,18 @@ class KBKDF:
     HMAC_SHA3_384: ClassVar[KBKDF]
     HMAC_SHA3_512: ClassVar[KBKDF]
 
-    def counter(
+    @property
+    def counter(self) -> CounterKbkdf: ...
+    @property
+    def feedback(self) -> FeedbackKbkdf: ...
+    @property
+    def double_pipeline(self) -> DoublePipelineKbkdf: ...
+
+@final
+class CounterKbkdf:
+    def derive(
         self,
-        key: bytes,
+        secret: bytes,
         /,
         *,
         label: bytes = b"",
@@ -31,9 +40,24 @@ class KBKDF:
         use_l: bool = True,
         use_separator: bool = True,
     ) -> bytes: ...
-    def feedback(
+    def derive_secret(
         self,
-        key: bytes,
+        secret: SecretBytes,
+        /,
+        *,
+        label: bytes = b"",
+        context: bytes = b"",
+        length: int,
+        counter_bits: int = 32,
+        use_l: bool = True,
+        use_separator: bool = True,
+    ) -> SecretBytes: ...
+
+@final
+class FeedbackKbkdf:
+    def derive(
+        self,
+        secret: bytes,
         /,
         *,
         label: bytes = b"",
@@ -45,34 +69,9 @@ class KBKDF:
         use_l: bool = True,
         use_separator: bool = True,
     ) -> bytes: ...
-    def double_pipeline(
+    def derive_secret(
         self,
-        key: bytes,
-        /,
-        *,
-        label: bytes = b"",
-        context: bytes = b"",
-        length: int,
-        counter_bits: int = 32,
-        use_counter: bool = True,
-        use_l: bool = True,
-        use_separator: bool = True,
-    ) -> bytes: ...
-    def counter_secret(
-        self,
-        key: SecretBytes,
-        /,
-        *,
-        label: bytes = b"",
-        context: bytes = b"",
-        length: int,
-        counter_bits: int = 32,
-        use_l: bool = True,
-        use_separator: bool = True,
-    ) -> SecretBytes: ...
-    def feedback_secret(
-        self,
-        key: SecretBytes,
+        secret: SecretBytes,
         /,
         *,
         label: bytes = b"",
@@ -84,9 +83,25 @@ class KBKDF:
         use_l: bool = True,
         use_separator: bool = True,
     ) -> SecretBytes: ...
-    def double_pipeline_secret(
+
+@final
+class DoublePipelineKbkdf:
+    def derive(
         self,
-        key: SecretBytes,
+        secret: bytes,
+        /,
+        *,
+        label: bytes = b"",
+        context: bytes = b"",
+        length: int,
+        counter_bits: int = 32,
+        use_counter: bool = True,
+        use_l: bool = True,
+        use_separator: bool = True,
+    ) -> bytes: ...
+    def derive_secret(
+        self,
+        secret: SecretBytes,
         /,
         *,
         label: bytes = b"",

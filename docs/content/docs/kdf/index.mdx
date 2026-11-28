@@ -3,7 +3,7 @@ title: Key derivation
 description: Derive keys from shared secrets or other keying material.
 ---
 
-Select an algorithm and call `derive` (for KBKDF, the mode method) with the secret as the only positional
+Select an algorithm and call `derive` with the secret as the only positional
 argument. All other parameters are keyword-only. Output lengths are checked
 against the limit of each standard and raise `ValueError` when out of range.
 
@@ -20,8 +20,8 @@ and returns `SecretBytes` for a cipher or MAC's `from_secret()`.
 Use `SecretKeyFactory` from `oxcrypto.secret` to type this handoff while
 preserving the returned key's concrete type.
 
-KBKDF provides the same contract through `counter_secret()`,
-`feedback_secret()` and `double_pipeline_secret()`.
+Select the KBKDF mode through `counter`, `feedback`, or `double_pipeline`,
+then call `derive()` or `derive_secret()` on it.
 
 ## Algorithms
 

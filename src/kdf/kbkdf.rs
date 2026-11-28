@@ -194,23 +194,44 @@ macro_rules! kbkdf {
             eq,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(Clone, Copy, PartialEq)]
         pub(super) enum Kbkdf {
             $($variant),+
         }
 
         #[pymethods]
         impl Kbkdf {
-            /// Counter mode: `PRF(key, [i]_r || label || 0x00 || context || [L]_32)`.
+            #[getter]
+            fn counter(&self) -> CounterKbkdf {
+                CounterKbkdf(*self)
+            }
+
+            #[getter]
+            fn feedback(&self) -> FeedbackKbkdf {
+                FeedbackKbkdf(*self)
+            }
+
+            #[getter]
+            fn double_pipeline(&self) -> DoublePipelineKbkdf {
+                DoublePipelineKbkdf(*self)
+            }
+        }
+
+        #[pyclass(module = "oxcrypto.kdf.kbkdf", frozen)]
+        pub(super) struct CounterKbkdf(Kbkdf);
+
+        #[pymethods]
+        impl CounterKbkdf {
+            /// Counter mode: `PRF(secret, [i]_r || label || 0x00 || context || [L]_32)`.
             #[pyo3(signature = (
-                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
+                secret, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
                 counter_bits = 32, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
-            fn counter<'py>(
+            fn derive<'py>(
                 &self,
                 py: Python<'py>,
-                key: &[u8],
+                secret: &[u8],
                 label: &[u8],
                 context: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
@@ -218,24 +239,24 @@ macro_rules! kbkdf {
                 use_l: bool,
                 use_separator: bool,
             ) -> PyResult<Bound<'py, PyBytes>> {
-                match self {
-                    $(Self::$variant => derive::<$prf, _>(
-                        py, Mode::Counter, key, label, context, length, counter_bits,
+                match self.0 {
+                    $(Kbkdf::$variant => derive::<$prf, _>(
+                        py, Mode::Counter, secret, label, context, length, counter_bits,
                         true, use_l, use_separator,
                     )),+
                 }
             }
 
-            /// Counter mode: `PRF(key, [i]_r || label || 0x00 || context || [L]_32)`.
+            /// Counter mode: `PRF(secret, [i]_r || label || 0x00 || context || [L]_32)`.
             #[pyo3(signature = (
-                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
+                secret, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
                 counter_bits = 32, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
-            fn counter_secret<'py>(
+            fn derive_secret<'py>(
                 &self,
                 py: Python<'py>,
-                key: &crate::secret::SecretBytes,
+                secret: &crate::secret::SecretBytes,
                 label: &[u8],
                 context: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
@@ -243,24 +264,30 @@ macro_rules! kbkdf {
                 use_l: bool,
                 use_separator: bool,
             ) -> PyResult<crate::secret::SecretBytes> {
-                match self {
-                    $(Self::$variant => derive::<$prf, _>(
-                        py, Mode::Counter, &key.0, label, context, length, counter_bits,
+                match self.0 {
+                    $(Kbkdf::$variant => derive::<$prf, _>(
+                        py, Mode::Counter, &secret.0, label, context, length, counter_bits,
                         true, use_l, use_separator,
                     )),+
                 }
             }
+        }
 
-            /// Feedback mode: `K(i) = PRF(key, K(i-1) || [i]_r || fixed input)`, with `K(0) = iv`.
+        #[pyclass(module = "oxcrypto.kdf.kbkdf", frozen)]
+        pub(super) struct FeedbackKbkdf(Kbkdf);
+
+        #[pymethods]
+        impl FeedbackKbkdf {
+            /// Feedback mode: `K(i) = PRF(secret, K(i-1) || [i]_r || fixed input)`, with `K(0) = iv`.
             #[pyo3(signature = (
-                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length, iv = None,
+                secret, /, *, label = b"" as &[u8], context = b"" as &[u8], length, iv = None,
                 counter_bits = 32, use_counter = true, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
-            fn feedback<'py>(
+            fn derive<'py>(
                 &self,
                 py: Python<'py>,
-                key: &[u8],
+                secret: &[u8],
                 label: &[u8],
                 context: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
@@ -270,24 +297,24 @@ macro_rules! kbkdf {
                 use_l: bool,
                 use_separator: bool,
             ) -> PyResult<Bound<'py, PyBytes>> {
-                match self {
-                    $(Self::$variant => derive::<$prf, _>(
-                        py, Mode::Feedback(iv), key, label, context, length, counter_bits,
+                match self.0 {
+                    $(Kbkdf::$variant => derive::<$prf, _>(
+                        py, Mode::Feedback(iv), secret, label, context, length, counter_bits,
                         use_counter, use_l, use_separator,
                     )),+
                 }
             }
 
-            /// Feedback mode: `K(i) = PRF(key, K(i-1) || [i]_r || fixed input)`, with `K(0) = iv`.
+            /// Feedback mode: `K(i) = PRF(secret, K(i-1) || [i]_r || fixed input)`, with `K(0) = iv`.
             #[pyo3(signature = (
-                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length, iv = None,
+                secret, /, *, label = b"" as &[u8], context = b"" as &[u8], length, iv = None,
                 counter_bits = 32, use_counter = true, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
-            fn feedback_secret<'py>(
+            fn derive_secret<'py>(
                 &self,
                 py: Python<'py>,
-                key: &crate::secret::SecretBytes,
+                secret: &crate::secret::SecretBytes,
                 label: &[u8],
                 context: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
@@ -297,24 +324,30 @@ macro_rules! kbkdf {
                 use_l: bool,
                 use_separator: bool,
             ) -> PyResult<crate::secret::SecretBytes> {
-                match self {
-                    $(Self::$variant => derive::<$prf, _>(
-                        py, Mode::Feedback(iv), &key.0, label, context, length, counter_bits,
+                match self.0 {
+                    $(Kbkdf::$variant => derive::<$prf, _>(
+                        py, Mode::Feedback(iv), &secret.0, label, context, length, counter_bits,
                         use_counter, use_l, use_separator,
                     )),+
                 }
             }
+        }
 
-            /// Double-pipeline mode: `K(i) = PRF(key, A(i) || [i]_r || fixed input)`.
+        #[pyclass(module = "oxcrypto.kdf.kbkdf", frozen)]
+        pub(super) struct DoublePipelineKbkdf(Kbkdf);
+
+        #[pymethods]
+        impl DoublePipelineKbkdf {
+            /// Double-pipeline mode: `K(i) = PRF(secret, A(i) || [i]_r || fixed input)`.
             #[pyo3(signature = (
-                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
+                secret, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
                 counter_bits = 32, use_counter = true, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
-            fn double_pipeline<'py>(
+            fn derive<'py>(
                 &self,
                 py: Python<'py>,
-                key: &[u8],
+                secret: &[u8],
                 label: &[u8],
                 context: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
@@ -323,24 +356,24 @@ macro_rules! kbkdf {
                 use_l: bool,
                 use_separator: bool,
             ) -> PyResult<Bound<'py, PyBytes>> {
-                match self {
-                    $(Self::$variant => derive::<$prf, _>(
-                        py, Mode::DoublePipeline, key, label, context, length, counter_bits,
+                match self.0 {
+                    $(Kbkdf::$variant => derive::<$prf, _>(
+                        py, Mode::DoublePipeline, secret, label, context, length, counter_bits,
                         use_counter, use_l, use_separator,
                     )),+
                 }
             }
 
-            /// Double-pipeline mode: `K(i) = PRF(key, A(i) || [i]_r || fixed input)`.
+            /// Double-pipeline mode: `K(i) = PRF(secret, A(i) || [i]_r || fixed input)`.
             #[pyo3(signature = (
-                key, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
+                secret, /, *, label = b"" as &[u8], context = b"" as &[u8], length,
                 counter_bits = 32, use_counter = true, use_l = true, use_separator = true
             ))]
             #[allow(clippy::too_many_arguments)]
-            fn double_pipeline_secret<'py>(
+            fn derive_secret<'py>(
                 &self,
                 py: Python<'py>,
-                key: &crate::secret::SecretBytes,
+                secret: &crate::secret::SecretBytes,
                 label: &[u8],
                 context: &[u8],
                 #[pyo3(from_py_with = $crate::int::length)] length: u128,
@@ -349,9 +382,9 @@ macro_rules! kbkdf {
                 use_l: bool,
                 use_separator: bool,
             ) -> PyResult<crate::secret::SecretBytes> {
-                match self {
-                    $(Self::$variant => derive::<$prf, _>(
-                        py, Mode::DoublePipeline, &key.0, label, context, length, counter_bits,
+                match self.0 {
+                    $(Kbkdf::$variant => derive::<$prf, _>(
+                        py, Mode::DoublePipeline, &secret.0, label, context, length, counter_bits,
                         use_counter, use_l, use_separator,
                     )),+
                 }

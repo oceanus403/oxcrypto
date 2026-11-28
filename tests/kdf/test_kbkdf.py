@@ -71,7 +71,7 @@ def test_nist_vectors(vector):
     if vector["mode"] == "feedback" and vector["iv"]:
         kwargs["iv"] = bytes.fromhex(vector["iv"])
     expected = bytes.fromhex(vector["ko"])
-    actual = getattr(getattr(KBKDF, vector["prf"]), vector["mode"])(
+    actual = getattr(getattr(KBKDF, vector["prf"]), vector["mode"]).derive(
         bytes.fromhex(vector["key"]),
         label=bytes.fromhex(vector["fixed"]),
         length=len(expected),
@@ -110,12 +110,12 @@ def test_hmac_matches_reference(prf, mode, length):
     if mode == "feedback":
         iv = bytes(range(size))
         expected = reference(name, mode, key, fixed, length, iv=iv)
-        assert algorithm.feedback(key, iv=iv, **kwargs) == expected
+        assert algorithm.feedback.derive(key, iv=iv, **kwargs) == expected
         expected = reference(name, mode, key, fixed, length)
-        assert algorithm.feedback(key, **kwargs) == expected
+        assert algorithm.feedback.derive(key, **kwargs) == expected
     else:
         expected = reference(name, mode, key, fixed, length)
-        assert getattr(algorithm, mode)(key, **kwargs) == expected
+        assert getattr(algorithm, mode).derive(key, **kwargs) == expected
 
 
 @pytest.mark.parametrize("counter_bits", [8, 16, 24, 32])
@@ -137,13 +137,13 @@ def test_options_match_reference(counter_bits, mode):
             expected = reference(
                 "sha256", mode, key, fixed, length, counter_bits=counter_bits
             )
-            assert getattr(algorithm, mode)(key, **kwargs) == expected
+            assert getattr(algorithm, mode).derive(key, **kwargs) == expected
             if mode != "counter":
                 expected = reference(
                     "sha256", mode, key, fixed, length, use_counter=False
                 )
                 assert (
-                    getattr(algorithm, mode)(key, use_counter=False, **kwargs)
+                    getattr(algorithm, mode).derive(key, use_counter=False, **kwargs)
                     == expected
                 )
 
@@ -152,7 +152,7 @@ def test_options_match_reference(counter_bits, mode):
 @pytest.mark.parametrize("mode", MODES)
 def test_cmac_lengths_share_prefix(prf, mode):
     """Without the L field, a shorter output is a prefix of a longer one."""
-    derive = getattr(getattr(KBKDF, prf), mode)
+    derive = getattr(getattr(KBKDF, prf), mode).derive
     key = bytes(CMACS[prf])
     outputs = [
         derive(key, label=b"label", length=length, use_l=False) for length in LENGTHS
@@ -165,7 +165,7 @@ def test_cmac_lengths_share_prefix(prf, mode):
 
 @pytest.mark.parametrize("mode", MODES)
 def test_length_validation(mode):
-    derive = getattr(KBKDF.HMAC_SHA256, mode)
+    derive = getattr(KBKDF.HMAC_SHA256, mode).derive
     for length in (0, 8, 20, 40, 65, 128, 2**64):
         with pytest.raises(ValueError, match="16, 24, 32, 48 or 64"):
             derive(b"key", length=length)
@@ -181,30 +181,30 @@ def test_key_and_iv_validation():
     for prf, size in CMACS.items():
         for key in (b"", bytes(size - 1), bytes(size + 1)):
             with pytest.raises(ValueError, match=f"key must be {size} bytes"):
-                getattr(KBKDF, prf).counter(key, length=16)
-    assert len(KBKDF.HMAC_SHA256.counter(b"", length=16)) == 16
+                getattr(KBKDF, prf).counter.derive(key, length=16)
+    assert len(KBKDF.HMAC_SHA256.counter.derive(b"", length=16)) == 16
     for iv in (b"", bytes(31), bytes(33)):
         with pytest.raises(ValueError, match="iv must be 32 bytes"):
-            KBKDF.HMAC_SHA256.feedback(b"key", length=32, iv=iv)
+            KBKDF.HMAC_SHA256.feedback.derive(b"key", length=32, iv=iv)
     with pytest.raises(ValueError, match="iv must be 16 bytes"):
-        KBKDF.CMAC_AES128.feedback(bytes(16), length=32, iv=bytes(32))
+        KBKDF.CMAC_AES128.feedback.derive(bytes(16), length=32, iv=bytes(32))
 
 
 def test_argument_types():
     with pytest.raises(TypeError):
-        KBKDF.HMAC_SHA256.counter(b"key")
+        KBKDF.HMAC_SHA256.counter.derive(b"key")
     with pytest.raises(TypeError):
-        KBKDF.HMAC_SHA256.counter(b"key", b"label", length=32)
+        KBKDF.HMAC_SHA256.counter.derive(b"key", b"label", length=32)
     with pytest.raises(TypeError):
-        KBKDF.HMAC_SHA256.counter("key", length=32)
+        KBKDF.HMAC_SHA256.counter.derive("key", length=32)
     with pytest.raises(TypeError):
-        KBKDF.HMAC_SHA256.counter(b"key", length=32.0)
+        KBKDF.HMAC_SHA256.counter.derive(b"key", length=32.0)
     with pytest.raises(TypeError):
-        KBKDF.HMAC_SHA256.counter(b"key", length=32, use_counter=False)
+        KBKDF.HMAC_SHA256.counter.derive(b"key", length=32, use_counter=False)
     with pytest.raises(TypeError):
-        KBKDF.HMAC_SHA256.double_pipeline(b"key", length=32, iv=bytes(32))
+        KBKDF.HMAC_SHA256.double_pipeline.derive(b"key", length=32, iv=bytes(32))
     with pytest.raises(TypeError):
-        KBKDF.HMAC_SHA256.feedback(b"key", length=32, iv="iv")
+        KBKDF.HMAC_SHA256.feedback.derive(b"key", length=32, iv="iv")
 
 
 def test_selectors():

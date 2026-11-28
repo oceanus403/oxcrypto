@@ -14,6 +14,7 @@ from oxcrypto.hash.sha2 import SHA2
 from oxcrypto.jose.jwk import JWK
 from oxcrypto.kdf import KeyDerivationFunction
 from oxcrypto.kdf.hkdf import HKDF
+from oxcrypto.kdf.kbkdf import KBKDF
 from oxcrypto.kem import DecapsulationKey, EncapsulationKey
 from oxcrypto.kem.ml_kem import MlKemPrivateKey
 from oxcrypto.keywrap import KeyWrapAlgorithm
@@ -45,6 +46,17 @@ def check_key_factories(secret: SecretBytes) -> tuple[AesGcmKey, MacKey, ChaChaK
         import_key(AES_GCM.AES256, secret),
         import_key(HMAC.SHA256, secret),
         import_key(CHACHA.CHACHA20, secret),
+    )
+
+
+def check_kbkdf_modes(
+    secret: SecretBytes,
+) -> tuple[SecretBytes, SecretBytes, SecretBytes]:
+    selector = KBKDF.HMAC_SHA256
+    return (
+        derive(selector.counter, secret, length=32),
+        derive(selector.feedback, secret, length=32, iv=bytes(32)),
+        derive(selector.double_pipeline, secret, length=32, use_counter=False),
     )
 
 

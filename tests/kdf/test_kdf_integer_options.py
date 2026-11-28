@@ -20,12 +20,12 @@ OPTIONS = {
 }
 for mode in ("counter", "feedback", "double_pipeline"):
     OPTIONS |= {
-        f"KBKDF.{mode}(length)": lambda n, m=mode: getattr(KBKDF.HMAC_SHA256, m)(
+        f"KBKDF.{mode}(length)": lambda n, m=mode: getattr(KBKDF.HMAC_SHA256, m).derive(
             KEY, length=n
         ),
-        f"KBKDF.{mode}(counter_bits)": lambda n, m=mode: getattr(KBKDF.HMAC_SHA256, m)(
-            KEY, length=32, counter_bits=n
-        ),
+        f"KBKDF.{mode}(counter_bits)": lambda n, m=mode: getattr(
+            KBKDF.HMAC_SHA256, m
+        ).derive(KEY, length=32, counter_bits=n),
     }
 # BAKE_KDF numbers are 128-bit, so 2**64 is in range.
 TOO_LARGE = {"BAKE_KDF.derive(number)": 2**128}

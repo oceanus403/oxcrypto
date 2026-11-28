@@ -15,6 +15,9 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     kdf.add_class::<bake_kdf::BeltKeyrep>()?;
     kdf.add_class::<hkdf::Hkdf>()?;
     kdf.add_class::<kbkdf::Kbkdf>()?;
+    kdf.add_class::<kbkdf::CounterKbkdf>()?;
+    kdf.add_class::<kbkdf::FeedbackKbkdf>()?;
+    kdf.add_class::<kbkdf::DoublePipelineKbkdf>()?;
     kdf.add_class::<one_step_kdf::OneStepKdf>()?;
     module.add_submodule(&kdf)
 }
