@@ -1,7 +1,6 @@
 import builtins
+from collections.abc import Buffer
 from typing import ClassVar, final
-
-from typing_extensions import Buffer
 
 @final
 class ChaChaRng:

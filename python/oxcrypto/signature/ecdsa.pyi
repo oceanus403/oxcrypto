@@ -1,10 +1,10 @@
-from typing import ClassVar, Literal, TypeAlias, final
+from typing import ClassVar, Literal, final
 
 from ..hash.sha2 import SHA2
 from ..hash.sha3 import SHA3
 
-_PrivateFormat: TypeAlias = Literal["pkcs8", "sec1"]
-_Encoding: TypeAlias = Literal["der", "raw"]
+type _PrivateFormat = Literal["pkcs8", "sec1"]
+type _Encoding = Literal["der", "raw"]
 
 @final
 class ECDSAPublicKey:

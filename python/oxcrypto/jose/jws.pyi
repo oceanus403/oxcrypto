@@ -1,4 +1,4 @@
-from typing import Any, ClassVar, TypeAlias, final
+from typing import Any, ClassVar, final
 
 from oxcrypto import SecretBytes
 
@@ -7,7 +7,7 @@ from ..signature.ed448 import Ed448PrivateKey, Ed448PublicKey
 from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from ..signature.rsa import RSAPrivateKey, RSAPublicKey
 
-SigningKey: TypeAlias = (
+type SigningKey = (
     bytes
     | SecretBytes
     | RSAPrivateKey
@@ -15,7 +15,7 @@ SigningKey: TypeAlias = (
     | Ed25519PrivateKey
     | Ed448PrivateKey
 )
-VerifyingKey: TypeAlias = (
+type VerifyingKey = (
     bytes
     | SecretBytes
     | RSAPublicKey

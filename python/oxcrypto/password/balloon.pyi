@@ -1,8 +1,6 @@
-from typing import ClassVar, Literal, Self, TypeAlias, final
+from typing import ClassVar, Literal, Self, final
 
-_Digest: TypeAlias = Literal[
-    "sha256", "sha384", "sha512", "sha3-256", "sha3-384", "sha3-512"
-]
+type _Digest = Literal["sha256", "sha384", "sha512", "sha3-256", "sha3-384", "sha3-512"]
 
 @final
 class BALLOON:

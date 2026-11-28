@@ -1,4 +1,4 @@
-from typing import ClassVar, Generic, Never, TypeVar, final
+from typing import ClassVar, Never, final
 
 from oxcrypto.exchange.ecdh import ECDHPrivateKey, ECDHPublicKey
 from oxcrypto.exchange.x448 import X448PrivateKey, X448PublicKey
@@ -8,11 +8,8 @@ from oxcrypto.signature.ed448 import Ed448PrivateKey, Ed448PublicKey
 from oxcrypto.signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from oxcrypto.signature.rsa import RSAPrivateKey, RSAPublicKey
 
-_Private = TypeVar("_Private")
-_Public = TypeVar("_Public")
-
 @final
-class JWK(Generic[_Private, _Public]):
+class JWK[Private, Public]:
     OCT: ClassVar[JWK[bytes, Never]]
     RSA: ClassVar[JWK[RSAPrivateKey, RSAPublicKey]]
     ECDSA: ClassVar[JWK[ECDSAPrivateKey, ECDSAPublicKey]]
@@ -22,7 +19,7 @@ class JWK(Generic[_Private, _Public]):
     X25519: ClassVar[JWK[X25519PrivateKey, X25519PublicKey]]
     X448: ClassVar[JWK[X448PrivateKey, X448PublicKey]]
 
-    def load_private(self, data: str, /) -> _Private: ...
-    def load_public(self, data: str, /) -> _Public: ...
-    def dump(self, key: _Private | _Public, /) -> str: ...
-    def thumbprint(self, key: _Private | _Public, /) -> str: ...
+    def load_private(self, data: str, /) -> Private: ...
+    def load_public(self, data: str, /) -> Public: ...
+    def dump(self, key: Private | Public, /) -> str: ...
+    def thumbprint(self, key: Private | Public, /) -> str: ...

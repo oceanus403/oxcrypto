@@ -1,7 +1,5 @@
 import datetime
-from typing import ClassVar, TypeAlias, final
-
-from typing_extensions import override
+from typing import ClassVar, final, override
 
 from ..hash.sha2 import SHA2
 from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
@@ -10,17 +8,17 @@ from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from ..signature.ml_dsa import MLDSAPrivateKey, MLDSAPublicKey
 from ..signature.rsa import RSA, RSAPrivateKey, RSAPublicKey
 
-PrivateKey: TypeAlias = (
+type PrivateKey = (
     RSAPrivateKey
     | ECDSAPrivateKey
     | Ed25519PrivateKey
     | Ed448PrivateKey
     | MLDSAPrivateKey
 )
-PublicKey: TypeAlias = (
+type PublicKey = (
     RSAPublicKey | ECDSAPublicKey | Ed25519PublicKey | Ed448PublicKey | MLDSAPublicKey
 )
-Extension: TypeAlias = tuple[str, bool, bytes]
+type Extension = tuple[str, bool, bytes]
 
 @final
 class X509:

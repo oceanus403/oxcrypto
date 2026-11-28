@@ -63,14 +63,9 @@ functions that accept different key types while preserving each scheme's
 options in the type checker.
 
 ```python
-from typing import ParamSpec
-
 from oxcrypto.signature import VerifyingKey
 
-Options = ParamSpec("Options")
-
-
-def verify_message(
+def verify_message[**Options](
     key: VerifyingKey[Options],
     signature: bytes,
     message: bytes,

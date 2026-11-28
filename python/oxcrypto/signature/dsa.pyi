@@ -1,6 +1,4 @@
-from typing import ClassVar, Literal, final
-
-from typing_extensions import override
+from typing import ClassVar, Literal, final, override
 
 @final
 class DSAPublicKey:

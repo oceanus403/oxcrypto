@@ -35,7 +35,7 @@ from oxcrypto.stream.chacha20 import CHACHA
 P = ParamSpec("P")
 
 
-def derive_key(
+def derive_key[**P](
     kdf: KeyDerivationFunction[P],
     secret: SecretBytes,
     /,
@@ -45,7 +45,7 @@ def derive_key(
     return kdf.derive_secret(secret, *args, **kwargs)
 
 
-def seal(key: AEADKey[P], /, *args: P.args, **kwargs: P.kwargs) -> bytes:
+def seal[**P](key: AEADKey[P], /, *args: P.args, **kwargs: P.kwargs) -> bytes:
     return key.encrypt(*args, **kwargs)
 
 

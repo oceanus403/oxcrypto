@@ -1,8 +1,8 @@
-from typing import ClassVar, Literal, TypeAlias, final
+from typing import ClassVar, Literal, final
 
 from oxcrypto import SecretBytes
 
-_PrivateFormat: TypeAlias = Literal["pkcs8", "sec1"]
+type _PrivateFormat = Literal["pkcs8", "sec1"]
 
 @final
 class ECDHPublicKey:

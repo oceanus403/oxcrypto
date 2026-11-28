@@ -1,17 +1,13 @@
 from collections.abc import Mapping, Sequence
-from typing import ClassVar, Literal, TypeAlias, final
-
-from typing_extensions import override
+from typing import ClassVar, Literal, final, override
 
 from ..signature.dsa import DSAPrivateKey, DSAPublicKey
 from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
 from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from ..signature.rsa import RSAPrivateKey, RSAPublicKey
 
-PrivateKey: TypeAlias = (
-    Ed25519PrivateKey | ECDSAPrivateKey | RSAPrivateKey | DSAPrivateKey
-)
-PublicKey: TypeAlias = Ed25519PublicKey | ECDSAPublicKey | RSAPublicKey | DSAPublicKey
+type PrivateKey = Ed25519PrivateKey | ECDSAPrivateKey | RSAPrivateKey | DSAPrivateKey
+type PublicKey = Ed25519PublicKey | ECDSAPublicKey | RSAPublicKey | DSAPublicKey
 
 @final
 class OPENSSH:

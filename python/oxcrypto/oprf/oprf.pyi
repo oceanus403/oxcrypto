@@ -1,6 +1,4 @@
-from typing import ClassVar, final
-
-from typing_extensions import override
+from typing import ClassVar, final, override
 
 @final
 class OprfClient:

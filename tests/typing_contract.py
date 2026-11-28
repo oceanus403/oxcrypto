@@ -1,7 +1,5 @@
 """Static interoperability checks for the public structural types."""
 
-from typing import ParamSpec, TypeVar
-
 from oxcrypto import SecretBytes
 from oxcrypto.aead import AEADKey
 from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
@@ -33,11 +31,8 @@ from oxcrypto.stream.chacha20 import CHACHA, ChaChaKey
 from oxcrypto.xof import XofAlgorithm
 from oxcrypto.xof.shake import SHAKE
 
-P = ParamSpec("P")
-K = TypeVar("K")
 
-
-def import_key(factory: SecretKeyFactory[K], secret: SecretBytes) -> K:
+def import_key[K](factory: SecretKeyFactory[K], secret: SecretBytes) -> K:
     return factory.from_secret(secret)
 
 
@@ -60,7 +55,7 @@ def check_kbkdf_modes(
     )
 
 
-def derive(
+def derive[**P](
     kdf: KeyDerivationFunction[P],
     secret: SecretBytes,
     /,
@@ -70,11 +65,11 @@ def derive(
     return kdf.derive_secret(secret, *args, **kwargs)
 
 
-def seal(key: AEADKey[P], /, *args: P.args, **kwargs: P.kwargs) -> bytes:
+def seal[**P](key: AEADKey[P], /, *args: P.args, **kwargs: P.kwargs) -> bytes:
     return key.encrypt(*args, **kwargs)
 
 
-def transport(
+def transport[**P](
     wrapper: KeyWrapAlgorithm[P],
     secret: SecretBytes,
     /,

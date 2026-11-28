@@ -1,21 +1,19 @@
 """Digital signatures."""
 
-from typing import ParamSpec, Protocol
+from typing import Protocol
 
 __all__ = ["SigningKey", "VerifyingKey"]
 
-_Options = ParamSpec("_Options")
 
-
-class SigningKey(Protocol[_Options]):
+class SigningKey[**Options](Protocol):
     """Private key that signs bytes using the supplied scheme options."""
 
     def sign(
-        self, message: bytes, /, *args: _Options.args, **kwargs: _Options.kwargs
+        self, message: bytes, /, *args: Options.args, **kwargs: Options.kwargs
     ) -> bytes: ...
 
 
-class VerifyingKey(Protocol[_Options]):
+class VerifyingKey[**Options](Protocol):
     """Public key that checks a signature using the supplied scheme options."""
 
     def verify(
@@ -23,6 +21,6 @@ class VerifyingKey(Protocol[_Options]):
         signature: bytes,
         message: bytes,
         /,
-        *args: _Options.args,
-        **kwargs: _Options.kwargs,
+        *args: Options.args,
+        **kwargs: Options.kwargs,
     ) -> bool: ...

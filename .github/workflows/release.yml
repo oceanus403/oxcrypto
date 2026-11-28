@@ -78,11 +78,6 @@ jobs:
         with:
           version: "0.13.6"
       - uses: actions/setup-python@v6
-        id: py11
-        with:
-          python-version: "3.11"
-          architecture: ${{ matrix.platform.arch }}
-      - uses: actions/setup-python@v6
         id: py12
         with:
           python-version: "3.12"
@@ -112,13 +107,12 @@ jobs:
           manylinux: ${{ matrix.platform.manylinux }}
           args: >-
             --release --locked --compatibility pypi --out dist
-            -i python3.11 python3.12 python3.13 python3.14 python3.15
+            -i python3.12 python3.13 python3.14 python3.15
       - name: Build native wheels
         if: matrix.platform.manylinux == 'off'
         shell: bash
         env:
           WHEEL_TARGET: ${{ matrix.platform.target }}
-          PY311: ${{ steps.py11.outputs.python-path }}
           PY312: ${{ steps.py12.outputs.python-path }}
           PY313: ${{ steps.py13.outputs.python-path }}
           PY314: ${{ steps.py14.outputs.python-path }}
@@ -128,18 +122,17 @@ jobs:
           rustup target add "$WHEEL_TARGET"
           uvx --from maturin==1.13.3 maturin build \
             --release --locked --compatibility pypi --out dist --target "$WHEEL_TARGET" \
-            -i "$PY311" "$PY312" "$PY313" "$PY314" "$PY315"
+            -i "$PY312" "$PY313" "$PY314" "$PY315"
       - name: Install and smoke-test wheels
         shell: bash
         env:
-          PY311: ${{ steps.py11.outputs.python-path }}
           PY312: ${{ steps.py12.outputs.python-path }}
           PY313: ${{ steps.py13.outputs.python-path }}
           PY314: ${{ steps.py14.outputs.python-path }}
           PY315: ${{ steps.py15.outputs.python-path }}
         run: |
           shopt -s nullglob
-          for minor in 11 12 13 14 15; do
+          for minor in 12 13 14 15; do
             interpreter="PY3$minor"
             wheels=(dist/*-cp3"$minor"-*.whl)
             test "${#wheels[@]}" -eq 1

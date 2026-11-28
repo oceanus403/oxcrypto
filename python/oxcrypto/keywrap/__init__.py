@@ -1,15 +1,13 @@
 """Key wrapping algorithms."""
 
-from typing import ParamSpec, Protocol
+from typing import Protocol
 
 from oxcrypto import SecretBytes
 
 __all__ = ["KeyWrapAlgorithm"]
 
-_Options = ParamSpec("_Options")
 
-
-class KeyWrapAlgorithm(Protocol[_Options]):
+class KeyWrapAlgorithm[**Options](Protocol):
     """Wrap key material and recover it as bytes or an opaque secret."""
 
     def wrap(
@@ -17,8 +15,8 @@ class KeyWrapAlgorithm(Protocol[_Options]):
         kek: bytes | SecretBytes,
         key: bytes | SecretBytes,
         /,
-        *args: _Options.args,
-        **kwargs: _Options.kwargs,
+        *args: Options.args,
+        **kwargs: Options.kwargs,
     ) -> bytes: ...
 
     def unwrap(
@@ -26,8 +24,8 @@ class KeyWrapAlgorithm(Protocol[_Options]):
         kek: bytes | SecretBytes,
         wrapped: bytes,
         /,
-        *args: _Options.args,
-        **kwargs: _Options.kwargs,
+        *args: Options.args,
+        **kwargs: Options.kwargs,
     ) -> bytes: ...
 
     def unwrap_secret(
@@ -35,6 +33,6 @@ class KeyWrapAlgorithm(Protocol[_Options]):
         kek: bytes | SecretBytes,
         wrapped: bytes,
         /,
-        *args: _Options.args,
-        **kwargs: _Options.kwargs,
+        *args: Options.args,
+        **kwargs: Options.kwargs,
     ) -> SecretBytes: ...

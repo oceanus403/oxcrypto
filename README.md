@@ -11,7 +11,7 @@ under one consistent, strongly typed Python API.
 
 <p>
 <a href="#license"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue"></a>
-<a href="pyproject.toml"><img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-blue"></a>
+<a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue"></a>
 <a href="#project-status"><img alt="Status: pre-release" src="https://img.shields.io/badge/status-pre--release-lightgrey"></a>
 </p>
 
@@ -61,7 +61,7 @@ under one consistent, strongly typed Python API.
 
 ## Installation
 
-oxcrypto supports Python 3.11 and newer.
+oxcrypto supports Python 3.12 and newer.
 
 Add it to a uv project:
 

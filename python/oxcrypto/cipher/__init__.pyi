@@ -1,4 +1,4 @@
-from typing import ClassVar, TypeAlias, final
+from typing import ClassVar, final
 
 from .aes import AES
 from .aria import ARIA
@@ -21,7 +21,7 @@ from .threefish import THREEFISH
 from .twofish import TWOFISH
 from .xtea import XTEA
 
-BlockCipher: TypeAlias = (
+type BlockCipher = (
     AES
     | ARIA
     | BELT_BLOCK

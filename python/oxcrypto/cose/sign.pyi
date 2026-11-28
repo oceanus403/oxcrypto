@@ -1,16 +1,12 @@
-from typing import ClassVar, TypeAlias, final
+from typing import ClassVar, final
 
 from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
 from ..signature.ed448 import Ed448PrivateKey, Ed448PublicKey
 from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from ..signature.rsa import RSAPrivateKey, RSAPublicKey
 
-SigningKey: TypeAlias = (
-    RSAPrivateKey | ECDSAPrivateKey | Ed25519PrivateKey | Ed448PrivateKey
-)
-VerifyingKey: TypeAlias = (
-    RSAPublicKey | ECDSAPublicKey | Ed25519PublicKey | Ed448PublicKey
-)
+type SigningKey = RSAPrivateKey | ECDSAPrivateKey | Ed25519PrivateKey | Ed448PrivateKey
+type VerifyingKey = RSAPublicKey | ECDSAPublicKey | Ed25519PublicKey | Ed448PublicKey
 
 @final
 class COSE_SIGN:
