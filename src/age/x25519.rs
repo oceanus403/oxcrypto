@@ -114,11 +114,11 @@ impl Variant {
     }
 
     /// Decrypt a binary or ASCII-armored age file with the given X25519 identities.
-    #[pyo3(signature = (data, identities, /))]
+    #[pyo3(signature = (ciphertext, identities, /))]
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        ciphertext: &[u8],
         identities: Vec<PyRef<'py, PrivateKey>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         if identities.is_empty() {
@@ -127,7 +127,7 @@ impl Variant {
         let identities: Vec<Identity<'_>> = identities.iter().map(|k| Identity(&k.key)).collect();
         let plaintext = py.detach(|| {
             let mut file = Vec::new();
-            ArmoredReader::new(data)
+            ArmoredReader::new(ciphertext)
                 .read_to_end(&mut file)
                 .map_err(|error| InvalidTag::new_err(format!("invalid age armor: {error}")))?;
             let decryptor = Decryptor::new(file.as_slice()).map_err(header_error)?;
