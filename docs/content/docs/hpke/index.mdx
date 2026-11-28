@@ -40,7 +40,8 @@ The mode follows from the keyword options, which must match on both sides.
 | Auth | `sender_key` | `sender_public_key` |
 | Auth-PSK | `sender_key`, `psk`, `psk_id` | `sender_public_key`, `psk`, `psk_id` |
 
-`psk` and `psk_id` must be given together and be non-empty. RFC 9180 asks for a
+`psk` accepts `bytes` or `SecretBytes`. Supply a non-empty `psk` and `psk_id`
+together. RFC 9180 asks for a
 PSK of at least 32 bytes of entropy. Auth modes need a DHKEM; the ML-KEM, hybrid
 and X-Wing KEMs raise `ValueError` when given a sender key. Keys must belong to
 the suite's KEM.

@@ -9,7 +9,7 @@ use zeroize::{ZeroizeOnDrop, Zeroizing};
 
 use super::keys::{PrivateKey, PublicKey};
 use super::{Aead, Kdf, Kem, hpke_error, with_aead, with_kdf, with_kem};
-use crate::secret::SecretBytes;
+use crate::secret::{SecretBytes, key_material};
 
 // Contexts keep the AEAD key schedule for their lifetime, so it must be wiped on drop.
 const _: fn() = || {
@@ -67,10 +67,11 @@ struct Mode<'a, Identity> {
 fn mode<'a, Identity>(
     suite: &CipherSuite,
     info: &'a [u8],
-    psk: Option<&'a [u8]>,
+    psk: Option<&'a Bound<'_, PyAny>>,
     psk_id: Option<&'a [u8]>,
     identity: Option<Identity>,
 ) -> PyResult<Mode<'a, Identity>> {
+    let psk = psk.map(key_material).transpose()?;
     // hpke 0.15.1 panics on one-stage KDF inputs longer than u16::MAX bytes.
     let too_long = |input: Option<&[u8]>| input.is_some_and(|input| input.len() > u16::MAX.into());
     if suite.kdf.is_one_stage() && [Some(info), psk, psk_id].into_iter().any(too_long) {
@@ -275,7 +276,7 @@ impl CipherSuite {
         py: Python<'py>,
         public_key: &PublicKey,
         info: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_key: Option<PyRef<'_, PrivateKey>>,
     ) -> PyResult<(Bound<'py, PyBytes>, SenderContext)> {
@@ -293,7 +294,7 @@ impl CipherSuite {
         private_key: &PrivateKey,
         enc: &[u8],
         info: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_public_key: Option<PyRef<'_, PublicKey>>,
     ) -> PyResult<ReceiverContext> {
@@ -311,7 +312,7 @@ impl CipherSuite {
         plaintext: &[u8],
         info: &[u8],
         associated_data: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_key: Option<PyRef<'_, PrivateKey>>,
     ) -> PyResult<(Bound<'py, PyBytes>, Bound<'py, PyBytes>)> {
@@ -335,7 +336,7 @@ impl CipherSuite {
         ciphertext: &[u8],
         info: &[u8],
         associated_data: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_public_key: Option<PyRef<'_, PublicKey>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
@@ -355,7 +356,7 @@ impl CipherSuite {
         exporter_context: &[u8],
         #[pyo3(from_py_with = crate::int::length)] length: usize,
         info: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_key: Option<PyRef<'_, PrivateKey>>,
     ) -> PyResult<(Bound<'py, PyBytes>, Bound<'py, PyBytes>)> {
@@ -378,7 +379,7 @@ impl CipherSuite {
         exporter_context: &[u8],
         #[pyo3(from_py_with = crate::int::length)] length: usize,
         info: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_public_key: Option<PyRef<'_, PublicKey>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
@@ -397,7 +398,7 @@ impl CipherSuite {
         exporter_context: &[u8],
         #[pyo3(from_py_with = crate::int::length)] length: usize,
         info: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_key: Option<PyRef<'_, PrivateKey>>,
     ) -> PyResult<(Bound<'py, PyBytes>, SecretBytes)> {
@@ -416,7 +417,7 @@ impl CipherSuite {
         exporter_context: &[u8],
         #[pyo3(from_py_with = crate::int::length)] length: usize,
         info: &[u8],
-        psk: Option<&[u8]>,
+        psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_public_key: Option<PyRef<'_, PublicKey>>,
     ) -> PyResult<SecretBytes> {

@@ -278,6 +278,23 @@ def test_export_only_context():
         receiver.decrypt(bytes(32))
 
 
+def test_exported_secret_as_psk():
+    kem = KEM.ML_KEM_768
+    recipient = kem.generate()
+    exporter = CipherSuite(kem, KDF.HKDF_SHA512, AEAD.EXPORT_ONLY)
+    enc, sender_key = exporter.send_export_secret(recipient.public_key(), b"psk", 32)
+    receiver_key = exporter.receive_export_secret(recipient, enc, b"psk", 32)
+
+    suite = CipherSuite(kem, KDF.HKDF_SHA256, AEAD.AES_128_GCM)
+    enc, ciphertext = suite.encrypt(
+        recipient.public_key(), b"message", psk=sender_key, psk_id=b"session"
+    )
+    assert (
+        suite.decrypt(recipient, enc, ciphertext, psk=receiver_key, psk_id=b"session")
+        == b"message"
+    )
+
+
 @pytest.mark.parametrize("kem", KEMS.values())
 def test_keys(kem):
     key = kem.generate()

@@ -80,7 +80,7 @@ class CipherSuite:
         /,
         *,
         info: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_key: HpkePrivateKey | None = None,
     ) -> tuple[bytes, SenderContext]: ...
@@ -91,7 +91,7 @@ class CipherSuite:
         /,
         *,
         info: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_public_key: HpkePublicKey | None = None,
     ) -> ReceiverContext: ...
@@ -103,7 +103,7 @@ class CipherSuite:
         *,
         info: bytes = b"",
         associated_data: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_key: HpkePrivateKey | None = None,
     ) -> tuple[bytes, bytes]: ...
@@ -116,7 +116,7 @@ class CipherSuite:
         *,
         info: bytes = b"",
         associated_data: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_public_key: HpkePublicKey | None = None,
     ) -> bytes: ...
@@ -128,7 +128,7 @@ class CipherSuite:
         /,
         *,
         info: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_key: HpkePrivateKey | None = None,
     ) -> tuple[bytes, bytes]: ...
@@ -141,7 +141,7 @@ class CipherSuite:
         /,
         *,
         info: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_public_key: HpkePublicKey | None = None,
     ) -> bytes: ...
@@ -153,7 +153,7 @@ class CipherSuite:
         /,
         *,
         info: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_key: HpkePrivateKey | None = None,
     ) -> tuple[bytes, SecretBytes]: ...
@@ -166,7 +166,7 @@ class CipherSuite:
         /,
         *,
         info: bytes = b"",
-        psk: bytes | None = None,
+        psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
         sender_public_key: HpkePublicKey | None = None,
     ) -> SecretBytes: ...
