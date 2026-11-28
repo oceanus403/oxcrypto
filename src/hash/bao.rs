@@ -8,6 +8,8 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
+use crate::errors::InvalidTag;
+
 /// Bao verified streaming for BLAKE3.
 #[pyclass(
     name = "BAO",
@@ -29,15 +31,17 @@ fn root(hash: &[u8]) -> PyResult<Hash> {
         .map_err(|_| PyValueError::new_err("hash must be 32 bytes"))
 }
 
-fn read(py: Python<'_>, reader: impl Read + Send) -> PyResult<Bound<'_, PyBytes>> {
-    let output = py
-        .detach(|| {
-            let mut reader = reader;
-            let mut output = Vec::new();
-            reader.read_to_end(&mut output).map(|_| output)
-        })
-        .map_err(|error: io::Error| PyValueError::new_err(error.to_string()))?;
+fn read(py: Python<'_>, reader: impl Read + Send) -> io::Result<Bound<'_, PyBytes>> {
+    let output = py.detach(|| {
+        let mut reader = reader;
+        let mut output = Vec::new();
+        reader.read_to_end(&mut output).map(|_| output)
+    })?;
     Ok(PyBytes::new(py, &output))
+}
+
+fn invalid_encoding(error: io::Error) -> PyErr {
+    InvalidTag::new_err(error.to_string())
 }
 
 fn encoding<'py>(py: Python<'py>, (encoded, hash): (Vec<u8>, Hash)) -> Encoding<'py> {
@@ -139,6 +143,7 @@ impl Bao {
     }
 
     /// Return the content of a combined encoding after checking it against `hash`.
+    /// Raise `InvalidTag` if the encoding fails verification.
     #[pyo3(signature = (encoded, hash, /))]
     fn decode<'py>(
         &self,
@@ -146,10 +151,11 @@ impl Bao {
         encoded: &[u8],
         hash: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        read(py, Decoder::new(encoded, &root(hash)?))
+        read(py, Decoder::new(encoded, &root(hash)?)).map_err(invalid_encoding)
     }
 
     /// Return `data` after checking it and its outboard tree against `hash`.
+    /// Raise `InvalidTag` if the encoding fails verification.
     #[pyo3(signature = (data, outboard, hash, /))]
     fn decode_outboard<'py>(
         &self,
@@ -158,9 +164,10 @@ impl Bao {
         outboard: &[u8],
         hash: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let output = read(py, Decoder::new_outboard(data, outboard, &root(hash)?))?;
+        let output = read(py, Decoder::new_outboard(data, outboard, &root(hash)?))
+            .map_err(invalid_encoding)?;
         if output.as_bytes().len() != data.len() {
-            return Err(PyValueError::new_err(
+            return Err(InvalidTag::new_err(
                 "data is longer than the content of the outboard tree",
             ));
         }
@@ -177,6 +184,7 @@ impl Bao {
         #[pyo3(from_py_with = crate::int::length)] length: u64,
     ) -> PyResult<Bound<'py, PyBytes>> {
         read(py, SliceExtractor::new(Cursor::new(encoded), start, length))
+            .map_err(|error| PyValueError::new_err(error.to_string()))
     }
 
     /// Return the slice of `data` and its outboard tree that covers `length` bytes from `start`.
@@ -191,10 +199,11 @@ impl Bao {
     ) -> PyResult<Bound<'py, PyBytes>> {
         let extractor =
             SliceExtractor::new_outboard(Cursor::new(data), Cursor::new(outboard), start, length);
-        read(py, extractor)
+        read(py, extractor).map_err(|error| PyValueError::new_err(error.to_string()))
     }
 
     /// Return the content of a slice after checking it against `hash`.
+    /// Raise `InvalidTag` if the encoding fails verification.
     #[pyo3(signature = (slice, hash, /, *, start, length))]
     fn decode_slice<'py>(
         &self,
@@ -204,6 +213,6 @@ impl Bao {
         #[pyo3(from_py_with = crate::int::start)] start: u64,
         #[pyo3(from_py_with = crate::int::length)] length: u64,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        read(py, SliceDecoder::new(slice, &root(hash)?, start, length))
+        read(py, SliceDecoder::new(slice, &root(hash)?, start, length)).map_err(invalid_encoding)
     }
 }

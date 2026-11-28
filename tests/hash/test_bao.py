@@ -3,6 +3,7 @@ import pickle
 from pathlib import Path
 
 import pytest
+from oxcrypto import InvalidTag
 from oxcrypto.hash.bao import BAO
 from oxcrypto.hash.blake3 import BLAKE3
 
@@ -47,9 +48,9 @@ def test_encode(case):
     assert ALGORITHM.decode(encoded, root) == data
     assert ALGORITHM.decode(encoded + b"trailing", root) == data
     for offset in case["corruptions"]:
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTag):
             ALGORITHM.decode(corrupt(encoded, offset), root)
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidTag):
         ALGORITHM.decode(encoded, corrupt(root, 0))
 
 
@@ -61,13 +62,13 @@ def test_outboard(case):
     assert len(outboard) == case["output_len"]
     assert blake3(outboard) == case["encoded_blake3"]
     assert ALGORITHM.decode_outboard(data, outboard, root) == data
-    with pytest.raises(ValueError, match="longer"):
+    with pytest.raises(InvalidTag, match="longer"):
         ALGORITHM.decode_outboard(data + b"x", outboard, root)
     for offset in case["outboard_corruptions"]:
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTag):
             ALGORITHM.decode_outboard(data, corrupt(outboard, offset), root)
     for offset in case["input_corruptions"]:
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTag):
             ALGORITHM.decode_outboard(corrupt(data, offset), outboard, root)
 
 
@@ -84,16 +85,16 @@ def test_slice(case):
         assert blake3(piece) == vector["output_blake3"]
         assert ALGORITHM.extract_slice_outboard(data, outboard, **options) == piece
         assert ALGORITHM.decode_slice(piece, root, **options) == data[start:][:length]
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTag):
             ALGORITHM.decode_slice(piece, corrupt(root, 0), **options)
         for offset in vector["corruptions"]:
-            with pytest.raises(ValueError):
+            with pytest.raises(InvalidTag):
                 ALGORITHM.decode_slice(corrupt(piece, offset), root, **options)
 
 
 def test_truncated():
     encoded, root = ALGORITHM.encode(make_input(2049))
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidTag):
         ALGORITHM.decode(encoded[:-1], root)
     with pytest.raises(ValueError):
         ALGORITHM.extract_slice(encoded[:-1], start=2048, length=1)
