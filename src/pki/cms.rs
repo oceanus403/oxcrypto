@@ -72,13 +72,13 @@ pub(super) enum Cms {
 
 #[pymethods]
 impl Cms {
-    /// Sign `data` as a DER `ContentInfo` holding `SignedData` with signed attributes.
-    #[pyo3(signature = (data, /, *, certificate, private_key, algorithm = None, detached = false, certificates = Vec::new()))]
+    /// Sign `message` as a DER `ContentInfo` holding `SignedData` with signed attributes.
+    #[pyo3(signature = (message, /, *, certificate, private_key, algorithm = None, detached = false, certificates = Vec::new()))]
     #[allow(clippy::too_many_arguments)]
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        message: &[u8],
         certificate: PyRef<'_, Certificate>,
         private_key: &Bound<'py, PyAny>,
         algorithm: Option<&Bound<'py, PyAny>>,
@@ -91,13 +91,13 @@ impl Cms {
             oid: signer.digest_algorithm()?,
             parameters: None,
         };
-        let econtent = Any::new(Tag::OctetString, data).map_err(value_error)?;
+        let econtent = Any::new(Tag::OctetString, message).map_err(value_error)?;
         let encap_content_info = EncapsulatedContentInfo {
             econtent_type: ID_DATA,
             econtent: (!detached).then_some(econtent),
         };
         let external = detached
-            .then(|| keys::digest(digest_alg.oid, data))
+            .then(|| keys::digest(digest_alg.oid, message))
             .flatten();
         let tbs = certificate.inner.tbs_certificate();
         let sid = SignerIdentifier::IssuerAndSerialNumber(IssuerAndSerialNumber {

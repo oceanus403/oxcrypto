@@ -10,7 +10,7 @@ class CMS:
 
     def sign(
         self,
-        data: bytes,
+        message: bytes,
         /,
         *,
         certificate: Certificate,

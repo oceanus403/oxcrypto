@@ -15,7 +15,7 @@ assert CMS.SIGNED_DATA.verify(signed, certificate=cert)
 assert CMS.SIGNED_DATA.content(signed) == b"message"
 ```
 
-`sign(data, *, certificate, private_key, algorithm=None, detached=False,
+`sign(message, *, certificate, private_key, algorithm=None, detached=False,
 certificates=[])` returns a DER `ContentInfo` holding SignedData with one
 signer identified by issuer and serial number. The signed attributes carry
 the content type and message digest. The digest is the signature hash for RSA
