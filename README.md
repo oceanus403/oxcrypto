@@ -6,13 +6,12 @@
 
 <p>
 Established Rust implementations, led by <a href="https://github.com/RustCrypto">RustCrypto</a>,<br>
-under one consistent, strongly typed Python API.
+under one consistent Python API.
 </p>
 
 <p>
 <a href="#license"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue"></a>
 <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue"></a>
-<a href="#project-status"><img alt="Status: pre-release" src="https://img.shields.io/badge/status-pre--release-lightgrey"></a>
 </p>
 
 <p>
@@ -116,7 +115,7 @@ assert decapsulator.decapsulate(ciphertext) == shared
 ## Project status
 
 > [!IMPORTANT]
-> oxcrypto is pre-release. Its API may change before 1.0.
+> The API may change before 1.0.
 
 ## License
 

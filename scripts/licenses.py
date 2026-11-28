@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["license-expression==30.4.4"]
+# ///
 """Compute and apply distribution-specific SPDX metadata (PEP 639, PEP 643).
 
 The sdist only contains oxcrypto's own sources, so it keeps the project
@@ -19,6 +23,8 @@ import sys
 import tarfile
 import tempfile
 import zipfile
+
+from license_expression import get_spdx_licensing
 
 PROJECT = "MIT OR Apache-2.0"
 WHEEL_TOOL = "wheel==0.45.1"
@@ -72,16 +78,11 @@ def linked_licenses(target):
 
 
 def expression():
-    terms = {frozenset(PROJECT.split(" OR ")): PROJECT}
+    terms = {PROJECT}
     for target in TARGETS:
-        for license in linked_licenses(target):
-            if "(" in license or " AND " in license:
-                key = frozenset([license])
-            else:
-                key = frozenset(license.split(" OR "))
-            terms.setdefault(key, license)
-    first, *rest = terms.values()
-    return " AND ".join(f"({term})" for term in [first, *sorted(rest)])
+        terms.update(linked_licenses(target))
+    combined = " AND ".join(f"({term})" for term in sorted(terms))
+    return str(get_spdx_licensing().parse(combined, validate=True).simplify())
 
 
 def finalize(dist):
