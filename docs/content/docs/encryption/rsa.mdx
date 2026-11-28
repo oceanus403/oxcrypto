@@ -16,6 +16,8 @@ legacy = public_key.encrypt(b'secret', scheme=RSA.OAEP_SHA256, mgf1_hash=RSA.OAE
 assert private_key.decrypt(legacy, scheme=RSA.OAEP_SHA256, mgf1_hash=RSA.OAEP_SHA1) == b"secret"
 ```
 
+Malformed ciphertext and OAEP decoding failures raise `oxcrypto.InvalidTag`.
+
 `OAEP_<HASH>` variants use `SHA1`, `SHA224`, `SHA256`, `SHA384`, `SHA512`,
 `SHA512_224`, `SHA512_256`, `SHA3_224`, `SHA3_256`, `SHA3_384` or `SHA3_512`
 to hash the label. The keyword-only `mgf1_hash` takes another `OAEP_<HASH>`

@@ -85,7 +85,7 @@ where
 }
 
 fn decryption_failed(_: rsa::Error) -> PyErr {
-    PyValueError::new_err("decryption failed")
+    crate::errors::InvalidTag::new_err("decryption failed")
 }
 
 rsa_selector!(Rsa {});

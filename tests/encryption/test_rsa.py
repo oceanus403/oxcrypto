@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
+from oxcrypto import InvalidTag
 from oxcrypto.encryption.rsa import RSA, RSAPrivateKey, RSAPublicKey
 from oxcrypto.signature import rsa as signature_rsa
 
@@ -56,7 +57,7 @@ def test_wycheproof_decrypt(group):
                 private_key.decrypt(ciphertext, scheme=algorithm, **options), bytes
             )
         else:
-            with pytest.raises(ValueError, match="decryption failed"):
+            with pytest.raises(InvalidTag, match="decryption failed"):
                 private_key.decrypt(ciphertext, scheme=algorithm, **options)
 
 
@@ -79,7 +80,7 @@ def test_oaep_round_trip(key, variant):
     if variant != "OAEP_SHA1":
         wrong.append({"label": b"label"})
     for options in wrong:
-        with pytest.raises(ValueError, match="decryption failed"):
+        with pytest.raises(InvalidTag, match="decryption failed"):
             key.decrypt(labelled, scheme=algorithm, **options)
 
 
@@ -119,7 +120,7 @@ def test_pkcs1v15(key):
 def test_invalid_ciphertexts(key):
     for algorithm in (RSA.OAEP_SHA256, RSA.PKCS1V15):
         for bad in (b"", bytes(255), bytes(257), b"\xff" * 256):
-            with pytest.raises(ValueError):
+            with pytest.raises(InvalidTag):
                 key.decrypt(bad, scheme=algorithm)
 
 
