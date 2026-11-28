@@ -25,7 +25,7 @@ from oxcrypto.mac.hmac import HMAC
 from oxcrypto.password import PasswordHasher, PasswordVerifier
 from oxcrypto.password.argon2 import ARGON2
 from oxcrypto.password.legacy_crypt import LEGACY_CRYPT
-from oxcrypto.secret import SecretKeyFactory
+from oxcrypto.secret import SecretKeyFactory, derive_key
 from oxcrypto.signature import SigningKey, VerifyingKey
 from oxcrypto.signature.ed25519 import Ed25519PrivateKey
 from oxcrypto.stream.chacha20 import CHACHA, ChaChaKey
@@ -144,3 +144,7 @@ def check_batch(signer: Ed25519PrivateKey) -> tuple[list[bytes], list[bool]]:
         digest_many(SHA2.SHA256, messages),
         verify_many(signer.public_key(), zip(signed, messages), context=b"records"),
     )
+
+
+def check_composition(secret: SecretBytes) -> AesGcmKey:
+    return derive_key(AES_GCM.AES256, HKDF.SHA256, secret, length=32)

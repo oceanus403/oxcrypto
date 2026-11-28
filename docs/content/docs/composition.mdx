@@ -1,0 +1,38 @@
+---
+title: Compose keys
+description: Derive algorithm-specific keys from Rust-held shared secrets.
+---
+
+`derive_key(factory, kdf, secret, ...)` passes the output of `derive_secret()`
+directly to the destination algorithm's `from_secret()`. Choose the output length
+for the destination key and bind the derivation to its purpose with the KDF's
+context option.
+
+This example derives the same AES-256-GCM key on both sides of an ML-KEM exchange.
+
+```python
+import secrets
+
+from oxcrypto.aead.aes_gcm import AES_GCM
+from oxcrypto.kdf.hkdf import HKDF
+from oxcrypto.kem.ml_kem import ML_KEM
+from oxcrypto.secret import derive_key
+
+recipient = ML_KEM.ML_KEM_768.generate()
+encapsulation, outbound = recipient.public_key().encapsulate_secret()
+inbound = recipient.decapsulate_secret(encapsulation)
+
+factory = AES_GCM.AES256
+kdf = HKDF.SHA256
+sender_key = derive_key(factory, kdf, outbound, info=b"example/v1/aead", length=32)
+recipient_key = derive_key(factory, kdf, inbound, info=b"example/v1/aead", length=32)
+
+nonce = secrets.token_bytes(12)
+ciphertext = sender_key.encrypt(nonce, b"message")
+assert recipient_key.decrypt(nonce, ciphertext) == b"message"
+```
+
+The same function accepts a shared secret from `exchange_secret()` or key material
+from `unwrap_secret()`. It also works with MAC and stream cipher selectors that
+provide `from_secret()`. For a wire protocol, use its specified key schedule,
+context values, and nonce construction.
