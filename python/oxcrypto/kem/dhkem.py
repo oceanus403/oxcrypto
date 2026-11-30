@@ -3,7 +3,7 @@
 from .._native import kem as _kem
 
 DHKEM = _kem.DHKEM
-DhKemPrivateKey = _kem.DhKemPrivateKey
-DhKemPublicKey = _kem.DhKemPublicKey
+DHKEMPrivateKey = _kem.DHKEMPrivateKey
+DHKEMPublicKey = _kem.DHKEMPublicKey
 
-__all__ = ["DHKEM", "DhKemPrivateKey", "DhKemPublicKey"]
+__all__ = ["DHKEM", "DHKEMPrivateKey", "DHKEMPublicKey"]

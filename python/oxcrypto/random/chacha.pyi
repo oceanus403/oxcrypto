@@ -1,9 +1,10 @@
 import builtins
 from collections.abc import Buffer
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 @final
-class ChaChaRng:
+class ChaChaRNG:
+    def __new__(cls, _: Never, /) -> Self: ...
     def bytes(self, n: int, /) -> builtins.bytes: ...
     def fill(self, buffer: Buffer, /) -> None: ...
 
@@ -13,4 +14,5 @@ class CHACHA:
     CHACHA12: ClassVar[CHACHA]
     CHACHA20: ClassVar[CHACHA]
 
-    def new(self, seed: bytes, /, *, stream: int = 0) -> ChaChaRng: ...
+    def __new__(cls, _: Never, /) -> Self: ...
+    def new(self, seed: bytes, /, *, stream: int = 0) -> ChaChaRNG: ...

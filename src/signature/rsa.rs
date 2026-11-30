@@ -59,12 +59,12 @@ impl RsaPrivateKey {
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
         scheme: &crate::encryption::rsa::Rsa,
         label: Option<&[u8]>,
         mgf1_hash: Option<&Bound<'_, crate::encryption::rsa::Rsa>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        scheme.decrypt(py, &self.0, ciphertext, label, mgf1_hash)
+        scheme.decrypt(py, &self.0, &ciphertext, label, mgf1_hash)
     }
 
     /// Sign data using the selected RFC 8017 scheme.
@@ -72,7 +72,7 @@ impl RsaPrivateKey {
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        message: &[u8],
+        message: crate::data::Data<'_>,
         scheme: &Rsa,
         prehashed: bool,
         salt_length: Option<&Bound<'_, PyInt>>,
@@ -80,13 +80,13 @@ impl RsaPrivateKey {
         let (padding, hash) = scheme.scheme();
         let signature = with_digest!(hash, D => {
             if prehashed {
-                support::check_digest::<D>(message)?;
+                support::check_digest::<D>(&message)?;
             }
             let salt = salt::<D>(&padding, salt_length)?;
             check_salt(&self.0, salt)?;
             py.detach(|| {
                 if prehashed {
-                    sign_hashed::<D>(&self.0, &padding, salt, message)
+                    sign_hashed::<D>(&self.0, &padding, salt, &message)
                 } else {
                     sign_hashed::<D>(&self.0, &padding, salt, &D::digest(message))
                 }
@@ -157,12 +157,12 @@ impl RsaPublicKey {
     fn encrypt<'py>(
         &self,
         py: Python<'py>,
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
         scheme: &crate::encryption::rsa::Rsa,
         label: Option<&[u8]>,
         mgf1_hash: Option<&Bound<'_, crate::encryption::rsa::Rsa>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        scheme.encrypt(py, &self.0, plaintext, label, mgf1_hash)
+        scheme.encrypt(py, &self.0, &plaintext, label, mgf1_hash)
     }
 
     /// Return whether the signature is valid for the data under the selected scheme.
@@ -171,7 +171,7 @@ impl RsaPublicKey {
         &self,
         py: Python<'_>,
         signature: &[u8],
-        message: &[u8],
+        message: crate::data::Data<'_>,
         scheme: &Rsa,
         prehashed: bool,
         salt_length: Option<&Bound<'_, PyInt>>,
@@ -179,12 +179,12 @@ impl RsaPublicKey {
         let (padding, hash) = scheme.scheme();
         with_digest!(hash, D => {
             if prehashed {
-                support::check_digest::<D>(message)?;
+                support::check_digest::<D>(&message)?;
             }
             let salt = salt::<D>(&padding, salt_length)?;
             Ok(py.detach(|| {
                 if prehashed {
-                    verify_hashed::<D>(&self.0, &padding, salt, message, signature)
+                    verify_hashed::<D>(&self.0, &padding, salt, &message, signature)
                 } else {
                     verify_hashed::<D>(&self.0, &padding, salt, &D::digest(message), signature)
                 }
@@ -315,77 +315,6 @@ pub(crate) fn load_public_pem(data: &[u8], format: &str) -> PyResult<RsaPublicKe
     .map(RsaPublicKey)
 }
 
-/// `#[pymethods]` for an RSA selector: key generation and loading, then `$methods`.
-macro_rules! rsa_selector {
-    ($name:ident { $($methods:tt)* }) => {
-        #[::pyo3::pymethods]
-        impl $name {
-        /// Generate a private key with a modulus of `bits` bits.
-        #[staticmethod]
-        #[pyo3(signature = (*, bits = None, public_exponent = None))]
-        fn generate(
-            py: ::pyo3::Python<'_>,
-            bits: Option<&::pyo3::Bound<'_, ::pyo3::types::PyInt>>,
-            public_exponent: Option<&::pyo3::Bound<'_, ::pyo3::types::PyInt>>,
-        ) -> ::pyo3::PyResult<$crate::signature::rsa::RsaPrivateKey> {
-            let bits = bits.cloned().unwrap_or_else(|| ::pyo3::types::PyInt::new(py, 3072));
-            let exponent = public_exponent
-                .cloned()
-                .unwrap_or_else(|| ::pyo3::types::PyInt::new(py, 65537));
-            $crate::signature::rsa::generate(py, &bits, &exponent)
-        }
-
-        /// Load a DER private key: PKCS#8 (optionally encrypted) or PKCS#1.
-        #[staticmethod]
-        #[pyo3(signature = (data, /, *, format = "pkcs8", password = None))]
-        fn load_private_der(
-            py: ::pyo3::Python<'_>,
-            data: &[u8],
-            format: &str,
-            password: Option<&[u8]>,
-        ) -> ::pyo3::PyResult<$crate::signature::rsa::RsaPrivateKey> {
-            $crate::signature::rsa::load_private_der(py, data, format, password)
-        }
-
-        /// Load a PEM private key: PKCS#8 (optionally encrypted) or PKCS#1.
-        #[staticmethod]
-        #[pyo3(signature = (data, /, *, format = "pkcs8", password = None))]
-        fn load_private_pem(
-            py: ::pyo3::Python<'_>,
-            data: &[u8],
-            format: &str,
-            password: Option<&[u8]>,
-        ) -> ::pyo3::PyResult<$crate::signature::rsa::RsaPrivateKey> {
-            $crate::signature::rsa::load_private_pem(py, data, format, password)
-        }
-
-        /// Load a DER public key: SubjectPublicKeyInfo or PKCS#1.
-        #[staticmethod]
-        #[pyo3(signature = (data, /, *, format = "spki"))]
-        fn load_public_der(
-            data: &[u8],
-            format: &str,
-        ) -> ::pyo3::PyResult<$crate::signature::rsa::RsaPublicKey> {
-            $crate::signature::rsa::load_public_der(data, format)
-        }
-
-        /// Load a PEM public key: SubjectPublicKeyInfo or PKCS#1.
-        #[staticmethod]
-        #[pyo3(signature = (data, /, *, format = "spki"))]
-        fn load_public_pem(
-            data: &[u8],
-            format: &str,
-        ) -> ::pyo3::PyResult<$crate::signature::rsa::RsaPublicKey> {
-            $crate::signature::rsa::load_public_pem(data, format)
-        }
-
-        $($methods)*
-        }
-    };
-}
-
-pub(crate) use rsa_selector;
-
 pub(crate) enum Padding {
     Pkcs1v15,
     Pss,
@@ -394,8 +323,8 @@ pub(crate) enum Padding {
 macro_rules! signature_variants {
     ($($variant:ident = $python_name:literal => $padding:ident, $hash:ident;)+) => {
         /// RSA signature schemes (RFC 8017): RSASSA-PKCS1-v1_5 and RSASSA-PSS with MGF1.
-        #[pyclass(name = "RSA", module = "oxcrypto.signature.rsa", frozen, eq)]
-        #[derive(PartialEq)]
+        #[pyclass(name = "RSA", module = "oxcrypto.signature.rsa", frozen, eq, hash)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(super) enum Rsa {
             $(#[pyo3(name = $python_name)] $variant),+
         }
@@ -486,4 +415,58 @@ pub(crate) fn verify_hashed<D: Digest + FixedOutputReset + AssociatedOid>(
     .is_ok()
 }
 
-rsa_selector!(Rsa {});
+#[pymethods]
+impl Rsa {
+    /// Generate a private key with a modulus of `bits` bits.
+    #[staticmethod]
+    #[pyo3(signature = (*, bits = None, public_exponent = None))]
+    fn generate(
+        py: Python<'_>,
+        bits: Option<&Bound<'_, PyInt>>,
+        public_exponent: Option<&Bound<'_, PyInt>>,
+    ) -> PyResult<RsaPrivateKey> {
+        let bits = bits.cloned().unwrap_or_else(|| PyInt::new(py, 3072));
+        let exponent = public_exponent
+            .cloned()
+            .unwrap_or_else(|| PyInt::new(py, 65537));
+        generate(py, &bits, &exponent)
+    }
+
+    /// Load a DER private key: PKCS#8 (optionally encrypted) or PKCS#1.
+    #[staticmethod]
+    #[pyo3(signature = (data, /, *, format = "pkcs8", password = None))]
+    fn load_private_der(
+        py: Python<'_>,
+        data: &[u8],
+        format: &str,
+        password: Option<&[u8]>,
+    ) -> PyResult<RsaPrivateKey> {
+        load_private_der(py, data, format, password)
+    }
+
+    /// Load a PEM private key: PKCS#8 (optionally encrypted) or PKCS#1.
+    #[staticmethod]
+    #[pyo3(signature = (data, /, *, format = "pkcs8", password = None))]
+    fn load_private_pem(
+        py: Python<'_>,
+        data: &[u8],
+        format: &str,
+        password: Option<&[u8]>,
+    ) -> PyResult<RsaPrivateKey> {
+        load_private_pem(py, data, format, password)
+    }
+
+    /// Load a DER public key: SubjectPublicKeyInfo or PKCS#1.
+    #[staticmethod]
+    #[pyo3(signature = (data, /, *, format = "spki"))]
+    fn load_public_der(data: &[u8], format: &str) -> PyResult<RsaPublicKey> {
+        load_public_der(data, format)
+    }
+
+    /// Load a PEM public key: SubjectPublicKeyInfo or PKCS#1.
+    #[staticmethod]
+    #[pyo3(signature = (data, /, *, format = "spki"))]
+    fn load_public_pem(data: &[u8], format: &str) -> PyResult<RsaPublicKey> {
+        load_public_pem(data, format)
+    }
+}

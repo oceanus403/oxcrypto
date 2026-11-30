@@ -138,10 +138,10 @@ macro_rules! stream_cipher {
             name = $python_name,
             module = $python_module,
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(Clone, Copy, PartialEq)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(super) enum $name {
             $($variant),+
         }
@@ -222,14 +222,14 @@ macro_rules! stream_cipher {
                 &self,
                 py: ::pyo3::Python<'py>,
                 nonce: &[u8],
-                data: &[u8],
+                data: $crate::data::Data<'_>,
                 counter: Option<&::pyo3::Bound<'_, ::pyo3::types::PyInt>>,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let mut keystream = self.algorithm.keystream(&self.bytes, nonce)?;
                 if let Some(counter) = counter {
                     $crate::stream::template::seek_block(&mut *keystream, counter)?;
                 }
-                $crate::stream::template::xor(py, data, |input, output| {
+                $crate::stream::template::xor(py, &data, |input, output| {
                     keystream.apply(input, output)
                 })
             }
@@ -256,9 +256,9 @@ macro_rules! stream_cipher {
             fn apply_keystream<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                data: &[u8],
+                data: crate::data::Data<'_>,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                $crate::stream::template::xor(py, data, |input, output| {
+                $crate::stream::template::xor(py, &data, |input, output| {
                     self.keystream().apply(input, output)
                 })
             }
@@ -292,10 +292,10 @@ macro_rules! stream_cipher {
                 &self,
                 py: ::pyo3::Python<'py>,
                 nonce: &[u8],
-                data: &[u8],
+                data: $crate::data::Data<'_>,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
                 let mut keystream = self.algorithm.keystream(&self.bytes, nonce)?;
-                $crate::stream::template::xor(py, data, |input, output| {
+                $crate::stream::template::xor(py, &data, |input, output| {
                     keystream.apply(input, output)
                 })
             }
@@ -314,9 +314,9 @@ macro_rules! stream_cipher {
             fn apply_keystream<'py>(
                 &self,
                 py: ::pyo3::Python<'py>,
-                data: &[u8],
+                data: crate::data::Data<'_>,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                $crate::stream::template::xor(py, data, |input, output| {
+                $crate::stream::template::xor(py, &data, |input, output| {
                     self.keystream().apply(input, output)
                 })
             }

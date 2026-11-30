@@ -8,9 +8,10 @@ use super::template::{self, by_rounds};
     name = "ASCON",
     module = "oxcrypto.hazmat.permutation.ascon",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Ascon {
     #[pyo3(name = "ASCON")]
     Ascon,

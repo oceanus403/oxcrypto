@@ -3,7 +3,7 @@
 from .._native import kem as _kem
 
 ML_KEM = _kem.ML_KEM
-MlKemPrivateKey = _kem.MlKemPrivateKey
-MlKemPublicKey = _kem.MlKemPublicKey
+MLKEMPrivateKey = _kem.MLKEMPrivateKey
+MLKEMPublicKey = _kem.MLKEMPublicKey
 
-__all__ = ["ML_KEM", "MlKemPrivateKey", "MlKemPublicKey"]
+__all__ = ["ML_KEM", "MLKEMPrivateKey", "MLKEMPublicKey"]

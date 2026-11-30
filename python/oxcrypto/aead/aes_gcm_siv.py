@@ -3,6 +3,6 @@
 from .._native import aead as _aead
 
 AES_GCM_SIV = _aead.AES_GCM_SIV
-AesGcmSivKey = _aead.AesGcmSivKey
+AESGCMSIVKey = _aead.AESGCMSIVKey
 
-__all__ = ["AES_GCM_SIV", "AesGcmSivKey"]
+__all__ = ["AES_GCM_SIV", "AESGCMSIVKey"]

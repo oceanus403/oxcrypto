@@ -10,9 +10,10 @@ use zeroize::Zeroizing;
     name = "RISTRETTO255",
     module = "oxcrypto.hazmat.group.ristretto255",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Ristretto255 {
     #[pyo3(name = "RISTRETTO255")]
     Ristretto255,

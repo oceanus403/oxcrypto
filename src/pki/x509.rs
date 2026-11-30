@@ -452,8 +452,8 @@ pub(super) fn check_issuer(issuer: &Certificate, signer: &Signer<'_>) -> PyResul
 }
 
 /// X.509 certificates, CSRs and CRLs (RFC 5280, RFC 2986).
-#[pyclass(name = "X509", module = "oxcrypto.pki.x509", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(name = "X509", module = "oxcrypto.pki.x509", frozen, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum X509 {
     #[pyo3(name = "RFC5280")]
     Rfc5280,

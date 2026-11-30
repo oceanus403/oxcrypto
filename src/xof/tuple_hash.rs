@@ -12,9 +12,10 @@ use tuple_hash::{
     module = "oxcrypto.xof.tuple_hash",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum TupleHashFunction {
     TupleHash128,
     TupleHash256,
@@ -25,7 +26,7 @@ pub(super) enum TupleHashFunction {
 #[pymethods]
 impl TupleHashFunction {
     /// Hash an iterable of bytes values as one tuple and return length bytes of output.
-    #[pyo3(signature = (items, /, length, *, customization = b"" as &[u8]))]
+    #[pyo3(signature = (items, length, /, *, customization = b"" as &[u8]))]
     fn digest<'py>(
         &self,
         items: &Bound<'py, PyAny>,
@@ -55,7 +56,7 @@ fn fixed<'py, X: Xof>(
     length: usize,
 ) -> PyResult<Bound<'py, PyBytes>> {
     for item in items.try_iter()? {
-        hasher.update(item?.cast_into::<PyBytes>()?.as_bytes());
+        hasher.update(&item?.extract::<crate::data::Data<'_>>()?);
     }
     PyBytes::new_with(items.py(), length, |output| {
         hasher.finalize_into(output);
@@ -69,7 +70,7 @@ fn xof<'py, X: Xof>(
     length: usize,
 ) -> PyResult<Bound<'py, PyBytes>> {
     for item in items.try_iter()? {
-        hasher.update(item?.cast_into::<PyBytes>()?.as_bytes());
+        hasher.update(&item?.extract::<crate::data::Data<'_>>()?);
     }
     PyBytes::new_with(items.py(), length, |output| {
         hasher.finalize_xof_into(output);

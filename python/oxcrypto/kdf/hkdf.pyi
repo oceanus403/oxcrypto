@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -78,6 +78,7 @@ class HKDF:
     TIGER2: ClassVar[HKDF]
     WHIRLPOOL: ClassVar[HKDF]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def extract(self, ikm: bytes, /, *, salt: bytes | None = None) -> bytes: ...
     def expand(self, prk: bytes, /, *, info: bytes = b"", length: int) -> bytes: ...
     def derive(

@@ -6,8 +6,14 @@ use zeroize::Zeroizing;
 use super::{error, rng};
 
 /// Shamir secret sharing.
-#[pyclass(name = "SHAMIR", module = "oxcrypto.secret_sharing.shamir", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "SHAMIR",
+    module = "oxcrypto.secret_sharing.shamir",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Shamir {
     #[pyo3(name = "GF256")]
     Gf256,

@@ -107,8 +107,8 @@ impl<S: StreamCipher + StreamCipherSeek + Send> Seekable for Keystream<S> {
 }
 
 /// Padding schemes for block modes.
-#[pyclass(module = "oxcrypto.cipher", frozen, eq, from_py_object)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(module = "oxcrypto.cipher", frozen, eq, hash, from_py_object)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Padding {
     #[pyo3(name = "PKCS7")]
     Pkcs7,
@@ -280,8 +280,12 @@ impl CipherContext {
 impl CipherContext {
     /// Process more data and return any output that is ready.
     #[pyo3(signature = (data, /))]
-    fn update<'py>(&self, py: Python<'py>, data: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
-        self.run(py, data, false)
+    fn update<'py>(
+        &self,
+        py: Python<'py>,
+        data: crate::data::Data<'_>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        self.run(py, &data, false)
     }
 
     /// Process the remaining buffered data and close the context.
@@ -308,7 +312,7 @@ impl SeekableContext {
         py: Python<'py>,
         data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.update(py, data)
+        self.update(py, data.into())
     }
 }
 
@@ -316,7 +320,11 @@ impl SeekableContext {
 impl SeekableContext {
     /// Apply the keystream to data and return the result.
     #[pyo3(signature = (data, /))]
-    fn update<'py>(&self, py: Python<'py>, data: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
+    fn update<'py>(
+        &self,
+        py: Python<'py>,
+        data: crate::data::Data<'_>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
         let output = self.with(py, |stream| {
             let mut output = Zeroizing::new(data.to_vec());
             stream.apply(&mut output).map(|()| output)
@@ -480,8 +488,8 @@ pub(crate) fn ctr_context(
 macro_rules! block_mode {
     ($(#[$meta:meta])* $name:ident, $python_name:literal, $python_module:literal, $mode:ident) => {
         $(#[$meta])*
-        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum $name {
             #[pyo3(name = $python_name)]
             Mode,
@@ -495,11 +503,11 @@ macro_rules! block_mode {
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                plaintext: &[u8],
+                plaintext: crate::data::Data<'_>,
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.encryptor(key, iv, padding)?.one_shot(py, plaintext)
+                self.encryptor(key, iv, padding)?.one_shot(py, &plaintext)
             }
 
             /// Decrypt data in one call.
@@ -508,11 +516,11 @@ macro_rules! block_mode {
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                ciphertext: &[u8],
+                ciphertext: crate::data::Data<'_>,
                 iv: &[u8],
                 padding: $crate::cipher::context::Padding,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.decryptor(key, iv, padding)?.one_shot(py, ciphertext)
+                self.decryptor(key, iv, padding)?.one_shot(py, &ciphertext)
             }
 
             /// Start a single-use encryption context.
@@ -557,8 +565,8 @@ pub(crate) use block_mode;
 macro_rules! stream_mode {
     ($(#[$meta:meta])* $name:ident, $python_name:literal, $python_module:literal, $mode:ident) => {
         $(#[$meta])*
-        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum $name {
             #[pyo3(name = $python_name)]
             Mode,
@@ -572,10 +580,10 @@ macro_rules! stream_mode {
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                plaintext: &[u8],
+                plaintext: crate::data::Data<'_>,
                 iv: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.encryptor(key, iv)?.one_shot(py, plaintext)
+                self.encryptor(key, iv)?.one_shot(py, &plaintext)
             }
 
             /// Decrypt data in one call.
@@ -584,10 +592,10 @@ macro_rules! stream_mode {
                 &self,
                 py: ::pyo3::Python<'py>,
                 key: &$crate::cipher::block::BlockCipherKey,
-                ciphertext: &[u8],
+                ciphertext: crate::data::Data<'_>,
                 iv: &[u8],
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                self.decryptor(key, iv)?.one_shot(py, ciphertext)
+                self.decryptor(key, iv)?.one_shot(py, &ciphertext)
             }
 
             /// Start a single-use encryption context.

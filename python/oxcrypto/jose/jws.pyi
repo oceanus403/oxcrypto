@@ -1,28 +1,6 @@
-from typing import Any, ClassVar, final
+from typing import Any, ClassVar, Never, Self, final
 
-from oxcrypto import SecretBytes
-
-from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
-from ..signature.ed448 import Ed448PrivateKey, Ed448PublicKey
-from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
-from ..signature.rsa import RSAPrivateKey, RSAPublicKey
-
-type SigningKey = (
-    bytes
-    | SecretBytes
-    | RSAPrivateKey
-    | ECDSAPrivateKey
-    | Ed25519PrivateKey
-    | Ed448PrivateKey
-)
-type VerifyingKey = (
-    bytes
-    | SecretBytes
-    | RSAPublicKey
-    | ECDSAPublicKey
-    | Ed25519PublicKey
-    | Ed448PublicKey
-)
+from ._types import SigningKey, VerifyingKey
 
 @final
 class JWS:
@@ -39,7 +17,11 @@ class JWS:
     ES384: ClassVar[JWS]
     ES512: ClassVar[JWS]
     EDDSA: ClassVar[JWS]
+    ML_DSA_44: ClassVar[JWS]
+    ML_DSA_65: ClassVar[JWS]
+    ML_DSA_87: ClassVar[JWS]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def name(self) -> str: ...
     def sign(

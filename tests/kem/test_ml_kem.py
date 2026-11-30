@@ -1,6 +1,9 @@
+import base64
+import json
 import unittest
+from pathlib import Path
 
-from oxcrypto.kem.ml_kem import ML_KEM, MlKemPrivateKey, MlKemPublicKey
+from oxcrypto.kem.ml_kem import ML_KEM, MLKEMPrivateKey, MLKEMPublicKey
 
 from .vectors import check_implicit_rejection, check_key_contract, check_vectors, load
 
@@ -8,6 +11,13 @@ from .vectors import check_implicit_rejection, check_key_contract, check_vectors
 # ML-KEM-encapDecap-FIPS203 encapsulationKeyCheck. ACVP encapsulation, decapsulation
 # (expanded keys) and decapsulation key checks, plus libcrux-ml-kem differential
 # tests, run in Rust: tests/ml_kem.rs.
+
+
+OPENSSL = json.loads(
+    (
+        Path(__file__).parents[1] / "data" / "encoding" / "openssl_pq_pkcs8.json"
+    ).read_text(encoding="utf-8")
+)
 
 
 class MlKemTests(unittest.TestCase):
@@ -35,9 +45,37 @@ class MlKemTests(unittest.TestCase):
         ]:
             with self.subTest(algorithm=algorithm):
                 check_key_contract(
-                    self, algorithm, MlKemPrivateKey, MlKemPublicKey, sizes
+                    self, algorithm, MLKEMPrivateKey, MLKEMPublicKey, sizes
                 )
                 check_implicit_rejection(self, algorithm)
+
+    def test_der_and_pem_keys(self):
+        vector = next(v for v in OPENSSL if v["algorithm"].startswith("ML_KEM"))
+        algorithm = getattr(ML_KEM, vector["algorithm"])
+        seed_only = vector["seed_only"].encode()
+        key = algorithm.load_private_pem(seed_only)
+        self.assertEqual(algorithm.load_private_pem(vector["seed_priv"].encode()), key)
+        self.assertEqual(key.to_pem(), seed_only)
+        self.assertEqual(key.public_key().to_pem(), vector["public"].encode())
+        der = key.to_der(password=b"password")
+        self.assertEqual(algorithm.load_private_der(der, password=b"password"), key)
+        public = key.public_key()
+        self.assertEqual(algorithm.load_public_der(public.to_der()), public)
+        self.assertEqual(algorithm.load_public_pem(public.to_pem()), public)
+        both = bytearray(base64.b64decode(vector["seed_priv"].split("-----")[2]))
+        both[-1] ^= 1
+        for bad in (
+            lambda: algorithm.load_private_der(bytes(both)),
+            lambda: algorithm.load_private_pem(vector["priv_only"].encode()),
+            lambda: algorithm.load_private_der(der, password=b"wrong"),
+            lambda: algorithm.load_private_der(key.to_der() + b"0"),
+            lambda: ML_KEM.ML_KEM_768.load_private_der(key.to_der()),
+            lambda: ML_KEM.ML_KEM_768.load_public_der(public.to_der()),
+            lambda: key.to_der(format="spki"),
+            lambda: public.to_der(format="pkcs8"),
+        ):
+            with self.assertRaises(ValueError):
+                bad()
 
     def test_parameter_sets_are_distinct(self):
         seed = bytes(range(64))

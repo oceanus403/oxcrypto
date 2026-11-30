@@ -40,14 +40,14 @@ impl DsaPrivateKey {
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        message: &[u8],
-        hash: &Dsa,
+        message: crate::data::Data<'_>,
+        hash: &Bound<'_, PyAny>,
         prehashed: bool,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        with_digest!(hash.hash(), D => {
+        with_digest!(Hash::extract(hash)?, D => {
             if prehashed {
-                support::check_digest::<D>(message)?;
-                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(message)))
+                support::check_digest::<D>(&message)?;
+                signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(&message)))
             } else {
                 signed(py, py.detach(|| self.0.sign_prehashed_rfc6979::<D>(&D::digest(message))))
             }
@@ -96,18 +96,23 @@ impl DsaPublicKey {
         &self,
         py: Python<'_>,
         signature: &[u8],
-        message: &[u8],
-        hash: &Dsa,
+        message: crate::data::Data<'_>,
+        hash: &Bound<'_, PyAny>,
         prehashed: bool,
     ) -> PyResult<bool> {
-        with_digest!(hash.hash(), D => {
+        with_digest!(Hash::extract(hash)?, D => {
             if prehashed {
-                support::check_digest::<D>(message)?;
-                Ok(py.detach(|| verify_prehash(&self.0, signature, message)))
+                support::check_digest::<D>(&message)?;
+                Ok(py.detach(|| verify_prehash(&self.0, signature, &message)))
             } else {
                 Ok(py.detach(|| verify_prehash(&self.0, signature, &D::digest(message))))
             }
         })
+    }
+
+    fn __hash__(&self) -> PyResult<u64> {
+        let document = self.0.to_public_key_der().map_err(value_error)?;
+        Ok(crate::signature::template::key_hash(document.as_bytes()))
     }
 
     /// Encode as DER SubjectPublicKeyInfo.
@@ -137,39 +142,12 @@ impl DsaPublicKey {
     module = "oxcrypto.signature.dsa",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Dsa {
-    Sha1,
-    Sha224,
-    Sha256,
-    Sha384,
-    Sha512,
-    Sha512_224,
-    Sha512_256,
-    Sha3_224,
-    Sha3_256,
-    Sha3_384,
-    Sha3_512,
-}
-
-impl Dsa {
-    fn hash(&self) -> Hash {
-        match self {
-            Self::Sha1 => Hash::Sha1,
-            Self::Sha224 => Hash::Sha224,
-            Self::Sha256 => Hash::Sha256,
-            Self::Sha384 => Hash::Sha384,
-            Self::Sha512 => Hash::Sha512,
-            Self::Sha512_224 => Hash::Sha512_224,
-            Self::Sha512_256 => Hash::Sha512_256,
-            Self::Sha3_224 => Hash::Sha3_224,
-            Self::Sha3_256 => Hash::Sha3_256,
-            Self::Sha3_384 => Hash::Sha3_384,
-            Self::Sha3_512 => Hash::Sha3_512,
-        }
-    }
+    Dsa,
 }
 
 fn signed<'py>(

@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -16,6 +16,7 @@ class ANSI_X963_KDF:
     SHA512_224: ClassVar[ANSI_X963_KDF]
     SHA512_256: ClassVar[ANSI_X963_KDF]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def derive(self, secret: bytes, /, *, info: bytes = b"", length: int) -> bytes: ...
     def derive_secret(
         self, secret: SecretBytes, /, *, info: bytes = b"", length: int

@@ -1,9 +1,9 @@
 """Message authentication codes."""
 
 from .._native import mac as _mac
-from ._protocols import MacAlgorithm
+from ._protocols import MACAlgorithm
 
-MacKey = _mac.MacKey
-MacState = _mac.MacState
+MACKey = _mac.MACKey
+MACState = _mac.MACState
 
-__all__ = ["MacAlgorithm", "MacKey", "MacState"]
+__all__ = ["MACAlgorithm", "MACKey", "MACState"]

@@ -8,8 +8,8 @@ use zeroize::Zeroizing;
 use super::pkcs8::{self, ED448 as OID};
 
 /// Ed448 signatures (RFC 8032).
-#[pyclass(name = "ED448", module = "oxcrypto.signature.ed448", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "ED448", module = "oxcrypto.signature.ed448", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Variant {
     #[pyo3(name = "ED448")]
     Pure,
@@ -151,12 +151,12 @@ impl PrivateKey {
     pub(crate) fn sign<'py>(
         &self,
         py: Python<'py>,
-        message: &[u8],
+        message: crate::data::Data<'_>,
         context: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let signature = py.detach(|| match self.variant {
-            Variant::Pure => self.key.sign_ctx(context.unwrap_or_default(), message),
-            Variant::Prehash => self.key.sign_prehashed(context, prehash(message)),
+            Variant::Pure => self.key.sign_ctx(context.unwrap_or_default(), &message),
+            Variant::Prehash => self.key.sign_prehashed(context, prehash(&message)),
         });
         let signature = signature.map_err(|error| PyValueError::new_err(error.to_string()))?;
         Ok(PyBytes::new(py, &signature.to_bytes()))
@@ -219,7 +219,7 @@ impl PublicKey {
         &self,
         py: Python<'_>,
         signature: &[u8],
-        message: &[u8],
+        message: crate::data::Data<'_>,
         context: Option<&[u8]>,
     ) -> PyResult<bool> {
         let context = context.unwrap_or_default();
@@ -234,10 +234,10 @@ impl PublicKey {
         };
         Ok(py
             .detach(|| match self.variant {
-                Variant::Pure => self.key.verify_ctx(&signature, context, message),
+                Variant::Pure => self.key.verify_ctx(&signature, context, &message),
                 Variant::Prehash => {
                     self.key
-                        .verify_prehashed(&signature, Some(context), prehash(message))
+                        .verify_prehashed(&signature, Some(context), prehash(&message))
                 }
             })
             .is_ok())
@@ -264,6 +264,10 @@ impl PublicKey {
 
     fn __eq__(&self, other: &Self) -> bool {
         self.variant == other.variant && self.key == other.key
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.key)
     }
 
     fn __repr__(&self) -> String {

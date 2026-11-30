@@ -15,7 +15,7 @@ print(JWK.ED25519.thumbprint(public))
 
 | Selector | `kty` / `crv` | Key objects |
 | --- | --- | --- |
-| `OCT` | `oct` | `bytes` |
+| `OCT` | `oct` | `bytes` or `SecretBytes` |
 | `RSA` | `RSA` | `RSAPrivateKey`, `RSAPublicKey` |
 | `ECDSA` | `EC`, P-256 / P-384 / P-521 | `ECDSAPrivateKey`, `ECDSAPublicKey` |
 | `ECDH` | `EC`, P-256 / P-384 / P-521 | `ECDHPrivateKey`, `ECDHPublicKey` |
@@ -23,12 +23,16 @@ print(JWK.ED25519.thumbprint(public))
 | `ED448` | `OKP`, `Ed448` | `Ed448PrivateKey`, `Ed448PublicKey` |
 | `X25519` | `OKP`, `X25519` | `X25519PrivateKey`, `X25519PublicKey` |
 | `X448` | `OKP`, `X448` | `X448PrivateKey`, `X448PublicKey` |
+| `ML_DSA` | `AKP`, `alg` ML-DSA-44 / 65 / 87 | `MLDSAPrivateKey`, `MLDSAPublicKey` |
 
-`load_private` requires the private members (`d`, or `k` for `oct`; RSA also
+`load_private` requires the private members (`d`, `k` for `oct`, or the seed
+`priv` for `AKP`; RSA also
 needs `p`, `q`, `dp`, `dq` and `qi`); `load_public` reads the public members
-and ignores private ones, except that it rejects `oct` keys. A JWK whose `kty`
+and ignores private ones, except that it rejects `oct` keys. `JWK.OCT.load_secret`
+returns the key as `SecretBytes`. A JWK whose `kty`
 or `crv` differs from the selector raises `ValueError`. `dump` writes only
-the members of RFC 7517/7518/8037 and no `alg`, `use` or `kid`.
+the members of RFC 7517/7518/8037 and the AKP key type, with no `use` or `kid`
+and with `alg` only for `AKP`.
 `thumbprint` returns the base64url SHA-256 thumbprint of the public members
 (RFC 7638, RFC 8037 section 2).
 

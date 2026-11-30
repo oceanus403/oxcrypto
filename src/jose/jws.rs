@@ -6,12 +6,13 @@ use serde_json::Value;
 use super::sig::{Hash, Sig};
 use super::{b64, check_alg, header_map, invalid_token, parse_header, unb64};
 use crate::errors::InvalidTag;
+use crate::signature::ml_dsa;
 
 macro_rules! jws_algorithms {
     ($($variant:ident = $name:literal, $alg:literal => $sig:expr;)+) => {
         /// JWS algorithms (RFC 7518 §3 and RFC 8037 §3.1), compact serialization.
-        #[pyclass(name = "JWS", module = "oxcrypto.jose.jws", frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[pyclass(name = "JWS", module = "oxcrypto.jose.jws", frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum Jws {
             $(#[pyo3(name = $name)] $variant),+
         }
@@ -46,6 +47,9 @@ jws_algorithms! {
     Es384 = "ES384", "ES384" => Sig::Ecdsa(Hash::Sha384);
     Es512 = "ES512", "ES512" => Sig::Ecdsa(Hash::Sha512);
     EdDsa = "EDDSA", "EdDSA" => Sig::EdDsa;
+    MlDsa44 = "ML_DSA_44", "ML-DSA-44" => Sig::MlDsa(ml_dsa::Variant::MlDsa44);
+    MlDsa65 = "ML_DSA_65", "ML-DSA-65" => Sig::MlDsa(ml_dsa::Variant::MlDsa65);
+    MlDsa87 = "ML_DSA_87", "ML-DSA-87" => Sig::MlDsa(ml_dsa::Variant::MlDsa87);
 }
 
 impl Jws {

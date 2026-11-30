@@ -48,6 +48,8 @@ class Bip39Tests(unittest.TestCase):
                 seed = parsed.to_seed(passphrase=vector["passphrase"])
                 self.assertEqual(seed.hex(), vector["seed"])
                 master = BIP32.SECP256K1.load_seed(seed)
+                secret = parsed.to_seed_secret(passphrase=vector["passphrase"])
+                self.assertEqual(BIP32.SECP256K1.load_seed(secret), master)
                 self.assertEqual(master.to_xprv(), vector["bip32_xprv"])
 
     def test_generate(self):

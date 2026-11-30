@@ -1,13 +1,16 @@
-from typing import ClassVar, final
+from collections.abc import Sequence
+from typing import ClassVar, Never, Self, final
 
 from ..hash.sha2 import SHA2
 from ..signature.rsa import RSA
-from .x509 import Certificate, PrivateKey
+from ._types import PrivateKey
+from .x509 import Certificate
 
 @final
 class CMS:
     SIGNED_DATA: ClassVar[CMS]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def sign(
         self,
         message: bytes,
@@ -17,7 +20,7 @@ class CMS:
         private_key: PrivateKey,
         algorithm: RSA | SHA2 | None = None,
         detached: bool = False,
-        certificates: list[Certificate] = ...,
+        certificates: Sequence[Certificate] = ...,
     ) -> bytes: ...
     def verify(
         self,

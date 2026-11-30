@@ -1,6 +1,6 @@
 import unittest
 
-from oxcrypto.kem.frodo_kem import FRODOKEM, FrodoKemPrivateKey, FrodoKemPublicKey
+from oxcrypto.kem.frodo_kem import FRODOKEM, FrodoKEMPrivateKey, FrodoKEMPublicKey
 
 from .vectors import check_implicit_rejection, check_key_contract, check_vectors
 
@@ -28,8 +28,8 @@ class FrodoKemTests(unittest.TestCase):
                         check_key_contract(
                             self,
                             algorithm,
-                            FrodoKemPrivateKey,
-                            FrodoKemPublicKey,
+                            FrodoKEMPrivateKey,
+                            FrodoKEMPublicKey,
                             expected,
                         )
                         check_implicit_rejection(self, algorithm)

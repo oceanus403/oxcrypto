@@ -52,8 +52,8 @@ state, round2_packages = round1[1][0].part2({j: p for j, (_, p) in round1.items(
 # key_package, public_package = state.part3(round1_packages, received_round2_packages)
 ```
 
-`dkg_part1` returns a `FrostDkgRound1` state and the broadcast package.
-`part2` consumes it and returns a `FrostDkgRound2` state and one secret package
+`dkg_part1` returns a `FROSTDKGRound1` state and the broadcast package.
+`part2` consumes it and returns a `FROSTDKGRound2` state and one secret package
 per recipient. `part3` consumes the round 2 state and returns the key package
 and the public key package. Round 1 packages must reach every participant
 unchanged (a broadcast channel); round 2 packages are secret.
@@ -64,12 +64,12 @@ unchanged (a broadcast channel); round 2 packages are secret.
 > Signing nonces and DKG round states are single-use. `sign` and each DKG
 > round consume their object, and a second call raises `ValueError`.
 
-`FrostKeyPackage.commit` returns single-use `FrostSigningNonces` and the
+`FROSTKeyPackage.commit` returns single-use `FROSTSigningNonces` and the
 public commitments. The coordinator builds a signing package from at least
-`min_signers` commitments and the message. `FrostSigningNonces.sign` consumes
+`min_signers` commitments and the message. `FROSTSigningNonces.sign` consumes
 the nonces and returns a signature share; reusing nonces would reveal the
 signing share, so a second call raises `ValueError`. The coordinator calls
-`FrostPublicKeyPackage.aggregate`, which verifies the shares and returns the
+`FROSTPublicKeyPackage.aggregate`, which verifies the shares and returns the
 signature. `FROST.verify` checks a signature against a verifying key.
 
 Key packages and public key packages serialize with `to_bytes` and load with

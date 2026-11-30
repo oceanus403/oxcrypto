@@ -1,4 +1,5 @@
-from typing import ClassVar, Literal, final
+from collections.abc import Buffer
+from typing import ClassVar, Literal, Never, Self, final, override
 
 from ..hash.sha2 import SHA2
 from ..hash.sha3 import SHA3
@@ -8,12 +9,13 @@ type _Encoding = Literal["der", "raw"]
 
 @final
 class ECDSAPublicKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
-    def curve(self) -> ECDSA: ...
+    def algorithm(self) -> ECDSA: ...
     def verify(
         self,
         signature: bytes,
-        message: bytes,
+        message: Buffer,
         /,
         *,
         hash: SHA2 | SHA3,
@@ -27,15 +29,20 @@ class ECDSAPublicKey:
     def to_pem(
         self, *, format: Literal["spki"] = "spki", compressed: bool = False
     ) -> bytes: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    @override
+    def __hash__(self) -> int: ...
 
 @final
 class ECDSAPrivateKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
-    def curve(self) -> ECDSA: ...
+    def algorithm(self) -> ECDSA: ...
     def public_key(self) -> ECDSAPublicKey: ...
     def sign(
         self,
-        message: bytes,
+        message: Buffer,
         /,
         *,
         hash: SHA2 | SHA3,
@@ -45,7 +52,7 @@ class ECDSAPrivateKey:
     ) -> bytes: ...
     def sign_recoverable(
         self,
-        message: bytes,
+        message: Buffer,
         /,
         *,
         hash: SHA2 | SHA3,
@@ -60,6 +67,9 @@ class ECDSAPrivateKey:
     def to_pem(
         self, *, format: _PrivateFormat = "pkcs8", password: bytes | None = None
     ) -> bytes: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]
 
 @final
 class ECDSA:
@@ -73,6 +83,7 @@ class ECDSA:
     BRAINPOOL_P256T1: ClassVar[ECDSA]
     BRAINPOOL_P384T1: ClassVar[ECDSA]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def generate(self) -> ECDSAPrivateKey: ...
     def load_private_bytes(self, data: bytes, /) -> ECDSAPrivateKey: ...
     def load_public_bytes(self, data: bytes, /) -> ECDSAPublicKey: ...
@@ -97,7 +108,7 @@ class ECDSA:
     def recover_public_key(
         self,
         signature: bytes,
-        message: bytes,
+        message: Buffer,
         /,
         *,
         recovery_id: int,

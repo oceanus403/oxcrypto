@@ -4,10 +4,13 @@ use pkcs8::der::pem::PemLabel;
 use pkcs8::pkcs5::EncryptionScheme;
 use pkcs8::pkcs5::pbes2::Kdf;
 use pkcs8::{EncodePrivateKey, EncryptedPrivateKeyInfoRef, LineEnding, SecretDocument};
-use pyo3::exceptions::{PyOSError, PyValueError};
+use pyo3::exceptions::{PyOSError, PyTypeError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyInt};
 use subtle::ConstantTimeEq;
+
+use super::template::HashKind;
+use crate::hash::sha1::Sha1;
 
 /// Hash functions accepted by the RSA and DSA selectors.
 #[derive(Clone, Copy)]
@@ -23,6 +26,30 @@ pub(crate) enum Hash {
     Sha3_256,
     Sha3_384,
     Sha3_512,
+}
+
+impl Hash {
+    /// Read a SHA1, SHA2 or SHA3 selector.
+    pub(crate) fn extract(hash: &Bound<'_, PyAny>) -> PyResult<Self> {
+        if hash.cast::<Sha1>().is_ok() {
+            return Ok(Self::Sha1);
+        }
+        let kind = HashKind::extract(hash).map_err(|_| {
+            PyTypeError::new_err("hash must be an oxcrypto.hash SHA1, SHA2 or SHA3 selector")
+        })?;
+        Ok(match kind {
+            HashKind::Sha224 => Self::Sha224,
+            HashKind::Sha256 => Self::Sha256,
+            HashKind::Sha384 => Self::Sha384,
+            HashKind::Sha512 => Self::Sha512,
+            HashKind::Sha512_224 => Self::Sha512_224,
+            HashKind::Sha512_256 => Self::Sha512_256,
+            HashKind::Sha3_224 => Self::Sha3_224,
+            HashKind::Sha3_256 => Self::Sha3_256,
+            HashKind::Sha3_384 => Self::Sha3_384,
+            HashKind::Sha3_512 => Self::Sha3_512,
+        })
+    }
 }
 
 /// Run `$body` with `$digest` bound to the RustCrypto type of a [`Hash`].

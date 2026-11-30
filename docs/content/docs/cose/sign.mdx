@@ -22,6 +22,7 @@ assert COSE_SIGN.EDDSA.verify(multi, other.public_key())
 | `ES256`, `ES384`, `ES512` | -7, -35, -36 | `ECDSAPrivateKey` / `ECDSAPublicKey` on P-256, P-384, P-521 |
 | `EDDSA` | -8 | `Ed25519PrivateKey` / `Ed448PrivateKey` and their public keys |
 | `PS256`, `PS384`, `PS512` | -37, -38, -39 | `RSAPrivateKey` / `RSAPublicKey`, at least 2048 bits |
+| `ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87` | -48, -49, -50 | `MLDSAPrivateKey` / `MLDSAPublicKey` of that parameter set |
 
 `sign1`, `verify1` and `decode1` handle `COSE_Sign1`. `sign(payload,
 signers)` writes one `COSE_Signature` per `(selector, private_key, kid)`

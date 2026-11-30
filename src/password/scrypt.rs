@@ -5,6 +5,7 @@ use pyo3::types::PyBytes;
 use scrypt::{Params, Scrypt, mcf, scrypt};
 
 use super::support;
+use crate::secret::SecretBytes;
 
 /// RFC 7914 requires N > 1, which `scrypt` does not check.
 fn params(log_n: u8, r: u32, p: u32) -> PyResult<Params> {
@@ -15,8 +16,8 @@ fn params(log_n: u8, r: u32, p: u32) -> PyResult<Params> {
 }
 
 /// scrypt password hashing and key derivation.
-#[pyclass(name = "SCRYPT", module = "oxcrypto.password.scrypt", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(name = "SCRYPT", module = "oxcrypto.password.scrypt", frozen, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "SCRYPT")]
     Scrypt,
@@ -27,6 +28,7 @@ impl Variant {
     /// Hash a password with a random salt and return a PHC (`$scrypt$`) or MCF (`$7$`) string.
     #[pyo3(signature = (
         password,
+        /,
         *,
         log_n=Params::RECOMMENDED_LOG_N,
         r=Params::RECOMMENDED_R,
@@ -51,6 +53,7 @@ impl Variant {
     }
 
     /// Verify a password using the salt and cost parameters in the encoded string.
+    #[pyo3(signature = (password, encoded, /))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         if encoded.starts_with("$7$") {
             let Ok(hash) = mcf::PasswordHashRef::new(encoded) else {
@@ -70,7 +73,7 @@ impl Variant {
     }
 
     /// Derive raw bytes using an explicit salt and cost parameters.
-    #[pyo3(signature = (password, *, salt, log_n, r, p, length))]
+    #[pyo3(signature = (password, /, *, salt, log_n, r, p, length))]
     fn derive<'py>(
         &self,
         password: &Bound<'py, PyBytes>,
@@ -82,6 +85,23 @@ impl Variant {
     ) -> PyResult<Bound<'py, PyBytes>> {
         let params = params(log_n, r, p)?;
         support::derive(password, salt, length, |password, salt, output| {
+            scrypt(password, salt, &params, output)
+        })
+    }
+
+    /// Derive a `SecretBytes` value using an explicit salt and cost parameters.
+    #[pyo3(signature = (password, /, *, salt, log_n, r, p, length))]
+    fn derive_secret(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        salt: &Bound<'_, PyBytes>,
+        #[pyo3(from_py_with = crate::int::log_n)] log_n: u8,
+        #[pyo3(from_py_with = crate::int::r)] r: u32,
+        #[pyo3(from_py_with = crate::int::p)] p: u32,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
+    ) -> PyResult<SecretBytes> {
+        let params = params(log_n, r, p)?;
+        support::derive_secret(password, salt, length, |password, salt, output| {
             scrypt(password, salt, &params, output)
         })
     }

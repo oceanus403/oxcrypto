@@ -18,9 +18,10 @@ use crate::signature::template::{
     module = "oxcrypto.exchange.bign",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Bign {
     P256,
 }
@@ -144,7 +145,7 @@ impl BignPrivateKey {
 #[pymethods]
 impl BignPrivateKey {
     #[getter]
-    fn curve(&self) -> Bign {
+    fn algorithm(&self) -> Bign {
         Bign::P256
     }
 
@@ -214,7 +215,7 @@ impl BignPrivateKey {
     }
 
     fn __repr__(&self) -> &'static str {
-        "BIGNPrivateKey(curve=BIGN.P256)"
+        "BIGNPrivateKey(algorithm=BIGN.P256)"
     }
 }
 
@@ -226,7 +227,7 @@ pub(super) struct BignPublicKey(PublicKey);
 #[pymethods]
 impl BignPublicKey {
     #[getter]
-    fn curve(&self) -> Bign {
+    fn algorithm(&self) -> Bign {
         Bign::P256
     }
 
@@ -249,7 +250,11 @@ impl BignPublicKey {
         pem(py, "PUBLIC KEY", &self.to_der(format)?)
     }
 
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.to_bytes())
+    }
+
     fn __repr__(&self) -> &'static str {
-        "BIGNPublicKey(curve=BIGN.P256)"
+        "BIGNPublicKey(algorithm=BIGN.P256)"
     }
 }

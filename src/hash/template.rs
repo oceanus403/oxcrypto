@@ -5,7 +5,9 @@ use digest::block_api::{Buffer, BufferKindUser, TruncSide, VariableOutputCore};
 use digest::const_oid::{AssociatedOid, ObjectIdentifier};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3::types::{PyAnyMethods, PyBytes, PyBytesMethods};
+use pyo3::types::{PyAnyMethods, PyBytes};
+
+use crate::data::Data;
 
 /// Type-erased incremental hash state.
 pub(super) trait HashState: Send + Sync {
@@ -71,20 +73,33 @@ impl HashSpec {
         }
     }
 
-    /// Hash `chunks` with a fresh state.
-    pub(super) fn digest<'py, B: AsRef<[u8]>>(
+    /// Hash `data` with a fresh state.
+    pub(super) fn digest<'py>(
         mut self,
         py: Python<'py>,
-        chunks: impl IntoIterator<Item = PyResult<B>>,
+        data: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        for chunk in chunks {
-            self.state.update(chunk?.as_ref());
-        }
-        let state = &self.state;
         PyBytes::new_with(py, self.digest_size, |out| {
-            py.detach(|| state.finish(out));
+            py.detach(|| {
+                self.state.update(data);
+                self.state.finish(out);
+            });
             Ok(())
         })
+    }
+
+    /// Hash each item of `chunks` in order with a fresh state.
+    pub(super) fn digest_chunks<'py>(
+        mut self,
+        chunks: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let py = chunks.py();
+        for chunk in chunks.try_iter()? {
+            let chunk = chunk?;
+            let data: Data<'_> = chunk.extract()?;
+            py.detach(|| self.state.update(&data));
+        }
+        self.digest(py, b"")
     }
 }
 
@@ -167,6 +182,15 @@ pub(super) fn variable_size(
     }
 }
 
+/// Variant name of a hash selector, for example `SHA256`.
+pub(super) fn selector_name(selector: &Bound<'_, PyAny>) -> PyResult<String> {
+    let repr = selector.repr()?.to_string();
+    Ok(match repr.rsplit_once('.') {
+        Some((_, name)) => name.to_owned(),
+        None => repr,
+    })
+}
+
 /// Incremental hash object returned by `<SELECTOR>.new()`.
 #[pyclass(name = "Hasher", module = "oxcrypto.hash", frozen)]
 pub(super) struct Hasher {
@@ -180,15 +204,10 @@ pub(super) struct Hasher {
 
 impl Hasher {
     pub(super) fn new(selector: &Bound<'_, PyAny>, spec: HashSpec) -> PyResult<Self> {
-        let repr = selector.repr()?.to_string();
-        let name = repr
-            .rsplit_once('.')
-            .map_or(repr.as_str(), |(_, name)| name)
-            .to_owned();
         Ok(Self {
             initial: spec.state.fork(),
             state: Mutex::new(spec.state),
-            name,
+            name: selector_name(selector)?,
             digest_size: spec.digest_size,
             block_size: spec.block_size,
             oid: spec.oid,
@@ -204,9 +223,8 @@ impl Hasher {
 impl Hasher {
     /// Feed bytes into the hash state.
     #[pyo3(signature = (data, /))]
-    fn update(&self, data: &Bound<'_, PyBytes>) {
-        let bytes = data.as_bytes();
-        data.py().detach(|| self.lock().update(bytes));
+    fn update(&self, py: Python<'_>, data: Data<'_>) {
+        py.detach(|| self.lock().update(&data));
     }
 
     /// Return an independent copy of the current state.
@@ -269,10 +287,10 @@ macro_rules! fixed_digest {
             name = $python_name,
             module = $python_module,
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(crate) enum $name {
             $($variant),+
         }
@@ -283,12 +301,11 @@ macro_rules! fixed_digest {
             #[pyo3(signature = (data, / $(, *, $($arg = $default),+)?))]
             fn digest<'py>(
                 &self,
-                data: &::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
+                py: ::pyo3::Python<'py>,
+                data: $crate::data::Data<'_>,
                 $($($(#[$arg_meta])* $arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                use ::pyo3::types::PyBytesMethods;
-
-                self.spec($($($arg),+)?)?.digest(data.py(), ::std::iter::once(Ok(data.as_bytes())))
+                self.spec($($($arg),+)?)?.digest(py, &data)
             }
 
             /// Hash an iterable of bytes chunks in order and return the digest bytes.
@@ -298,10 +315,7 @@ macro_rules! fixed_digest {
                 chunks: &::pyo3::Bound<'py, ::pyo3::PyAny>,
                 $($($(#[$arg_meta])* $arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                use ::pyo3::types::{PyAnyMethods, PyBytes};
-
-                let bytes = chunks.try_iter()?.map(|chunk| Ok(chunk?.cast_into::<PyBytes>()?));
-                self.spec($($($arg),+)?)?.digest(chunks.py(), bytes)
+                self.spec($($($arg),+)?)?.digest_chunks(chunks)
             }
 
             /// Return an incremental hasher.
@@ -312,6 +326,24 @@ macro_rules! fixed_digest {
                 $($($(#[$arg_meta])* $arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<$crate::hash::template::Hasher> {
                 $crate::hash::template::Hasher::new(slf.as_any(), slf.get().spec($($($arg),+)?)?)
+            }
+
+            /// Selector variant name, for example `SHA256`.
+            #[getter]
+            fn name(slf: &::pyo3::Bound<'_, Self>) -> ::pyo3::PyResult<String> {
+                $crate::hash::template::selector_name(slf.as_any())
+            }
+
+            /// Default digest length in bytes.
+            #[getter]
+            fn digest_size(&self) -> ::pyo3::PyResult<usize> {
+                Ok(self.spec($($($default),+)?)?.digest_size)
+            }
+
+            /// Internal block length in bytes.
+            #[getter]
+            fn block_size(&self) -> ::pyo3::PyResult<usize> {
+                Ok(self.spec($($($default),+)?)?.block_size)
             }
         }
 
@@ -349,10 +381,10 @@ macro_rules! fixed_digest_checked {
             name = $python_name,
             module = $python_module,
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(super) enum $name {
             $($variant),+
         }
@@ -363,16 +395,10 @@ macro_rules! fixed_digest_checked {
             #[pyo3(signature = (data, /))]
             fn digest<'py>(
                 &self,
-                data: &::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
-            ) -> ::pyo3::Bound<'py, ::pyo3::types::PyBytes> {
-                use ::pyo3::types::{PyBytes, PyBytesMethods};
-
-                match self {
-                    $(Self::$variant => {
-                        let output = <$backend as ::digest::Digest>::digest(data.as_bytes());
-                        PyBytes::new(data.py(), &output)
-                    }),+
-                }
+                py: ::pyo3::Python<'py>,
+                data: $crate::data::Data<'_>,
+            ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
+                self.spec().digest(py, &data)
             }
 
             /// Hash an iterable of bytes chunks in order and return the digest bytes.
@@ -381,35 +407,39 @@ macro_rules! fixed_digest_checked {
                 &self,
                 chunks: &::pyo3::Bound<'py, ::pyo3::PyAny>,
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                use ::pyo3::types::{PyAnyMethods, PyBytes};
-
-                let bytes = chunks.try_iter()?.map(|chunk| Ok(chunk?.cast_into::<PyBytes>()?));
-                match self {
-                    $(Self::$variant => {
-                        $crate::hash::template::HashSpec::of::<$backend>().digest(chunks.py(), bytes)
-                    }),+
-                }
+                self.spec().digest_chunks(chunks)
             }
 
             /// Return an incremental hasher.
             #[allow(clippy::new_ret_no_self)]
             fn new(slf: &::pyo3::Bound<'_, Self>) -> ::pyo3::PyResult<$crate::hash::template::Hasher> {
-                match slf.get() {
-                    $(Self::$variant => $crate::hash::template::Hasher::new(
-                        slf.as_any(),
-                        $crate::hash::template::HashSpec::with_oid::<$backend>(),
-                    )),+
-                }
+                $crate::hash::template::Hasher::new(slf.as_any(), slf.get().spec())
+            }
+
+            /// Selector variant name.
+            #[getter]
+            fn name(slf: &::pyo3::Bound<'_, Self>) -> ::pyo3::PyResult<String> {
+                $crate::hash::template::selector_name(slf.as_any())
+            }
+
+            /// Digest length in bytes.
+            #[getter]
+            fn digest_size(&self) -> usize {
+                self.spec().digest_size
+            }
+
+            /// Internal block length in bytes.
+            #[getter]
+            fn block_size(&self) -> usize {
+                self.spec().block_size
             }
 
             /// Hash one bytes value and report whether a collision was detected.
             #[pyo3(signature = (data, /))]
-            fn try_digest(&self, data: &::pyo3::Bound<'_, ::pyo3::types::PyBytes>) -> $crate::hash::template::CollisionResult {
-                use ::pyo3::types::PyBytesMethods;
-
+            fn try_digest(&self, py: ::pyo3::Python<'_>, data: $crate::data::Data<'_>) -> $crate::hash::template::CollisionResult {
                 match self {
                     $(Self::$variant => {
-                        $crate::hash::template::CollisionResult::from_output(<$backend as $crate::hash::template::CollisionAware>::try_oneshot(data.as_bytes()))
+                        $crate::hash::template::CollisionResult::from_output(py.detach(|| <$backend as $crate::hash::template::CollisionAware>::try_oneshot(&data)))
                     }),+
                 }
             }
@@ -421,17 +451,26 @@ macro_rules! fixed_digest_checked {
                 chunks: &::pyo3::Bound<'_, ::pyo3::PyAny>,
             ) -> ::pyo3::PyResult<$crate::hash::template::CollisionResult> {
                 use ::digest::Digest;
-                use ::pyo3::types::{PyAnyMethods, PyBytes};
+                use ::pyo3::types::PyAnyMethods;
 
                 match self {
                     $(Self::$variant => {
                         let mut hasher = <$backend as Digest>::new();
                         for chunk in chunks.try_iter()? {
-                            let chunk = chunk?.cast_into::<PyBytes>()?;
-                            hasher.update(::pyo3::types::PyBytesMethods::as_bytes(&chunk));
+                            let chunk = chunk?;
+                            let data: $crate::data::Data<'_> = chunk.extract()?;
+                            chunks.py().detach(|| hasher.update(&*data));
                         }
                         Ok($crate::hash::template::CollisionResult::from_output(<$backend as $crate::hash::template::CollisionAware>::try_finish(hasher)))
                     }),+
+                }
+            }
+        }
+
+        impl $name {
+            fn spec(&self) -> $crate::hash::template::HashSpec {
+                match self {
+                    $(Self::$variant => $crate::hash::template::HashSpec::with_oid::<$backend>()),+
                 }
             }
         }

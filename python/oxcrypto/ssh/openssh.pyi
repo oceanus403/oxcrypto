@@ -1,18 +1,16 @@
-from collections.abc import Mapping, Sequence
-from typing import ClassVar, Literal, final, override
+from collections.abc import Sequence
+from typing import ClassVar, Literal, Never, Self, final, override
 
-from ..signature.dsa import DSAPrivateKey, DSAPublicKey
-from ..signature.ecdsa import ECDSAPrivateKey, ECDSAPublicKey
-from ..signature.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
-from ..signature.rsa import RSAPrivateKey, RSAPublicKey
-
-type PrivateKey = Ed25519PrivateKey | ECDSAPrivateKey | RSAPrivateKey | DSAPrivateKey
-type PublicKey = Ed25519PublicKey | ECDSAPublicKey | RSAPublicKey | DSAPublicKey
+from ..signature.ecdsa import ECDSAPrivateKey
+from ..signature.ed25519 import Ed25519PrivateKey
+from ..signature.rsa import RSAPrivateKey
+from ._types import PrivateKey, PublicKey
 
 @final
 class OPENSSH:
     OPENSSH: ClassVar[OPENSSH]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def load_private_key(
         self, data: bytes, /, *, password: bytes | None = None
     ) -> PrivateKey: ...
@@ -44,13 +42,14 @@ class OPENSSH:
         cert_type: Literal["user", "host"] = "user",
         serial: int = 0,
         key_id: str = "",
-        critical_options: Mapping[str, str] | None = None,
-        extensions: Mapping[str, str] | None = None,
+        critical_options: dict[str, str] | None = None,
+        extensions: dict[str, str] | None = None,
         comment: str = "",
     ) -> Certificate: ...
 
 @final
 class AuthorizedKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def options(self) -> list[str]: ...
     @property
@@ -59,10 +58,12 @@ class AuthorizedKey:
     def comment(self) -> str: ...
     def public_key(self) -> PublicKey: ...
     @override
-    def __eq__(self, other: object) -> bool: ...
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]
 
 @final
 class KnownHost:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def marker(self) -> Literal["@cert-authority", "@revoked"] | None: ...
     @property
@@ -75,10 +76,12 @@ class KnownHost:
     def comment(self) -> str: ...
     def public_key(self) -> PublicKey: ...
     @override
-    def __eq__(self, other: object) -> bool: ...
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]
 
 @final
 class Certificate:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def algorithm(self) -> str: ...
     @property
@@ -108,4 +111,5 @@ class Certificate:
     ) -> bool: ...
     def to_bytes(self) -> bytes: ...
     @override
-    def __eq__(self, other: object) -> bool: ...
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]

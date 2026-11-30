@@ -8,6 +8,7 @@ use pyo3::types::{PyBytes, PyString};
 use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
 
+use crate::secret::SecretBytes;
 use crate::signature::template::os_error;
 
 /// BIP-39 mnemonic wordlists.
@@ -16,9 +17,10 @@ use crate::signature::template::os_error;
     module = "oxcrypto.hd.bip39",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Bip39 {
     English,
     ChineseSimplified,
@@ -192,6 +194,12 @@ impl Mnemonic {
     #[pyo3(signature = (*, passphrase = ""))]
     fn to_seed<'py>(&self, py: Python<'py>, passphrase: &str) -> Bound<'py, PyBytes> {
         PyBytes::new(py, self.seed(py, passphrase).as_slice())
+    }
+
+    /// Derive the seed as `SecretBytes`.
+    #[pyo3(signature = (*, passphrase = ""))]
+    fn to_seed_secret(&self, py: Python<'_>, passphrase: &str) -> SecretBytes {
+        SecretBytes(Zeroizing::new(self.seed(py, passphrase).to_vec()))
     }
 
     /// Compare in constant time.

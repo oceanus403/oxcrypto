@@ -57,7 +57,7 @@ The recipient uses `recipient.decapsulate_secret(ciphertext)` and the same
 HKDF parameters to derive its copy of the key. For Diffie–Hellman, use
 `exchange_secret(peer)` in place of encapsulation.
 
-## Accept KEM keys in a typed API
+## Write functions that accept any KEM key
 
 Use `EncapsulationKey` for functions that send to a public key and
 `DecapsulationKey` for functions that receive with a private key.

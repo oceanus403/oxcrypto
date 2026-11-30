@@ -178,8 +178,8 @@ fn kw_unwrap(kek: &[u8], wrapped: &[u8]) -> PyResult<Zeroizing<Vec<u8>>> {
 }
 
 /// JWE content encryption algorithms (RFC 7518 §5).
-#[pyclass(name = "JWE_ENC", module = "oxcrypto.jose.jwe", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "JWE_ENC", module = "oxcrypto.jose.jwe", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Enc {
     #[pyo3(name = "A128CBC_HS256")]
     A128CbcHs256,
@@ -292,8 +292,8 @@ impl Enc {
 macro_rules! jwe_algorithms {
     ($($variant:ident = $name:literal, $alg:literal;)+) => {
         /// JWE key management algorithms (RFC 7518 §4 and RFC 8037 §3.2), compact serialization.
-        #[pyclass(name = "JWE", module = "oxcrypto.jose.jwe", frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[pyclass(name = "JWE", module = "oxcrypto.jose.jwe", frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum Jwe {
             $(#[pyo3(name = $name)] $variant),+
         }

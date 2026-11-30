@@ -66,11 +66,9 @@ def test_invalid_parameters():
         FN_DSA.FN_DSA_512.load_private_bytes(key.to_bytes()[:-1])
     with pytest.raises(ValueError):
         FN_DSA.FN_DSA_512.load_public_bytes(b"\x00" * 897)
-    for operation in (key.to_der, key.to_pem, key.public_key().to_der):
-        with pytest.raises(ValueError):
-            operation()
-    with pytest.raises(ValueError):
-        FN_DSA.FN_DSA_512.load_public_der(b"\x30\x00")
+    for owner in (key, key.public_key()):
+        assert not hasattr(owner, "to_der")
+        assert not hasattr(owner, "to_pem")
 
 
 def test_types():

@@ -14,9 +14,10 @@ use super::template::{invalid, os_error};
     module = "oxcrypto.signature.schnorr",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Schnorr {
     /// BIP 340 Schnorr signatures over secp256k1.
     Bip340,
@@ -76,7 +77,7 @@ impl SchnorrPrivateKey {
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        message: &[u8],
+        message: crate::data::Data<'_>,
         aux_rand: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let mut aux = Zeroizing::new([0u8; 32]);
@@ -86,7 +87,7 @@ impl SchnorrPrivateKey {
             None => getrandom::fill(aux.as_mut_slice()).map_err(os_error)?,
         }
         let signature = py
-            .detach(|| self.0.sign_raw(message, &aux))
+            .detach(|| self.0.sign_raw(&message, &aux))
             .map_err(invalid("signing failed"))?;
         Ok(PyBytes::new(py, &signature.to_bytes()))
     }
@@ -129,14 +130,18 @@ impl SchnorrPublicKey {
 
     /// Verify a 64-byte signature over a message.
     #[pyo3(signature = (signature, message, /))]
-    fn verify(&self, py: Python<'_>, signature: &[u8], message: &[u8]) -> bool {
+    fn verify(&self, py: Python<'_>, signature: &[u8], message: crate::data::Data<'_>) -> bool {
         Signature::try_from(signature)
-            .is_ok_and(|signature| py.detach(|| self.0.verify_raw(message, &signature).is_ok()))
+            .is_ok_and(|signature| py.detach(|| self.0.verify_raw(&message, &signature).is_ok()))
     }
 
     /// Return the 32-byte x-only public key.
     fn to_bytes(&self) -> Vec<u8> {
         self.0.to_bytes().to_vec()
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.to_bytes())
     }
 
     fn __repr__(&self) -> &'static str {

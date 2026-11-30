@@ -22,8 +22,8 @@ const STANZA_TAG: &str = "X25519";
 const STANZA_LABEL: &[u8] = b"age-encryption.org/v1/X25519";
 
 /// age file encryption (age-encryption.org/v1) with X25519 recipients.
-#[pyclass(name = "AGE", module = "oxcrypto.age.x25519", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "AGE", module = "oxcrypto.age.x25519", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "X25519")]
     X25519,

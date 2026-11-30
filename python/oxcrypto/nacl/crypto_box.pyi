@@ -1,19 +1,30 @@
-from typing import ClassVar, final
+from collections.abc import Buffer
+from typing import ClassVar, Never, Self, final, override
 
 @final
 class CryptoBoxPrivateKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     def public_key(self) -> CryptoBoxPublicKey: ...
     def to_bytes(self) -> bytes: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]
 
 @final
 class CryptoBoxPublicKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     def to_bytes(self) -> bytes: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    @override
+    def __hash__(self) -> int: ...
 
 @final
 class CRYPTO_BOX:
     XSALSA20POLY1305: ClassVar[CRYPTO_BOX]
     XCHACHA20POLY1305: ClassVar[CRYPTO_BOX]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def generate(self) -> CryptoBoxPrivateKey: ...
     def load_private_bytes(self, data: bytes, /) -> CryptoBoxPrivateKey: ...
     def load_public_bytes(self, data: bytes, /) -> CryptoBoxPublicKey: ...
@@ -22,7 +33,7 @@ class CRYPTO_BOX:
         private_key: CryptoBoxPrivateKey,
         public_key: CryptoBoxPublicKey,
         nonce: bytes,
-        plaintext: bytes,
+        plaintext: Buffer,
         /,
     ) -> bytes: ...
     def decrypt(
@@ -30,12 +41,12 @@ class CRYPTO_BOX:
         private_key: CryptoBoxPrivateKey,
         public_key: CryptoBoxPublicKey,
         nonce: bytes,
-        ciphertext: bytes,
+        ciphertext: Buffer,
         /,
     ) -> bytes: ...
     def encrypt_sealed(
-        self, public_key: CryptoBoxPublicKey, plaintext: bytes, /
+        self, public_key: CryptoBoxPublicKey, plaintext: Buffer, /
     ) -> bytes: ...
     def decrypt_sealed(
-        self, private_key: CryptoBoxPrivateKey, ciphertext: bytes, /
+        self, private_key: CryptoBoxPrivateKey, ciphertext: Buffer, /
     ) -> bytes: ...

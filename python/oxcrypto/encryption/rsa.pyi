@@ -1,49 +1,22 @@
-from typing import ClassVar, Literal, final
+from typing import ClassVar, Never, Self, final
 
-from oxcrypto.signature.rsa import RSAPrivateKey, RSAPublicKey
+from oxcrypto.signature.rsa import RSA, RSAPrivateKey, RSAPublicKey
 
-__all__ = ["RSA", "RSAPrivateKey", "RSAPublicKey"]
+__all__ = ["RSA", "RSAES", "RSAPrivateKey", "RSAPublicKey"]
 
 @final
-class RSA:
-    OAEP_SHA1: ClassVar[RSA]
-    OAEP_SHA224: ClassVar[RSA]
-    OAEP_SHA256: ClassVar[RSA]
-    OAEP_SHA384: ClassVar[RSA]
-    OAEP_SHA512: ClassVar[RSA]
-    OAEP_SHA512_224: ClassVar[RSA]
-    OAEP_SHA512_256: ClassVar[RSA]
-    OAEP_SHA3_224: ClassVar[RSA]
-    OAEP_SHA3_256: ClassVar[RSA]
-    OAEP_SHA3_384: ClassVar[RSA]
-    OAEP_SHA3_512: ClassVar[RSA]
-    PKCS1V15: ClassVar[RSA]
+class RSAES:
+    OAEP_SHA1: ClassVar[RSAES]
+    OAEP_SHA224: ClassVar[RSAES]
+    OAEP_SHA256: ClassVar[RSAES]
+    OAEP_SHA384: ClassVar[RSAES]
+    OAEP_SHA512: ClassVar[RSAES]
+    OAEP_SHA512_224: ClassVar[RSAES]
+    OAEP_SHA512_256: ClassVar[RSAES]
+    OAEP_SHA3_224: ClassVar[RSAES]
+    OAEP_SHA3_256: ClassVar[RSAES]
+    OAEP_SHA3_384: ClassVar[RSAES]
+    OAEP_SHA3_512: ClassVar[RSAES]
+    PKCS1V15: ClassVar[RSAES]
 
-    @staticmethod
-    def generate(
-        *, bits: int = 3072, public_exponent: int = 65537
-    ) -> RSAPrivateKey: ...
-    @staticmethod
-    def load_private_der(
-        data: bytes,
-        /,
-        *,
-        format: Literal["pkcs8", "pkcs1"] = "pkcs8",
-        password: bytes | None = None,
-    ) -> RSAPrivateKey: ...
-    @staticmethod
-    def load_private_pem(
-        data: bytes,
-        /,
-        *,
-        format: Literal["pkcs8", "pkcs1"] = "pkcs8",
-        password: bytes | None = None,
-    ) -> RSAPrivateKey: ...
-    @staticmethod
-    def load_public_der(
-        data: bytes, /, *, format: Literal["spki", "pkcs1"] = "spki"
-    ) -> RSAPublicKey: ...
-    @staticmethod
-    def load_public_pem(
-        data: bytes, /, *, format: Literal["spki", "pkcs1"] = "spki"
-    ) -> RSAPublicKey: ...
+    def __new__(cls, _: Never, /) -> Self: ...

@@ -1,6 +1,8 @@
+from collections.abc import Sequence
 from typing import Any
 
-from .jws import JWS, SigningKey, VerifyingKey
+from ._types import SigningKey, VerifyingKey
+from .jws import JWS
 
 def encode(
     claims: dict[str, Any],
@@ -21,5 +23,5 @@ def decode(
     subject: str | None = None,
     leeway: float = 0.0,
     now: float | None = None,
-    required: list[str] = ...,
+    required: Sequence[str] = ...,
 ) -> dict[str, Any]: ...

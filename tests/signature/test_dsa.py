@@ -6,6 +6,9 @@ import pickle
 from pathlib import Path
 
 import pytest
+from oxcrypto.hash.sha1 import SHA1
+from oxcrypto.hash.sha2 import SHA2
+from oxcrypto.hash.sha3 import SHA3
 from oxcrypto.signature.dsa import DSA, DSAPrivateKey, DSAPublicKey
 
 # Vectors: Wycheproof (C2SP/wycheproof testvectors_v1) dsa_*_test.json, DER signatures;
@@ -32,6 +35,11 @@ HASHES = {
 }
 
 
+def selector(name):
+    family = SHA3 if name.startswith("SHA3_") else SHA1 if name == "SHA1" else SHA2
+    return getattr(family, name)
+
+
 @pytest.fixture(scope="module")
 def key():
     return DSA.load_private_der(
@@ -43,7 +51,7 @@ def key():
     "group", DATA["verify"], ids=lambda g: f"{g['variant']}-{g['source'][-30:]}"
 )
 def test_wycheproof_verify(group):
-    algorithm = getattr(DSA, group["variant"])
+    algorithm = selector(group["variant"])
     public_key = DSA.load_public_der(bytes.fromhex(group["public_key_der_hex"]))
     for test in group["tests"]:
         message = bytes.fromhex(test["msg_hex"])
@@ -61,7 +69,7 @@ def test_wycheproof_verify(group):
 
 @pytest.mark.parametrize("test", DATA["sign"]["tests"], ids=lambda t: t["variant"])
 def test_rfc6979(test):
-    algorithm = getattr(DSA, test["variant"])
+    algorithm = selector(test["variant"])
     private_key = DSA.load_private_der(bytes.fromhex(test["private_key_pkcs8_hex"]))
     message = bytes.fromhex(test["msg_hex"])
     signature = bytes.fromhex(test["sig_hex"])
@@ -73,7 +81,7 @@ def test_rfc6979(test):
 
 @pytest.mark.parametrize("variant", list(HASHES))
 def test_round_trip(key, variant):
-    algorithm = getattr(DSA, variant)
+    algorithm = selector(variant)
     public_key = key.public_key()
     signature = key.sign(b"message", hash=algorithm)
     assert signature == key.sign(b"message", hash=algorithm)
@@ -91,8 +99,8 @@ def test_round_trip(key, variant):
 
 def test_generate():
     key = DSA.generate(l=2048, n=224)
-    signature = key.sign(b"message", hash=DSA.SHA224)
-    assert key.public_key().verify(signature, b"message", hash=DSA.SHA224)
+    signature = key.sign(b"message", hash=SHA2.SHA224)
+    assert key.public_key().verify(signature, b"message", hash=SHA2.SHA224)
     for l, n in ((1024, 160), (2048, 160), (3072, 224), (4096, 256), (-1, 256)):
         with pytest.raises(ValueError):
             DSA.generate(l=l, n=n)
@@ -183,7 +191,9 @@ def test_narrow_generator(key):
     narrow = tlv(0x30, oid + tlv(0x30, integer(p) + integer(q) + integer(4)))
     y = integer(pow(2, (p - 1) // q, p))
     public_key = DSA.load_public_der(tlv(0x30, narrow + tlv(0x03, b"\0" + y)))
-    assert not public_key.verify(key.sign(b"m", hash=DSA.SHA256), b"m", hash=DSA.SHA256)
+    assert not public_key.verify(
+        key.sign(b"m", hash=SHA2.SHA256), b"m", hash=SHA2.SHA256
+    )
     _, _, private = elements(key.to_der())
     public = tlv(0x81, b"\0" + y)
     with pytest.raises(ValueError):
@@ -257,14 +267,12 @@ def test_key_objects(key):
     assert public_key != other.public_key()
     with pytest.raises(TypeError):
         hash(key)
-    for value in (key, public_key):
+    for operation in (copy.copy, pickle.dumps):
         with pytest.raises(TypeError):
-            copy.copy(value)
+            operation(key)
+    for bad in ("text", None):
         with pytest.raises(TypeError):
-            pickle.dumps(value)
-    for bad in ("text", bytearray(b"m"), None):
-        with pytest.raises(TypeError):
-            key.sign(bad, hash=DSA.SHA256)
+            key.sign(bad, hash=SHA2.SHA256)
     with pytest.raises(TypeError):
         key.sign(b"m", hash=public_key)
-    assert DSA.SHA256 != DSA.SHA224
+    assert SHA2.SHA256 != SHA2.SHA224

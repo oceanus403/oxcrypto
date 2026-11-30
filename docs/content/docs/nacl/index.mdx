@@ -15,8 +15,8 @@ formats match libsodium: a 16-byte Poly1305 tag followed by the ciphertext,
 
 Choose a variant on the selector, then pass keys, a nonce and data.
 
-Wrong key or nonce lengths raise `ValueError`. Inputs that are not `bytes` or
-the expected key class raise `TypeError`. A failed tag check raises
+Wrong key or nonce lengths raise `ValueError`. Inputs of the
+wrong type raise `TypeError`. A failed tag check raises
 `oxcrypto.InvalidTag`. Private keys are generated from the operating system
 CSPRNG, are never shown in `repr`, and cannot be copied or pickled.
 

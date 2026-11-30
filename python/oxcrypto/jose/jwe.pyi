@@ -1,4 +1,4 @@
-from typing import Any, ClassVar, final
+from typing import Any, ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -7,10 +7,10 @@ from ..exchange.x448 import X448PrivateKey, X448PublicKey
 from ..exchange.x25519 import X25519PrivateKey, X25519PublicKey
 from ..signature.rsa import RSAPrivateKey, RSAPublicKey
 
-type EncryptionKey = (
+type _EncryptionKey = (
     bytes | SecretBytes | RSAPublicKey | ECDHPublicKey | X25519PublicKey | X448PublicKey
 )
-type DecryptionKey = (
+type _DecryptionKey = (
     bytes
     | SecretBytes
     | RSAPrivateKey
@@ -27,6 +27,8 @@ class JWE_ENC:
     A128GCM: ClassVar[JWE_ENC]
     A192GCM: ClassVar[JWE_ENC]
     A256GCM: ClassVar[JWE_ENC]
+
+    def __new__(cls, _: Never, /) -> Self: ...
 
 @final
 class JWE:
@@ -48,17 +50,18 @@ class JWE:
     PBES2_HS384_A192KW: ClassVar[JWE]
     PBES2_HS512_A256KW: ClassVar[JWE]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def name(self) -> str: ...
     def encrypt(
         self,
         plaintext: bytes,
-        key: EncryptionKey,
+        key: _EncryptionKey,
         /,
         *,
         enc: JWE_ENC,
         header: dict[str, Any] | None = None,
     ) -> str: ...
-    def decrypt(self, token: str, key: DecryptionKey, /, *, enc: JWE_ENC) -> bytes: ...
+    def decrypt(self, token: str, key: _DecryptionKey, /, *, enc: JWE_ENC) -> bytes: ...
 
 def unverified_header(token: str, /) -> dict[str, Any]: ...

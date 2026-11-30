@@ -9,7 +9,7 @@ use sha2::{Digest, Sha256, Sha384, Sha512};
 use crate::signature::ecdsa::{Ecdsa, EcdsaPrivateKey, EcdsaPublicKey};
 use crate::signature::rsa::{Padding, RsaPrivateKey, RsaPublicKey, sign_hashed, verify_hashed};
 use crate::signature::template::HashKind;
-use crate::signature::{ed448, ed25519};
+use crate::signature::{ed448, ed25519, ml_dsa};
 
 #[derive(Clone, Copy, PartialEq)]
 pub(crate) enum Hash {
@@ -25,6 +25,7 @@ pub(crate) enum Sig {
     Pss(Hash),
     Ecdsa(Hash),
     EdDsa,
+    MlDsa(ml_dsa::Variant),
 }
 
 fn wrong_key(alg: &str, expected: &str) -> PyErr {
@@ -106,6 +107,16 @@ fn rsa_size(alg: &str, bits: usize) -> PyResult<()> {
     Ok(())
 }
 
+fn ml_dsa_variant(alg: &str, expected: ml_dsa::Variant, found: ml_dsa::Variant) -> PyResult<()> {
+    if expected != found {
+        return Err(PyValueError::new_err(format!(
+            "{alg} requires an {} key",
+            expected.alg()
+        )));
+    }
+    Ok(())
+}
+
 fn rsa_padding(sig: Sig) -> Padding {
     match sig {
         Sig::Pss(_) => Padding::Pss,
@@ -166,7 +177,7 @@ impl Sig {
                             "{alg} requires a pure Ed25519 key"
                         )));
                     }
-                    Ok(key.sign(py, data, None)?.as_bytes().to_vec())
+                    Ok(key.sign(py, data.into(), None)?.as_bytes().to_vec())
                 } else if let Ok(key) = key.cast::<ed448::PrivateKey>() {
                     let key = key.get();
                     if key.variant != ed448::Variant::Pure {
@@ -174,10 +185,18 @@ impl Sig {
                             "{alg} requires a pure Ed448 key"
                         )));
                     }
-                    Ok(key.sign(py, data, None)?.as_bytes().to_vec())
+                    Ok(key.sign(py, data.into(), None)?.as_bytes().to_vec())
                 } else {
                     Err(wrong_key(alg, "an Ed25519PrivateKey or Ed448PrivateKey"))
                 }
+            }
+            Self::MlDsa(variant) => {
+                let key = key
+                    .cast::<ml_dsa::PrivateKey>()
+                    .map_err(|_| wrong_key(alg, "an MLDSAPrivateKey"))?
+                    .get();
+                ml_dsa_variant(alg, variant, key.variant())?;
+                py.detach(|| key.state().sign(data, b"", false))
             }
         }
     }
@@ -264,7 +283,7 @@ impl Sig {
                             "{alg} requires a pure Ed25519 key"
                         )));
                     }
-                    Ok(!signature.is_empty() && key.verify(py, signature, data, None)?)
+                    Ok(!signature.is_empty() && key.verify(py, signature, data.into(), None)?)
                 } else if let Ok(key) = key.cast::<ed448::PublicKey>() {
                     let key = key.get();
                     if key.variant != ed448::Variant::Pure {
@@ -272,10 +291,18 @@ impl Sig {
                             "{alg} requires a pure Ed448 key"
                         )));
                     }
-                    Ok(!signature.is_empty() && key.verify(py, signature, data, None)?)
+                    Ok(!signature.is_empty() && key.verify(py, signature, data.into(), None)?)
                 } else {
                     Err(wrong_key(alg, "an Ed25519PublicKey or Ed448PublicKey"))
                 }
+            }
+            Self::MlDsa(variant) => {
+                let key = key
+                    .cast::<ml_dsa::PublicKey>()
+                    .map_err(|_| wrong_key(alg, "an MLDSAPublicKey"))?
+                    .get();
+                ml_dsa_variant(alg, variant, key.variant())?;
+                Ok(py.detach(|| key.state().verify(signature, data, b"")))
             }
         }
     }

@@ -17,8 +17,8 @@ type Object = Box<dyn Any + Send + Sync>;
 type Packages<'a> = [(u16, &'a [u8])];
 type Secrets = Vec<(u16, Zeroizing<Vec<u8>>)>;
 
-#[pyclass(name = "FROST", module = "oxcrypto.threshold.frost", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "FROST", module = "oxcrypto.threshold.frost", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Suite {
     #[pyo3(name = "ED25519")]
     Ed25519,
@@ -382,7 +382,7 @@ impl Suite {
     }
 }
 
-#[pyclass(name = "FrostKeyPackage", module = "oxcrypto.threshold.frost", frozen)]
+#[pyclass(name = "FROSTKeyPackage", module = "oxcrypto.threshold.frost", frozen)]
 pub(super) struct KeyPackageObject {
     suite: Suite,
     inner: Object,
@@ -433,7 +433,7 @@ impl KeyPackageObject {
 
     fn __repr__(&self) -> PyResult<String> {
         Ok(format!(
-            "FrostKeyPackage(algorithm={}, identifier={})",
+            "FROSTKeyPackage(algorithm={}, identifier={})",
             self.suite.name(),
             self.identifier()?
         ))
@@ -441,7 +441,7 @@ impl KeyPackageObject {
 }
 
 #[pyclass(
-    name = "FrostPublicKeyPackage",
+    name = "FROSTPublicKeyPackage",
     module = "oxcrypto.threshold.frost",
     frozen
 )]
@@ -488,12 +488,12 @@ impl PublicKeyPackageObject {
     }
 
     fn __repr__(&self) -> String {
-        format!("FrostPublicKeyPackage(algorithm={})", self.suite.name())
+        format!("FROSTPublicKeyPackage(algorithm={})", self.suite.name())
     }
 }
 
 #[pyclass(
-    name = "FrostSigningNonces",
+    name = "FROSTSigningNonces",
     module = "oxcrypto.threshold.frost",
     frozen
 )]
@@ -521,11 +521,11 @@ impl SigningNoncesObject {
     }
 
     fn __repr__(&self) -> String {
-        format!("FrostSigningNonces(algorithm={})", self.suite.name())
+        format!("FROSTSigningNonces(algorithm={})", self.suite.name())
     }
 }
 
-#[pyclass(name = "FrostDkgRound1", module = "oxcrypto.threshold.frost", frozen)]
+#[pyclass(name = "FROSTDKGRound1", module = "oxcrypto.threshold.frost", frozen)]
 pub(super) struct DkgRound1 {
     suite: Suite,
     inner: Mutex<Option<Object>>,
@@ -557,11 +557,11 @@ impl DkgRound1 {
     }
 
     fn __repr__(&self) -> String {
-        format!("FrostDkgRound1(algorithm={})", self.suite.name())
+        format!("FROSTDKGRound1(algorithm={})", self.suite.name())
     }
 }
 
-#[pyclass(name = "FrostDkgRound2", module = "oxcrypto.threshold.frost", frozen)]
+#[pyclass(name = "FROSTDKGRound2", module = "oxcrypto.threshold.frost", frozen)]
 pub(super) struct DkgRound2 {
     suite: Suite,
     inner: Mutex<Option<Object>>,
@@ -603,6 +603,6 @@ impl DkgRound2 {
     }
 
     fn __repr__(&self) -> String {
-        format!("FrostDkgRound2(algorithm={})", self.suite.name())
+        format!("FROSTDKGRound2(algorithm={})", self.suite.name())
     }
 }

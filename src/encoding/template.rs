@@ -43,10 +43,10 @@ macro_rules! rfc4648_encoding {
             name = $python_name,
             module = $python_module,
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(super) enum $name {
             $($(#[$variant_meta])* $variant),+
         }

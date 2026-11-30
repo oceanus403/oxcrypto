@@ -1,9 +1,10 @@
-from typing import ClassVar, Literal, final
+from typing import ClassVar, Literal, Never, Self, final
 
 @final
 class PEM:
     RFC7468: ClassVar[PEM]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def encode(
         self,
         data: bytes,

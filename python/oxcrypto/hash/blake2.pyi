@@ -1,5 +1,5 @@
-from collections.abc import Iterable
-from typing import ClassVar, final
+from collections.abc import Buffer, Iterable
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto.hash import Hasher
 
@@ -15,9 +15,16 @@ class BLAKE2:
     BLAKE2BP: ClassVar[BLAKE2]
     BLAKE2SP: ClassVar[BLAKE2]
 
+    def __new__(cls, _: Never, /) -> Self: ...
+    @property
+    def name(self) -> str: ...
+    @property
+    def digest_size(self) -> int: ...
+    @property
+    def block_size(self) -> int: ...
     def digest(
         self,
-        data: bytes,
+        data: Buffer,
         /,
         *,
         digest_size: int | None = None,
@@ -27,7 +34,7 @@ class BLAKE2:
     ) -> bytes: ...
     def digest_chunks(
         self,
-        chunks: Iterable[bytes],
+        chunks: Iterable[Buffer],
         /,
         *,
         digest_size: int | None = None,

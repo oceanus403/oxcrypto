@@ -71,9 +71,10 @@ macro_rules! with_public {
     name = "BLIND_RSA",
     module = "oxcrypto.signature.blind_rsa",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "SHA384_PSS_RANDOMIZED")]
     PssRandomized,
@@ -266,8 +267,8 @@ impl PublicKey {
 
     /// Blind `message` for the signer; returns the single-use client state.
     #[pyo3(signature = (message, /))]
-    fn blind(&self, message: &[u8]) -> PyResult<Blinding> {
-        let result = with_public!(self.variant, self.key, |pk| pk.blind(&mut rng(), message))
+    fn blind(&self, message: crate::data::Data<'_>) -> PyResult<Blinding> {
+        let result = with_public!(self.variant, self.key, |pk| pk.blind(&mut rng(), &message))
             .map_err(err)?;
         Ok(Blinding {
             variant: self.variant,
@@ -284,7 +285,7 @@ impl PublicKey {
     fn verify(
         &self,
         signature: &[u8],
-        message: &[u8],
+        message: crate::data::Data<'_>,
         randomizer: Option<&[u8]>,
     ) -> PyResult<bool> {
         let randomizer = match (self.variant.randomized(), randomizer) {
@@ -336,6 +337,11 @@ impl PublicKey {
             _ => return Err(PyValueError::new_err("format must be 'spki' or 'pkcs1'")),
         }?;
         Ok(PyBytes::new(py, pem.as_bytes()))
+    }
+
+    fn __hash__(&self) -> PyResult<u64> {
+        let der = self.key.to_pkcs1_der().map_err(encoding_err)?;
+        Ok(crate::signature::template::key_hash(der.as_bytes()))
     }
 
     fn __repr__(&self) -> String {

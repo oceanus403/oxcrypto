@@ -2,11 +2,11 @@
 
 <h1>oxcrypto</h1>
 
-<p><strong>Rust-native cryptographic infrastructure for Python</strong></p>
+<p><strong>Rust-based cryptographic infrastructure for Python</strong></p>
 
 <p>
 Established Rust implementations, led by <a href="https://github.com/RustCrypto">RustCrypto</a>,<br>
-under one consistent Python API.
+under one Python API.
 </p>
 
 <p>

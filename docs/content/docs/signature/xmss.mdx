@@ -39,8 +39,8 @@ signatures are left; once it reaches 0, `sign` raises `ValueError`.
   `fsync`ed) before you use a signature.
   If the process stops after you use a signature but before the new state is
   stored, reloading the old state reuses an index.
-- Never load the same state into two objects or two processes. Keys cannot be
-  copied or pickled.
+- Never load the same state into two objects or two processes. Private keys
+  cannot be copied or pickled.
 - After the last signature, the crate wipes the key material from the state.
   `public_key()` still works on the object that signed, but raises
   `ValueError` on an exhausted key loaded from bytes.

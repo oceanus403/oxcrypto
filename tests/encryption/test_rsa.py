@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 from oxcrypto import InvalidTag
-from oxcrypto.encryption.rsa import RSA, RSAPrivateKey, RSAPublicKey
+from oxcrypto.encryption.rsa import RSA, RSAES, RSAPrivateKey, RSAPublicKey
 from oxcrypto.signature import rsa as signature_rsa
 
 # Vectors: Wycheproof (C2SP/wycheproof testvectors_v1) rsa_oaep_* and rsa_pkcs1_2048;
@@ -18,7 +18,7 @@ DATA = json.loads(
         Path(__file__).resolve().parents[1] / "data" / "encryption" / "rsa.json"
     ).read_text(encoding="utf-8")
 )
-OAEP = [name for name in dir(RSA) if name.startswith("OAEP_")]
+OAEP = [name for name in dir(RSAES) if name.startswith("OAEP_")]
 
 
 @pytest.fixture(scope="module")
@@ -30,10 +30,12 @@ def key():
     "group", DATA, ids=lambda g: f"{g['variant']}-{g['source'][-45:]}"
 )
 def test_wycheproof_decrypt(group):
-    algorithm = getattr(RSA, group["variant"])
+    algorithm = getattr(RSAES, group["variant"])
     private_key = RSA.load_private_der(bytes.fromhex(group["private_key_pkcs8_hex"]))
     mgf1 = (
-        {"mgf1_hash": getattr(RSA, group["mgf1_hash"])} if "mgf1_hash" in group else {}
+        {"mgf1_hash": getattr(RSAES, group["mgf1_hash"])}
+        if "mgf1_hash" in group
+        else {}
     )
     for test in group["tests"]:
         ciphertext = bytes.fromhex(test["ct_hex"])
@@ -63,20 +65,22 @@ def test_wycheproof_decrypt(group):
 
 @pytest.mark.parametrize("variant", OAEP)
 def test_oaep_round_trip(key, variant):
-    algorithm = getattr(RSA, variant)
+    algorithm = getattr(RSAES, variant)
     public_key = key.public_key()
     ciphertext = public_key.encrypt(b"message", scheme=algorithm)
     assert len(ciphertext) == 256
     assert ciphertext != public_key.encrypt(b"message", scheme=algorithm)
     assert key.decrypt(ciphertext, scheme=algorithm) == b"message"
     labelled = public_key.encrypt(
-        b"", scheme=algorithm, label=b"label", mgf1_hash=RSA.OAEP_SHA1
+        b"", scheme=algorithm, label=b"label", mgf1_hash=RSAES.OAEP_SHA1
     )
     assert (
-        key.decrypt(labelled, scheme=algorithm, label=b"label", mgf1_hash=RSA.OAEP_SHA1)
+        key.decrypt(
+            labelled, scheme=algorithm, label=b"label", mgf1_hash=RSAES.OAEP_SHA1
+        )
         == b""
     )
-    wrong = [{}, {"label": b"other", "mgf1_hash": RSA.OAEP_SHA1}]
+    wrong = [{}, {"label": b"other", "mgf1_hash": RSAES.OAEP_SHA1}]
     if variant != "OAEP_SHA1":
         wrong.append({"label": b"label"})
     for options in wrong:
@@ -90,35 +94,36 @@ def test_oaep_message_limit(key):
     message = bytes(limit)
     assert (
         key.decrypt(
-            public_key.encrypt(message, scheme=RSA.OAEP_SHA256), scheme=RSA.OAEP_SHA256
+            public_key.encrypt(message, scheme=RSAES.OAEP_SHA256),
+            scheme=RSAES.OAEP_SHA256,
         )
         == message
     )
     with pytest.raises(ValueError):
-        public_key.encrypt(message + b"\x00", scheme=RSA.OAEP_SHA256)
+        public_key.encrypt(message + b"\x00", scheme=RSAES.OAEP_SHA256)
 
 
 def test_pkcs1v15(key):
     public_key = key.public_key()
-    ciphertext = public_key.encrypt(b"message", scheme=RSA.PKCS1V15)
-    assert key.decrypt(ciphertext, scheme=RSA.PKCS1V15) == b"message"
+    ciphertext = public_key.encrypt(b"message", scheme=RSAES.PKCS1V15)
+    assert key.decrypt(ciphertext, scheme=RSAES.PKCS1V15) == b"message"
     with pytest.raises(ValueError):
-        public_key.encrypt(bytes(256 - 10), scheme=RSA.PKCS1V15)
+        public_key.encrypt(bytes(256 - 10), scheme=RSAES.PKCS1V15)
     corrupted = bytes([ciphertext[0] ^ 1]) + ciphertext[1:]
-    assert key.decrypt(corrupted, scheme=RSA.PKCS1V15) == key.decrypt(
-        corrupted, scheme=RSA.PKCS1V15
+    assert key.decrypt(corrupted, scheme=RSAES.PKCS1V15) == key.decrypt(
+        corrupted, scheme=RSAES.PKCS1V15
     )
-    for options in ({"label": b"l"}, {"mgf1_hash": RSA.OAEP_SHA256}):
+    for options in ({"label": b"l"}, {"mgf1_hash": RSAES.OAEP_SHA256}):
         with pytest.raises(ValueError):
-            public_key.encrypt(b"m", scheme=RSA.PKCS1V15, **options)
+            public_key.encrypt(b"m", scheme=RSAES.PKCS1V15, **options)
         with pytest.raises(ValueError):
-            key.decrypt(ciphertext, scheme=RSA.PKCS1V15, **options)
+            key.decrypt(ciphertext, scheme=RSAES.PKCS1V15, **options)
     with pytest.raises(ValueError):
-        public_key.encrypt(b"m", scheme=RSA.OAEP_SHA256, mgf1_hash=RSA.PKCS1V15)
+        public_key.encrypt(b"m", scheme=RSAES.OAEP_SHA256, mgf1_hash=RSAES.PKCS1V15)
 
 
 def test_invalid_ciphertexts(key):
-    for algorithm in (RSA.OAEP_SHA256, RSA.PKCS1V15):
+    for algorithm in (RSAES.OAEP_SHA256, RSAES.PKCS1V15):
         for bad in (b"", bytes(255), bytes(257), b"\xff" * 256):
             with pytest.raises(InvalidTag):
                 key.decrypt(bad, scheme=algorithm)
@@ -127,27 +132,24 @@ def test_invalid_ciphertexts(key):
 def test_shares_key_objects(key):
     assert RSAPrivateKey is signature_rsa.RSAPrivateKey
     assert RSAPublicKey is signature_rsa.RSAPublicKey
-    loaded = signature_rsa.RSA.load_private_pem(key.to_pem())
-    assert RSA.load_private_pem(key.to_pem()) == loaded
-    assert RSA.load_public_der(
-        key.public_key().to_der(format="pkcs1"), format="pkcs1"
-    ) == (key.public_key())
-    ciphertext = key.public_key().encrypt(b"m", scheme=RSA.OAEP_SHA256)
-    assert loaded.decrypt(ciphertext, scheme=RSA.OAEP_SHA256) == b"m"
+    assert RSA is signature_rsa.RSA
+    loaded = RSA.load_private_pem(key.to_pem())
+    ciphertext = key.public_key().encrypt(b"m", scheme=RSAES.OAEP_SHA256)
+    assert loaded.decrypt(ciphertext, scheme=RSAES.OAEP_SHA256) == b"m"
 
 
 def test_types(key):
     public_key = key.public_key()
-    for bad in ("text", bytearray(b"m"), None):
+    for bad in ("text", None):
         with pytest.raises(TypeError):
-            public_key.encrypt(bad, scheme=RSA.OAEP_SHA256)
+            public_key.encrypt(bad, scheme=RSAES.OAEP_SHA256)
     with pytest.raises(TypeError):
-        public_key.encrypt(b"m", scheme=RSA.OAEP_SHA256, label="label")
+        public_key.encrypt(b"m", scheme=RSAES.OAEP_SHA256, label="label")
     assert not hasattr(key, "encrypt")
     assert not hasattr(public_key, "decrypt")
     with pytest.raises(TypeError):
         public_key.encrypt(b"m", scheme=public_key)
     with pytest.raises(TypeError):
-        public_key.encrypt(b"m", scheme=RSA.OAEP_SHA256, mgf1_hash="SHA1")
+        public_key.encrypt(b"m", scheme=RSAES.OAEP_SHA256, mgf1_hash="SHA1")
     with pytest.raises(TypeError):
-        public_key.encrypt(b"m", b"label", scheme=RSA.OAEP_SHA256)
+        public_key.encrypt(b"m", b"label", scheme=RSAES.OAEP_SHA256)

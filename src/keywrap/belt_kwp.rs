@@ -9,8 +9,14 @@ use crate::errors::InvalidTag;
 use crate::secret::{SecretBytes, key_material};
 
 /// BelT key wrap (STB 34.101.31) with a 16-byte header.
-#[pyclass(name = "BELT_KWP", module = "oxcrypto.keywrap.belt_kwp", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "BELT_KWP",
+    module = "oxcrypto.keywrap.belt_kwp",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum BeltKwp {
     #[pyo3(name = "BELT_KWP")]
     BeltKwp,

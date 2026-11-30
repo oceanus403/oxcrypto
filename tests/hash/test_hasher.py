@@ -79,7 +79,7 @@ class HasherTests(unittest.TestCase):
 
     def test_update_rejects_non_bytes(self):
         hasher = VARIANTS[0][2].new()
-        for value in ("text", bytearray(b"x"), memoryview(b"x"), None):
+        for value in ("text", memoryview(b"abcd")[::2], None):
             with self.subTest(value=type(value)), self.assertRaises(TypeError):
                 hasher.update(value)
 

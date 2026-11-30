@@ -3,7 +3,7 @@
 from .._native import kem as _kem
 
 HQC = _kem.HQC
-HqcPrivateKey = _kem.HqcPrivateKey
-HqcPublicKey = _kem.HqcPublicKey
+HQCPrivateKey = _kem.HQCPrivateKey
+HQCPublicKey = _kem.HQCPublicKey
 
-__all__ = ["HQC", "HqcPrivateKey", "HqcPublicKey"]
+__all__ = ["HQC", "HQCPrivateKey", "HQCPublicKey"]

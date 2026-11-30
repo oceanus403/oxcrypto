@@ -1,7 +1,7 @@
 # Contributing
 
 oxcrypto exposes established Rust implementations, mainly RustCrypto, through
-one consistent Python API. These contracts apply to every algorithm family.
+one Python API. These contracts apply to every algorithm family.
 
 ## Commits and branches
 
@@ -41,8 +41,16 @@ a `template.rs` or `support.rs`, as in `src/hash/` and `src/password/`.
 - An algorithm is a frozen `pyclass` enum with `SCREAMING_SNAKE_CASE` variants,
   for example `SHA2.SHA256` or `AES.AES256`. Operations are methods on the
   variant.
-- Inputs are positional-only `bytes`; options are keyword-only. Outputs are
-  `bytes` unless a richer type is necessary.
+- Inputs are positional-only and options are keyword-only. Outputs are `bytes`
+  unless a richer type is necessary.
+- Bulk data (messages, plaintext, ciphertext and associated data of hashes,
+  XOFs, MACs, AEADs, ciphers, signatures, RSA encryption, HPKE and NaCl) accepts any contiguous
+  buffer through `crate::data::Data`. Keys, nonces, tags, signatures and
+  encodings are `bytes`; mutable key buffers enter through
+  `SecretBytes.from_bytes()`.
+- Selectors and public keys support `copy` and `pickle`, registered in
+  `python/oxcrypto/_pickle.py`. A public key is restored through its selector's
+  loader and validated again.
 - Invalid parameters raise `ValueError`, wrong types raise `TypeError`.
 - Release the GIL with `py.detach` for work that is expensive or proportional
   to large inputs.
@@ -64,7 +72,8 @@ a `template.rs` or `support.rs`, as in `src/hash/` and `src/password/`.
   `PrivateKey.public_key() -> PublicKey`, and `<SELECTOR>.load_*` functions.
   Keys are concrete per-family classes (for example `Ed25519PrivateKey`), with
   no shared base class.
-- Serialization uses `to_bytes()`/`from_bytes()` for raw encodings and
+- Raw encodings use `to_bytes()` with `load_private_bytes()` and
+  `load_public_bytes()`; symmetric keys use `from_bytes()`. DER and PEM use
   `to_der`/`to_pem` with a keyword-only `format` (`"pkcs8"`, `"spki"`,
   `"sec1"`, `"pkcs1"`) where the encoding exists. PKCS#8 export accepts an
   optional keyword-only `password` (PBES2).
@@ -85,8 +94,9 @@ Stateful algorithms are exposed as explicit objects instead of hidden global
 state:
 
 - **Incremental hashers, MACs and XOF readers:** `<SELECTOR>.new(...)` returns
-  an object with `update(data)`, `copy()`, `digest()`/`finalize()` and
-  `reset()` (XOF readers: `read(n)`). `copy()` forks the state.
+  an object with `update(data)`, `copy()` and `reset()`. `copy()` forks the
+  state. Hashers add a repeatable `digest()`, MACs a `finalize()` that ends the
+  state, and XOFs a `reader()` with `read(n)`.
 - **Ciphers with a position** (stream ciphers, CTR): `seek(offset)` and
   `position`; `copy()` is not offered because forking keystream invites reuse.
 - **Single-use objects** (AEAD streams, KEM decapsulation contexts, protocol
@@ -98,7 +108,7 @@ state:
 - **DRBGs:** expose `generate(n)`, `reseed(entropy)` and enforce the
   standard's reseed interval.
 - **Multi-round protocols** (PAKE, OPRF, FROST, Noise): each round returns
-  the next typed state object and consumes the previous one.
+  the next state object and consumes the previous one.
 - Objects are safe to share between threads (an internal `Mutex`) but not
   intended for concurrent use. Serialized state is offered only where the
   upstream crate supports it.

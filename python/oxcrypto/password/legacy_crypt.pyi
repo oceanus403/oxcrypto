@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 @final
 class LEGACY_CRYPT:
@@ -6,4 +6,5 @@ class LEGACY_CRYPT:
     DES_CRYPT: ClassVar[LEGACY_CRYPT]
     BSDI_CRYPT: ClassVar[LEGACY_CRYPT]
 
-    def verify(self, password: bytes, encoded: str) -> bool: ...
+    def __new__(cls, _: Never, /) -> Self: ...
+    def verify(self, password: bytes, encoded: str, /) -> bool: ...

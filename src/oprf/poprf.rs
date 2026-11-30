@@ -2,6 +2,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
 use super::template::{ClientState, Key, Mode, Source, Suite, selector, validate_public};
+use crate::secret::SecretBytes;
 
 selector! {
     /// RFC 9497 POPRF (partially oblivious mode) ciphersuites.
@@ -51,7 +52,7 @@ impl Poprf {
 }
 
 /// POPRF server private key; it cannot be copied or pickled.
-#[pyclass(name = "PoprfPrivateKey", module = "oxcrypto.oprf.poprf", frozen)]
+#[pyclass(name = "POPRFPrivateKey", module = "oxcrypto.oprf.poprf", frozen)]
 pub(super) struct PoprfPrivateKey(Key);
 
 #[pymethods]
@@ -96,6 +97,13 @@ impl PoprfPrivateKey {
         input: &[u8],
         info: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
+        let output = self.0.evaluate(py, input, info)?;
+        Ok(PyBytes::new(py, &output.0))
+    }
+
+    /// Compute the PRF output as `SecretBytes` for `input` directly with the private key.
+    #[pyo3(signature = (input, /, *, info = b"".as_slice()))]
+    fn evaluate_secret(&self, py: Python<'_>, input: &[u8], info: &[u8]) -> PyResult<SecretBytes> {
         self.0.evaluate(py, input, info)
     }
 
@@ -105,12 +113,12 @@ impl PoprfPrivateKey {
     }
 
     fn __repr__(&self) -> String {
-        format!("<PoprfPrivateKey {}>", Poprf::repr(self.0.suite))
+        format!("<POPRFPrivateKey {}>", Poprf::repr(self.0.suite))
     }
 }
 
 /// POPRF server public key.
-#[pyclass(name = "PoprfPublicKey", module = "oxcrypto.oprf.poprf", frozen)]
+#[pyclass(name = "POPRFPublicKey", module = "oxcrypto.oprf.poprf", frozen)]
 pub(super) struct PoprfPublicKey {
     suite: Suite,
     bytes: Vec<u8>,
@@ -132,13 +140,17 @@ impl PoprfPublicKey {
         self.suite == other.suite && self.bytes == other.bytes
     }
 
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.bytes)
+    }
+
     fn __repr__(&self) -> String {
-        format!("<PoprfPublicKey {}>", Poprf::repr(self.suite))
+        format!("<POPRFPublicKey {}>", Poprf::repr(self.suite))
     }
 }
 
 /// POPRF client state after `blind`; `finalize` consumes it.
-#[pyclass(name = "PoprfClient", module = "oxcrypto.oprf.poprf", frozen)]
+#[pyclass(name = "POPRFClient", module = "oxcrypto.oprf.poprf", frozen)]
 pub(super) struct PoprfClient(ClientState);
 
 #[pymethods]
@@ -164,6 +176,27 @@ impl PoprfClient {
         public_key: PyRef<'_, PoprfPublicKey>,
         info: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
+        let output = self.0.finalize(
+            py,
+            public_key.suite,
+            evaluated_element,
+            proof,
+            &public_key.bytes,
+            info,
+        )?;
+        Ok(PyBytes::new(py, &output.0))
+    }
+
+    /// Verify the server's proof, unblind, and return the PRF output as `SecretBytes`.
+    #[pyo3(signature = (evaluated_element, proof, public_key, /, *, info = b"".as_slice()))]
+    fn finalize_secret(
+        &self,
+        py: Python<'_>,
+        evaluated_element: &[u8],
+        proof: &[u8],
+        public_key: PyRef<'_, PoprfPublicKey>,
+        info: &[u8],
+    ) -> PyResult<SecretBytes> {
         self.0.finalize(
             py,
             public_key.suite,
@@ -175,6 +208,6 @@ impl PoprfClient {
     }
 
     fn __repr__(&self) -> String {
-        format!("<PoprfClient {}>", Poprf::repr(self.0.suite))
+        format!("<POPRFClient {}>", Poprf::repr(self.0.suite))
     }
 }

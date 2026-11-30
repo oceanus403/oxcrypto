@@ -1,5 +1,6 @@
 """Digital signatures."""
 
+from collections.abc import Buffer
 from typing import Protocol
 
 __all__ = ["SigningKey", "VerifyingKey"]
@@ -9,7 +10,7 @@ class SigningKey[**Options](Protocol):
     """Private key that signs bytes using the supplied scheme options."""
 
     def sign(
-        self, message: bytes, /, *args: Options.args, **kwargs: Options.kwargs
+        self, message: Buffer, /, *args: Options.args, **kwargs: Options.kwargs
     ) -> bytes: ...
 
 
@@ -19,7 +20,7 @@ class VerifyingKey[**Options](Protocol):
     def verify(
         self,
         signature: bytes,
-        message: bytes,
+        message: Buffer,
         /,
         *args: Options.args,
         **kwargs: Options.kwargs,

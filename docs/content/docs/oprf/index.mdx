@@ -26,7 +26,8 @@ Each mode is a selector with one value per ciphersuite:
 `blind` returns a client state object. `finalize` consumes it: a second call
 raises `ValueError`, whether the first call succeeded or failed. Client state
 and private keys cannot be copied or pickled. `key.evaluate(input)` computes
-the same output directly on the server.
+the same output directly on the server. `finalize_secret` and
+`evaluate_secret` return the output as `SecretBytes`.
 
 Private keys come from `generate()` (operating system RNG),
 `derive_private_key(seed, info)` (RFC 9497 `DeriveKeyPair`, 32-byte seed) or

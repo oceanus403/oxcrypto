@@ -13,13 +13,14 @@ use zeroize::Zeroizing;
 use super::{b64, unb64, unb64_secret};
 use crate::exchange::ecdh::{Ecdh, EcdhPrivateKey, EcdhPublicKey};
 use crate::exchange::{x448, x25519};
+use crate::secret::{SecretBytes, key_material};
 use crate::signature::ecdsa::{Ecdsa, EcdsaPrivateKey, EcdsaPublicKey};
 use crate::signature::rsa::{RsaPrivateKey, RsaPublicKey, loaded};
-use crate::signature::{ed448, ed25519};
+use crate::signature::{ed448, ed25519, ml_dsa};
 
 /// JWK key types (RFC 7517, RFC 7518 §6, RFC 8037 §2), one selector per oxcrypto key class.
-#[pyclass(name = "JWK", module = "oxcrypto.jose.jwk", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "JWK", module = "oxcrypto.jose.jwk", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Jwk {
     #[pyo3(name = "OCT")]
     Oct,
@@ -37,6 +38,8 @@ pub(crate) enum Jwk {
     X25519,
     #[pyo3(name = "X448")]
     X448,
+    #[pyo3(name = "ML_DSA")]
+    MlDsa,
 }
 
 /// The members oxcrypto reads or writes; private members are wiped on drop.
@@ -45,6 +48,12 @@ pub(crate) struct Fields {
     pub(crate) kty: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) crv: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) alg: Option<String>,
+    #[serde(rename = "pub", skip_serializing_if = "Option::is_none")]
+    pub(crate) public: Option<String>,
+    #[serde(rename = "priv", skip_serializing_if = "Option::is_none")]
+    pub(crate) private: Option<Zeroizing<String>>,
     #[serde(rename = "use", skip_serializing)]
     use_: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -306,6 +315,48 @@ fn dump_rsa(key: &Bound<'_, PyAny>) -> PyResult<Fields> {
     })
 }
 
+fn load_ml_dsa(py: Python<'_>, fields: &Fields, private: bool) -> PyResult<Py<PyAny>> {
+    let alg = member(&fields.alg, "alg")?;
+    let variant = [
+        ml_dsa::Variant::MlDsa44,
+        ml_dsa::Variant::MlDsa65,
+        ml_dsa::Variant::MlDsa87,
+    ]
+    .into_iter()
+    .find(|variant| variant.alg() == alg)
+    .ok_or_else(|| PyValueError::new_err(format!("unsupported AKP alg {alg:?}")))?;
+    let public = unb64(member(&fields.public, "pub")?)?;
+    if !private {
+        return Ok(Py::new(py, variant.public(&public)?)?.into_any());
+    }
+    let key = variant.private(&secret(&fields.private, "priv", 32)?)?;
+    if key.state().public().to_bytes() != public {
+        return Err(invalid("public key does not match the private key"));
+    }
+    Ok(Py::new(py, key)?.into_any())
+}
+
+fn dump_ml_dsa(key: &Bound<'_, PyAny>) -> PyResult<Fields> {
+    let (variant, public, private) = if let Ok(key) = key.cast::<ml_dsa::PrivateKey>() {
+        let key = key.get();
+        let private = encode_secret(&key.state().to_bytes());
+        (key.variant(), key.state().public().to_bytes(), private)
+    } else {
+        let key = key
+            .cast::<ml_dsa::PublicKey>()
+            .map_err(|_| PyTypeError::new_err("key must be an ML-DSA key"))?
+            .get();
+        (key.variant(), key.state().to_bytes(), None)
+    };
+    Ok(Fields {
+        kty: "AKP".into(),
+        alg: Some(variant.alg().into()),
+        public: Some(b64(&public)),
+        private,
+        ..Fields::default()
+    })
+}
+
 fn okp(crv: &str, x: &[u8], d: Option<&[u8]>) -> Fields {
     Fields {
         kty: "OKP".into(),
@@ -322,6 +373,7 @@ impl Jwk {
             Self::Oct => "oct",
             Self::Rsa => "RSA",
             Self::Ecdsa | Self::Ecdh => "EC",
+            Self::MlDsa => "AKP",
             _ => "OKP",
         }
     }
@@ -352,7 +404,7 @@ impl Jwk {
             return Err(PyValueError::new_err(format!("JWK crv must be {crv:?}")));
         }
         let required = match self {
-            Self::Ecdsa | Self::Ed25519 | Self::Ed448 => Some("sig"),
+            Self::Ecdsa | Self::Ed25519 | Self::Ed448 | Self::MlDsa => Some("sig"),
             Self::Ecdh | Self::X25519 | Self::X448 => Some("enc"),
             _ => None,
         };
@@ -364,6 +416,13 @@ impl Jwk {
             )));
         }
         Ok(fields)
+    }
+
+    pub(crate) fn secret(self, data: &str) -> PyResult<SecretBytes> {
+        if self != Self::Oct {
+            return Err(invalid("only symmetric keys load as SecretBytes"));
+        }
+        unb64_secret(member(&self.parse(data)?.k, "k")?).map(SecretBytes)
     }
 
     pub(crate) fn load(self, py: Python<'_>, data: &str, private: bool) -> PyResult<Py<PyAny>> {
@@ -438,6 +497,7 @@ impl Jwk {
                     .into_any()
                 })
             }
+            Self::MlDsa => load_ml_dsa(py, &fields, private),
             Self::X448 => {
                 let x = (!(private && compact) || fields.x.is_some())
                     .then(|| fixed(&fields.x, "x", 56))
@@ -459,10 +519,10 @@ impl Jwk {
         let wrong = |expected: &str| PyTypeError::new_err(format!("key must be {expected}"));
         match self {
             Self::Oct => {
-                let key = key.cast::<PyBytes>().map_err(|_| wrong("bytes"))?;
+                let key = key_material(key)?;
                 Ok(Fields {
                     kty: "oct".into(),
-                    k: encode_secret(key.as_bytes()),
+                    k: encode_secret(key),
                     ..Fields::default()
                 })
             }
@@ -519,6 +579,7 @@ impl Jwk {
                     Ok(okp("X25519", key.get().key.as_bytes(), None))
                 }
             }
+            Self::MlDsa => dump_ml_dsa(key),
             Self::X448 => {
                 if let Ok(key) = key.cast::<x448::PrivateKey>() {
                     let key = key.get();
@@ -554,6 +615,12 @@ impl Jwk {
         self.load(py, data, true)
     }
 
+    /// Load an `OCT` key into a Rust-owned buffer.
+    #[pyo3(signature = (data, /))]
+    fn load_secret(&self, data: &str) -> PyResult<SecretBytes> {
+        self.secret(data)
+    }
+
     /// Load a public key from a JWK, ignoring any private members.
     #[pyo3(signature = (data, /))]
     fn load_public(&self, py: Python<'_>, data: &str) -> PyResult<Py<PyAny>> {
@@ -587,6 +654,11 @@ impl Jwk {
                 member(&fields.crv, "crv")?,
                 member(&fields.x, "x")?,
                 member(&fields.y, "y")?
+            ),
+            Self::MlDsa => format!(
+                r#"{{"alg":"{}","kty":"AKP","pub":"{}"}}"#,
+                member(&fields.alg, "alg")?,
+                member(&fields.public, "pub")?
             ),
             _ => format!(
                 r#"{{"crv":"{}","kty":"OKP","x":"{}"}}"#,

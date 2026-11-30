@@ -1,4 +1,5 @@
-from typing import ClassVar, final
+from collections.abc import Buffer
+from typing import ClassVar, Never, Self, final, override
 
 from oxcrypto import SecretBytes
 
@@ -14,10 +15,11 @@ class KEM:
     MLKEM1024_P384: ClassVar[KEM]
     X_WING: ClassVar[KEM]
 
-    def generate(self) -> HpkePrivateKey: ...
-    def derive_key_pair(self, ikm: bytes, /) -> HpkePrivateKey: ...
-    def load_private_bytes(self, data: bytes, /) -> HpkePrivateKey: ...
-    def load_public_bytes(self, data: bytes, /) -> HpkePublicKey: ...
+    def __new__(cls, _: Never, /) -> Self: ...
+    def generate(self) -> HPKEPrivateKey: ...
+    def derive_key_pair(self, ikm: bytes, /) -> HPKEPrivateKey: ...
+    def load_private_bytes(self, data: bytes, /) -> HPKEPrivateKey: ...
+    def load_public_bytes(self, data: bytes, /) -> HPKEPublicKey: ...
 
 @final
 class KDF:
@@ -29,6 +31,8 @@ class KDF:
     TURBOSHAKE128: ClassVar[KDF]
     TURBOSHAKE256: ClassVar[KDF]
 
+    def __new__(cls, _: Never, /) -> Self: ...
+
 @final
 class AEAD:
     AES_128_GCM: ClassVar[AEAD]
@@ -36,31 +40,44 @@ class AEAD:
     CHACHA20_POLY1305: ClassVar[AEAD]
     EXPORT_ONLY: ClassVar[AEAD]
 
-@final
-class HpkePrivateKey:
-    @property
-    def kem(self) -> KEM: ...
-    def public_key(self) -> HpkePublicKey: ...
-    def to_bytes(self) -> bytes: ...
+    def __new__(cls, _: Never, /) -> Self: ...
 
 @final
-class HpkePublicKey:
+class HPKEPrivateKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
-    def kem(self) -> KEM: ...
+    def algorithm(self) -> KEM: ...
+    def public_key(self) -> HPKEPublicKey: ...
     def to_bytes(self) -> bytes: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]
+
+@final
+class HPKEPublicKey:
+    def __new__(cls, _: Never, /) -> Self: ...
+    @property
+    def algorithm(self) -> KEM: ...
+    def to_bytes(self) -> bytes: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    @override
+    def __hash__(self) -> int: ...
 
 @final
 class SenderContext:
+    def __new__(cls, _: Never, /) -> Self: ...
     def encrypt(
-        self, plaintext: bytes, /, *, associated_data: bytes = b""
+        self, plaintext: Buffer, /, *, associated_data: Buffer = b""
     ) -> bytes: ...
     def export(self, exporter_context: bytes, length: int, /) -> bytes: ...
     def export_secret(self, exporter_context: bytes, length: int, /) -> SecretBytes: ...
 
 @final
 class ReceiverContext:
+    def __new__(cls, _: Never, /) -> Self: ...
     def decrypt(
-        self, ciphertext: bytes, /, *, associated_data: bytes = b""
+        self, ciphertext: Buffer, /, *, associated_data: Buffer = b""
     ) -> bytes: ...
     def export(self, exporter_context: bytes, length: int, /) -> bytes: ...
     def export_secret(self, exporter_context: bytes, length: int, /) -> SecretBytes: ...
@@ -76,53 +93,53 @@ class CipherSuite:
     def aead(self) -> AEAD: ...
     def setup_sender(
         self,
-        public_key: HpkePublicKey,
+        public_key: HPKEPublicKey,
         /,
         *,
         info: bytes = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_key: HpkePrivateKey | None = None,
+        sender_key: HPKEPrivateKey | None = None,
     ) -> tuple[bytes, SenderContext]: ...
     def setup_receiver(
         self,
-        private_key: HpkePrivateKey,
+        private_key: HPKEPrivateKey,
         enc: bytes,
         /,
         *,
         info: bytes = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_public_key: HpkePublicKey | None = None,
+        sender_public_key: HPKEPublicKey | None = None,
     ) -> ReceiverContext: ...
     def encrypt(
         self,
-        public_key: HpkePublicKey,
-        plaintext: bytes,
+        public_key: HPKEPublicKey,
+        plaintext: Buffer,
         /,
         *,
         info: bytes = b"",
-        associated_data: bytes = b"",
+        associated_data: Buffer = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_key: HpkePrivateKey | None = None,
+        sender_key: HPKEPrivateKey | None = None,
     ) -> tuple[bytes, bytes]: ...
     def decrypt(
         self,
-        private_key: HpkePrivateKey,
+        private_key: HPKEPrivateKey,
         enc: bytes,
-        ciphertext: bytes,
+        ciphertext: Buffer,
         /,
         *,
         info: bytes = b"",
-        associated_data: bytes = b"",
+        associated_data: Buffer = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_public_key: HpkePublicKey | None = None,
+        sender_public_key: HPKEPublicKey | None = None,
     ) -> bytes: ...
     def send_export(
         self,
-        public_key: HpkePublicKey,
+        public_key: HPKEPublicKey,
         exporter_context: bytes,
         length: int,
         /,
@@ -130,11 +147,11 @@ class CipherSuite:
         info: bytes = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_key: HpkePrivateKey | None = None,
+        sender_key: HPKEPrivateKey | None = None,
     ) -> tuple[bytes, bytes]: ...
     def receive_export(
         self,
-        private_key: HpkePrivateKey,
+        private_key: HPKEPrivateKey,
         enc: bytes,
         exporter_context: bytes,
         length: int,
@@ -143,11 +160,11 @@ class CipherSuite:
         info: bytes = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_public_key: HpkePublicKey | None = None,
+        sender_public_key: HPKEPublicKey | None = None,
     ) -> bytes: ...
     def send_export_secret(
         self,
-        public_key: HpkePublicKey,
+        public_key: HPKEPublicKey,
         exporter_context: bytes,
         length: int,
         /,
@@ -155,11 +172,11 @@ class CipherSuite:
         info: bytes = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_key: HpkePrivateKey | None = None,
+        sender_key: HPKEPrivateKey | None = None,
     ) -> tuple[bytes, SecretBytes]: ...
     def receive_export_secret(
         self,
-        private_key: HpkePrivateKey,
+        private_key: HPKEPrivateKey,
         enc: bytes,
         exporter_context: bytes,
         length: int,
@@ -168,5 +185,9 @@ class CipherSuite:
         info: bytes = b"",
         psk: bytes | SecretBytes | None = None,
         psk_id: bytes | None = None,
-        sender_public_key: HpkePublicKey | None = None,
+        sender_public_key: HPKEPublicKey | None = None,
     ) -> SecretBytes: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    @override
+    def __hash__(self) -> int: ...

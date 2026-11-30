@@ -5,8 +5,8 @@ use pyo3::types::PyBytes;
 use super::support;
 
 /// bcrypt for OpenBSD-compatible `$2a$`, `$2b$` and `$2y$` password records.
-#[pyclass(name = "BCRYPT", module = "oxcrypto.password.bcrypt", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(name = "BCRYPT", module = "oxcrypto.password.bcrypt", frozen, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "BCRYPT_2A")]
     TwoA,
@@ -19,7 +19,7 @@ pub(super) enum Variant {
 #[pymethods]
 impl Variant {
     /// Hash a password with a random salt and return an encoded string.
-    #[pyo3(signature = (password, *, cost=DEFAULT_COST))]
+    #[pyo3(signature = (password, /, *, cost=DEFAULT_COST))]
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
@@ -34,6 +34,7 @@ impl Variant {
     }
 
     /// Verify a password using the salt and cost in the encoded string.
+    #[pyo3(signature = (password, encoded, /))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         if encoded.parse::<HashParts>().is_err() {
             return Ok(false);

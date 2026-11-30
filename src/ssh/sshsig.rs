@@ -6,8 +6,8 @@ use ssh_key::{HashAlg, LineEnding, PublicKey, SshSig};
 use super::convert::{self, Private, error};
 
 /// SSH signatures (`sshsig`, OpenSSH PROTOCOL.sshsig), selected by message hash.
-#[pyclass(name = "SSHSIG", module = "oxcrypto.ssh.sshsig", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "SSHSIG", module = "oxcrypto.ssh.sshsig", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "SHA256")]
     Sha256,

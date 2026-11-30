@@ -4,6 +4,9 @@ use password_hash::{Error, PasswordHasher};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
+use zeroize::Zeroizing;
+
+use crate::secret::SecretBytes;
 
 pub(super) fn value_error(error: impl Display) -> PyErr {
     PyValueError::new_err(error.to_string())
@@ -55,4 +58,19 @@ pub(super) fn derive<'py, E: Display>(
     PyBytes::new_with(py, length, |output| {
         py.detach(|| derive(bytes, salt, output).map_err(value_error))
     })
+}
+
+pub(super) fn derive_secret<E: Display>(
+    password: &Bound<'_, PyBytes>,
+    salt: &Bound<'_, PyBytes>,
+    length: usize,
+    derive: impl FnOnce(&[u8], &[u8], &mut [u8]) -> Result<(), E> + Send,
+) -> PyResult<SecretBytes> {
+    let bytes = password.as_bytes();
+    let salt = salt.as_bytes();
+    let mut output = Zeroizing::new(vec![0; length]);
+    password
+        .py()
+        .detach(|| derive(bytes, salt, &mut output).map_err(value_error))?;
+    Ok(SecretBytes(output))
 }

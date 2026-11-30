@@ -63,8 +63,8 @@ fn signed_message(signed: &SignedData, info: &SignerInfo, content: &[u8]) -> Opt
 }
 
 /// Cryptographic Message Syntax (RFC 5652) through RustCrypto `cms`.
-#[pyclass(name = "CMS", module = "oxcrypto.pki.cms", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(name = "CMS", module = "oxcrypto.pki.cms", frozen, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Cms {
     #[pyo3(name = "SIGNED_DATA")]
     SignedData,

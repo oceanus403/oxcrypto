@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -9,6 +9,7 @@ class COSE_MAC:
     HMAC_384_384: ClassVar[COSE_MAC]
     HMAC_512_512: ClassVar[COSE_MAC]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def value(self) -> int: ...
     def mac0(

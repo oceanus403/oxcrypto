@@ -6,8 +6,8 @@ AEAD = _hpke.AEAD
 KDF = _hpke.KDF
 KEM = _hpke.KEM
 CipherSuite = _hpke.CipherSuite
-HpkePrivateKey = _hpke.HpkePrivateKey
-HpkePublicKey = _hpke.HpkePublicKey
+HPKEPrivateKey = _hpke.HPKEPrivateKey
+HPKEPublicKey = _hpke.HPKEPublicKey
 ReceiverContext = _hpke.ReceiverContext
 SenderContext = _hpke.SenderContext
 
@@ -16,8 +16,8 @@ __all__ = [
     "KDF",
     "KEM",
     "CipherSuite",
-    "HpkePrivateKey",
-    "HpkePublicKey",
+    "HPKEPrivateKey",
+    "HPKEPublicKey",
     "ReceiverContext",
     "SenderContext",
 ]

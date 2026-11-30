@@ -6,13 +6,13 @@ description: Generate a digest with a length chosen by the caller.
 Choose an algorithm and pass the output length in bytes. Use `digest` for one
 byte string or `digest_chunks` for an iterable of byte chunks.
 
-Use `XofAlgorithm` from `oxcrypto.xof` to accept byte-oriented XOF selectors
+Use `XOFAlgorithm` from `oxcrypto.xof` to accept byte-oriented XOF selectors
 in functions that use their default options.
 
 ## Incremental use
 
 Byte-oriented selectors also have `new(...)`, which takes the same keyword options as
-`digest` and returns an `XofHasher`:
+`digest` and returns an `XOFHasher`:
 
 ```python
 from oxcrypto.xof.shake import SHAKE
@@ -27,9 +27,9 @@ assert reader.read(16) + reader.read(16) == SHAKE.SHAKE256.digest(b"hello", 32)
 - `update(data)` absorbs more bytes.
 - `copy()` returns an independent hasher with the same absorbed input.
 - `reset()` discards the input and keeps the options given to `new`.
-- `reader()` returns an `XofReader` and leaves the hasher usable, so later
+- `reader()` returns an `XOFReader` and leaves the hasher usable, so later
   `update` calls continue from the same state.
-- `XofReader.read(n)` returns the next `n` output bytes.
+- `XOFReader.read(n)` returns the next `n` output bytes.
 
 Both objects can be shared between threads but are not meant for
 concurrent use.

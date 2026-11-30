@@ -5,8 +5,8 @@ use super::block::BlockCipherKey;
 use super::context::{BlockMode, CipherContext, Padding, block_context};
 
 /// Electronic codebook mode: each block is encrypted independently.
-#[pyclass(name = "ECB", module = "oxcrypto.cipher.hazmat", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "ECB", module = "oxcrypto.cipher.hazmat", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Ecb {
     #[pyo3(name = "ECB")]
     Mode,
@@ -20,10 +20,10 @@ impl Ecb {
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
         padding: Padding,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.encryptor(key, padding)?.one_shot(py, plaintext)
+        self.encryptor(key, padding)?.one_shot(py, &plaintext)
     }
 
     /// Decrypt data in one call.
@@ -32,10 +32,10 @@ impl Ecb {
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
         padding: Padding,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.decryptor(key, padding)?.one_shot(py, ciphertext)
+        self.decryptor(key, padding)?.one_shot(py, &ciphertext)
     }
 
     /// Start a single-use encryption context.

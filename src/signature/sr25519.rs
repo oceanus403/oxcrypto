@@ -5,8 +5,14 @@ use schnorrkel::{ExpansionMode, Keypair, MiniSecretKey, SecretKey, Signature};
 use zeroize::Zeroizing;
 
 /// sr25519 Schnorr signatures over ristretto255 (schnorrkel).
-#[pyclass(name = "SR25519", module = "oxcrypto.signature.sr25519", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "SR25519",
+    module = "oxcrypto.signature.sr25519",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "SR25519")]
     Sr25519,
@@ -80,8 +86,13 @@ impl PrivateKey {
 
     /// Sign `message` under the signing `context` (Substrate uses `b"substrate"`).
     #[pyo3(signature = (message, /, *, context))]
-    fn sign<'py>(&self, py: Python<'py>, message: &[u8], context: &[u8]) -> Bound<'py, PyBytes> {
-        let signature = py.detach(|| self.key.sign_simple(context, message));
+    fn sign<'py>(
+        &self,
+        py: Python<'py>,
+        message: crate::data::Data<'_>,
+        context: &[u8],
+    ) -> Bound<'py, PyBytes> {
+        let signature = py.detach(|| self.key.sign_simple(context, &message));
         PyBytes::new(py, &signature.to_bytes())
     }
 
@@ -121,15 +132,29 @@ impl PublicKey {
 
     /// Return whether `signature` is valid for `message` under `context`.
     #[pyo3(signature = (signature, message, /, *, context))]
-    fn verify(&self, py: Python<'_>, signature: &[u8], message: &[u8], context: &[u8]) -> bool {
+    fn verify(
+        &self,
+        py: Python<'_>,
+        signature: &[u8],
+        message: crate::data::Data<'_>,
+        context: &[u8],
+    ) -> bool {
         let Ok(signature) = Signature::from_bytes(signature) else {
             return false;
         };
-        py.detach(|| self.key.verify_simple(context, message, &signature).is_ok())
+        py.detach(|| {
+            self.key
+                .verify_simple(context, &message, &signature)
+                .is_ok()
+        })
     }
 
     fn to_bytes<'py>(&self, py: Python<'py>) -> Bound<'py, PyBytes> {
         PyBytes::new(py, &self.key.to_bytes())
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.key.to_bytes())
     }
 
     fn __repr__(&self) -> &'static str {

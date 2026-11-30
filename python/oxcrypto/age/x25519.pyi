@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from ..exchange.x25519 import X25519PrivateKey, X25519PublicKey
 
@@ -7,6 +7,7 @@ from ..exchange.x25519 import X25519PrivateKey, X25519PublicKey
 class AGE:
     X25519: ClassVar[AGE]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def load_identity(self, identity: str, /) -> X25519PrivateKey: ...
     def load_recipient(self, recipient: str, /) -> X25519PublicKey: ...
     def recipient(self, key: X25519PublicKey, /) -> str: ...

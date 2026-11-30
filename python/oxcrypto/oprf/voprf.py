@@ -3,8 +3,8 @@
 from .._native import oprf as _oprf
 
 VOPRF = _oprf.VOPRF
-VoprfPrivateKey = _oprf.VoprfPrivateKey
-VoprfPublicKey = _oprf.VoprfPublicKey
-VoprfClient = _oprf.VoprfClient
+VOPRFPrivateKey = _oprf.VOPRFPrivateKey
+VOPRFPublicKey = _oprf.VOPRFPublicKey
+VOPRFClient = _oprf.VOPRFClient
 
-__all__ = ["VOPRF", "VoprfClient", "VoprfPrivateKey", "VoprfPublicKey"]
+__all__ = ["VOPRF", "VOPRFClient", "VOPRFPrivateKey", "VOPRFPublicKey"]

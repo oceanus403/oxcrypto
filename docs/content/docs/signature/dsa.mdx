@@ -4,13 +4,14 @@ description: Legacy DSA signatures with deterministic RFC 6979 nonces.
 ---
 
 ```python
+from oxcrypto.hash.sha2 import SHA2
 from oxcrypto.signature.dsa import DSA
 
 private_key = DSA.generate(l=2048, n=256)
 public_key = private_key.public_key()
 
-signature = private_key.sign(b"message", hash=DSA.SHA256)
-assert public_key.verify(signature, b"message", hash=DSA.SHA256)
+signature = private_key.sign(b"message", hash=SHA2.SHA256)
+assert public_key.verify(signature, b"message", hash=SHA2.SHA256)
 ```
 
 > [!WARNING]
@@ -18,10 +19,9 @@ assert public_key.verify(signature, b"message", hash=DSA.SHA256)
 > allows it only to verify existing ones. Use it to interoperate with existing
 > keys and signatures.
 
-Variants name the hash: `SHA1`, `SHA224`, `SHA256`, `SHA384`, `SHA512`,
-`SHA512_224`, `SHA512_256`, `SHA3_224`, `SHA3_256`, `SHA3_384` and `SHA3_512`.
+`hash` is a `SHA1`, `SHA2` or `SHA3` selector from `oxcrypto.hash`.
 Signing derives the nonce deterministically from the key and digest with
-RFC 6979 and the variant's hash, so the same key and message always give the
+RFC 6979 and that hash, so the same key and message always give the
 same signature. Signatures are DER-encoded `(r, s)` sequences.
 
 `generate` creates FIPS 186-4 domain parameters and a key pair from the

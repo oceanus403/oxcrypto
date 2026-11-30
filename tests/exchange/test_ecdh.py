@@ -85,7 +85,7 @@ class ECDHTests(unittest.TestCase):
                 alice, bob = curve.generate(), curve.generate()
                 self.assertIsInstance(alice, ECDHPrivateKey)
                 self.assertIsInstance(alice.public_key(), ECDHPublicKey)
-                self.assertIs(alice.curve, curve)
+                self.assertIs(alice.algorithm, curve)
                 shared = alice.exchange(bob.public_key())
                 self.assertEqual(len(shared), size)
                 self.assertEqual(shared, bob.exchange(alice.public_key()))
@@ -120,7 +120,7 @@ class ECDHTests(unittest.TestCase):
     def test_contract(self):
         key = ECDH.P256.generate()
         self.assertNotIn(key.to_bytes().hex(), repr(key))
-        self.assertEqual(repr(key), "ECDHPrivateKey(curve=ECDH.P256)")
+        self.assertEqual(repr(key), "ECDHPrivateKey(algorithm=ECDH.P256)")
         self.assertNotEqual(key, ECDH.P256.generate())
         with self.assertRaises(TypeError):
             copy.copy(key)

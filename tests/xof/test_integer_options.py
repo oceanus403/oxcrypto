@@ -6,7 +6,7 @@ from oxcrypto.xof.turboshake import TURBOSHAKE
 OPTIONS = {
     "SHAKE.digest(length)": lambda n: SHAKE.SHAKE128.digest(b"", n),
     "SHAKE.digest_chunks(length)": lambda n: SHAKE.SHAKE128.digest_chunks([b""], n),
-    "XofReader.read(length)": lambda n: SHAKE.SHAKE128.new().finalize().read(n),
+    "XOFReader.read(length)": lambda n: SHAKE.SHAKE128.new().reader().read(n),
     "TURBOSHAKE.digest(domain_separation)": lambda n: TURBOSHAKE.TURBOSHAKE128.digest(
         b"", 32, domain_separation=n
     ),

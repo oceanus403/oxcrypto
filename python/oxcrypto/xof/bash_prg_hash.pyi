@@ -1,7 +1,7 @@
-from collections.abc import Iterable
-from typing import ClassVar, final
+from collections.abc import Buffer, Iterable
+from typing import ClassVar, Never, Self, final
 
-from . import XofHasher
+from . import XOFHasher
 
 @final
 class BASH_PRG_HASH:
@@ -12,8 +12,9 @@ class BASH_PRG_HASH:
     BASH_PRG256_1: ClassVar[BASH_PRG_HASH]
     BASH_PRG256_2: ClassVar[BASH_PRG_HASH]
 
-    def digest(self, data: bytes, /, length: int, *, header: bytes = b"") -> bytes: ...
+    def __new__(cls, _: Never, /) -> Self: ...
+    def digest(self, data: Buffer, length: int, /, *, header: bytes = b"") -> bytes: ...
     def digest_chunks(
-        self, chunks: Iterable[bytes], /, length: int, *, header: bytes = b""
+        self, chunks: Iterable[Buffer], length: int, /, *, header: bytes = b""
     ) -> bytes: ...
-    def new(self, *, header: bytes = b"") -> XofHasher: ...
+    def new(self, *, header: bytes = b"") -> XOFHasher: ...

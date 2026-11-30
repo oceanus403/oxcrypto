@@ -9,8 +9,8 @@ use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
 /// ChaCha deterministic random generators.
-#[pyclass(name = "CHACHA", module = "oxcrypto.random.chacha", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(name = "CHACHA", module = "oxcrypto.random.chacha", frozen, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum ChaCha {
     #[pyo3(name = "CHACHA8")]
     ChaCha8,
@@ -57,7 +57,7 @@ impl ChaCha {
 }
 
 /// A seeded ChaCha generator. Output is the ChaCha keystream for the seed and stream.
-#[pyclass(name = "ChaChaRng", module = "oxcrypto.random.chacha", frozen)]
+#[pyclass(name = "ChaChaRNG", module = "oxcrypto.random.chacha", frozen)]
 pub(super) struct ChaChaRng(Mutex<Box<dyn Rng + Send>>);
 
 impl ChaChaRng {

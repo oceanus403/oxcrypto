@@ -3,7 +3,7 @@
 from .._native import oprf as _oprf
 
 OPRF = _oprf.OPRF
-OprfPrivateKey = _oprf.OprfPrivateKey
-OprfClient = _oprf.OprfClient
+OPRFPrivateKey = _oprf.OPRFPrivateKey
+OPRFClient = _oprf.OPRFClient
 
-__all__ = ["OPRF", "OprfClient", "OprfPrivateKey"]
+__all__ = ["OPRF", "OPRFClient", "OPRFPrivateKey"]

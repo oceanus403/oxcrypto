@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -12,6 +12,7 @@ class RC5:
     RC5_32_16_16: ClassVar[RC5]
     RC5_64_24_24: ClassVar[RC5]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def block_size(self) -> int: ...
     @property

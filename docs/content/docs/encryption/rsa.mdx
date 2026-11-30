@@ -4,17 +4,20 @@ description: Encrypt with RSAES-OAEP, or decrypt legacy RSAES-PKCS1-v1_5 data.
 ---
 
 ```python
-from oxcrypto.encryption.rsa import RSA
+from oxcrypto.encryption.rsa import RSA, RSAES
 
 private_key = RSA.generate(bits=3072)
 public_key = private_key.public_key()
 
-ciphertext = public_key.encrypt(b'secret', scheme=RSA.OAEP_SHA256, label=b'context')
-assert private_key.decrypt(ciphertext, scheme=RSA.OAEP_SHA256, label=b'context') == b"secret"
+ciphertext = public_key.encrypt(b'secret', scheme=RSAES.OAEP_SHA256, label=b'context')
+assert private_key.decrypt(ciphertext, scheme=RSAES.OAEP_SHA256, label=b'context') == b"secret"
 
-legacy = public_key.encrypt(b'secret', scheme=RSA.OAEP_SHA256, mgf1_hash=RSA.OAEP_SHA1)
-assert private_key.decrypt(legacy, scheme=RSA.OAEP_SHA256, mgf1_hash=RSA.OAEP_SHA1) == b"secret"
+legacy = public_key.encrypt(b'secret', scheme=RSAES.OAEP_SHA256, mgf1_hash=RSAES.OAEP_SHA1)
+assert private_key.decrypt(legacy, scheme=RSAES.OAEP_SHA256, mgf1_hash=RSAES.OAEP_SHA1) == b"secret"
 ```
+
+`RSA` is the key selector from `oxcrypto.signature.rsa`; `RSAES` names the
+encryption scheme.
 
 Malformed ciphertext and OAEP decoding failures raise `oxcrypto.InvalidTag`.
 

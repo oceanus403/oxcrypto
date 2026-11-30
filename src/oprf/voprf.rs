@@ -2,6 +2,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
 use super::template::{ClientState, Key, Mode, Source, Suite, selector, validate_public};
+use crate::secret::SecretBytes;
 
 selector! {
     /// RFC 9497 VOPRF (verifiable mode) ciphersuites.
@@ -51,7 +52,7 @@ impl Voprf {
 }
 
 /// VOPRF server private key; it cannot be copied or pickled.
-#[pyclass(name = "VoprfPrivateKey", module = "oxcrypto.oprf.voprf", frozen)]
+#[pyclass(name = "VOPRFPrivateKey", module = "oxcrypto.oprf.voprf", frozen)]
 pub(super) struct VoprfPrivateKey(Key);
 
 #[pymethods]
@@ -90,6 +91,13 @@ impl VoprfPrivateKey {
     /// Compute the PRF output for `input` directly with the private key.
     #[pyo3(signature = (input, /))]
     fn evaluate<'py>(&self, py: Python<'py>, input: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
+        let output = self.0.evaluate(py, input, b"")?;
+        Ok(PyBytes::new(py, &output.0))
+    }
+
+    /// Compute the PRF output as `SecretBytes` for `input` directly with the private key.
+    #[pyo3(signature = (input, /))]
+    fn evaluate_secret(&self, py: Python<'_>, input: &[u8]) -> PyResult<SecretBytes> {
         self.0.evaluate(py, input, b"")
     }
 
@@ -99,12 +107,12 @@ impl VoprfPrivateKey {
     }
 
     fn __repr__(&self) -> String {
-        format!("<VoprfPrivateKey {}>", Voprf::repr(self.0.suite))
+        format!("<VOPRFPrivateKey {}>", Voprf::repr(self.0.suite))
     }
 }
 
 /// VOPRF server public key.
-#[pyclass(name = "VoprfPublicKey", module = "oxcrypto.oprf.voprf", frozen)]
+#[pyclass(name = "VOPRFPublicKey", module = "oxcrypto.oprf.voprf", frozen)]
 pub(super) struct VoprfPublicKey {
     suite: Suite,
     bytes: Vec<u8>,
@@ -126,13 +134,17 @@ impl VoprfPublicKey {
         self.suite == other.suite && self.bytes == other.bytes
     }
 
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.bytes)
+    }
+
     fn __repr__(&self) -> String {
-        format!("<VoprfPublicKey {}>", Voprf::repr(self.suite))
+        format!("<VOPRFPublicKey {}>", Voprf::repr(self.suite))
     }
 }
 
 /// VOPRF client state after `blind`; `finalize` consumes it.
-#[pyclass(name = "VoprfClient", module = "oxcrypto.oprf.voprf", frozen)]
+#[pyclass(name = "VOPRFClient", module = "oxcrypto.oprf.voprf", frozen)]
 pub(super) struct VoprfClient(ClientState);
 
 #[pymethods]
@@ -157,6 +169,26 @@ impl VoprfClient {
         proof: &[u8],
         public_key: PyRef<'_, VoprfPublicKey>,
     ) -> PyResult<Bound<'py, PyBytes>> {
+        let output = self.0.finalize(
+            py,
+            public_key.suite,
+            evaluated_element,
+            proof,
+            &public_key.bytes,
+            b"",
+        )?;
+        Ok(PyBytes::new(py, &output.0))
+    }
+
+    /// Verify the server's proof, unblind, and return the PRF output as `SecretBytes`.
+    #[pyo3(signature = (evaluated_element, proof, public_key, /))]
+    fn finalize_secret(
+        &self,
+        py: Python<'_>,
+        evaluated_element: &[u8],
+        proof: &[u8],
+        public_key: PyRef<'_, VoprfPublicKey>,
+    ) -> PyResult<SecretBytes> {
         self.0.finalize(
             py,
             public_key.suite,
@@ -168,6 +200,6 @@ impl VoprfClient {
     }
 
     fn __repr__(&self) -> String {
-        format!("<VoprfClient {}>", Voprf::repr(self.0.suite))
+        format!("<VOPRFClient {}>", Voprf::repr(self.0.suite))
     }
 }

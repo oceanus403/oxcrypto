@@ -8,8 +8,14 @@ use zeroize::Zeroizing;
 use super::pkcs8::{self, ED25519 as OID};
 
 /// Ed25519 signatures (RFC 8032).
-#[pyclass(name = "ED25519", module = "oxcrypto.signature.ed25519", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "ED25519",
+    module = "oxcrypto.signature.ed25519",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Variant {
     #[pyo3(name = "ED25519")]
     Pure,
@@ -156,12 +162,12 @@ impl PrivateKey {
     pub(crate) fn sign<'py>(
         &self,
         py: Python<'py>,
-        message: &[u8],
+        message: crate::data::Data<'_>,
         context: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         check_context(self.variant, context)?;
         let signature = py.detach(|| match self.variant {
-            Variant::Pure => Ok(self.key.sign(message)),
+            Variant::Pure => Ok(self.key.sign(&message)),
             Variant::Prehash => self
                 .key
                 .sign_prehashed(Sha512::new_with_prefix(message), context),
@@ -231,7 +237,7 @@ impl PublicKey {
         &self,
         py: Python<'_>,
         signature: &[u8],
-        message: &[u8],
+        message: crate::data::Data<'_>,
         context: Option<&[u8]>,
     ) -> PyResult<bool> {
         check_context(self.variant, context)?;
@@ -240,7 +246,7 @@ impl PublicKey {
         };
         Ok(py
             .detach(|| match self.variant {
-                Variant::Pure => self.key.verify(message, &signature),
+                Variant::Pure => self.key.verify(&message, &signature),
                 Variant::Prehash => {
                     self.key
                         .verify_prehashed(Sha512::new_with_prefix(message), context, &signature)
@@ -270,6 +276,10 @@ impl PublicKey {
 
     fn __eq__(&self, other: &Self) -> bool {
         self.variant == other.variant && self.key == other.key
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(self.key.as_bytes())
     }
 
     fn __repr__(&self) -> String {

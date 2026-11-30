@@ -1,7 +1,7 @@
 import pickle
 
 import pytest
-from oxcrypto.mac import MacKey, MacState
+from oxcrypto.mac import MACKey, MACState
 from oxcrypto.mac.cbc_mac import CBC_MAC
 from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
@@ -23,7 +23,7 @@ VARIANTS = [
 @pytest.mark.parametrize("algorithm", VARIANTS)
 def test_every_variant_round_trips(algorithm):
     key = algorithm.generate()
-    assert isinstance(key, MacKey)
+    assert isinstance(key, MACKey)
     message = bytes(range(100))
     tag = key.mac(message)
     assert algorithm.generate().verify(tag, message) is False
@@ -93,7 +93,7 @@ def test_inputs_require_bytes():
 def test_state_contract():
     key = HMAC.SHA256.from_bytes(bytes(32))
     state = key.new()
-    assert isinstance(state, MacState)
+    assert isinstance(state, MACState)
     state.update(b"ab")
     fork = state.copy()
     state.update(b"c")

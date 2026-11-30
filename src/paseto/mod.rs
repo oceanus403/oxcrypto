@@ -17,8 +17,8 @@ use crate::signature::ecdsa::{EcdsaPrivateKey, EcdsaPublicKey};
 use crate::signature::ed25519;
 
 /// PASETO protocol versions and purposes (v3 and v4 of the PASETO specification).
-#[pyclass(name = "PASETO", module = "oxcrypto.paseto", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "PASETO", module = "oxcrypto.paseto", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Paseto {
     #[pyo3(name = "V3_LOCAL")]
     V3Local,

@@ -1,4 +1,5 @@
-from typing import ClassVar, final
+from collections.abc import Buffer
+from typing import ClassVar, Never, Self, final
 
 from . import BlockCipherKey, CipherContext, Padding
 
@@ -6,10 +7,11 @@ from . import BlockCipherKey, CipherContext, Padding
 class CBC:
     CBC: ClassVar[CBC]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def encrypt(
         self,
         key: BlockCipherKey,
-        plaintext: bytes,
+        plaintext: Buffer,
         /,
         *,
         iv: bytes,
@@ -18,7 +20,7 @@ class CBC:
     def decrypt(
         self,
         key: BlockCipherKey,
-        ciphertext: bytes,
+        ciphertext: Buffer,
         /,
         *,
         iv: bytes,

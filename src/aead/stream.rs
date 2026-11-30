@@ -98,7 +98,7 @@ fn decryption_failure() -> PyErr {
 }
 
 /// Encrypts a sequence of segments with the STREAM construction.
-#[pyclass(module = "oxcrypto.aead", frozen)]
+#[pyclass(module = "oxcrypto.aead.stream", frozen)]
 pub(crate) struct StreamEncryptor(State);
 
 impl StreamEncryptor {
@@ -110,32 +110,32 @@ impl StreamEncryptor {
 #[pymethods]
 impl StreamEncryptor {
     /// Encrypt a segment that is not the last one.
-    #[pyo3(signature = (plaintext, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (plaintext, /, *, associated_data = crate::data::Data::EMPTY))]
     fn encrypt_next<'py>(
         &self,
         py: Python<'py>,
-        plaintext: &[u8],
-        associated_data: &[u8],
+        plaintext: crate::data::Data<'_>,
+        associated_data: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, plaintext, associated_data, false, encryption_failure)
+            .process(py, &plaintext, &associated_data, false, encryption_failure)
     }
 
     /// Encrypt the last segment and finish the stream.
-    #[pyo3(signature = (plaintext, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (plaintext, /, *, associated_data = crate::data::Data::EMPTY))]
     fn encrypt_last<'py>(
         &self,
         py: Python<'py>,
-        plaintext: &[u8],
-        associated_data: &[u8],
+        plaintext: crate::data::Data<'_>,
+        associated_data: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, plaintext, associated_data, true, encryption_failure)
+            .process(py, &plaintext, &associated_data, true, encryption_failure)
     }
 }
 
 /// Decrypts a sequence of segments with the STREAM construction.
-#[pyclass(module = "oxcrypto.aead", frozen)]
+#[pyclass(module = "oxcrypto.aead.stream", frozen)]
 pub(crate) struct StreamDecryptor(State);
 
 impl StreamDecryptor {
@@ -147,27 +147,27 @@ impl StreamDecryptor {
 #[pymethods]
 impl StreamDecryptor {
     /// Decrypt a segment that is not the last one, raising InvalidTag if it does not verify.
-    #[pyo3(signature = (ciphertext, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (ciphertext, /, *, associated_data = crate::data::Data::EMPTY))]
     fn decrypt_next<'py>(
         &self,
         py: Python<'py>,
-        ciphertext: &[u8],
-        associated_data: &[u8],
+        ciphertext: crate::data::Data<'_>,
+        associated_data: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, ciphertext, associated_data, false, decryption_failure)
+            .process(py, &ciphertext, &associated_data, false, decryption_failure)
     }
 
     /// Decrypt the last segment and finish the stream.
-    #[pyo3(signature = (ciphertext, /, *, associated_data = b"" as &[u8]))]
+    #[pyo3(signature = (ciphertext, /, *, associated_data = crate::data::Data::EMPTY))]
     fn decrypt_last<'py>(
         &self,
         py: Python<'py>,
-        ciphertext: &[u8],
-        associated_data: &[u8],
+        ciphertext: crate::data::Data<'_>,
+        associated_data: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.0
-            .process(py, ciphertext, associated_data, true, decryption_failure)
+            .process(py, &ciphertext, &associated_data, true, decryption_failure)
     }
 }
 

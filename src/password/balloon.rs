@@ -8,6 +8,7 @@ use sha2::{Sha256, Sha384, Sha512};
 use sha3::{Sha3_256, Sha3_384, Sha3_512};
 
 use super::support;
+use crate::secret::SecretBytes;
 
 /// Runs `$body` with `$digest` bound to the hash named by the `digest` option.
 macro_rules! with_digest {
@@ -45,8 +46,14 @@ macro_rules! with_digest {
 }
 
 /// Balloon password hashing over SHA-2 or SHA-3.
-#[pyclass(name = "BALLOON", module = "oxcrypto.password.balloon", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(
+    name = "BALLOON",
+    module = "oxcrypto.password.balloon",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "BALLOON")]
     Balloon,
@@ -59,6 +66,7 @@ impl Variant {
     /// Hash a password with a random salt and return an encoded string.
     #[pyo3(signature = (
         password,
+        /,
         *,
         space_cost=Params::DEFAULT_S_COST,
         time_cost=Params::DEFAULT_T_COST,
@@ -84,7 +92,7 @@ impl Variant {
     /// Verify a password using the salt and cost parameters in the encoded string.
     ///
     /// The digest is not part of the PHC string, so pass the one used by `hash`.
-    #[pyo3(signature = (password, encoded, *, digest="sha256"))]
+    #[pyo3(signature = (password, encoded, /, *, digest="sha256"))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str, digest: &str) -> PyResult<bool> {
         let Ok(hash) = PasswordHash::new(encoded) else {
             return Ok(false);
@@ -98,7 +106,7 @@ impl Variant {
     }
 
     /// Derive one digest-sized output using an explicit salt and cost parameters.
-    #[pyo3(signature = (password, *, salt, space_cost, time_cost, parallelism, digest="sha256"))]
+    #[pyo3(signature = (password, /, *, salt, space_cost, time_cost, parallelism, digest="sha256"))]
     fn derive<'py>(
         &self,
         password: &Bound<'py, PyBytes>,
@@ -113,6 +121,27 @@ impl Variant {
         with_digest!(digest, D => {
             let hasher = Balloon::<D>::new(self.algorithm(), params, None);
             support::derive(password, salt, <D as Digest>::output_size(), |password, salt, output| {
+                hasher.hash_password_into(password, salt, output)
+            })
+        })
+    }
+
+    /// Derive one digest-sized `SecretBytes` value using an explicit salt and cost parameters.
+    #[pyo3(signature = (password, /, *, salt, space_cost, time_cost, parallelism, digest="sha256"))]
+    fn derive_secret(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        salt: &Bound<'_, PyBytes>,
+        #[pyo3(from_py_with = crate::int::space_cost)] space_cost: u32,
+        #[pyo3(from_py_with = crate::int::time_cost)] time_cost: u32,
+        #[pyo3(from_py_with = crate::int::parallelism)] parallelism: u32,
+        digest: &str,
+    ) -> PyResult<SecretBytes> {
+        let params =
+            Params::new(space_cost, time_cost, parallelism).map_err(support::value_error)?;
+        with_digest!(digest, D => {
+            let hasher = Balloon::<D>::new(self.algorithm(), params, None);
+            support::derive_secret(password, salt, <D as Digest>::output_size(), |password, salt, output| {
                 hasher.hash_password_into(password, salt, output)
             })
         })

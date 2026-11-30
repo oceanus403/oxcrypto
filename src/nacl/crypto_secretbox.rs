@@ -16,9 +16,10 @@ const NONCE_SIZE: usize = 24;
     name = "CRYPTO_SECRETBOX",
     module = "oxcrypto.nacl.crypto_secretbox",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "XSALSA20POLY1305")]
     XSalsa20Poly1305,
@@ -77,9 +78,9 @@ impl Variant {
         py: Python<'py>,
         key: &Bound<'_, PyAny>,
         nonce: &[u8],
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.run(py, key_material(key)?, nonce, plaintext, true)
+        self.run(py, key_material(key)?, nonce, &plaintext, true)
     }
 
     /// Verify and decrypt a tag followed by a ciphertext.
@@ -89,8 +90,8 @@ impl Variant {
         py: Python<'py>,
         key: &Bound<'_, PyAny>,
         nonce: &[u8],
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.run(py, key_material(key)?, nonce, ciphertext, false)
+        self.run(py, key_material(key)?, nonce, &ciphertext, false)
     }
 }

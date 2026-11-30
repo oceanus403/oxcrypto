@@ -7,8 +7,8 @@ use zeroize::Zeroizing;
 use super::template::{self, value_error};
 
 /// RFC 7468 textual encoding with a type label and Base64 body.
-#[pyclass(name = "PEM", module = "oxcrypto.encoding.pem", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(name = "PEM", module = "oxcrypto.encoding.pem", frozen, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Pem {
     #[pyo3(name = "RFC7468")]
     Rfc7468,

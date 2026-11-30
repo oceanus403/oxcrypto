@@ -2,6 +2,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
 use super::template::{ClientState, Key, Mode, Source, selector};
+use crate::secret::SecretBytes;
 
 selector! {
     /// RFC 9497 OPRF (base mode) ciphersuites.
@@ -41,7 +42,7 @@ impl Oprf {
 }
 
 /// OPRF server private key; it cannot be copied or pickled.
-#[pyclass(name = "OprfPrivateKey", module = "oxcrypto.oprf.oprf", frozen)]
+#[pyclass(name = "OPRFPrivateKey", module = "oxcrypto.oprf.oprf", frozen)]
 pub(super) struct OprfPrivateKey(Key);
 
 #[pymethods]
@@ -70,6 +71,13 @@ impl OprfPrivateKey {
     /// Compute the PRF output for `input` directly with the private key.
     #[pyo3(signature = (input, /))]
     fn evaluate<'py>(&self, py: Python<'py>, input: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
+        let output = self.0.evaluate(py, input, b"")?;
+        Ok(PyBytes::new(py, &output.0))
+    }
+
+    /// Compute the PRF output as `SecretBytes` for `input` directly with the private key.
+    #[pyo3(signature = (input, /))]
+    fn evaluate_secret(&self, py: Python<'_>, input: &[u8]) -> PyResult<SecretBytes> {
         self.0.evaluate(py, input, b"")
     }
 
@@ -79,12 +87,12 @@ impl OprfPrivateKey {
     }
 
     fn __repr__(&self) -> String {
-        format!("<OprfPrivateKey {}>", Oprf::repr(self.0.suite))
+        format!("<OPRFPrivateKey {}>", Oprf::repr(self.0.suite))
     }
 }
 
 /// OPRF client state after `blind`; `finalize` consumes it.
-#[pyclass(name = "OprfClient", module = "oxcrypto.oprf.oprf", frozen)]
+#[pyclass(name = "OPRFClient", module = "oxcrypto.oprf.oprf", frozen)]
 pub(super) struct OprfClient(ClientState);
 
 #[pymethods]
@@ -107,11 +115,20 @@ impl OprfClient {
         py: Python<'py>,
         evaluated_element: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
+        let output = self
+            .0
+            .finalize(py, self.0.suite, evaluated_element, b"", b"", b"")?;
+        Ok(PyBytes::new(py, &output.0))
+    }
+
+    /// Unblind the server's evaluated element and return the PRF output as `SecretBytes`.
+    #[pyo3(signature = (evaluated_element, /))]
+    fn finalize_secret(&self, py: Python<'_>, evaluated_element: &[u8]) -> PyResult<SecretBytes> {
         self.0
             .finalize(py, self.0.suite, evaluated_element, b"", b"", b"")
     }
 
     fn __repr__(&self) -> String {
-        format!("<OprfClient {}>", Oprf::repr(self.0.suite))
+        format!("<OPRFClient {}>", Oprf::repr(self.0.suite))
     }
 }

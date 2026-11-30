@@ -125,8 +125,8 @@ static PSS_ALGORITHMS: LazyLock<Vec<Algorithm>> = LazyLock::new(|| {
 });
 
 /// RFC 5280 certification path validation for TLS-style end-entity certificates (rustls-webpki).
-#[pyclass(name = "WEBPKI", module = "oxcrypto.pki.path", frozen, eq)]
-#[derive(PartialEq, Clone, Copy)]
+#[pyclass(name = "WEBPKI", module = "oxcrypto.pki.path", frozen, eq, hash)]
+#[derive(PartialEq, Clone, Copy, Eq, Hash)]
 pub(super) enum WebPki {
     #[pyo3(name = "SERVER_AUTH")]
     ServerAuth,

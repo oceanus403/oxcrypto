@@ -7,8 +7,14 @@ use super::block::{BlockCipherKey, Cipher, value_error};
 use super::context::{Keystream, SeekableContext};
 
 /// BelT counter mode (STB 34.101.31) over the BelT block cipher.
-#[pyclass(name = "BELT_CTR", module = "oxcrypto.cipher.belt_ctr", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "BELT_CTR",
+    module = "oxcrypto.cipher.belt_ctr",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum BeltCtr {
     #[pyo3(name = "BELT_CTR")]
     Mode,
@@ -22,10 +28,10 @@ impl BeltCtr {
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.encryptor(key, iv)?.one_shot(py, plaintext)
+        self.encryptor(key, iv)?.one_shot(py, &plaintext)
     }
 
     /// Decrypt data in one call.
@@ -34,7 +40,7 @@ impl BeltCtr {
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.encrypt(py, key, ciphertext, iv)

@@ -138,9 +138,20 @@ macro_rules! kem {
         $public:ident, $public_name:literal, $python_module:literal {
         $($variant:ident = $variant_name:literal => $backend:expr),+ $(,)?
     }) => {
+        $crate::kem::template::kem! {
+            $(#[$meta])*
+            $name, $python_name, $private, $private_name, $public, $public_name, $python_module {
+                $($variant = $variant_name => $backend),+
+            } {} {} {}
+        }
+    };
+    ($(#[$meta:meta])* $name:ident, $python_name:literal, $private:ident, $private_name:literal,
+        $public:ident, $public_name:literal, $python_module:literal {
+        $($variant:ident = $variant_name:literal => $backend:expr),+ $(,)?
+    } { $($selector_methods:tt)* } { $($private_methods:tt)* } { $($public_methods:tt)* }) => {
         $(#[$meta])*
-        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(super) enum $name {
             $(#[pyo3(name = $variant_name)] $variant),+
         }
@@ -217,6 +228,8 @@ macro_rules! kem {
                 })?;
                 Ok($public { algorithm: *self, key })
             }
+
+            $($selector_methods)*
         }
 
         #[::pyo3::pymethods]
@@ -263,6 +276,8 @@ macro_rules! kem {
                 ::pyo3::types::PyBytes::new(py, &self.key.to_bytes())
             }
 
+            $($private_methods)*
+
             fn __eq__(&self, other: &Self) -> bool {
                 use ::subtle::ConstantTimeEq;
                 self.algorithm == other.algorithm
@@ -308,6 +323,8 @@ macro_rules! kem {
             ) -> ::pyo3::Bound<'py, ::pyo3::types::PyBytes> {
                 ::pyo3::types::PyBytes::new(py, &self.key.to_bytes())
             }
+
+            $($public_methods)*
 
             fn __eq__(&self, other: &Self) -> bool {
                 self.algorithm == other.algorithm && self.key.to_bytes() == other.key.to_bytes()

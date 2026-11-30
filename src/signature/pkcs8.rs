@@ -1,8 +1,10 @@
 //! RFC 8410 PKCS#8 and SPKI encodings shared by the curve key families.
 
-use pkcs8::der::asn1::{BitStringRef, OctetStringRef};
+use pkcs8::der::asn1::{BitStringRef, ContextSpecific, OctetStringRef};
 use pkcs8::der::pem::{LineEnding, PemLabel};
-use pkcs8::der::{Decode, Document, Encode, SecretDocument};
+use pkcs8::der::{
+    Decode, Document, Encode, Reader, SecretDocument, SliceReader, TagMode, TagNumber,
+};
 use pkcs8::{
     AlgorithmIdentifierRef, EncryptedPrivateKeyInfoRef, ObjectIdentifier, PrivateKeyInfoRef,
     SubjectPublicKeyInfoRef,
@@ -15,6 +17,8 @@ pub(crate) const X25519: ObjectIdentifier = ObjectIdentifier::new_unwrap("1.3.10
 pub(crate) const X448: ObjectIdentifier = ObjectIdentifier::new_unwrap("1.3.101.111");
 pub(crate) const ED25519: ObjectIdentifier = ObjectIdentifier::new_unwrap("1.3.101.112");
 pub(crate) const ED448: ObjectIdentifier = ObjectIdentifier::new_unwrap("1.3.101.113");
+
+const SEED_TAG: TagNumber = TagNumber(0);
 
 fn value_error(error: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(error.to_string())
@@ -154,6 +158,67 @@ fn private_from_info(oid: ObjectIdentifier, der: &[u8]) -> PyResult<PrivateParts
         ),
     };
     Ok((Zeroizing::new(secret.as_bytes().to_vec()), public))
+}
+
+/// Encode an ML-DSA or ML-KEM seed as PKCS#8 (RFC 9881 §6, RFC 9935 §6 `seed` choice).
+pub(crate) fn seed_document(oid: ObjectIdentifier, seed: &[u8]) -> PyResult<SecretDocument> {
+    let seed = ContextSpecific {
+        tag_number: SEED_TAG,
+        tag_mode: TagMode::Implicit,
+        value: OctetStringRef::new(seed).map_err(value_error)?,
+    };
+    let inner = Zeroizing::new(seed.to_der().map_err(value_error)?);
+    let info = PrivateKeyInfoRef::new(
+        algorithm(oid),
+        OctetStringRef::new(&inner).map_err(value_error)?,
+    );
+    SecretDocument::encode_msg(&info).map_err(value_error)
+}
+
+/// Seed and, for the `both` choice, the expanded private key.
+type SeedParts = (Zeroizing<Vec<u8>>, Option<Zeroizing<Vec<u8>>>);
+
+/// Read the `seed` or `both` choice of an ML-DSA or ML-KEM PKCS#8 document.
+///
+/// Returns the seed and, for `both`, the expanded key, which the caller must compare with the
+/// key derived from the seed.
+pub(crate) fn seed_from_der(oid: ObjectIdentifier, der: &[u8]) -> PyResult<SeedParts> {
+    let owned = |value: &OctetStringRef| Zeroizing::new(value.as_bytes().to_vec());
+    let info = PrivateKeyInfoRef::from_der(der).map_err(value_error)?;
+    check_algorithm(oid, &info.algorithm)?;
+    let choice = info.private_key.as_bytes();
+    match choice.first() {
+        Some(0x80) => {
+            let mut reader = SliceReader::new(choice).map_err(value_error)?;
+            let seed = ContextSpecific::<&OctetStringRef>::decode_implicit(&mut reader, SEED_TAG)
+                .map_err(value_error)?
+                .ok_or_else(|| PyValueError::new_err("invalid private key"))?;
+            reader.finish().map_err(value_error)?;
+            Ok((owned(seed.value), None))
+        }
+        Some(0x30) => {
+            let mut reader = SliceReader::new(choice).map_err(value_error)?;
+            let both = reader
+                .sequence(|reader| {
+                    Ok::<_, pkcs8::der::Error>((
+                        <&OctetStringRef>::decode(reader)?,
+                        <&OctetStringRef>::decode(reader)?,
+                    ))
+                })
+                .map_err(value_error)?;
+            reader.finish().map_err(value_error)?;
+            Ok((owned(both.0), Some(owned(both.1))))
+        }
+        Some(0x04) => Err(PyValueError::new_err(
+            "private keys without a seed are not supported",
+        )),
+        _ => Err(PyValueError::new_err("invalid private key")),
+    }
+}
+
+/// Encode a raw public key as an SPKI document.
+pub(crate) fn spki_document(oid: ObjectIdentifier, public: &[u8]) -> PyResult<Document> {
+    public_document(oid, public, "spki")
 }
 
 fn public_document(oid: ObjectIdentifier, public: &[u8], format: &str) -> PyResult<Document> {

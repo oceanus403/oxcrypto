@@ -30,7 +30,7 @@ class BIGNTests(unittest.TestCase):
         alice, bob = BIGN.P256.generate(), BIGN.P256.generate()
         self.assertIsInstance(alice, BIGNPrivateKey)
         self.assertIsInstance(alice.public_key(), BIGNPublicKey)
-        self.assertIs(alice.curve, BIGN.P256)
+        self.assertIs(alice.algorithm, BIGN.P256)
         shared = alice.exchange(bob.public_key())
         self.assertEqual(len(shared), 32)
         self.assertEqual(shared, bob.exchange(alice.public_key()))
@@ -73,8 +73,8 @@ class BIGNTests(unittest.TestCase):
     def test_contract(self):
         key = BIGN.P256.generate()
         self.assertNotIn(key.to_bytes().hex(), repr(key))
-        self.assertEqual(repr(key), "BIGNPrivateKey(curve=BIGN.P256)")
-        self.assertEqual(repr(key.public_key()), "BIGNPublicKey(curve=BIGN.P256)")
+        self.assertEqual(repr(key), "BIGNPrivateKey(algorithm=BIGN.P256)")
+        self.assertEqual(repr(key.public_key()), "BIGNPublicKey(algorithm=BIGN.P256)")
         self.assertNotEqual(key, BIGN.P256.generate())
         self.assertNotEqual(key, key.to_bytes())
         with self.assertRaises(TypeError):

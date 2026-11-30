@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 @final
 class BASE64:
@@ -11,5 +11,6 @@ class BASE64:
     CRYPT: ClassVar[BASE64]
     PBKDF2: ClassVar[BASE64]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def encode(self, data: bytes, /) -> bytes: ...
     def decode(self, data: bytes, /) -> bytes: ...

@@ -1,4 +1,6 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final, override
+
+from oxcrypto import SecretBytes
 
 @final
 class Parameters:
@@ -11,6 +13,10 @@ class Parameters:
     def time_cost(self) -> int: ...
     @property
     def parallelism(self) -> int: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    @override
+    def __hash__(self) -> int: ...
 
 @final
 class ARGON2:
@@ -18,9 +24,11 @@ class ARGON2:
     ARGON2I: ClassVar[ARGON2]
     ARGON2ID: ClassVar[ARGON2]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def hash(
         self,
         password: bytes,
+        /,
         *,
         params: Parameters | None = None,
         version: int = 19,
@@ -28,8 +36,11 @@ class ARGON2:
         associated_data: bytes | None = None,
     ) -> str: ...
     def verify(
-        self, password: bytes, encoded: str, *, secret: bytes | None = None
+        self, password: bytes, encoded: str, /, *, secret: bytes | None = None
     ) -> bool: ...
     def derive(
-        self, password: bytes, *, salt: bytes, params: Parameters, length: int
+        self, password: bytes, /, *, salt: bytes, params: Parameters, length: int
     ) -> bytes: ...
+    def derive_secret(
+        self, password: bytes, /, *, salt: bytes, params: Parameters, length: int
+    ) -> SecretBytes: ...

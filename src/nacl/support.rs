@@ -32,10 +32,18 @@ pub(super) fn aead_error<E>(_: E, encrypt: bool) -> PyErr {
 /// Defines the `PrivateKey` and `PublicKey` classes for a family of raw X25519 keys.
 macro_rules! x25519_keys {
     ($module:literal, $private:literal, $public:literal, $derive:path) => {
-        #[pyo3::pyclass(name = $private, module = $module, frozen)]
+        #[pyo3::pyclass(name = $private, module = $module, frozen, eq)]
         pub(super) struct PrivateKey {
             secret: zeroize::Zeroizing<[u8; $crate::nacl::support::KEY_SIZE]>,
             public: [u8; $crate::nacl::support::KEY_SIZE],
+        }
+
+        impl PartialEq for PrivateKey {
+            /// Compare in constant time.
+            fn eq(&self, other: &Self) -> bool {
+                subtle::ConstantTimeEq::ct_eq(self.secret.as_slice(), other.secret.as_slice())
+                    .into()
+            }
         }
 
         impl PrivateKey {
@@ -61,7 +69,8 @@ macro_rules! x25519_keys {
             }
         }
 
-        #[pyo3::pyclass(name = $public, module = $module, frozen)]
+        #[pyo3::pyclass(name = $public, module = $module, frozen, eq)]
+        #[derive(PartialEq)]
         pub(super) struct PublicKey([u8; $crate::nacl::support::KEY_SIZE]);
 
         #[pyo3::pymethods]
@@ -72,6 +81,10 @@ macro_rules! x25519_keys {
                 py: pyo3::Python<'py>,
             ) -> pyo3::Bound<'py, pyo3::types::PyBytes> {
                 pyo3::types::PyBytes::new(py, &self.0)
+            }
+
+            fn __hash__(&self) -> u64 {
+                $crate::signature::template::key_hash(&self.0)
             }
         }
     };

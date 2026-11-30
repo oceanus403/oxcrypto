@@ -5,16 +5,16 @@ from typing import TYPE_CHECKING, Protocol
 from oxcrypto import SecretBytes
 
 if TYPE_CHECKING:
-    from . import MacKey
+    from . import MACKey
 else:
     from .._native import mac as _mac
 
-    MacKey = _mac.MacKey
+    MACKey = _mac.MACKey
 
 
-class MacAlgorithm(Protocol):
+class MACAlgorithm(Protocol):
     """Message authentication algorithm that creates a MAC key."""
 
-    def generate(self) -> MacKey: ...
-    def from_bytes(self, key: bytes, /) -> MacKey: ...
-    def from_secret(self, key: SecretBytes, /) -> MacKey: ...
+    def generate(self) -> MACKey: ...
+    def from_bytes(self, key: bytes, /) -> MACKey: ...
+    def from_secret(self, key: SecretBytes, /) -> MACKey: ...

@@ -18,10 +18,10 @@ macro_rules! ecdh_curves {
             name = "ECDH",
             module = "oxcrypto.exchange.ecdh",
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(Clone, Copy, PartialEq)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum Ecdh {
             $($variant),+
         }
@@ -205,7 +205,7 @@ pub(crate) struct EcdhPrivateKey(pub(crate) Secret);
 #[pymethods]
 impl EcdhPrivateKey {
     #[getter]
-    fn curve(&self) -> Ecdh {
+    fn algorithm(&self) -> Ecdh {
         self.0.curve()
     }
 
@@ -269,7 +269,7 @@ impl EcdhPrivateKey {
     }
 
     fn __repr__(&self) -> String {
-        format!("ECDHPrivateKey(curve={})", curve_name(self.0.curve()))
+        format!("ECDHPrivateKey(algorithm={})", curve_name(self.0.curve()))
     }
 }
 
@@ -281,7 +281,7 @@ pub(crate) struct EcdhPublicKey(pub(crate) Public);
 #[pymethods]
 impl EcdhPublicKey {
     #[getter]
-    fn curve(&self) -> Ecdh {
+    fn algorithm(&self) -> Ecdh {
         self.0.curve()
     }
 
@@ -306,8 +306,12 @@ impl EcdhPublicKey {
         pem(py, "PUBLIC KEY", &self.0.to_der(format, compressed)?)
     }
 
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.to_bytes(false))
+    }
+
     fn __repr__(&self) -> String {
-        format!("ECDHPublicKey(curve={})", curve_name(self.0.curve()))
+        format!("ECDHPublicKey(algorithm={})", curve_name(self.0.curve()))
     }
 }
 

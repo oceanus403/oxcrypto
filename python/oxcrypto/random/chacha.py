@@ -3,6 +3,6 @@
 from .._native import random as _random
 
 CHACHA = _random.CHACHA
-ChaChaRng = _random.ChaChaRng
+ChaChaRNG = _random.ChaChaRNG
 
-__all__ = ["CHACHA", "ChaChaRng"]
+__all__ = ["CHACHA", "ChaChaRNG"]

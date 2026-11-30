@@ -7,12 +7,13 @@ use pyo3::types::PyBytes;
 /// RFC 9380 hash-to-curve suites with an `expand_message_xmd` and simplified SWU map.
 #[pyclass(
     name = "HASH_TO_CURVE",
-    module = "oxcrypto.hazmat.hash_to_curve",
+    module = "oxcrypto.hazmat.curve.hash_to_curve",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 #[allow(clippy::enum_variant_names)] // names follow the RFC 9380 suite IDs
 pub(super) enum HashToCurve {
     P256XmdSha256Sswu,

@@ -95,8 +95,6 @@ def check_state_contract(test, algorithm, key, nonce):
                 algorithm.from_bytes(key).apply_keystream(bad, message)
             with test.assertRaises(TypeError):
                 algorithm.from_bytes(bad).new(nonce)
-            with test.assertRaises(TypeError):
-                cipher.apply_keystream(bad)
     with test.assertRaises(ValueError):
         algorithm.from_bytes(key + b"\x00" * 300).apply_keystream(nonce, message)
     with test.assertRaises(ValueError):

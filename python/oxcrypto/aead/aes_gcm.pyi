@@ -1,4 +1,5 @@
-from typing import ClassVar, Literal, final
+from collections.abc import Buffer
+from typing import ClassVar, Literal, Never, Self, final, override
 
 from oxcrypto import SecretBytes
 
@@ -10,69 +11,71 @@ class AES_GCM:
     AES192: ClassVar[AES_GCM]
     AES256: ClassVar[AES_GCM]
 
-    def generate(self) -> AesGcmKey: ...
-    def from_bytes(self, key: bytes, /) -> AesGcmKey: ...
-    def from_secret(self, key: SecretBytes, /) -> AesGcmKey: ...
+    def __new__(cls, _: Never, /) -> Self: ...
+    def generate(self) -> AESGCMKey: ...
+    def from_bytes(self, key: bytes, /) -> AESGCMKey: ...
+    def from_secret(self, key: SecretBytes, /) -> AESGCMKey: ...
     def encrypt(
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        plaintext: bytes,
+        plaintext: Buffer,
         /,
         *,
-        associated_data: bytes = b"",
+        associated_data: Buffer = b"",
     ) -> bytes: ...
     def decrypt(
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        ciphertext: bytes,
+        ciphertext: Buffer,
         /,
         *,
-        associated_data: bytes = b"",
+        associated_data: Buffer = b"",
     ) -> bytes: ...
     def encrypt_detached(
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        plaintext: bytes,
+        plaintext: Buffer,
         /,
         *,
-        associated_data: bytes = b"",
+        associated_data: Buffer = b"",
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
         self,
         key: bytes | SecretBytes,
         nonce: bytes,
-        ciphertext: bytes,
+        ciphertext: Buffer,
         tag: bytes,
         /,
         *,
-        associated_data: bytes = b"",
+        associated_data: Buffer = b"",
     ) -> bytes: ...
 
 @final
-class AesGcmKey:
+class AESGCMKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def algorithm(self) -> AES_GCM: ...
     def to_bytes(self) -> bytes: ...
     def encrypt(
-        self, nonce: bytes, plaintext: bytes, /, *, associated_data: bytes = b""
+        self, nonce: bytes, plaintext: Buffer, /, *, associated_data: Buffer = b""
     ) -> bytes: ...
     def decrypt(
-        self, nonce: bytes, ciphertext: bytes, /, *, associated_data: bytes = b""
+        self, nonce: bytes, ciphertext: Buffer, /, *, associated_data: Buffer = b""
     ) -> bytes: ...
     def encrypt_detached(
-        self, nonce: bytes, plaintext: bytes, /, *, associated_data: bytes = b""
+        self, nonce: bytes, plaintext: Buffer, /, *, associated_data: Buffer = b""
     ) -> tuple[bytes, bytes]: ...
     def decrypt_detached(
         self,
         nonce: bytes,
-        ciphertext: bytes,
+        ciphertext: Buffer,
         tag: bytes,
         /,
         *,
-        associated_data: bytes = b"",
+        associated_data: Buffer = b"",
     ) -> bytes: ...
     def encryptor(
         self, nonce: bytes, /, *, counter: Literal["be32", "le31"] = "be32"
@@ -80,3 +83,6 @@ class AesGcmKey:
     def decryptor(
         self, nonce: bytes, /, *, counter: Literal["be32", "le31"] = "be32"
     ) -> StreamDecryptor: ...
+    @override
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]

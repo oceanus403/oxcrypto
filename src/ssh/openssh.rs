@@ -18,8 +18,8 @@ const MAX_BCRYPT_ROUNDS: u32 = 1024;
 const NONCE_SIZE: usize = 32;
 
 /// OpenSSH key, `authorized_keys`, `known_hosts` and certificate formats.
-#[pyclass(name = "OPENSSH", module = "oxcrypto.ssh.openssh", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "OPENSSH", module = "oxcrypto.ssh.openssh", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "OPENSSH")]
     OpenSsh,

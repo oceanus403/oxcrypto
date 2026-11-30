@@ -1,5 +1,6 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
+from oxcrypto import SecretBytes
 from oxcrypto.password.argon2 import Parameters
 
 @final
@@ -10,6 +11,7 @@ class OPAQUE:
     P384_SHA384: ClassVar[OPAQUE]
     P521_SHA512: ClassVar[OPAQUE]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def generate(self) -> ServerSetup: ...
     def load_server_setup(self, data: bytes, /) -> ServerSetup: ...
     def start_registration(
@@ -22,8 +24,9 @@ class OPAQUE:
 
 @final
 class ServerSetup:
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
-    def suite(self) -> OPAQUE: ...
+    def algorithm(self) -> OPAQUE: ...
     def public_key(self) -> bytes: ...
     def to_bytes(self) -> bytes: ...
     def registration_response(
@@ -43,6 +46,7 @@ class ServerSetup:
 
 @final
 class ClientRegistration:
+    def __new__(cls, _: Never, /) -> Self: ...
     def finish(
         self,
         password: bytes,
@@ -53,10 +57,21 @@ class ClientRegistration:
         client_identity: bytes | None = None,
         server_identity: bytes | None = None,
     ) -> tuple[bytes, bytes]: ...
+    def finish_secret(
+        self,
+        password: bytes,
+        response: bytes,
+        /,
+        *,
+        ksf: Parameters | None,
+        client_identity: bytes | None = None,
+        server_identity: bytes | None = None,
+    ) -> tuple[bytes, SecretBytes]: ...
     def to_bytes(self) -> bytes: ...
 
 @final
 class ClientLogin:
+    def __new__(cls, _: Never, /) -> Self: ...
     def finish(
         self,
         password: bytes,
@@ -68,9 +83,22 @@ class ClientLogin:
         client_identity: bytes | None = None,
         server_identity: bytes | None = None,
     ) -> tuple[bytes, bytes, bytes]: ...
+    def finish_secret(
+        self,
+        password: bytes,
+        ke2: bytes,
+        /,
+        *,
+        ksf: Parameters | None,
+        context: bytes = b"",
+        client_identity: bytes | None = None,
+        server_identity: bytes | None = None,
+    ) -> tuple[bytes, SecretBytes, SecretBytes]: ...
     def to_bytes(self) -> bytes: ...
 
 @final
 class ServerLogin:
+    def __new__(cls, _: Never, /) -> Self: ...
     def finish(self, ke3: bytes, /) -> bytes: ...
+    def finish_secret(self, ke3: bytes, /) -> SecretBytes: ...
     def to_bytes(self) -> bytes: ...

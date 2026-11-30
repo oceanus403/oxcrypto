@@ -71,8 +71,8 @@ impl Backend for Frodo {
 kem! {
     /// FrodoKEM (ISO/IEC 18033-2 amendment draft) and its ephemeral eFrodoKEM variants.
     /// Private keys serialize in the full FrodoKEM encoding.
-    FrodoKem, "FRODOKEM", FrodoKemPrivateKey, "FrodoKemPrivateKey", FrodoKemPublicKey,
-    "FrodoKemPublicKey", "oxcrypto.kem.frodo_kem" {
+    FrodoKem, "FRODOKEM", FrodoKemPrivateKey, "FrodoKEMPrivateKey", FrodoKemPublicKey,
+    "FrodoKEMPublicKey", "oxcrypto.kem.frodo_kem" {
         FrodoKem640Aes = "FRODOKEM_640_AES" => &Frodo(Algorithm::FrodoKem640Aes),
         FrodoKem976Aes = "FRODOKEM_976_AES" => &Frodo(Algorithm::FrodoKem976Aes),
         FrodoKem1344Aes = "FRODOKEM_1344_AES" => &Frodo(Algorithm::FrodoKem1344Aes),

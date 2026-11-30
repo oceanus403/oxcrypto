@@ -14,9 +14,10 @@ use crate::secret::SecretBytes;
     module = "oxcrypto.aead.aes_siv",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum AesSiv {
     Aes128,
     Aes256,
@@ -62,7 +63,7 @@ impl AesSiv {
 }
 
 /// Key for deterministic SIV encryption. A nonce can be supplied as the final associated-data item.
-#[pyclass(module = "oxcrypto.aead.aes_siv", frozen)]
+#[pyclass(name = "AESSIVKey", module = "oxcrypto.aead.aes_siv", frozen)]
 pub(super) struct AesSivKey {
     algorithm: AesSiv,
     key: Zeroizing<Vec<u8>>,
@@ -73,9 +74,10 @@ impl AesSivKey {
         &self,
         py: Python<'_>,
         data: &[u8],
-        associated_data: Vec<Vec<u8>>,
+        associated_data: &[Bound<'_, PyAny>],
         decrypt: bool,
     ) -> PyResult<Zeroizing<Vec<u8>>> {
+        let associated_data = crate::data::Data::list(associated_data)?;
         macro_rules! run_siv {
             ($siv:ty, $buffer:expr) => {{
                 let mut cipher =
@@ -123,12 +125,12 @@ impl AesSivKey {
     fn encrypt<'py>(
         &self,
         py: Python<'py>,
-        plaintext: &[u8],
-        associated_data: Vec<Vec<u8>>,
+        plaintext: crate::data::Data<'_>,
+        associated_data: Vec<Bound<'py, PyAny>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         Ok(PyBytes::new(
             py,
-            &self.crypt(py, plaintext, associated_data, false)?,
+            &self.crypt(py, &plaintext, &associated_data, false)?,
         ))
     }
 
@@ -137,12 +139,12 @@ impl AesSivKey {
     fn decrypt<'py>(
         &self,
         py: Python<'py>,
-        ciphertext: &[u8],
-        associated_data: Vec<Vec<u8>>,
+        ciphertext: crate::data::Data<'_>,
+        associated_data: Vec<Bound<'py, PyAny>>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         Ok(PyBytes::new(
             py,
-            &self.crypt(py, ciphertext, associated_data, true)?,
+            &self.crypt(py, &ciphertext, &associated_data, true)?,
         ))
     }
 }

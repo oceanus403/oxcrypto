@@ -1,4 +1,5 @@
-from typing import Literal, final
+from collections.abc import Buffer
+from typing import Literal, Never, Self, final
 
 class InvalidTag(ValueError): ...
 
@@ -18,3 +19,7 @@ class PathValidationError(ValueError):
 @final
 class SecretBytes:
     """Secret material held in a zeroizing Rust buffer."""
+
+    def __new__(cls, _: Never, /) -> Self: ...
+    @staticmethod
+    def from_bytes(data: Buffer, /) -> SecretBytes: ...

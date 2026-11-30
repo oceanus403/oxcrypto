@@ -29,9 +29,19 @@ def file_digest(path: Path) -> bytes:
         return BLAKE3.BLAKE3.digest_chunks(chunks)
 ```
 
+The standard library's `hashlib.file_digest` also accepts a selector's `new`:
+
+```python
+import hashlib
+from oxcrypto.hash.blake3 import BLAKE3
+
+with open("archive.tar", "rb") as stream:
+    digest = hashlib.file_digest(stream, BLAKE3.BLAKE3.new).digest()
+```
+
 ## Hash incrementally
 
-Call `new()` on a variant to get a `Hasher`. `update(data)` feeds bytes, `digest()` returns the digest so far without consuming the state, `copy()` forks the state, and `reset()` returns to the state `new()` created, keeping its parameters. `name`, `digest_size`, `block_size` and `oid` describe the algorithm; `oid` is `None` when the upstream crate defines no OID.
+Call `new()` on a variant to get a `Hasher`. `update(data)` feeds bytes, `digest()` returns the digest so far without consuming the state, `copy()` forks the state, and `reset()` returns to the state `new()` created, keeping its parameters. `name`, `digest_size`, `block_size` and `oid` describe the algorithm, and selectors have the first three with their default parameters; `oid` is `None` when the upstream crate defines no OID.
 
 ```python
 from oxcrypto.hash.sha2 import SHA2
@@ -45,7 +55,7 @@ assert prefix.digest() == SHA2.SHA256.digest(b"he")
 print(hasher.name, hasher.digest_size, hasher.oid)  # SHA256 32 2.16.840.1.101.3.4.2.1
 ```
 
-## Accept a hash selector in a typed API
+## Write functions that accept any hash
 
 `HashAlgorithm` describes the common operations on hash selectors. `HashState`
 describes the incremental state returned by `new()`.

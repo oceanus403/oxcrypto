@@ -17,7 +17,7 @@ mod md2;
 mod md4;
 mod md5;
 mod ripemd;
-mod sha1;
+pub(crate) mod sha1;
 mod sha1_checked;
 pub(crate) mod sha2;
 pub(crate) mod sha3;

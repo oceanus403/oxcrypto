@@ -13,8 +13,14 @@ use zeroize::Zeroizing;
 use super::template::{Ops, Public, Secret, random_seed, signature_keys, value_error};
 
 /// SLH-DSA stateless hash-based signatures (FIPS 205), pure variant with context strings.
-#[pyclass(name = "SLH_DSA", module = "oxcrypto.signature.slh_dsa", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "SLH_DSA",
+    module = "oxcrypto.signature.slh_dsa",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Variant {
     #[pyo3(name = "SLH_DSA_SHA2_128S")]
     Sha2_128s,

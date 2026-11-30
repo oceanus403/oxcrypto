@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -19,15 +19,17 @@ class KBKDF:
     HMAC_SHA3_384: ClassVar[KBKDF]
     HMAC_SHA3_512: ClassVar[KBKDF]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
-    def counter(self) -> CounterKbkdf: ...
+    def counter(self) -> CounterKBKDF: ...
     @property
-    def feedback(self) -> FeedbackKbkdf: ...
+    def feedback(self) -> FeedbackKBKDF: ...
     @property
-    def double_pipeline(self) -> DoublePipelineKbkdf: ...
+    def double_pipeline(self) -> DoublePipelineKBKDF: ...
 
 @final
-class CounterKbkdf:
+class CounterKBKDF:
+    def __new__(cls, _: Never, /) -> Self: ...
     def derive(
         self,
         secret: bytes,
@@ -54,7 +56,8 @@ class CounterKbkdf:
     ) -> SecretBytes: ...
 
 @final
-class FeedbackKbkdf:
+class FeedbackKBKDF:
+    def __new__(cls, _: Never, /) -> Self: ...
     def derive(
         self,
         secret: bytes,
@@ -85,7 +88,8 @@ class FeedbackKbkdf:
     ) -> SecretBytes: ...
 
 @final
-class DoublePipelineKbkdf:
+class DoublePipelineKBKDF:
+    def __new__(cls, _: Never, /) -> Self: ...
     def derive(
         self,
         secret: bytes,

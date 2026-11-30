@@ -10,6 +10,9 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use zeroize::Zeroizing;
 
+use super::support;
+use crate::secret::SecretBytes;
+
 const MEMORY_COST: u32 = 65_536;
 const TIME_COST: u32 = 3;
 const PARALLELISM: u32 = 4;
@@ -35,8 +38,8 @@ fn hash_into(
 }
 
 /// Argon2 cost parameters. Memory cost is measured in KiB.
-#[pyclass(module = "oxcrypto.password.argon2", frozen, get_all, eq)]
-#[derive(PartialEq)]
+#[pyclass(module = "oxcrypto.password.argon2", frozen, get_all, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) struct Parameters {
     memory_cost: u32,
     time_cost: u32,
@@ -66,9 +69,10 @@ impl Parameters {
     module = "oxcrypto.password.argon2",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Argon2Variant {
     Argon2d,
     Argon2i,
@@ -91,6 +95,17 @@ impl Argon2Variant {
         }
     }
 
+    fn deriver(&self, params: &Parameters, length: usize) -> PyResult<Argon2<'static>> {
+        let costs = Params::new(
+            params.memory_cost,
+            params.time_cost,
+            params.parallelism,
+            Some(length),
+        )
+        .map_err(value_error)?;
+        Ok(Argon2::new(self.algorithm(), Version::V0x13, costs))
+    }
+
     fn algorithm(&self) -> Algorithm {
         match self {
             Self::Argon2d => Algorithm::Argon2d,
@@ -103,7 +118,7 @@ impl Argon2Variant {
 #[pymethods]
 impl Argon2Variant {
     /// Hash a password with a random salt and return a PHC string.
-    #[pyo3(signature = (password, *, params=None, version=19, secret=None, associated_data=None))]
+    #[pyo3(signature = (password, /, *, params=None, version=19, secret=None, associated_data=None))]
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
@@ -148,7 +163,7 @@ impl Argon2Variant {
     }
 
     /// Verify a password using the version, salt, and parameters in its PHC string.
-    #[pyo3(signature = (password, encoded, *, secret=None))]
+    #[pyo3(signature = (password, encoded, /, *, secret=None))]
     fn verify(
         &self,
         password: &Bound<'_, PyBytes>,
@@ -184,7 +199,7 @@ impl Argon2Variant {
     }
 
     /// Derive raw bytes using an explicit salt, cost parameters, and output length.
-    #[pyo3(signature = (password, *, salt, params, length))]
+    #[pyo3(signature = (password, /, *, salt, params, length))]
     fn derive<'py>(
         &self,
         password: &Bound<'py, PyBytes>,
@@ -192,20 +207,24 @@ impl Argon2Variant {
         params: &Parameters,
         #[pyo3(from_py_with = crate::int::length)] length: usize,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let costs = Params::new(
-            params.memory_cost,
-            params.time_cost,
-            params.parallelism,
-            Some(length),
-        )
-        .map_err(value_error)?;
-        let hasher = Argon2::new(self.algorithm(), Version::V0x13, costs);
-        let bytes = password.as_bytes();
-        let salt = salt.as_bytes();
-        let py = password.py();
-        PyBytes::new_with(py, length, |output| {
-            py.detach(|| hash_into(&hasher, bytes, salt, output))
-                .map_err(value_error)
+        let hasher = self.deriver(params, length)?;
+        support::derive(password, salt, length, |password, salt, output| {
+            hash_into(&hasher, password, salt, output)
+        })
+    }
+
+    /// Derive a `SecretBytes` value using an explicit salt, cost parameters, and output length.
+    #[pyo3(signature = (password, /, *, salt, params, length))]
+    fn derive_secret(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        salt: &Bound<'_, PyBytes>,
+        params: &Parameters,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
+    ) -> PyResult<SecretBytes> {
+        let hasher = self.deriver(params, length)?;
+        support::derive_secret(password, salt, length, |password, salt, output| {
+            hash_into(&hasher, password, salt, output)
         })
     }
 }

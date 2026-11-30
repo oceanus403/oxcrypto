@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -10,6 +10,7 @@ class AES:
     AES192: ClassVar[AES]
     AES256: ClassVar[AES]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def block_size(self) -> int: ...
     @property

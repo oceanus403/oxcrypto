@@ -6,8 +6,8 @@ use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
 
 /// The proof-of-possession ciphersuites of draft-irtf-cfrg-bls-signature-05.
-#[pyclass(name = "BLS", module = "oxcrypto.signature.bls", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "BLS", module = "oxcrypto.signature.bls", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     /// Public keys in G1, signatures in G2.
     #[pyo3(name = "MIN_PK")]
@@ -129,7 +129,7 @@ impl Variant {
         &self,
         py: Python<'_>,
         signature: &[u8],
-        message: &[u8],
+        message: crate::data::Data<'_>,
         public_keys: Vec<PyRef<'_, PublicKey>>,
     ) -> PyResult<bool> {
         self.check(&public_keys)?;
@@ -145,7 +145,7 @@ impl Variant {
                     return false;
                 };
                 let refs: Vec<_> = keys.iter().collect();
-                sig.fast_aggregate_verify(true, message, dst, &refs) == BLST_ERROR::BLST_SUCCESS
+                sig.fast_aggregate_verify(true, &message, dst, &refs) == BLST_ERROR::BLST_SUCCESS
             })
         }))
     }
@@ -156,7 +156,7 @@ impl Variant {
         &self,
         py: Python<'_>,
         signature: &[u8],
-        messages: Vec<Vec<u8>>,
+        messages: Vec<Bound<'_, PyAny>>,
         public_keys: Vec<PyRef<'_, PublicKey>>,
     ) -> PyResult<bool> {
         self.check(&public_keys)?;
@@ -165,6 +165,7 @@ impl Variant {
                 "messages and public_keys must have the same length",
             ));
         }
+        let messages = crate::data::Data::list(&messages)?;
         let keys: Vec<&[u8]> = public_keys.iter().map(|key| key.key.as_slice()).collect();
         Ok(py.detach(|| {
             with_variant!(self, |m, dst, _p| {
@@ -177,7 +178,7 @@ impl Variant {
                     return false;
                 };
                 let refs: Vec<_> = keys.iter().collect();
-                let msgs: Vec<&[u8]> = messages.iter().map(Vec::as_slice).collect();
+                let msgs: Vec<&[u8]> = messages.iter().map(|message| &**message).collect();
                 sig.aggregate_verify(true, &msgs, dst, &refs, false) == BLST_ERROR::BLST_SUCCESS
             })
         }))
@@ -227,8 +228,8 @@ impl PrivateKey {
     }
 
     #[pyo3(signature = (message, /))]
-    fn sign<'py>(&self, py: Python<'py>, message: &[u8]) -> Bound<'py, PyBytes> {
-        let signature = py.detach(|| self.sign_with(message, false));
+    fn sign<'py>(&self, py: Python<'py>, message: crate::data::Data<'_>) -> Bound<'py, PyBytes> {
+        let signature = py.detach(|| self.sign_with(&message, false));
         PyBytes::new(py, &signature)
     }
 
@@ -281,8 +282,8 @@ impl PublicKey {
     }
 
     #[pyo3(signature = (signature, message, /))]
-    fn verify(&self, py: Python<'_>, signature: &[u8], message: &[u8]) -> bool {
-        py.detach(|| self.verify_with(signature, message, false))
+    fn verify(&self, py: Python<'_>, signature: &[u8], message: crate::data::Data<'_>) -> bool {
+        py.detach(|| self.verify_with(signature, &message, false))
     }
 
     /// Verify a proof of possession made by `BLSPrivateKey.prove_possession`.
@@ -297,6 +298,10 @@ impl PublicKey {
 
     fn __eq__(&self, other: &Self) -> bool {
         self.variant == other.variant && self.key == other.key
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.key)
     }
 
     fn __repr__(&self) -> String {

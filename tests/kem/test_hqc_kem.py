@@ -1,6 +1,6 @@
 import unittest
 
-from oxcrypto.kem.hqc_kem import HQC, HqcPrivateKey, HqcPublicKey
+from oxcrypto.kem.hqc_kem import HQC, HQCPrivateKey, HQCPublicKey
 
 from .vectors import check_implicit_rejection, check_key_contract, check_vectors
 
@@ -20,5 +20,5 @@ class HqcTests(unittest.TestCase):
             (HQC.HQC_256, (32, 7237, 14421, 32)),
         ]:
             with self.subTest(algorithm=algorithm):
-                check_key_contract(self, algorithm, HqcPrivateKey, HqcPublicKey, sizes)
+                check_key_contract(self, algorithm, HQCPrivateKey, HQCPublicKey, sizes)
                 check_implicit_rejection(self, algorithm)

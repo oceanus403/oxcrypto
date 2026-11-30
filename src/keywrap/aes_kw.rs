@@ -9,8 +9,8 @@ use crate::errors::InvalidTag;
 use crate::secret::{SecretBytes, key_material};
 
 /// AES key wrap (RFC 3394) and key wrap with padding (RFC 5649).
-#[pyclass(name = "AES_KW", module = "oxcrypto.keywrap.aes_kw", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "AES_KW", module = "oxcrypto.keywrap.aes_kw", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum AesKw {
     #[pyo3(name = "KW_AES128")]
     KwAes128,

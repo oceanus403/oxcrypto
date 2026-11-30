@@ -18,7 +18,7 @@ token cannot pick its own verification algorithm:
   `False`. There is no selector for unsecured tokens.
 - A token whose `alg` or `enc` differs from the selector raises `InvalidTag`.
 - A key of the wrong type for the selector raises `TypeError`: an HMAC
-  selector accepts only `bytes`, a signature selector only a key object of the
+  selector accepts only `bytes` or `SecretBytes`, a signature selector only a key object of the
   matching family. A public key can therefore not be used as an HMAC secret.
 - An ECDSA key on a different curve than the selector, an RSA key under 2048
   bits or an HMAC key shorter than the hash output raises `ValueError`.

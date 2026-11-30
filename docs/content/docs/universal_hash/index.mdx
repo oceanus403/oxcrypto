@@ -8,7 +8,7 @@ one message; reusing it lets an attacker forge tags or recover the key. AEAD
 modes derive a fresh key per nonce. Use [HMAC or CMAC](../mac/index.mdx) when
 you need a reusable key.
 
-Create a `MacKey` through the [MAC API](../mac/index.mdx). Use
+Create a `MACKey` through the [MAC API](../mac/index.mdx). Use
 `key.mac(data)` for one-shot tags or `key.new()` for incremental input.
 
 The `poly1305`, `ghash` and `polyval` crates are written to zeroize the Poly1305

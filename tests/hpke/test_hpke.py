@@ -10,8 +10,8 @@ from oxcrypto.hpke import (
     KDF,
     KEM,
     CipherSuite,
-    HpkePrivateKey,
-    HpkePublicKey,
+    HPKEPrivateKey,
+    HPKEPublicKey,
     ReceiverContext,
     SenderContext,
 )
@@ -20,7 +20,7 @@ from oxcrypto.mac.hmac import HMAC
 # Vectors: RFC 9180 Appendix A (CFRG test-vectors.json at commit 5f503c5) and
 # draft-ietf-hpke-pq (test-vectors at commit 6433c8f), as vendored by rust-hpke 0.15.1.
 # The first three encryptions of each vector are kept to bound the file size. Vectors for
-# DHKEM(X448) and ML-KEM-512 are dropped because hpke 0.15.1 does not implement them.
+# DHKEM(X448) and ML-KEM-512 are dropped because hpke 0.15.2 does not implement them.
 DATA = Path(__file__).resolve().parents[1] / "data" / "hpke"
 KEMS = {
     0x10: KEM.DHKEM_P256_HKDF_SHA256,
@@ -245,7 +245,7 @@ def test_context_contract():
     with pytest.raises(TypeError):
         sender.encrypt(b"m", b"a")
     with pytest.raises(TypeError):
-        sender.encrypt(bytearray(b"m"))
+        sender.encrypt("m")
 
 
 def test_export_only_context():
@@ -298,9 +298,9 @@ def test_exported_secret_as_psk():
 @pytest.mark.parametrize("kem", KEMS.values())
 def test_keys(kem):
     key = kem.generate()
-    assert isinstance(key, HpkePrivateKey)
-    assert isinstance(key.public_key(), HpkePublicKey)
-    assert key.kem == kem == key.public_key().kem
+    assert isinstance(key, HPKEPrivateKey)
+    assert isinstance(key.public_key(), HPKEPublicKey)
+    assert key.algorithm == kem == key.public_key().algorithm
     loaded = kem.load_private_bytes(key.to_bytes())
     assert loaded.to_bytes() == key.to_bytes()
     assert loaded.public_key().to_bytes() == key.public_key().to_bytes()
@@ -311,11 +311,9 @@ def test_keys(kem):
         kem.derive_key_pair(b"i" * 64).to_bytes()
     )
     assert key.to_bytes().hex() not in repr(key)
-    for obj in (key, key.public_key()):
+    for operation in (copy.copy, pickle.dumps):
         with pytest.raises(TypeError):
-            copy.copy(obj)
-        with pytest.raises(TypeError):
-            pickle.dumps(obj)
+            operation(key)
     with pytest.raises(ValueError):
         kem.load_private_bytes(key.to_bytes()[:-1])
     with pytest.raises(ValueError):

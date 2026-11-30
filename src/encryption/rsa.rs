@@ -5,14 +5,13 @@ use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use rsa::{Oaep, Pkcs1v15Encrypt};
 
-use crate::signature::rsa::rsa_selector;
 use crate::signature::support::{Hash, value_error, with_digest};
 
 macro_rules! encryption_variants {
     ($($variant:ident = $python_name:literal => $hash:expr;)+) => {
         /// RSA encryption schemes (RFC 8017): RSAES-OAEP with MGF1 and legacy RSAES-PKCS1-v1_5.
-        #[pyclass(name = "RSA", module = "oxcrypto.encryption.rsa", frozen, eq)]
-        #[derive(PartialEq)]
+        #[pyclass(name = "RSAES", module = "oxcrypto.encryption.rsa", frozen, eq, hash)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(crate) enum Rsa {
             $(#[pyo3(name = $python_name)] $variant),+
         }
@@ -87,8 +86,6 @@ where
 fn decryption_failed(_: rsa::Error) -> PyErr {
     crate::errors::InvalidTag::new_err("decryption failed")
 }
-
-rsa_selector!(Rsa {});
 
 impl Rsa {
     /// Encrypt `plaintext` with the operating system CSPRNG.

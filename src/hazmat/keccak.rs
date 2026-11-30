@@ -10,9 +10,10 @@ use super::template::{self, by_rounds};
     module = "oxcrypto.hazmat.permutation.keccak",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Keccak {
     KeccakF200,
     KeccakF400,

@@ -312,6 +312,15 @@ pub(crate) fn public_from_pem<K: spki::DecodePublicKey>(data: &[u8]) -> PyResult
     public_from_der(&der, "spki")
 }
 
+/// Hash the encoding of a public key for `__hash__`.
+pub(crate) fn key_hash(encoding: &(impl std::hash::Hash + ?Sized)) -> u64 {
+    use std::hash::Hasher;
+
+    let mut hasher = std::hash::DefaultHasher::new();
+    encoding.hash(&mut hasher);
+    hasher.finish()
+}
+
 pub(crate) fn value_error(error: impl Display) -> PyErr {
     PyValueError::new_err(error.to_string())
 }
@@ -469,9 +478,10 @@ pub(crate) fn decode_public(data: &[u8], pem: bool) -> PyResult<Document> {
     Ok(document)
 }
 
-/// Generates the selector methods and key classes shared by ML-DSA and SLH-DSA.
-macro_rules! signature_keys {
-    ($variant:ident, $private:ident, $private_name:literal, $public:ident, $public_name:literal, $module:literal) => {
+/// Generates the selector methods and key classes shared by ML-DSA, SLH-DSA and FN-DSA.
+macro_rules! raw_signature_keys {
+    ($variant:ident, $private:ident, $private_name:literal, $public:ident, $public_name:literal, $module:literal,
+     { $($selector_methods:tt)* }, { $($private_methods:tt)* }, { $($public_methods:tt)* }) => {
         #[pymethods]
         impl $variant {
             /// Generate a private key from the operating system CSPRNG.
@@ -504,68 +514,7 @@ macro_rules! signature_keys {
                 })
             }
 
-            /// Load a PKCS#8 DER private key, optionally PBES2-encrypted.
-            #[pyo3(signature = (data, /, *, password = None))]
-            fn load_private_der(
-                &self,
-                py: Python<'_>,
-                data: &[u8],
-                password: Option<&[u8]>,
-            ) -> PyResult<$private> {
-                self.load_pkcs8(py, data, password, false)
-            }
-
-            /// Load a PKCS#8 PEM private key, optionally PBES2-encrypted.
-            #[pyo3(signature = (data, /, *, password = None))]
-            fn load_private_pem(
-                &self,
-                py: Python<'_>,
-                data: &[u8],
-                password: Option<&[u8]>,
-            ) -> PyResult<$private> {
-                self.load_pkcs8(py, data, password, true)
-            }
-
-            /// Load an SPKI DER public key.
-            #[pyo3(signature = (data, /))]
-            fn load_public_der(&self, data: &[u8]) -> PyResult<$public> {
-                let document = $crate::signature::template::decode_public(data, false)?;
-                Ok($public {
-                    variant: *self,
-                    key: self.ops().load_spki(document.as_bytes())?,
-                })
-            }
-
-            /// Load an SPKI PEM public key.
-            #[pyo3(signature = (data, /))]
-            fn load_public_pem(&self, data: &[u8]) -> PyResult<$public> {
-                let document = $crate::signature::template::decode_public(data, true)?;
-                Ok($public {
-                    variant: *self,
-                    key: self.ops().load_spki(document.as_bytes())?,
-                })
-            }
-        }
-
-        impl $variant {
-            fn load_pkcs8(
-                &self,
-                py: Python<'_>,
-                data: &[u8],
-                password: Option<&[u8]>,
-                pem: bool,
-            ) -> PyResult<$private> {
-                let ops = self.ops();
-                let key = py.detach(|| {
-                    let document =
-                        $crate::signature::template::decode_private(data, password, pem)?;
-                    ops.load_pkcs8(document.as_bytes())
-                })?;
-                Ok($private {
-                    variant: *self,
-                    key,
-                })
-            }
+            $($selector_methods)*
         }
 
         #[doc = concat!("A ", $private_name, " private key. Not picklable or copyable.")]
@@ -594,11 +543,11 @@ macro_rules! signature_keys {
             fn sign<'py>(
                 &self,
                 py: Python<'py>,
-                message: &[u8],
+                message: crate::data::Data<'_>,
                 context: &[u8],
                 deterministic: bool,
             ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
-                let signature = py.detach(|| self.key.sign(message, context, deterministic))?;
+                let signature = py.detach(|| self.key.sign(&message, context, deterministic))?;
                 Ok(pyo3::types::PyBytes::new(py, &signature))
             }
 
@@ -606,41 +555,7 @@ macro_rules! signature_keys {
                 pyo3::types::PyBytes::new(py, &self.key.to_bytes())
             }
 
-            #[pyo3(signature = (*, format = "pkcs8", password = None))]
-            fn to_der<'py>(
-                &self,
-                py: Python<'py>,
-                format: &str,
-                password: Option<&[u8]>,
-            ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
-                let der = py.detach(|| {
-                    $crate::signature::template::encode_private(
-                        self.key.to_pkcs8()?,
-                        format,
-                        password,
-                        false,
-                    )
-                })?;
-                Ok(pyo3::types::PyBytes::new(py, &der))
-            }
-
-            #[pyo3(signature = (*, format = "pkcs8", password = None))]
-            fn to_pem<'py>(
-                &self,
-                py: Python<'py>,
-                format: &str,
-                password: Option<&[u8]>,
-            ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
-                let pem = py.detach(|| {
-                    $crate::signature::template::encode_private(
-                        self.key.to_pkcs8()?,
-                        format,
-                        password,
-                        true,
-                    )
-                })?;
-                Ok(pyo3::types::PyBytes::new(py, &pem))
-            }
+            $($private_methods)*
 
             fn __eq__(&self, other: &Self) -> bool {
                 use subtle::ConstantTimeEq;
@@ -677,7 +592,7 @@ macro_rules! signature_keys {
                 &self,
                 py: Python<'_>,
                 signature: &[u8],
-                message: &[u8],
+                message: crate::data::Data<'_>,
                 context: &[u8],
             ) -> PyResult<bool> {
                 if context.len() > 255 {
@@ -685,37 +600,21 @@ macro_rules! signature_keys {
                         "context must be at most 255 bytes",
                     ));
                 }
-                Ok(py.detach(|| self.key.verify(signature, message, context)))
+                Ok(py.detach(|| self.key.verify(signature, &message, context)))
             }
 
             fn to_bytes<'py>(&self, py: Python<'py>) -> Bound<'py, pyo3::types::PyBytes> {
                 pyo3::types::PyBytes::new(py, &self.key.to_bytes())
             }
 
-            #[pyo3(signature = (*, format = "spki"))]
-            fn to_der<'py>(
-                &self,
-                py: Python<'py>,
-                format: &str,
-            ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
-                let der =
-                    $crate::signature::template::encode_public(self.key.to_spki()?, format, false)?;
-                Ok(pyo3::types::PyBytes::new(py, &der))
-            }
-
-            #[pyo3(signature = (*, format = "spki"))]
-            fn to_pem<'py>(
-                &self,
-                py: Python<'py>,
-                format: &str,
-            ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
-                let pem =
-                    $crate::signature::template::encode_public(self.key.to_spki()?, format, true)?;
-                Ok(pyo3::types::PyBytes::new(py, &pem))
-            }
+            $($public_methods)*
 
             fn __eq__(&self, other: &Self) -> bool {
                 self.variant == other.variant && self.key.to_bytes() == other.key.to_bytes()
+            }
+
+            fn __hash__(&self) -> u64 {
+                $crate::signature::template::key_hash(&self.key.to_bytes())
             }
 
             fn __repr__(slf: &Bound<'_, Self>) -> PyResult<String> {
@@ -724,6 +623,152 @@ macro_rules! signature_keys {
                     $public_name,
                     slf.getattr("algorithm")?.repr()?
                 ))
+            }
+        }
+    };
+}
+
+pub(crate) use raw_signature_keys;
+
+/// [`raw_signature_keys`] with PKCS#8 and SPKI encodings.
+macro_rules! signature_keys {
+    ($variant:ident, $private:ident, $private_name:literal, $public:ident, $public_name:literal, $module:literal) => {
+        $crate::signature::template::raw_signature_keys!(
+            $variant,
+            $private,
+            $private_name,
+            $public,
+            $public_name,
+            $module,
+            {
+                /// Load a PKCS#8 DER private key, optionally PBES2-encrypted.
+                #[pyo3(signature = (data, /, *, password = None))]
+                fn load_private_der(
+                    &self,
+                    py: Python<'_>,
+                    data: &[u8],
+                    password: Option<&[u8]>,
+                ) -> PyResult<$private> {
+                    self.load_pkcs8(py, data, password, false)
+                }
+
+                /// Load a PKCS#8 PEM private key, optionally PBES2-encrypted.
+                #[pyo3(signature = (data, /, *, password = None))]
+                fn load_private_pem(
+                    &self,
+                    py: Python<'_>,
+                    data: &[u8],
+                    password: Option<&[u8]>,
+                ) -> PyResult<$private> {
+                    self.load_pkcs8(py, data, password, true)
+                }
+
+                /// Load an SPKI DER public key.
+                #[pyo3(signature = (data, /))]
+                fn load_public_der(&self, data: &[u8]) -> PyResult<$public> {
+                    let document = $crate::signature::template::decode_public(data, false)?;
+                    Ok($public {
+                        variant: *self,
+                        key: self.ops().load_spki(document.as_bytes())?,
+                    })
+                }
+
+                /// Load an SPKI PEM public key.
+                #[pyo3(signature = (data, /))]
+                fn load_public_pem(&self, data: &[u8]) -> PyResult<$public> {
+                    let document = $crate::signature::template::decode_public(data, true)?;
+                    Ok($public {
+                        variant: *self,
+                        key: self.ops().load_spki(document.as_bytes())?,
+                    })
+                }
+            },
+            {
+                #[pyo3(signature = (*, format = "pkcs8", password = None))]
+                fn to_der<'py>(
+                    &self,
+                    py: Python<'py>,
+                    format: &str,
+                    password: Option<&[u8]>,
+                ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+                    let der = py.detach(|| {
+                        $crate::signature::template::encode_private(
+                            self.key.to_pkcs8()?,
+                            format,
+                            password,
+                            false,
+                        )
+                    })?;
+                    Ok(pyo3::types::PyBytes::new(py, &der))
+                }
+
+                #[pyo3(signature = (*, format = "pkcs8", password = None))]
+                fn to_pem<'py>(
+                    &self,
+                    py: Python<'py>,
+                    format: &str,
+                    password: Option<&[u8]>,
+                ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+                    let pem = py.detach(|| {
+                        $crate::signature::template::encode_private(
+                            self.key.to_pkcs8()?,
+                            format,
+                            password,
+                            true,
+                        )
+                    })?;
+                    Ok(pyo3::types::PyBytes::new(py, &pem))
+                }
+            },
+            {
+                #[pyo3(signature = (*, format = "spki"))]
+                fn to_der<'py>(
+                    &self,
+                    py: Python<'py>,
+                    format: &str,
+                ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+                    let der = $crate::signature::template::encode_public(
+                        self.key.to_spki()?,
+                        format,
+                        false,
+                    )?;
+                    Ok(pyo3::types::PyBytes::new(py, &der))
+                }
+
+                #[pyo3(signature = (*, format = "spki"))]
+                fn to_pem<'py>(
+                    &self,
+                    py: Python<'py>,
+                    format: &str,
+                ) -> PyResult<Bound<'py, pyo3::types::PyBytes>> {
+                    let pem = $crate::signature::template::encode_public(
+                        self.key.to_spki()?,
+                        format,
+                        true,
+                    )?;
+                    Ok(pyo3::types::PyBytes::new(py, &pem))
+                }
+            }
+        );
+
+        impl $variant {
+            fn load_pkcs8(
+                &self,
+                py: Python<'_>,
+                data: &[u8],
+                password: Option<&[u8]>,
+                pem: bool,
+            ) -> PyResult<$private> {
+                let ops = self.ops();
+                let key = py.detach(|| {
+                    let document =
+                        $crate::signature::template::decode_private(data, password, pem)?;
+                    ops.load_pkcs8(document.as_bytes())
+                })?;
+                Ok($private {
+                    variant: *self,
+                    key,
+                })
             }
         }
     };

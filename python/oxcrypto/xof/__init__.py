@@ -1,9 +1,9 @@
 """Extendable-output functions."""
 
 from .._native import xof as _xof
-from ._protocols import XofAlgorithm
+from ._protocols import XOFAlgorithm
 
-XofHasher = _xof.XofHasher
-XofReader = _xof.XofReader
+XOFHasher = _xof.XOFHasher
+XOFReader = _xof.XOFReader
 
-__all__ = ["XofAlgorithm", "XofHasher", "XofReader"]
+__all__ = ["XOFAlgorithm", "XOFHasher", "XOFReader"]

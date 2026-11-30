@@ -1,19 +1,19 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Buffer, Iterable
 from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:
-    from . import XofHasher
+    from . import XOFHasher
 else:
     from .._native import xof as _xof
 
-    XofHasher = _xof.XofHasher
+    XOFHasher = _xof.XOFHasher
 
 
-class XofAlgorithm(Protocol):
+class XOFAlgorithm(Protocol):
     """Byte-oriented extendable-output function with default options."""
 
-    def digest(self, data: bytes, /, length: int) -> bytes: ...
-    def digest_chunks(self, chunks: Iterable[bytes], /, length: int) -> bytes: ...
-    def new(self) -> XofHasher: ...
+    def digest(self, data: Buffer, length: int, /) -> bytes: ...
+    def digest_chunks(self, chunks: Iterable[Buffer], length: int, /) -> bytes: ...
+    def new(self) -> XOFHasher: ...

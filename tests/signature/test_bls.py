@@ -195,12 +195,9 @@ class InvalidTests(unittest.TestCase):
 
     def test_no_copy_or_pickle_and_repr(self):
         key = BLS.MIN_SIG.generate()
-        for obj in (key, key.public_key()):
-            with self.subTest(type(obj).__name__):
-                with self.assertRaises(TypeError):
-                    pickle.dumps(obj)
-                with self.assertRaises(TypeError):
-                    copy.copy(obj)
+        for operation in (copy.copy, pickle.dumps):
+            with self.assertRaises(TypeError):
+                operation(key)
         self.assertEqual(repr(key), "BLSPrivateKey(algorithm=MIN_SIG)")
         self.assertEqual(repr(key.public_key()), "BLSPublicKey(algorithm=MIN_SIG)")
         self.assertEqual(repr(BLS.MIN_PK), "BLS.MIN_PK")

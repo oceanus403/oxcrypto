@@ -32,8 +32,8 @@ struct Set<P>(PhantomData<P>);
 macro_rules! parameter_sets {
     ($($set:ident = $name:literal, $height:literal, $index_bytes:literal;)*) => {
         /// XMSS and XMSS^MT stateful hash-based signatures (RFC 8391, NIST SP 800-208).
-        #[pyclass(name = "XMSS", module = "oxcrypto.signature.xmss", frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[pyclass(name = "XMSS", module = "oxcrypto.signature.xmss", frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         #[allow(non_camel_case_types)]
         pub(crate) enum Variant {
             $(#[pyo3(name = $name)] $set,)*
@@ -235,8 +235,12 @@ impl PrivateKey {
 
     /// Sign a message, advancing the stored index first; persist `to_bytes()` before using the signature.
     #[pyo3(signature = (message, /))]
-    fn sign<'py>(&self, py: Python<'py>, message: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
-        let signature = py.detach(|| self.lock()?.sign(message))?;
+    fn sign<'py>(
+        &self,
+        py: Python<'py>,
+        message: crate::data::Data<'_>,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let signature = py.detach(|| self.lock()?.sign(&message))?;
         Ok(PyBytes::new(py, &signature))
     }
 
@@ -281,8 +285,8 @@ impl PublicKey {
 
     /// Verify a detached signature over a message and return whether it is valid.
     #[pyo3(signature = (signature, message, /))]
-    fn verify(&self, py: Python<'_>, signature: &[u8], message: &[u8]) -> bool {
-        py.detach(|| self.key.verify(signature, message))
+    fn verify(&self, py: Python<'_>, signature: &[u8], message: crate::data::Data<'_>) -> bool {
+        py.detach(|| self.key.verify(signature, &message))
     }
 
     fn to_bytes<'py>(&self, py: Python<'py>) -> Bound<'py, PyBytes> {
@@ -291,6 +295,10 @@ impl PublicKey {
 
     fn __eq__(&self, other: &Self) -> bool {
         self.variant == other.variant && self.key.bytes() == other.key.bytes()
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(self.key.bytes())
     }
 
     fn __repr__(slf: &Bound<'_, Self>) -> PyResult<String> {

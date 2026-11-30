@@ -5,8 +5,8 @@ use super::block::BlockCipherKey;
 use super::context::{SeekableContext, ctr_context};
 
 /// Counter mode (NIST SP 800-38A) with a 32-, 64- or 128-bit counter in the last bytes of the IV.
-#[pyclass(name = "CTR", module = "oxcrypto.cipher.ctr", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "CTR", module = "oxcrypto.cipher.ctr", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Ctr {
     #[pyo3(name = "CTR128BE")]
     Ctr128BE,
@@ -30,10 +30,10 @@ impl Ctr {
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.encryptor(key, iv)?.one_shot(py, plaintext)
+        self.encryptor(key, iv)?.one_shot(py, &plaintext)
     }
 
     /// Decrypt data in one call.
@@ -42,7 +42,7 @@ impl Ctr {
         &self,
         py: Python<'py>,
         key: &BlockCipherKey,
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
         iv: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.encrypt(py, key, ciphertext, iv)

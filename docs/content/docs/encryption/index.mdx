@@ -4,16 +4,15 @@ description: Encrypt short messages to an RSA public key.
 ---
 
 Each selector variant names an encryption scheme, for example
-`RSA.OAEP_SHA256`. `encrypt(public_key, plaintext)` returns the ciphertext and
-`decrypt(private_key, ciphertext)` returns the plaintext. Key generation,
-loading and serialization are the same as for
-[RSA signatures](../signature/rsa.mdx), and the two modules share their key
-objects.
+`RSAES.OAEP_SHA256`. `public_key.encrypt(plaintext, scheme=...)` returns the
+ciphertext and `private_key.decrypt(ciphertext, scheme=...)` returns the
+plaintext. Keys are generated and loaded with the `RSA` selector, as for
+[RSA signatures](../signature/rsa.mdx).
 
 RSA encryption handles one short message per call. To encrypt data, encrypt a
 random symmetric key with RSA and the data with an AEAD.
 
-Failed OAEP decryption raises `ValueError("decryption failed")` without saying
+Failed OAEP decryption raises `InvalidTag("decryption failed")` without saying
 which check failed. Other invalid parameters also raise `ValueError`, and
 inputs of the wrong type raise `TypeError`.
 

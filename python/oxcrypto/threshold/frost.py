@@ -3,17 +3,17 @@
 from .._native import threshold as _threshold
 
 FROST = _threshold.FROST
-FrostKeyPackage = _threshold.FrostKeyPackage
-FrostPublicKeyPackage = _threshold.FrostPublicKeyPackage
-FrostSigningNonces = _threshold.FrostSigningNonces
-FrostDkgRound1 = _threshold.FrostDkgRound1
-FrostDkgRound2 = _threshold.FrostDkgRound2
+FROSTKeyPackage = _threshold.FROSTKeyPackage
+FROSTPublicKeyPackage = _threshold.FROSTPublicKeyPackage
+FROSTSigningNonces = _threshold.FROSTSigningNonces
+FROSTDKGRound1 = _threshold.FROSTDKGRound1
+FROSTDKGRound2 = _threshold.FROSTDKGRound2
 
 __all__ = [
     "FROST",
-    "FrostDkgRound1",
-    "FrostDkgRound2",
-    "FrostKeyPackage",
-    "FrostPublicKeyPackage",
-    "FrostSigningNonces",
+    "FROSTDKGRound1",
+    "FROSTDKGRound2",
+    "FROSTKeyPackage",
+    "FROSTPublicKeyPackage",
+    "FROSTSigningNonces",
 ]

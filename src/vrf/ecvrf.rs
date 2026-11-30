@@ -8,8 +8,8 @@ use zeroize::Zeroizing;
 use crate::errors::InvalidTag;
 
 /// RFC 9381 ECVRF ciphersuites.
-#[pyclass(name = "ECVRF", module = "oxcrypto.vrf.ecvrf", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "ECVRF", module = "oxcrypto.vrf.ecvrf", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Ecvrf {
     /// ECVRF-RISTRETTO255-SHA512 (`vrf-r255`).
     #[pyo3(name = "RISTRETTO255_SHA512")]
@@ -60,7 +60,7 @@ impl Ecvrf {
 ///
 /// `vrf_r255::SecretKey` is `Copy` and does not zeroize, so only the scalar bytes are kept
 /// (wiped on drop) and the upstream key is rebuilt for each call.
-#[pyclass(name = "EcvrfPrivateKey", module = "oxcrypto.vrf.ecvrf", frozen)]
+#[pyclass(name = "ECVRFPrivateKey", module = "oxcrypto.vrf.ecvrf", frozen)]
 pub(super) struct EcvrfPrivateKey {
     scalar: Zeroizing<[u8; 32]>,
     public: PublicKey,
@@ -111,12 +111,12 @@ impl EcvrfPrivateKey {
     }
 
     fn __repr__(&self) -> &'static str {
-        "<EcvrfPrivateKey ECVRF.RISTRETTO255_SHA512>"
+        "<ECVRFPrivateKey ECVRF.RISTRETTO255_SHA512>"
     }
 }
 
 /// ECVRF public key.
-#[pyclass(name = "EcvrfPublicKey", module = "oxcrypto.vrf.ecvrf", frozen)]
+#[pyclass(name = "ECVRFPublicKey", module = "oxcrypto.vrf.ecvrf", frozen)]
 pub(super) struct EcvrfPublicKey(PublicKey);
 
 impl EcvrfPublicKey {
@@ -168,7 +168,11 @@ impl EcvrfPublicKey {
         self.0 == other.0
     }
 
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.0.to_bytes())
+    }
+
     fn __repr__(&self) -> &'static str {
-        "<EcvrfPublicKey ECVRF.RISTRETTO255_SHA512>"
+        "<ECVRFPublicKey ECVRF.RISTRETTO255_SHA512>"
     }
 }

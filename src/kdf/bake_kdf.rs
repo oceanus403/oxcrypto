@@ -7,8 +7,8 @@ use zeroize::Zeroizing;
 use crate::secret::SecretBytes;
 
 /// bake-kdf (STB 34.101.66-2014 section 8.1.4).
-#[pyclass(name = "BAKE_KDF", module = "oxcrypto.kdf.bake_kdf", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(name = "BAKE_KDF", module = "oxcrypto.kdf.bake_kdf", frozen, eq, hash)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum BakeKdf {
     #[pyo3(name = "BAKE_KDF")]
     BakeKdf,
@@ -44,8 +44,14 @@ impl BakeKdf {
 }
 
 /// belt-keyrep (STB 34.101.31-2020 section 8.1.3).
-#[pyclass(name = "BELT_KEYREP", module = "oxcrypto.kdf.bake_kdf", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(
+    name = "BELT_KEYREP",
+    module = "oxcrypto.kdf.bake_kdf",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum BeltKeyrep {
     #[pyo3(name = "BELT_KEYREP")]
     BeltKeyrep,

@@ -5,7 +5,7 @@ from oxcrypto.random.chacha import CHACHA
 OPTIONS = {
     "bytes(n)": oxcrypto.random.bytes,
     "CHACHA.new(stream)": lambda n: CHACHA.CHACHA20.new(bytes(32), stream=n),
-    "ChaChaRng.bytes(n)": lambda n: CHACHA.CHACHA20.new(bytes(32)).bytes(n),
+    "ChaChaRNG.bytes(n)": lambda n: CHACHA.CHACHA20.new(bytes(32)).bytes(n),
 }
 
 

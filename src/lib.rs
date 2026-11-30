@@ -4,6 +4,7 @@ mod aead;
 mod age;
 mod cipher;
 mod cose;
+mod data;
 mod encoding;
 mod encryption;
 mod errors;

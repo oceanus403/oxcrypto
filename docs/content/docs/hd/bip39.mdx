@@ -21,7 +21,8 @@ count, a word outside the selected wordlist, or a failed checksum.
 
 `to_seed` derives the 64-byte seed with PBKDF2-HMAC-SHA512, 2048 iterations,
 and the salt `"mnemonic" + passphrase`, both NFKD-normalized. Any passphrase
-gives a valid seed, so a mistyped passphrase is not detected. `to_phrase`
+gives a valid seed, so a mistyped passphrase is not detected. `to_seed_secret`
+returns the seed as `SecretBytes`, which `BIP32.load_seed` accepts. `to_phrase`
 joins Japanese words with U+3000 (ideographic space) and other languages with
 a space, as BIP-39 recommends.
 

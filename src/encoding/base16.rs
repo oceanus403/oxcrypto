@@ -10,9 +10,10 @@ use super::template;
     module = "oxcrypto.encoding.base16",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Base16 {
     Lower,
     Upper,

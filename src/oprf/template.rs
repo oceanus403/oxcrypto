@@ -14,6 +14,8 @@ use voprf::{
 };
 use zeroize::{Zeroize, Zeroizing};
 
+use crate::secret::SecretBytes;
+
 /// RFC 9497 ciphersuites implemented by `voprf`.
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum Suite {
@@ -359,16 +361,15 @@ impl Key {
             .map_err(error)
     }
 
-    pub(super) fn evaluate<'py>(
+    pub(super) fn evaluate(
         &self,
-        py: Python<'py>,
+        py: Python<'_>,
         input: &[u8],
         info: &[u8],
-    ) -> PyResult<Bound<'py, PyBytes>> {
-        let output = py
-            .detach(|| self.server.evaluate(input, info))
-            .map_err(error)?;
-        Ok(PyBytes::new(py, &output))
+    ) -> PyResult<SecretBytes> {
+        py.detach(|| self.server.evaluate(input, info))
+            .map(SecretBytes)
+            .map_err(error)
     }
 
     pub(super) fn ct_eq(&self, other: &Self) -> bool {
@@ -412,15 +413,15 @@ impl ClientState {
         self.state.lock().unwrap_or_else(|e| e.into_inner())
     }
 
-    pub(super) fn finalize<'py>(
+    pub(super) fn finalize(
         &self,
-        py: Python<'py>,
+        py: Python<'_>,
         public_suite: Suite,
         evaluated: &[u8],
         proof: &[u8],
         public_key: &[u8],
         info: &[u8],
-    ) -> PyResult<Bound<'py, PyBytes>> {
+    ) -> PyResult<SecretBytes> {
         let blinded = self
             .state()
             .take()
@@ -428,14 +429,13 @@ impl ClientState {
         if public_suite != self.suite {
             return Err(wrong_suite());
         }
-        let output = py
-            .detach(|| {
-                blinded
-                    .client
-                    .finalize(&blinded.input, evaluated, proof, public_key, info)
-            })
-            .map_err(error)?;
-        Ok(PyBytes::new(py, &output))
+        py.detach(|| {
+            blinded
+                .client
+                .finalize(&blinded.input, evaluated, proof, public_key, info)
+        })
+        .map(SecretBytes)
+        .map_err(error)
     }
 }
 
@@ -443,8 +443,8 @@ impl ClientState {
 macro_rules! selector {
     ($(#[$meta:meta])* $name:ident, $python_name:literal, $python_module:literal) => {
         $(#[$meta])*
-        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum $name {
             #[pyo3(name = "RISTRETTO255_SHA512")]
             Ristretto255Sha512,

@@ -3,11 +3,11 @@ title: Message authentication codes
 description: Authenticate messages with a secret key.
 ---
 
-Create a `MacKey` with `generate()`, `from_bytes(key)`, or
+Create a `MACKey` with `generate()`, `from_bytes(key)`, or
 `from_secret(secret)`. Call `key.mac(data)` for a tag or
 `key.verify(tag, data)` to check whether it matches.
 
-Use `MacAlgorithm` from `oxcrypto.mac` to accept MAC selectors in generic
+Use `MACAlgorithm` from `oxcrypto.mac` to accept MAC selectors in generic
 code, including flows that pass `SecretBytes` to `from_secret()`.
 
 ```python
@@ -24,7 +24,7 @@ state.update(b"age")
 assert state.verify(tag)
 ```
 
-`key.new()` returns a `MacState` with `update(data)`, `copy()`, `finalize()`,
+`key.new()` returns a `MACState` with `update(data)`, `copy()`, `finalize()`,
 `verify(tag)` and `reset()`. Finalization and
 verification finish the state. Using it afterwards raises `ValueError` until
 you call `reset()`, which

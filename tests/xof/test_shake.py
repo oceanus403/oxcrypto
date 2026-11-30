@@ -21,7 +21,7 @@ class ShakeTests(unittest.TestCase):
                 chunks = (message[i : i + 31] for i in range(0, len(message), 31))
                 self.assertEqual(algorithm.digest(message, len(expected)), expected)
                 self.assertEqual(
-                    algorithm.digest_chunks(chunks, length=len(expected)), expected
+                    algorithm.digest_chunks(chunks, len(expected)), expected
                 )
 
     def test_shake_zero_length(self):

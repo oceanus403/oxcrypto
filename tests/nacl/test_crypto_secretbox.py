@@ -67,7 +67,7 @@ def test_contract(algorithm):
         with pytest.raises(TypeError):
             algorithm.encrypt(bad, NONCE, PLAINTEXT)
         with pytest.raises(TypeError):
-            algorithm.decrypt(KEY, NONCE, bad)
+            algorithm.encrypt(KEY, bad, PLAINTEXT)
     with pytest.raises(TypeError):
         algorithm.encrypt(key=KEY, nonce=NONCE, plaintext=PLAINTEXT)
 

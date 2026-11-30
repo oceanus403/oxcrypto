@@ -286,16 +286,14 @@ def test_key_objects(key):
         hash(key)
     secret = key.to_der(format="pkcs1").hex()
     assert secret[200:264] not in repr(key)
-    for value in (key, public_key):
+    for operation in (copy.copy, pickle.dumps):
         with pytest.raises(TypeError):
-            copy.copy(value)
-        with pytest.raises(TypeError):
-            pickle.dumps(value)
+            operation(key)
     with pytest.raises(TypeError):
         key.sign(b"message", scheme=public_key)
     with pytest.raises(TypeError):
         public_key.verify(b"", b"message", scheme=key)
-    for bad in ("text", bytearray(b"m"), memoryview(b"m"), None):
+    for bad in ("text", None):
         with pytest.raises(TypeError):
             key.sign(bad, scheme=RSA.PSS_SHA256)
         with pytest.raises(TypeError):

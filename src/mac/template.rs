@@ -61,42 +61,40 @@ pub(crate) fn random_key(length: usize) -> PyResult<zeroize::Zeroizing<Vec<u8>>>
 }
 
 pub(crate) fn mac<'py>(
+    py: Python<'py>,
     mut state: Box<dyn DynMac>,
-    data: &Bound<'py, PyBytes>,
+    data: &[u8],
 ) -> Bound<'py, PyBytes> {
-    let py = data.py();
-    let bytes = data.as_bytes();
     let tag = py.detach(|| {
-        state.update(bytes);
+        state.update(data);
         state.finalize()
     });
     PyBytes::new(py, &tag)
 }
 
-pub(crate) fn check(mut state: Box<dyn DynMac>, data: &Bound<'_, PyBytes>, tag: &[u8]) -> bool {
-    let bytes = data.as_bytes();
-    data.py().detach(|| {
-        state.update(bytes);
+pub(crate) fn check(py: Python<'_>, mut state: Box<dyn DynMac>, data: &[u8], tag: &[u8]) -> bool {
+    py.detach(|| {
+        state.update(data);
         state.verify(tag)
     })
 }
 
 /// An initialized MAC key.
-#[pyclass(name = "MacKey", module = "oxcrypto.mac", frozen)]
+#[pyclass(name = "MACKey", module = "oxcrypto.mac", frozen)]
 pub(crate) struct MacKey(pub(crate) Box<dyn DynMac>);
 
 #[pymethods]
 impl MacKey {
     /// Return the tag for the data.
     #[pyo3(signature = (data, /))]
-    fn mac<'py>(&self, data: &Bound<'py, PyBytes>) -> Bound<'py, PyBytes> {
-        mac(self.0.boxed_clone(), data)
+    fn mac<'py>(&self, py: Python<'py>, data: crate::data::Data<'_>) -> Bound<'py, PyBytes> {
+        mac(py, self.0.boxed_clone(), &data)
     }
 
     /// Return whether the tag matches.
     #[pyo3(signature = (tag, data, /))]
-    fn verify(&self, tag: &[u8], data: &Bound<'_, PyBytes>) -> bool {
-        check(self.0.boxed_clone(), data, tag)
+    fn verify(&self, py: Python<'_>, tag: &[u8], data: crate::data::Data<'_>) -> bool {
+        check(py, self.0.boxed_clone(), &data, tag)
     }
 
     /// Start an incremental MAC computation.
@@ -107,7 +105,7 @@ impl MacKey {
 }
 
 /// Incremental MAC state created by a MAC key.
-#[pyclass(name = "MacState", module = "oxcrypto.mac", frozen)]
+#[pyclass(name = "MACState", module = "oxcrypto.mac", frozen)]
 pub(crate) struct MacState {
     initial: Box<dyn DynMac>,
     state: Mutex<Option<Box<dyn DynMac>>>,
@@ -136,12 +134,11 @@ fn finalized() -> PyErr {
 impl MacState {
     /// Absorb more message bytes.
     #[pyo3(signature = (data, /))]
-    fn update(&self, data: &Bound<'_, PyBytes>) -> PyResult<()> {
-        let bytes = data.as_bytes();
-        data.py().detach(
+    fn update(&self, py: Python<'_>, data: crate::data::Data<'_>) -> PyResult<()> {
+        py.detach(
             || match self.state.lock().expect("MAC state lock poisoned").as_mut() {
                 Some(state) => {
-                    state.update(bytes);
+                    state.update(&data);
                     Ok(())
                 }
                 None => Err(finalized()),
@@ -192,10 +189,10 @@ macro_rules! mac_family {
             name = $python_name,
             module = $python_module,
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(super) enum $name {
             $($variant),+
         }

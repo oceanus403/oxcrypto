@@ -9,9 +9,10 @@ use super::template;
     name = "BASH_F",
     module = "oxcrypto.hazmat.permutation.bash_f",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum BashF {
     #[pyo3(name = "BASH_F")]
     BashF,

@@ -3,8 +3,8 @@
 from .._native import oprf as _oprf
 
 POPRF = _oprf.POPRF
-PoprfPrivateKey = _oprf.PoprfPrivateKey
-PoprfPublicKey = _oprf.PoprfPublicKey
-PoprfClient = _oprf.PoprfClient
+POPRFPrivateKey = _oprf.POPRFPrivateKey
+POPRFPublicKey = _oprf.POPRFPublicKey
+POPRFClient = _oprf.POPRFClient
 
-__all__ = ["POPRF", "PoprfClient", "PoprfPrivateKey", "PoprfPublicKey"]
+__all__ = ["POPRF", "POPRFClient", "POPRFPrivateKey", "POPRFPublicKey"]

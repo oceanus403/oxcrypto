@@ -50,21 +50,37 @@ fn read_into<'py>(
     })
 }
 
-pub(super) fn digest_xof<'py, B: AsRef<[u8]>>(
+pub(super) fn digest_xof<'py>(
     py: Python<'py>,
     mut hasher: Box<dyn Xof>,
-    chunks: impl IntoIterator<Item = PyResult<B>>,
+    data: &[u8],
     length: isize,
 ) -> PyResult<Bound<'py, PyBytes>> {
     output_length(length)?;
-    for chunk in chunks {
-        hasher.absorb(chunk?.as_ref());
+    let mut reader = py.detach(|| {
+        hasher.absorb(data);
+        hasher.reader()
+    });
+    read_into(py, reader.as_mut(), length)
+}
+
+pub(super) fn digest_chunks<'py>(
+    mut hasher: Box<dyn Xof>,
+    chunks: &Bound<'py, PyAny>,
+    length: isize,
+) -> PyResult<Bound<'py, PyBytes>> {
+    let py = chunks.py();
+    output_length(length)?;
+    for chunk in chunks.try_iter()? {
+        let chunk = chunk?;
+        let data: crate::data::Data<'_> = chunk.extract()?;
+        py.detach(|| hasher.absorb(&data));
     }
     read_into(py, hasher.reader().as_mut(), length)
 }
 
 /// Incremental XOF state returned by `<SELECTOR>.new(...)`.
-#[pyclass(name = "XofHasher", module = "oxcrypto.xof", frozen)]
+#[pyclass(name = "XOFHasher", module = "oxcrypto.xof", frozen)]
 pub(super) struct Hasher {
     initial: Box<dyn Xof>,
     state: Mutex<Box<dyn Xof>>,
@@ -81,9 +97,8 @@ impl Hasher {
 impl Hasher {
     /// Absorb more input.
     #[pyo3(signature = (data, /))]
-    fn update(&self, data: &Bound<'_, PyBytes>) {
-        let bytes = data.as_bytes();
-        data.py().detach(|| lock(&self.state).absorb(bytes));
+    fn update(&self, py: Python<'_>, data: crate::data::Data<'_>) {
+        py.detach(|| lock(&self.state).absorb(&data));
     }
 
     /// Return an independent hasher with the same absorbed input.
@@ -99,12 +114,7 @@ impl Hasher {
         *lock(&self.state) = self.initial.fork();
     }
 
-    /// Return a reader over the output; the hasher keeps its state.
-    fn finalize(&self) -> Reader {
-        self.reader()
-    }
-
-    /// Return a fresh reader over the current output.
+    /// Return a fresh reader over the current output; the hasher keeps its state.
     fn reader(&self) -> Reader {
         Reader {
             reader: Mutex::new(lock(&self.state).reader()),
@@ -112,8 +122,8 @@ impl Hasher {
     }
 }
 
-/// Output stream returned by `XofHasher.reader()`.
-#[pyclass(name = "XofReader", module = "oxcrypto.xof", frozen)]
+/// Output stream returned by `XOFHasher.reader()`.
+#[pyclass(name = "XOFReader", module = "oxcrypto.xof", frozen)]
 pub(super) struct Reader {
     reader: Mutex<Box<dyn XofReader + Send>>,
 }
@@ -146,10 +156,10 @@ macro_rules! extendable_output {
             name = $python_name,
             module = $python_module,
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(super) enum $name {
             $($variant),+
         }
@@ -158,32 +168,28 @@ macro_rules! extendable_output {
         #[allow(clippy::new_ret_no_self, clippy::wrong_self_convention)]
         impl $name {
             /// Hash one bytes value and return length bytes of output.
-            #[pyo3(signature = (data, /, length $(, *, $($arg = $default),+)?))]
+            #[pyo3(signature = (data, length, / $(, *, $($arg = $default),+)?))]
             fn digest<'py>(
                 &self,
-                data: &::pyo3::Bound<'py, ::pyo3::types::PyBytes>,
+                py: ::pyo3::Python<'py>,
+                data: $crate::data::Data<'_>,
                 #[pyo3(from_py_with = $crate::int::length)] length: isize,
                 $($($(#[$arg_meta])* $arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                use ::pyo3::types::PyBytesMethods;
-
-                self.digest_input(data.py(), ::std::iter::once(Ok(data.as_bytes())), length $(, $($arg),+)?)
+                let hasher = self.backend($($($arg),+)?)?;
+                $crate::xof::template::digest_xof(py, hasher, &data, length)
             }
 
             /// Hash an iterable of bytes chunks in order and return length bytes of output.
-            #[pyo3(signature = (chunks, /, length $(, *, $($arg = $default),+)?))]
+            #[pyo3(signature = (chunks, length, / $(, *, $($arg = $default),+)?))]
             fn digest_chunks<'py>(
                 &self,
                 chunks: &::pyo3::Bound<'py, ::pyo3::PyAny>,
                 #[pyo3(from_py_with = $crate::int::length)] length: isize,
                 $($($(#[$arg_meta])* $arg: $arg_type,)+)?
             ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                use ::pyo3::types::{PyAnyMethods, PyBytes};
-
-                let bytes = chunks
-                    .try_iter()?
-                    .map(|chunk| Ok(chunk?.cast_into::<PyBytes>()?));
-                self.digest_input(chunks.py(), bytes, length $(, $($arg),+)?)
+                let hasher = self.backend($($($arg),+)?)?;
+                $crate::xof::template::digest_chunks(hasher, chunks, length)
             }
 
             /// Return an incremental hasher with these options.
@@ -197,16 +203,6 @@ macro_rules! extendable_output {
         }
 
         impl $name {
-            fn digest_input<'py, B: AsRef<[u8]>>(
-                &self,
-                py: ::pyo3::Python<'py>,
-                chunks: impl IntoIterator<Item = ::pyo3::PyResult<B>>,
-                length: isize,
-                $($($arg: $arg_type,)+)?
-            ) -> ::pyo3::PyResult<::pyo3::Bound<'py, ::pyo3::types::PyBytes>> {
-                $crate::xof::template::digest_xof(py, self.backend($($($arg),+)?)?, chunks, length)
-            }
-
             fn backend(
                 &self,
                 $($($arg: $arg_type,)+)?

@@ -8,9 +8,10 @@ use subtle::ConstantTimeEq;
     name = "LEGACY_CRYPT",
     module = "oxcrypto.password.legacy_crypt",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "MD5_CRYPT")]
     Md5,
@@ -24,6 +25,7 @@ pub(super) enum Variant {
 impl Variant {
     /// Verify a password using the salt and rounds in the encoded string.
     #[allow(deprecated)]
+    #[pyo3(signature = (password, encoded, /))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         let bytes = password.as_bytes();
         let Ok(computed) = password.py().detach(|| match self {

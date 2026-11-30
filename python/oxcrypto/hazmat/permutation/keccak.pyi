@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 @final
 class KECCAK:
@@ -7,4 +7,5 @@ class KECCAK:
     KECCAK_F800: ClassVar[KECCAK]
     KECCAK_F1600: ClassVar[KECCAK]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def permute(self, state: bytes, /, *, rounds: int | None = None) -> bytes: ...

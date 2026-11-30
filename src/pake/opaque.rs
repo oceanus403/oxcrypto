@@ -19,6 +19,7 @@ use rand_core::UnwrapErr;
 use zeroize::{Zeroize, Zeroizing};
 
 use crate::errors::InvalidTag;
+use crate::secret::SecretBytes;
 
 /// OPAQUE key stretching: Argon2id with OPAQUE's all-zero salt, or Identity.
 #[derive(Default)]
@@ -157,6 +158,13 @@ fn stretch(ksf: &Bound<'_, PyAny>) -> PyResult<Stretch> {
     .map_err(|error| PyValueError::new_err(error.to_string()))
 }
 
+/// Moves a secret into a zeroizing buffer and wipes the original.
+fn secret_bytes(mut value: impl AsMut<[u8]>) -> SecretBytes {
+    let bytes = Zeroizing::new(value.as_mut().to_vec());
+    value.as_mut().zeroize();
+    SecretBytes(bytes)
+}
+
 /// Copies a secret into Python `bytes` and wipes the Rust copy.
 fn secret<'py>(py: Python<'py>, mut value: impl AsMut<[u8]>) -> Bound<'py, PyBytes> {
     let bytes = PyBytes::new(py, value.as_mut());
@@ -208,8 +216,8 @@ impl Round {
 }
 
 /// OPAQUE-3DH (RFC 9807) ciphersuites.
-#[pyclass(name = "OPAQUE", module = "oxcrypto.pake.opaque", frozen, eq)]
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[pyclass(name = "OPAQUE", module = "oxcrypto.pake.opaque", frozen, eq, hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[allow(non_camel_case_types, clippy::upper_case_acronyms)]
 pub(super) enum Opaque {
     RISTRETTO255_SHA512,
@@ -335,7 +343,7 @@ impl ServerSetup {
 #[pymethods]
 impl ServerSetup {
     #[getter]
-    fn suite(&self) -> Opaque {
+    fn algorithm(&self) -> Opaque {
         self.suite
     }
 
@@ -434,11 +442,8 @@ pub(super) struct ClientRegistration {
     round: Round,
 }
 
-#[pymethods]
 impl ClientRegistration {
-    /// Finish registration: returns `(record, export_key)`; send `record` to the server.
-    #[pyo3(signature = (password, response, /, *, ksf, client_identity = None, server_identity = None))]
-    fn finish<'py>(
+    fn round_finish<'py>(
         &self,
         py: Python<'py>,
         password: &[u8],
@@ -446,7 +451,7 @@ impl ClientRegistration {
         ksf: &Bound<'_, PyAny>,
         client_identity: Option<&[u8]>,
         server_identity: Option<&[u8]>,
-    ) -> PyResult<Bound<'py, PyTuple>> {
+    ) -> PyResult<(Bound<'py, PyBytes>, SecretBytes)> {
         with_suite!(self.suite, |CS| {
             let state = self.round.take::<opaque_ke::ClientRegistration<CS>>()?;
             let ksf = stretch(ksf)?;
@@ -461,8 +466,54 @@ impl ClientRegistration {
                 })
                 .map_err(protocol_error)?;
             let record = PyBytes::new(py, &finish.message.serialize());
-            PyTuple::new(py, [record, secret(py, finish.export_key)])
+            Ok((record, secret_bytes(finish.export_key)))
         })
+    }
+}
+
+#[pymethods]
+impl ClientRegistration {
+    /// Finish registration: returns `(record, export_key)`; send `record` to the server.
+    #[pyo3(signature = (password, response, /, *, ksf, client_identity = None, server_identity = None))]
+    fn finish<'py>(
+        &self,
+        py: Python<'py>,
+        password: &[u8],
+        response: &[u8],
+        ksf: &Bound<'_, PyAny>,
+        client_identity: Option<&[u8]>,
+        server_identity: Option<&[u8]>,
+    ) -> PyResult<Bound<'py, PyTuple>> {
+        let (record, export_key) = self.round_finish(
+            py,
+            password,
+            response,
+            ksf,
+            client_identity,
+            server_identity,
+        )?;
+        PyTuple::new(py, [record, PyBytes::new(py, &export_key.0)])
+    }
+
+    /// Finish registration like `finish`, returning the export key as `SecretBytes`.
+    #[pyo3(signature = (password, response, /, *, ksf, client_identity = None, server_identity = None))]
+    fn finish_secret<'py>(
+        &self,
+        py: Python<'py>,
+        password: &[u8],
+        response: &[u8],
+        ksf: &Bound<'_, PyAny>,
+        client_identity: Option<&[u8]>,
+        server_identity: Option<&[u8]>,
+    ) -> PyResult<(Bound<'py, PyBytes>, SecretBytes)> {
+        self.round_finish(
+            py,
+            password,
+            response,
+            ksf,
+            client_identity,
+            server_identity,
+        )
     }
 
     fn to_bytes<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {
@@ -484,6 +535,39 @@ pub(super) struct ClientLogin {
     round: Round,
 }
 
+impl ClientLogin {
+    #[allow(clippy::too_many_arguments)]
+    fn round_finish<'py>(
+        &self,
+        py: Python<'py>,
+        password: &[u8],
+        ke2: &[u8],
+        ksf: &Bound<'_, PyAny>,
+        context: &[u8],
+        client_identity: Option<&[u8]>,
+        server_identity: Option<&[u8]>,
+    ) -> PyResult<(Bound<'py, PyBytes>, SecretBytes, SecretBytes)> {
+        with_suite!(self.suite, |CS| {
+            let state = self.round.take::<opaque_ke::ClientLogin<CS>>()?;
+            let ksf = stretch(ksf)?;
+            let ke2 = parse!(CredentialResponse<CS>, ke2);
+            let finish = py
+                .detach(|| {
+                    let parameters = ClientLoginFinishParameters::new(
+                        Some(context),
+                        identifiers(client_identity, server_identity),
+                        Some(&ksf),
+                    );
+                    state.finish(&mut rng(), password, ke2, parameters)
+                })
+                .map_err(protocol_error)?;
+            let ke3 = PyBytes::new(py, &finish.message.serialize());
+            let session_key = secret_bytes(finish.session_key);
+            Ok((ke3, session_key, secret_bytes(finish.export_key)))
+        })
+    }
+}
+
 #[pymethods]
 impl ClientLogin {
     /// Finish login: returns `(ke3, session_key, export_key)`. Raises `InvalidTag` when
@@ -500,24 +584,47 @@ impl ClientLogin {
         client_identity: Option<&[u8]>,
         server_identity: Option<&[u8]>,
     ) -> PyResult<Bound<'py, PyTuple>> {
-        with_suite!(self.suite, |CS| {
-            let state = self.round.take::<opaque_ke::ClientLogin<CS>>()?;
-            let ksf = stretch(ksf)?;
-            let ke2 = parse!(CredentialResponse<CS>, ke2);
-            let finish = py
-                .detach(|| {
-                    let parameters = ClientLoginFinishParameters::new(
-                        Some(context),
-                        identifiers(client_identity, server_identity),
-                        Some(&ksf),
-                    );
-                    state.finish(&mut rng(), password, ke2, parameters)
-                })
-                .map_err(protocol_error)?;
-            let ke3 = PyBytes::new(py, &finish.message.serialize());
-            let session_key = secret(py, finish.session_key);
-            PyTuple::new(py, [ke3, session_key, secret(py, finish.export_key)])
-        })
+        let (ke3, session_key, export_key) = self.round_finish(
+            py,
+            password,
+            ke2,
+            ksf,
+            context,
+            client_identity,
+            server_identity,
+        )?;
+        PyTuple::new(
+            py,
+            [
+                ke3,
+                PyBytes::new(py, &session_key.0),
+                PyBytes::new(py, &export_key.0),
+            ],
+        )
+    }
+
+    /// Finish login like `finish`, returning both keys as `SecretBytes`.
+    #[pyo3(signature = (password, ke2, /, *, ksf, context = b"".as_slice(), client_identity = None, server_identity = None))]
+    #[allow(clippy::too_many_arguments)]
+    fn finish_secret<'py>(
+        &self,
+        py: Python<'py>,
+        password: &[u8],
+        ke2: &[u8],
+        ksf: &Bound<'_, PyAny>,
+        context: &[u8],
+        client_identity: Option<&[u8]>,
+        server_identity: Option<&[u8]>,
+    ) -> PyResult<(Bound<'py, PyBytes>, SecretBytes, SecretBytes)> {
+        self.round_finish(
+            py,
+            password,
+            ke2,
+            ksf,
+            context,
+            client_identity,
+            server_identity,
+        )
     }
 
     fn to_bytes<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {
@@ -539,11 +646,8 @@ pub(super) struct ServerLogin {
     round: Round,
 }
 
-#[pymethods]
 impl ServerLogin {
-    /// Finish login with the client's KE3: returns the session key or raises `InvalidTag`.
-    #[pyo3(signature = (ke3, /))]
-    fn finish<'py>(&self, py: Python<'py>, ke3: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
+    fn round_finish(&self, ke3: &[u8]) -> PyResult<SecretBytes> {
         with_suite!(self.suite, |CS| {
             let state = self.round.take::<opaque_ke::ServerLogin<CS>>()?;
             let ke3 = parse!(CredentialFinalization<CS>, ke3);
@@ -551,8 +655,23 @@ impl ServerLogin {
             let finish = state
                 .finish(ke3, ServerLoginParameters::default())
                 .map_err(protocol_error)?;
-            Ok(secret(py, finish.session_key))
+            Ok(secret_bytes(finish.session_key))
         })
+    }
+}
+
+#[pymethods]
+impl ServerLogin {
+    /// Finish login with the client's KE3: returns the session key or raises `InvalidTag`.
+    #[pyo3(signature = (ke3, /))]
+    fn finish<'py>(&self, py: Python<'py>, ke3: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
+        self.round_finish(ke3).map(|key| PyBytes::new(py, &key.0))
+    }
+
+    /// Finish login like `finish`, returning the session key as `SecretBytes`.
+    #[pyo3(signature = (ke3, /))]
+    fn finish_secret(&self, ke3: &[u8]) -> PyResult<SecretBytes> {
+        self.round_finish(ke3)
     }
 
     fn to_bytes<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {

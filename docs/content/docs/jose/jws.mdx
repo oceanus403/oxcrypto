@@ -1,6 +1,6 @@
 ---
 title: JWS
-description: Sign and verify JWS compact tokens with HMAC, RSA, ECDSA and EdDSA.
+description: Sign and verify JWS compact tokens with HMAC, RSA, ECDSA, EdDSA and ML-DSA.
 ---
 
 ```python
@@ -21,6 +21,7 @@ assert JWS.ES256.decode(token, key.public_key()) == b'{"sub":"alice"}'
 | `PS256`, `PS384`, `PS512` | `RSAPrivateKey` / `RSAPublicKey`, at least 2048 bits | RSASSA-PSS, MGF1 with the same hash, salt length equal to the hash size |
 | `ES256`, `ES384`, `ES512` | `ECDSAPrivateKey` / `ECDSAPublicKey` on P-256, P-384, P-521 | ECDSA, fixed-size `r || s` signatures |
 | `EDDSA` | `Ed25519PrivateKey` / `Ed448PrivateKey` and their public keys (pure variants) | Ed25519 or Ed448 (RFC 8037) |
+| `ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87` | `MLDSAPrivateKey` / `MLDSAPublicKey` of that parameter set | ML-DSA with an empty context |
 
 `sign(payload, key, *, header=None)` adds `alg` itself; a `header` that sets
 `alg` or `crit` raises `ValueError`. `verify(token, key)` returns

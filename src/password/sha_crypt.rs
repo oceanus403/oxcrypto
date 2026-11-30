@@ -7,8 +7,14 @@ use sha_crypt::{Algorithm, Params, ShaCrypt};
 use super::support;
 
 /// SHA-crypt for compatible Unix password records.
-#[pyclass(name = "SHA_CRYPT", module = "oxcrypto.password.sha_crypt", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(
+    name = "SHA_CRYPT",
+    module = "oxcrypto.password.sha_crypt",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "SHA256_CRYPT")]
     Sha256,
@@ -19,7 +25,7 @@ pub(super) enum Variant {
 #[pymethods]
 impl Variant {
     /// Hash a password with a random salt and return an encoded string.
-    #[pyo3(signature = (password, *, rounds=Params::RECOMMENDED_ROUNDS))]
+    #[pyo3(signature = (password, /, *, rounds=Params::RECOMMENDED_ROUNDS))]
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
@@ -30,6 +36,7 @@ impl Variant {
     }
 
     /// Verify a password using the salt and cost parameters in the encoded string.
+    #[pyo3(signature = (password, encoded, /))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         let Ok(hash) = PasswordHashRef::new(encoded) else {
             return Ok(false);

@@ -19,9 +19,10 @@ use crate::signature::schnorr::{SchnorrPrivateKey, SchnorrPublicKey};
     module = "oxcrypto.hd.bip32",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Bip32 {
     Secp256k1,
 }
@@ -68,8 +69,8 @@ fn root(seed: &[u8]) -> PyResult<ExtendedPrivateKey> {
 impl Bip32 {
     /// Derive the master key from a 16- to 64-byte seed.
     #[pyo3(signature = (seed, /))]
-    fn load_seed(&self, seed: &[u8]) -> PyResult<ExtendedPrivateKey> {
-        root(seed)
+    fn load_seed(&self, seed: &Bound<'_, PyAny>) -> PyResult<ExtendedPrivateKey> {
+        root(crate::secret::key_material(seed)?)
     }
 
     /// Derive the master key from a BIP-39 mnemonic and passphrase.
@@ -268,6 +269,10 @@ extended_key!(ExtendedPublicKey {
         other
             .cast::<Self>()
             .is_ok_and(|other| self.xkey() == other.get().xkey())
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.to_xpub())
     }
 
     fn __repr__(&self) -> String {

@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -12,6 +12,7 @@ class PASETO:
     V4_LOCAL: ClassVar[PASETO]
     V4_PUBLIC: ClassVar[PASETO]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def encode(
         self,
         message: bytes,

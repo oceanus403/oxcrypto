@@ -13,7 +13,8 @@ public = BIP32.SECP256K1.load_xpub(child.public_key().to_xpub())
 assert public.derive_child(2) == child.derive_child(2).public_key()
 ```
 
-`load_seed` derives the master key from a 16- to 64-byte seed, and
+`load_seed` derives the master key from a 16- to 64-byte seed (`bytes` or
+`SecretBytes`), and
 `load_mnemonic` from a [BIP-39](./bip39.mdx) mnemonic and passphrase.
 `derive_child(index)` derives one child: indexes from `0x80000000` are
 hardened and need the private key, so public keys raise `ValueError` for them.

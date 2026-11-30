@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -6,6 +6,7 @@ from oxcrypto import SecretBytes
 class BAKE_KDF:
     BAKE_KDF: ClassVar[BAKE_KDF]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def derive(
         self, secret: bytes, /, *, info: bytes = b"", number: int = 0
     ) -> bytes: ...
@@ -17,6 +18,7 @@ class BAKE_KDF:
 class BELT_KEYREP:
     BELT_KEYREP: ClassVar[BELT_KEYREP]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def derive(
         self, secret: bytes, /, *, level: bytes, header: bytes, length: int
     ) -> bytes: ...

@@ -80,7 +80,7 @@ impl Backend for X25519 {
 kem! {
     /// DHKEM (RFC 9180 §4.1). `decapsulate` and `encapsulate` return the HKDF-derived
     /// `shared_secret`, not the raw Diffie-Hellman output.
-    DhKem, "DHKEM", DhKemPrivateKey, "DhKemPrivateKey", DhKemPublicKey, "DhKemPublicKey",
+    DhKem, "DHKEM", DhKemPrivateKey, "DHKEMPrivateKey", DhKemPublicKey, "DHKEMPublicKey",
     "oxcrypto.kem.dhkem" {
         X25519HkdfSha256 = "X25519_HKDF_SHA256" => &X25519,
     }

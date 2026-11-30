@@ -2,8 +2,8 @@
 
 from oxcrypto import SecretBytes
 from oxcrypto.aead import AEADKey
-from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
-from oxcrypto.aead.aes_siv import AesSivKey
+from oxcrypto.aead.aes_gcm import AES_GCM, AESGCMKey
+from oxcrypto.aead.aes_siv import AESSIVKey
 from oxcrypto.batch import digest_many, sign_many, verify_many
 from oxcrypto.cose.key import COSE_KEY
 from oxcrypto.exchange import KeyExchangePrivateKey
@@ -15,11 +15,11 @@ from oxcrypto.kdf import KeyDerivationFunction
 from oxcrypto.kdf.hkdf import HKDF
 from oxcrypto.kdf.kbkdf import KBKDF
 from oxcrypto.kem import DecapsulationKey, EncapsulationKey
-from oxcrypto.kem.ml_kem import MlKemPrivateKey
+from oxcrypto.kem.ml_kem import MLKEMPrivateKey
 from oxcrypto.keywrap import KeyWrapAlgorithm
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
-from oxcrypto.mac import MacAlgorithm, MacKey
+from oxcrypto.mac import MACAlgorithm, MACKey
 from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
 from oxcrypto.password import PasswordHasher, PasswordVerifier
@@ -29,7 +29,7 @@ from oxcrypto.secret import SecretKeyFactory, derive_key
 from oxcrypto.signature import SigningKey, VerifyingKey
 from oxcrypto.signature.ed25519 import Ed25519PrivateKey
 from oxcrypto.stream.chacha20 import CHACHA, ChaChaKey
-from oxcrypto.xof import XofAlgorithm
+from oxcrypto.xof import XOFAlgorithm
 from oxcrypto.xof.shake import SHAKE
 
 
@@ -37,7 +37,7 @@ def import_key[K](factory: SecretKeyFactory[K], secret: SecretBytes) -> K:
     return factory.from_secret(secret)
 
 
-def check_key_factories(secret: SecretBytes) -> tuple[AesGcmKey, MacKey, ChaChaKey]:
+def check_key_factories(secret: SecretBytes) -> tuple[AESGCMKey, MACKey, ChaChaKey]:
     return (
         import_key(AES_GCM.AES256, secret),
         import_key(HMAC.SHA256, secret),
@@ -82,11 +82,11 @@ def transport[**P](
 
 
 def check_keys(
-    mlkem: MlKemPrivateKey,
+    mlkem: MLKEMPrivateKey,
     x25519: X25519PrivateKey,
     ed25519: Ed25519PrivateKey,
-    gcm: AesGcmKey,
-    siv: AesSivKey,
+    gcm: AESGCMKey,
+    siv: AESSIVKey,
 ) -> tuple[SecretBytes, SecretBytes, bytes, bytes, bool]:
     recipient: DecapsulationKey = mlkem
     public: EncapsulationKey = recipient.public_key()
@@ -113,7 +113,7 @@ def check_hashes() -> tuple[bytes, bytes]:
     algorithm: HashAlgorithm = SHA2.SHA256
     state: HashState = algorithm.new()
     state.update(b"data")
-    xof: XofAlgorithm = SHAKE.SHAKE256
+    xof: XOFAlgorithm = SHAKE.SHAKE256
     return state.digest(), xof.digest_chunks([b"data"], 32)
 
 
@@ -126,7 +126,7 @@ def check_passwords(password: bytes, legacy_record: str) -> tuple[bool, bool]:
 
 
 def check_macs(secret: SecretBytes) -> list[bytes]:
-    algorithms: tuple[MacAlgorithm, ...] = (HMAC.SHA256, CMAC.AES128)
+    algorithms: tuple[MACAlgorithm, ...] = (HMAC.SHA256, CMAC.AES128)
     return [algorithm.from_secret(secret).mac(b"data") for algorithm in algorithms]
 
 
@@ -146,5 +146,5 @@ def check_batch(signer: Ed25519PrivateKey) -> tuple[list[bytes], list[bool]]:
     )
 
 
-def check_composition(secret: SecretBytes) -> AesGcmKey:
+def check_composition(secret: SecretBytes) -> AESGCMKey:
     return derive_key(AES_GCM.AES256, HKDF.SHA256, secret, length=32)

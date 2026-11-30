@@ -1,22 +1,24 @@
-from typing import ClassVar, Literal, final, override
+from collections.abc import Buffer
+from typing import ClassVar, Literal, Never, Self, final, override
 
-from oxcrypto.encryption.rsa import RSA as EncryptionScheme
+from oxcrypto.encryption.rsa import RSAES
 
 @final
 class RSAPublicKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     def encrypt(
         self,
-        plaintext: bytes,
+        plaintext: Buffer,
         /,
         *,
-        scheme: EncryptionScheme,
+        scheme: RSAES,
         label: bytes | None = None,
-        mgf1_hash: EncryptionScheme | None = None,
+        mgf1_hash: RSAES | None = None,
     ) -> bytes: ...
     def verify(
         self,
         signature: bytes,
-        message: bytes,
+        message: Buffer,
         /,
         *,
         scheme: RSA,
@@ -28,24 +30,25 @@ class RSAPublicKey:
     def to_der(self, *, format: Literal["spki", "pkcs1"] = "spki") -> bytes: ...
     def to_pem(self, *, format: Literal["spki", "pkcs1"] = "spki") -> bytes: ...
     @override
-    def __eq__(self, other: object) -> bool: ...
+    def __eq__(self, other: object, /) -> bool: ...
     @override
     def __hash__(self) -> int: ...
 
 @final
 class RSAPrivateKey:
+    def __new__(cls, _: Never, /) -> Self: ...
     def decrypt(
         self,
-        ciphertext: bytes,
+        ciphertext: Buffer,
         /,
         *,
-        scheme: EncryptionScheme,
+        scheme: RSAES,
         label: bytes | None = None,
-        mgf1_hash: EncryptionScheme | None = None,
+        mgf1_hash: RSAES | None = None,
     ) -> bytes: ...
     def sign(
         self,
-        message: bytes,
+        message: Buffer,
         /,
         *,
         scheme: RSA,
@@ -68,7 +71,8 @@ class RSAPrivateKey:
         password: bytes | None = None,
     ) -> bytes: ...
     @override
-    def __eq__(self, other: object) -> bool: ...
+    def __eq__(self, other: object, /) -> bool: ...
+    __hash__: ClassVar[None]  # type: ignore[assignment]
 
 @final
 class RSA:
@@ -95,6 +99,7 @@ class RSA:
     PSS_SHA3_384: ClassVar[RSA]
     PSS_SHA3_512: ClassVar[RSA]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @staticmethod
     def generate(
         *, bits: int = 3072, public_exponent: int = 65537

@@ -1,15 +1,16 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from ..signature.ecdsa import ECDSAPrivateKey
 from ..signature.ed25519 import Ed25519PrivateKey
 from ..signature.rsa import RSAPrivateKey
-from .openssh import PublicKey
+from ._types import PublicKey
 
 @final
 class SSHSIG:
     SHA256: ClassVar[SSHSIG]
     SHA512: ClassVar[SSHSIG]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def sign(
         self,
         message: bytes,

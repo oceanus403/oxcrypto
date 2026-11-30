@@ -12,9 +12,10 @@ use crate::secret::key_material;
     module = "oxcrypto.otp.hotp",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Hotp {
     Sha1,
     Sha256,
@@ -27,9 +28,10 @@ pub(super) enum Hotp {
     module = "oxcrypto.otp.totp",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum TotpFunction {
     Sha1,
     Sha256,

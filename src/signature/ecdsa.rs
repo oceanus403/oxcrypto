@@ -18,10 +18,10 @@ macro_rules! ecdsa_curves {
             name = "ECDSA",
             module = "oxcrypto.signature.ecdsa",
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(Clone, Copy, PartialEq)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum Ecdsa {
             $($variant),+
         }
@@ -263,7 +263,7 @@ macro_rules! ecdsa_curves {
             fn recover_public_key(
                 &self,
                 signature: &[u8],
-                message: &[u8],
+                message: crate::data::Data<'_>,
                 recovery_id: &Bound<'_, PyInt>,
                 hash: &Bound<'_, PyAny>,
                 prehashed: bool,
@@ -279,7 +279,7 @@ macro_rules! ecdsa_curves {
                     .ok_or_else(|| PyValueError::new_err("recovery_id must be 0, 1, 2 or 3"))?;
                 Ok(EcdsaPublicKey(py.detach(|| -> PyResult<Public> { Ok(match self {
                     $(Self::$variant => with_digest!(hash, D => {
-                        let z = message_digest::<D>(message, prehashed)?;
+                        let z = message_digest::<D>(&message, prehashed)?;
                         let signature = if der {
                             Signature::<$curve>::from_der(signature)
                         } else {
@@ -322,7 +322,7 @@ impl EcdsaPrivateKey {
 #[pymethods]
 impl EcdsaPrivateKey {
     #[getter]
-    fn curve(&self) -> Ecdsa {
+    fn algorithm(&self) -> Ecdsa {
         self.0.curve()
     }
 
@@ -335,7 +335,7 @@ impl EcdsaPrivateKey {
     fn sign<'py>(
         &self,
         py: Python<'py>,
-        message: &[u8],
+        message: crate::data::Data<'_>,
         hash: &Bound<'py, PyAny>,
         prehashed: bool,
         encoding: &str,
@@ -351,7 +351,7 @@ impl EcdsaPrivateKey {
     fn sign_recoverable(
         &self,
         py: Python<'_>,
-        message: &[u8],
+        message: crate::data::Data<'_>,
         hash: &Bound<'_, PyAny>,
         prehashed: bool,
         encoding: &str,
@@ -359,7 +359,7 @@ impl EcdsaPrivateKey {
     ) -> PyResult<(Vec<u8>, u8)> {
         let hash = HashKind::extract(hash)?;
         let der = der_signature(encoding)?;
-        py.detach(|| self.0.sign(hash, message, prehashed, deterministic, der))
+        py.detach(|| self.0.sign(hash, &message, prehashed, deterministic, der))
     }
 
     /// Return the big-endian private scalar.
@@ -396,7 +396,7 @@ impl EcdsaPrivateKey {
     }
 
     fn __repr__(&self) -> String {
-        format!("ECDSAPrivateKey(curve={})", curve_name(self.0.curve()))
+        format!("ECDSAPrivateKey(algorithm={})", curve_name(self.0.curve()))
     }
 }
 
@@ -419,7 +419,7 @@ impl EcdsaPublicKey {
 #[pymethods]
 impl EcdsaPublicKey {
     #[getter]
-    fn curve(&self) -> Ecdsa {
+    fn algorithm(&self) -> Ecdsa {
         self.0.curve()
     }
 
@@ -429,14 +429,14 @@ impl EcdsaPublicKey {
         &self,
         py: Python<'_>,
         signature: &[u8],
-        message: &[u8],
+        message: crate::data::Data<'_>,
         hash: &Bound<'_, PyAny>,
         prehashed: bool,
         encoding: &str,
     ) -> PyResult<bool> {
         let hash = HashKind::extract(hash)?;
         let der = der_signature(encoding)?;
-        py.detach(|| self.0.verify(hash, signature, message, prehashed, der))
+        py.detach(|| self.0.verify(hash, signature, &message, prehashed, der))
     }
 
     /// Return the SEC1 point encoding.
@@ -460,8 +460,12 @@ impl EcdsaPublicKey {
         pem(py, "PUBLIC KEY", &self.0.to_der(format, compressed)?)
     }
 
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(&self.to_bytes(false))
+    }
+
     fn __repr__(&self) -> String {
-        format!("ECDSAPublicKey(curve={})", curve_name(self.0.curve()))
+        format!("ECDSAPublicKey(algorithm={})", curve_name(self.0.curve()))
     }
 }
 

@@ -191,10 +191,10 @@ macro_rules! kbkdf {
             name = "KBKDF",
             module = "oxcrypto.kdf.kbkdf",
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(Clone, Copy, PartialEq)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(super) enum Kbkdf {
             $($variant),+
         }
@@ -217,7 +217,7 @@ macro_rules! kbkdf {
             }
         }
 
-        #[pyclass(module = "oxcrypto.kdf.kbkdf", frozen)]
+        #[pyclass(name = "CounterKBKDF", module = "oxcrypto.kdf.kbkdf", frozen)]
         pub(super) struct CounterKbkdf(Kbkdf);
 
         #[pymethods]
@@ -273,7 +273,7 @@ macro_rules! kbkdf {
             }
         }
 
-        #[pyclass(module = "oxcrypto.kdf.kbkdf", frozen)]
+        #[pyclass(name = "FeedbackKBKDF", module = "oxcrypto.kdf.kbkdf", frozen)]
         pub(super) struct FeedbackKbkdf(Kbkdf);
 
         #[pymethods]
@@ -333,7 +333,7 @@ macro_rules! kbkdf {
             }
         }
 
-        #[pyclass(module = "oxcrypto.kdf.kbkdf", frozen)]
+        #[pyclass(name = "DoublePipelineKBKDF", module = "oxcrypto.kdf.kbkdf", frozen)]
         pub(super) struct DoublePipelineKbkdf(Kbkdf);
 
         #[pymethods]

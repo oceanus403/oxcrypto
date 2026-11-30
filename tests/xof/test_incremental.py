@@ -1,7 +1,7 @@
 import threading
 
 import pytest
-from oxcrypto.xof import XofHasher, XofReader
+from oxcrypto.xof import XOFHasher, XOFReader
 from oxcrypto.xof.ascon_xof128 import ASCON_CXOF128, ASCON_XOF128
 from oxcrypto.xof.bash_prg_hash import BASH_PRG_HASH
 from oxcrypto.xof.cshake import CSHAKE
@@ -39,11 +39,11 @@ def test_incremental_matches_one_shot(algorithm):
     options = options_for(algorithm)
     expected = algorithm.digest(DATA, 300, **options)
     hasher = algorithm.new(**options)
-    assert isinstance(hasher, XofHasher)
+    assert isinstance(hasher, XOFHasher)
     for start in range(0, len(DATA), 100):
         hasher.update(DATA[start : start + 100])
-    reader = hasher.finalize()
-    assert isinstance(reader, XofReader)
+    reader = hasher.reader()
+    assert isinstance(reader, XOFReader)
     assert reader.read(0) == b""
     assert reader.read(1) + reader.read(150) + reader.read(149) == expected
 
@@ -56,15 +56,15 @@ def test_copy_reset_and_finalize_keep_state(algorithm):
     fork = hasher.copy()
     hasher.update(DATA[10:])
     fork.update(b"other")
-    assert hasher.finalize().read(32) == algorithm.digest(DATA, 32, **options)
     assert hasher.reader().read(32) == algorithm.digest(DATA, 32, **options)
-    assert fork.finalize().read(32) == algorithm.digest(
+    assert hasher.reader().read(32) == algorithm.digest(DATA, 32, **options)
+    assert fork.reader().read(32) == algorithm.digest(
         DATA[:10] + b"other", 32, **options
     )
     hasher.reset()
-    assert hasher.finalize().read(32) == algorithm.digest(b"", 32, **options)
+    assert hasher.reader().read(32) == algorithm.digest(b"", 32, **options)
     hasher.update(b"abc")
-    assert hasher.finalize().read(32) == algorithm.digest(b"abc", 32, **options)
+    assert hasher.reader().read(32) == algorithm.digest(b"abc", 32, **options)
 
 
 @pytest.mark.parametrize("algorithm", ALGORITHMS, ids=repr)
@@ -74,7 +74,7 @@ def test_options_reach_incremental_state(algorithm):
         pytest.skip("no options")
     hasher = algorithm.new(**options)
     hasher.update(b"abc")
-    assert hasher.finalize().read(32) != algorithm.new().finalize().read(32)
+    assert hasher.reader().read(32) != algorithm.new().reader().read(32)
 
 
 def test_invalid_arguments():
@@ -82,7 +82,7 @@ def test_invalid_arguments():
     with pytest.raises(TypeError):
         hasher.update("text")
     with pytest.raises(ValueError, match="length"):
-        hasher.finalize().read(-1)
+        hasher.reader().read(-1)
     with pytest.raises(ValueError, match="length"):
         SHAKE.SHAKE128.digest(b"", -1)
     with pytest.raises(TypeError):
@@ -92,7 +92,7 @@ def test_invalid_arguments():
 
 
 def test_concurrent_reads_do_not_deadlock():
-    reader = SHAKE.SHAKE128.new().finalize()
+    reader = SHAKE.SHAKE128.new().reader()
     threads = [
         threading.Thread(
             target=lambda: [reader.read(1 << 16) for _ in range(200)], daemon=True

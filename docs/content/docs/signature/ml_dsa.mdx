@@ -23,7 +23,9 @@ assert ML_DSA.ML_DSA_65.load_private_pem(pem, password=b"secret") == key
 This is pure ML-DSA from FIPS 204 with a context string of up to 255 bytes.
 `sign` is hedged (uses fresh randomness) by default; `deterministic=True`
 uses the FIPS 204 deterministic variant. `to_bytes()` returns the 32-byte seed,
-and PKCS#8 stores the seed only.
+and PKCS#8 export stores the seed only. Loading also accepts documents holding
+the seed and the expanded key, the OpenSSL default, and raises `ValueError` if
+the two do not match. Documents with only the expanded key are rejected.
 
 - Crate: [`ml-dsa`](https://crates.io/crates/ml-dsa) 0.1.2 from RustCrypto,
   a stable release with no published audit. It builds with Rust 1.88.

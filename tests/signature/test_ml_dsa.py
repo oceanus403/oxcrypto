@@ -6,6 +6,7 @@ https://github.com/usnistgov/ACVP-Server/tree/master/gen-val/json-files.
 Signing is checked against libcrux-ml-dsa in the Rust differential tests.
 """
 
+import base64
 import copy
 import json
 import pickle
@@ -126,6 +127,27 @@ def test_types():
         ML_DSA.ML_DSA_44.load_private_bytes(bytearray(32))
     with pytest.raises(TypeError):
         key.public_key().verify(b"s", "m")
+
+
+def test_openssl_private_key_formats():
+    vectors = json.loads(
+        (
+            Path(__file__).parents[1] / "data" / "encoding" / "openssl_pq_pkcs8.json"
+        ).read_text(encoding="utf-8")
+    )
+    vector = next(v for v in vectors if v["algorithm"].startswith("ML_DSA"))
+    algorithm = getattr(ML_DSA, vector["algorithm"])
+    seed_only = vector["seed_only"].encode()
+    key = algorithm.load_private_pem(seed_only)
+    assert algorithm.load_private_pem(vector["seed_priv"].encode()) == key
+    assert key.to_pem() == seed_only
+    assert key.public_key().to_pem() == vector["public"].encode()
+    both = bytearray(base64.b64decode(vector["seed_priv"].split("-----")[2]))
+    both[-1] ^= 1
+    with pytest.raises(ValueError, match="does not match its seed"):
+        algorithm.load_private_der(bytes(both))
+    with pytest.raises(ValueError, match="without a seed"):
+        algorithm.load_private_pem(vector["priv_only"].encode())
 
 
 def test_private_key_handling():

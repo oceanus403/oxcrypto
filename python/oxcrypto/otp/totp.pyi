@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -8,6 +8,7 @@ class TOTP:
     SHA256: ClassVar[TOTP]
     SHA512: ClassVar[TOTP]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def generate(
         self,
         secret: bytes | SecretBytes,

@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -11,6 +11,7 @@ class AES_KW:
     KWP_AES192: ClassVar[AES_KW]
     KWP_AES256: ClassVar[AES_KW]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     def wrap(self, kek: bytes | SecretBytes, key: bytes | SecretBytes, /) -> bytes: ...
     def unwrap(self, kek: bytes | SecretBytes, wrapped: bytes, /) -> bytes: ...
     def unwrap_secret(

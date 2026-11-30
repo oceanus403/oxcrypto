@@ -8,8 +8,8 @@ use zeroize::Zeroizing;
 use crate::signature::pkcs8::{self, X448 as OID};
 
 /// X448 Diffie-Hellman key agreement (RFC 7748).
-#[pyclass(name = "X448", module = "oxcrypto.exchange.x448", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "X448", module = "oxcrypto.exchange.x448", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Variant {
     #[pyo3(name = "X448")]
     X448,
@@ -213,6 +213,10 @@ impl PublicKey {
 
     fn __eq__(&self, other: &Self) -> bool {
         self.key == other.key
+    }
+
+    fn __hash__(&self) -> u64 {
+        crate::signature::template::key_hash(self.key.as_bytes().as_slice())
     }
 
     fn __repr__(&self) -> &'static str {

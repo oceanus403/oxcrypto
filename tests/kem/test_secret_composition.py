@@ -3,7 +3,7 @@ from typing import ParamSpec
 import pytest
 from oxcrypto import InvalidTag, SecretBytes
 from oxcrypto.aead import AEADKey
-from oxcrypto.aead.aes_gcm import AES_GCM, AesGcmKey
+from oxcrypto.aead.aes_gcm import AES_GCM, AESGCMKey
 from oxcrypto.aead.aes_siv import AES_SIV
 from oxcrypto.cipher.aes import AES
 from oxcrypto.cipher.ctr import CTR
@@ -25,11 +25,21 @@ from oxcrypto.kem.ml_kem import ML_KEM
 from oxcrypto.keywrap import KeyWrapAlgorithm
 from oxcrypto.keywrap.aes_kw import AES_KW
 from oxcrypto.keywrap.belt_kwp import BELT_KWP
-from oxcrypto.mac import MacAlgorithm
+from oxcrypto.mac import MACAlgorithm
 from oxcrypto.mac.cmac import CMAC
 from oxcrypto.mac.hmac import HMAC
+from oxcrypto.oprf.oprf import OPRF
+from oxcrypto.oprf.poprf import POPRF
+from oxcrypto.oprf.voprf import VOPRF
 from oxcrypto.otp.hotp import HOTP
 from oxcrypto.otp.totp import TOTP
+from oxcrypto.pake.opaque import OPAQUE
+from oxcrypto.password.argon2 import ARGON2, Parameters
+from oxcrypto.password.balloon import BALLOON
+from oxcrypto.password.bcrypt_pbkdf import BCRYPT_PBKDF
+from oxcrypto.password.pbkdf2 import PBKDF2
+from oxcrypto.password.scrypt import SCRYPT
+from oxcrypto.password.yescrypt import YESCRYPT
 from oxcrypto.stream.chacha20 import CHACHA
 
 P = ParamSpec("P")
@@ -49,7 +59,12 @@ def seal[**P](key: AEADKey[P], /, *args: P.args, **kwargs: P.kwargs) -> bytes:
     return key.encrypt(*args, **kwargs)
 
 
-def session_key(secret: SecretBytes) -> AesGcmKey:
+def assert_same_secret(secret: SecretBytes, expected: bytes):
+    tag = HMAC.SHA256.from_secret(secret).mac(b"message")
+    assert HMAC.SHA256.from_bytes(expected).verify(tag, b"message")
+
+
+def session_key(secret: SecretBytes) -> AESGCMKey:
     material = derive_key(HKDF.SHA256, secret, info=b"session key", length=32)
     return AES_GCM.AES256.from_secret(material)
 
@@ -152,7 +167,7 @@ def test_key_exchange_to_aead_matches_bytes_api(algorithm):
 
 
 @pytest.mark.parametrize("algorithm", [HMAC.SHA256, CMAC.AES256])
-def test_kem_to_mac(algorithm: MacAlgorithm):
+def test_kem_to_mac(algorithm: MACAlgorithm):
     recipient = ML_KEM.ML_KEM_768.generate()
     ciphertext, sender_secret = recipient.public_key().encapsulate_secret()
     recipient_secret = recipient.decapsulate_secret(ciphertext)
@@ -265,3 +280,60 @@ def test_kbkdf_secret_matches_bytes(mode):
 
     tag = HMAC.SHA256.from_secret(sender).mac(b"message")
     assert HMAC.SHA256.from_bytes(receiver).verify(tag, b"message")
+
+
+SALT = bytes(16)
+
+
+@pytest.mark.parametrize(
+    ("kdf", "options"),
+    [
+        (ARGON2.ARGON2ID, {"params": Parameters(8, 1, 1), "length": 32}),
+        (BALLOON.BALLOON, {"space_cost": 8, "time_cost": 1, "parallelism": 1}),
+        (BCRYPT_PBKDF.BCRYPT_PBKDF, {"rounds": 1, "length": 32}),
+        (PBKDF2.PBKDF2_SHA256, {"rounds": 1, "length": 32}),
+        (PBKDF2.PBKDF2_SHA3_256, {"rounds": 1, "length": 32}),
+        (SCRYPT.SCRYPT, {"log_n": 1, "r": 1, "p": 1, "length": 32}),
+        (YESCRYPT.YESCRYPT, {"n": 16, "r": 1, "p": 1, "length": 32}),
+    ],
+)
+def test_password_secret_matches_bytes(kdf, options):
+    secret = kdf.derive_secret(b"pw", salt=SALT, **options)
+    assert_same_secret(secret, kdf.derive(b"pw", salt=SALT, **options))
+
+
+@pytest.mark.parametrize("selector", [OPRF, VOPRF, POPRF])
+def test_oprf_secret_matches_bytes(selector):
+    algorithm = selector.RISTRETTO255_SHA512
+    key = algorithm.generate()
+    output = key.evaluate(b"input")
+    assert_same_secret(key.evaluate_secret(b"input"), output)
+    client = algorithm.blind(b"input")
+    evaluated = key.blind_evaluate(client.blinded_element)
+    arguments = (
+        (evaluated,) if isinstance(evaluated, bytes) else (*evaluated, key.public_key())
+    )
+    assert_same_secret(client.finalize_secret(*arguments), output)
+    with pytest.raises(ValueError):
+        client.finalize(*arguments)
+
+
+def test_opaque_secret_matches_bytes():
+    suite = OPAQUE.RISTRETTO255_SHA512
+    setup = suite.generate()
+    client, request = suite.start_registration(b"pw")
+    response = setup.registration_response(request, credential_identifier=b"id")
+    record, registered = client.finish_secret(b"pw", response, ksf=None)
+
+    client, ke1 = suite.start_login(b"pw")
+    server, ke2 = setup.start_login(record, ke1, credential_identifier=b"id")
+    restored = suite.load_client_login(client.to_bytes())
+    restored_server = suite.load_server_login(server.to_bytes())
+    ke3, session_key, export_key = restored.finish(b"pw", ke2, ksf=None)
+    assert restored_server.finish(ke3) == session_key
+    # The export key is the one set at registration.
+    assert_same_secret(registered, export_key)
+    ke3, *secrets = client.finish_secret(b"pw", ke2, ksf=None)
+    for secret, expected in zip(secrets, (session_key, export_key), strict=True):
+        assert_same_secret(secret, expected)
+    assert_same_secret(server.finish_secret(ke3), session_key)

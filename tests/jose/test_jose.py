@@ -1,8 +1,10 @@
+import base64
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
-from oxcrypto import InvalidTag
+from oxcrypto import InvalidTag, SecretBytes
 from oxcrypto.exchange.ecdh import ECDH
 from oxcrypto.exchange.x448 import X448
 from oxcrypto.jose import jwt
@@ -11,6 +13,7 @@ from oxcrypto.jose.jwk import JWK
 from oxcrypto.jose.jws import JWS, unverified_header
 from oxcrypto.signature.ecdsa import ECDSA
 from oxcrypto.signature.ed448 import ED448
+from oxcrypto.signature.ml_dsa import ML_DSA
 from oxcrypto.signature.rsa import RSA
 
 DATA = Path(__file__).parents[1] / "data"
@@ -32,8 +35,6 @@ RSA_KEY = RSA.generate(bits=2048)
 
 
 def b64(data):
-    import base64
-
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
 
@@ -250,6 +251,50 @@ def test_jwk_round_trips():
         JWK.ECDSA.load_private(JWK.RSA.dump(RSA_KEY))
     with pytest.raises(ValueError):
         JWK.OCT.load_public(JWK.OCT.dump(SECRET))
+
+
+def test_ml_dsa_keys_and_signatures():
+    for name in ("ML_DSA_44", "ML_DSA_65", "ML_DSA_87"):
+        key = getattr(ML_DSA, name).generate()
+        public = key.public_key()
+        algorithm = getattr(JWS, name)
+        token = algorithm.sign(b"{}", key)
+        assert algorithm.verify(token, public) is True
+        assert algorithm.decode(token, public) == b"{}"
+        assert unverified_header(token)["alg"] == name.replace("_", "-")
+        signing_input, _, signature = token.rpartition(".")
+        assert public.verify(
+            base64.urlsafe_b64decode(signature + "=="), signing_input.encode()
+        )
+        fields = json.loads(JWK.ML_DSA.dump(key))
+        assert fields == {
+            "kty": "AKP",
+            "alg": name.replace("_", "-"),
+            "pub": b64(public.to_bytes()),
+            "priv": b64(key.to_bytes()),
+        }
+        assert JWK.ML_DSA.load_private(json.dumps(fields)) == key
+        assert JWK.ML_DSA.load_public(JWK.ML_DSA.dump(public)) == public
+        members = {name: fields[name] for name in ("alg", "kty", "pub")}
+        canonical = json.dumps(members, separators=(",", ":")).encode()
+        assert JWK.ML_DSA.thumbprint(key) == b64(sha256(canonical).digest())
+        for changes in ({"alg": "ES256"}, {"pub": ""}, {"priv": b64(bytes(32))}):
+            with pytest.raises(ValueError):
+                JWK.ML_DSA.load_private(json.dumps(fields | changes))
+    with pytest.raises(ValueError):
+        JWS.ML_DSA_44.sign(b"{}", ML_DSA.ML_DSA_65.generate())
+    with pytest.raises(TypeError):
+        JWS.ML_DSA_44.sign(b"{}", ED448.ED448.generate())
+
+
+def test_jwk_symmetric_secrets():
+    secret = SecretBytes.from_bytes(SECRET)
+    assert JWK.OCT.dump(secret) == JWK.OCT.dump(SECRET)
+    assert JWK.OCT.thumbprint(secret) == JWK.OCT.thumbprint(SECRET)
+    loaded = JWK.OCT.load_secret(JWK.OCT.dump(secret))
+    assert JWS.HS256.sign(b"{}", loaded) == JWS.HS256.sign(b"{}", SECRET)
+    with pytest.raises(ValueError):
+        JWK.RSA.load_secret(JWK.OCT.dump(secret))
 
 
 def test_jwt_claims():

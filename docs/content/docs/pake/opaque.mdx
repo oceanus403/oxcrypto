@@ -43,7 +43,8 @@ then answers with a fake response, and the client's `finish` raises
 `InvalidTag` when the client's KE3 does not verify. Malformed messages and
 states, including inputs with trailing bytes, raise `ValueError`. `export_key`
 is the same for registration and every login, and can encrypt data that only
-the client can open.
+the client can open. `finish_secret` returns the session and export keys as
+`SecretBytes`.
 
 > [!IMPORTANT]
 > Every state is single use: a second `finish`, or `finish` after a failed

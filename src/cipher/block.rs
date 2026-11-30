@@ -114,8 +114,8 @@ macro_rules! block_cipher {
         $($variant:ident = $variant_name:literal => $backend:ty),+ $(,)?
     }) => {
         $(#[$meta])*
-        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[::pyo3::pyclass(name = $python_name, module = $python_module, frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         #[allow(non_camel_case_types, clippy::enum_variant_names)]
         pub(crate) enum $name {
             $(#[pyo3(name = $variant_name)] $variant),+

@@ -73,7 +73,7 @@ fn mode<'a, Identity>(
     identity: Option<Identity>,
 ) -> PyResult<Mode<'a, Identity>> {
     let psk = psk.map(key_material).transpose()?;
-    // hpke 0.15.1 panics on one-stage KDF inputs longer than u16::MAX bytes.
+    // hpke 0.15.2 panics on one-stage KDF inputs longer than u16::MAX bytes.
     let too_long = |input: Option<&[u8]>| input.is_some_and(|input| input.len() > u16::MAX.into());
     if suite.kdf.is_one_stage() && [Some(info), psk, psk_id].into_iter().any(too_long) {
         return Err(PyValueError::new_err(
@@ -268,7 +268,7 @@ impl CipherSuite {
     #[pyo3(signature = (kem, kdf, aead, /))]
     fn new(kem: Kem, kdf: Kdf, aead: Aead) -> PyResult<Self> {
         if kdf.is_one_stage() && aead == Aead::ExportOnly {
-            // hpke 0.15.1 panics in its one-stage key schedule for this combination.
+            // hpke 0.15.2 panics in its one-stage key schedule for this combination.
             return Err(PyValueError::new_err(
                 "EXPORT_ONLY with SHAKE or TurboSHAKE KDFs is not supported yet",
             ));
@@ -310,15 +310,15 @@ impl CipherSuite {
     }
 
     /// Encrypt one message to `public_key` and return `(enc, ciphertext)`.
-    #[pyo3(name = "encrypt", signature = (public_key, plaintext, /, *, info = b"".as_slice(), associated_data = b"".as_slice(), psk = None, psk_id = None, sender_key = None))]
+    #[pyo3(name = "encrypt", signature = (public_key, plaintext, /, *, info = b"".as_slice(), associated_data = crate::data::Data::EMPTY, psk = None, psk_id = None, sender_key = None))]
     #[allow(clippy::too_many_arguments)]
     fn seal<'py>(
         &self,
         py: Python<'py>,
         public_key: &PublicKey,
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
         info: &[u8],
-        associated_data: &[u8],
+        associated_data: crate::data::Data<'_>,
         psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_key: Option<PyRef<'_, PrivateKey>>,
@@ -333,16 +333,16 @@ impl CipherSuite {
     }
 
     /// Decrypt one message sealed to `private_key`.
-    #[pyo3(name = "decrypt", signature = (private_key, enc, ciphertext, /, *, info = b"".as_slice(), associated_data = b"".as_slice(), psk = None, psk_id = None, sender_public_key = None))]
+    #[pyo3(name = "decrypt", signature = (private_key, enc, ciphertext, /, *, info = b"".as_slice(), associated_data = crate::data::Data::EMPTY, psk = None, psk_id = None, sender_public_key = None))]
     #[allow(clippy::too_many_arguments)]
     fn open<'py>(
         &self,
         py: Python<'py>,
         private_key: &PrivateKey,
         enc: &[u8],
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
         info: &[u8],
-        associated_data: &[u8],
+        associated_data: crate::data::Data<'_>,
         psk: Option<&Bound<'_, PyAny>>,
         psk_id: Option<&[u8]>,
         sender_public_key: Option<PyRef<'_, PublicKey>>,
@@ -450,18 +450,18 @@ pub(crate) struct ReceiverContext {
 #[pymethods]
 impl SenderContext {
     /// Encrypt the next message in sequence.
-    #[pyo3(name = "encrypt", signature = (plaintext, /, *, associated_data = b"".as_slice()))]
+    #[pyo3(name = "encrypt", signature = (plaintext, /, *, associated_data = crate::data::Data::EMPTY))]
     fn seal<'py>(
         &self,
         py: Python<'py>,
-        plaintext: &[u8],
-        associated_data: &[u8],
+        plaintext: crate::data::Data<'_>,
+        associated_data: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         require_encryption(self.aead)?;
         let mut guard = self.context.lock().expect("HPKE context lock poisoned");
         let context = &mut **guard;
         let ciphertext = py
-            .detach(|| context.seal(plaintext, associated_data))
+            .detach(|| context.seal(&plaintext, &associated_data))
             .map_err(hpke_error)?;
         Ok(PyBytes::new(py, &ciphertext))
     }
@@ -497,12 +497,12 @@ impl SenderContext {
 #[pymethods]
 impl ReceiverContext {
     /// Decrypt the next message in sequence. A failed open does not advance the sequence.
-    #[pyo3(name = "decrypt", signature = (ciphertext, /, *, associated_data = b"".as_slice()))]
+    #[pyo3(name = "decrypt", signature = (ciphertext, /, *, associated_data = crate::data::Data::EMPTY))]
     fn open<'py>(
         &self,
         py: Python<'py>,
-        ciphertext: &[u8],
-        associated_data: &[u8],
+        ciphertext: crate::data::Data<'_>,
+        associated_data: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         require_encryption(self.aead)?;
         let mut guard = self.context.lock().expect("HPKE context lock poisoned");
@@ -510,7 +510,7 @@ impl ReceiverContext {
         let plaintext = py
             .detach(|| {
                 context
-                    .open(ciphertext, associated_data)
+                    .open(&ciphertext, &associated_data)
                     .map(Zeroizing::new)
             })
             .map_err(hpke_error)?;

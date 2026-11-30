@@ -76,7 +76,7 @@ class Bip32Tests(unittest.TestCase):
     def test_interop(self):
         key = BIP32.SECP256K1.load_seed(bytes(32)).derive_path("m/0'/1")
         ecdsa = key.to_ecdsa()
-        self.assertIs(ecdsa.curve, ECDSA.SECP256K1)
+        self.assertIs(ecdsa.algorithm, ECDSA.SECP256K1)
         self.assertEqual(
             ecdsa.public_key().to_bytes(compressed=True),
             key.public_key().to_ecdsa().to_bytes(compressed=True),

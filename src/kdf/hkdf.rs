@@ -69,10 +69,10 @@ macro_rules! hkdf {
             name = "HKDF",
             module = "oxcrypto.kdf.hkdf",
             frozen,
-            eq,
+            eq, hash,
             rename_all = "SCREAMING_SNAKE_CASE"
         )]
-        #[derive(PartialEq)]
+        #[derive(PartialEq, Eq, Hash)]
         pub(super) enum Hkdf {
             $($variant),+
         }

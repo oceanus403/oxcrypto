@@ -3,6 +3,6 @@
 from .._native import aead as _aead
 
 XAES_256_GCM = _aead.XAES_256_GCM
-Xaes256GcmKey = _aead.Xaes256GcmKey
+XAES256GCMKey = _aead.XAES256GCMKey
 
-__all__ = ["XAES_256_GCM", "Xaes256GcmKey"]
+__all__ = ["XAES_256_GCM", "XAES256GCMKey"]

@@ -23,11 +23,9 @@ def check_key_contract(selector, private_type, public_type):
     public = selector.load_public_bytes(key.public_key().to_bytes())
     assert public.to_bytes() == key.public_key().to_bytes()
     assert key.to_bytes().hex() not in repr(key)
-    for obj in (key, key.public_key()):
+    for operation in (copy.copy, pickle.dumps):
         with pytest.raises(TypeError):
-            copy.copy(obj)
-        with pytest.raises(TypeError):
-            pickle.dumps(obj)
+            operation(key)
     for size in (0, 31, 33):
         with pytest.raises(ValueError):
             selector.load_private_bytes(bytes(size))

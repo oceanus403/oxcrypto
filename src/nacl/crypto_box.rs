@@ -23,8 +23,14 @@ x25519_keys!(
 );
 
 /// crypto_box authenticated public-key encryption.
-#[pyclass(name = "CRYPTO_BOX", module = "oxcrypto.nacl.crypto_box", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(
+    name = "CRYPTO_BOX",
+    module = "oxcrypto.nacl.crypto_box",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "XSALSA20POLY1305")]
     XSalsa20Poly1305,
@@ -105,9 +111,9 @@ impl Variant {
         private_key: &PrivateKey,
         public_key: &PublicKey,
         nonce: &[u8],
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.run(py, private_key, public_key, nonce, plaintext, true)
+        self.run(py, private_key, public_key, nonce, &plaintext, true)
     }
 
     /// Verify and decrypt a tag followed by a ciphertext from `public_key`.
@@ -118,9 +124,9 @@ impl Variant {
         private_key: &PrivateKey,
         public_key: &PublicKey,
         nonce: &[u8],
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
-        self.run(py, private_key, public_key, nonce, ciphertext, false)
+        self.run(py, private_key, public_key, nonce, &ciphertext, false)
     }
 
     /// Encrypt anonymously to `public_key` (crypto_box_seal).
@@ -129,12 +135,12 @@ impl Variant {
         &self,
         py: Python<'py>,
         public_key: &PublicKey,
-        plaintext: &[u8],
+        plaintext: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.require_seal()?;
         let public = crypto_box::PublicKey::from_bytes(public_key.0);
         let output = py
-            .detach(|| public.seal(&mut OsRng, plaintext))
+            .detach(|| public.seal(&mut OsRng, &plaintext))
             .map_err(|error| aead_error(error, true))?;
         Ok(PyBytes::new(py, &output))
     }
@@ -145,12 +151,12 @@ impl Variant {
         &self,
         py: Python<'py>,
         private_key: &PrivateKey,
-        ciphertext: &[u8],
+        ciphertext: crate::data::Data<'_>,
     ) -> PyResult<Bound<'py, PyBytes>> {
         self.require_seal()?;
         let secret = SecretKey::from_bytes(*private_key.secret);
         let output = py
-            .detach(|| secret.unseal(ciphertext).map(Zeroizing::new))
+            .detach(|| secret.unseal(&ciphertext).map(Zeroizing::new))
             .map_err(|error| aead_error(error, false))?;
         Ok(PyBytes::new(py, &output))
     }

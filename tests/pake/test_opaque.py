@@ -130,7 +130,7 @@ class OpaqueProtocolTests(unittest.TestCase):
             for ksf in (KSF, None):
                 with self.subTest(suite=suite, ksf=ksf):
                     setup = suite.generate()
-                    self.assertIs(setup.suite, suite)
+                    self.assertIs(setup.algorithm, suite)
                     record, export_key = register(suite, setup, ksf=ksf)
                     server, ke3, session_key, login_export_key = login(
                         suite, setup, record, ksf=ksf

@@ -3,7 +3,7 @@
 from .._native import vrf as _vrf
 
 ECVRF = _vrf.ECVRF
-EcvrfPrivateKey = _vrf.EcvrfPrivateKey
-EcvrfPublicKey = _vrf.EcvrfPublicKey
+ECVRFPrivateKey = _vrf.ECVRFPrivateKey
+ECVRFPublicKey = _vrf.ECVRFPublicKey
 
-__all__ = ["ECVRF", "EcvrfPrivateKey", "EcvrfPublicKey"]
+__all__ = ["ECVRF", "ECVRFPrivateKey", "ECVRFPublicKey"]

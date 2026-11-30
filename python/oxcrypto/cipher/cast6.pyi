@@ -1,4 +1,4 @@
-from typing import ClassVar, final
+from typing import ClassVar, Never, Self, final
 
 from oxcrypto import SecretBytes
 
@@ -8,6 +8,7 @@ from . import BlockCipherKey
 class CAST6:
     CAST6: ClassVar[CAST6]
 
+    def __new__(cls, _: Never, /) -> Self: ...
     @property
     def block_size(self) -> int: ...
     @property

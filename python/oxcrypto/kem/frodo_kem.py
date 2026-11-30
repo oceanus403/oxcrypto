@@ -3,7 +3,7 @@
 from .._native import kem as _kem
 
 FRODOKEM = _kem.FRODOKEM
-FrodoKemPrivateKey = _kem.FrodoKemPrivateKey
-FrodoKemPublicKey = _kem.FrodoKemPublicKey
+FrodoKEMPrivateKey = _kem.FrodoKEMPrivateKey
+FrodoKEMPublicKey = _kem.FrodoKEMPublicKey
 
-__all__ = ["FRODOKEM", "FrodoKemPrivateKey", "FrodoKemPublicKey"]
+__all__ = ["FRODOKEM", "FrodoKEMPrivateKey", "FrodoKEMPublicKey"]

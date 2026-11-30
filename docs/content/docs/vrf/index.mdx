@@ -10,7 +10,7 @@ key can check.
 - [ECVRF](./ecvrf.mdx) ECVRF-RISTRETTO255-SHA512.
 
 Private keys come from `generate()` (operating system RNG) or
-`load_private_bytes(data)`. Keys cannot be copied or pickled. Private key
+`load_private_bytes(data)`. Private keys cannot be copied or pickled. Private key
 equality is constant time. Invalid keys and wrong-length proofs raise
 `ValueError`; arguments that are not `bytes` raise `TypeError`.
 

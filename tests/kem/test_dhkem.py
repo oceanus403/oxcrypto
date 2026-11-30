@@ -1,7 +1,7 @@
 import unittest
 
 from oxcrypto import InvalidTag
-from oxcrypto.kem.dhkem import DHKEM, DhKemPrivateKey, DhKemPublicKey
+from oxcrypto.kem.dhkem import DHKEM, DHKEMPrivateKey, DHKEMPublicKey
 
 from .vectors import check_key_contract, check_vectors
 
@@ -16,7 +16,7 @@ class DhKemTests(unittest.TestCase):
     def test_key_contract(self):
         algorithm = DHKEM.X25519_HKDF_SHA256
         check_key_contract(
-            self, algorithm, DhKemPrivateKey, DhKemPublicKey, (32, 32, 32, 32)
+            self, algorithm, DHKEMPrivateKey, DHKEMPublicKey, (32, 32, 32, 32)
         )
 
     def test_rejects_all_zero_shared_secret(self):

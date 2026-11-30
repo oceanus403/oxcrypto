@@ -27,8 +27,7 @@ rely on FN-DSA for long-term keys.
 
 Messages are signed raw with a context string of up to 255 bytes. FN-DSA
 always uses fresh randomness, so `deterministic=True` raises `ValueError`.
-PKCS#8 and SPKI are not available until OIDs are published, so `to_der`,
-`to_pem` and the DER and PEM loaders raise `ValueError`.
+Keys have raw encodings only: PKCS#8 and SPKI have no published OIDs yet.
 
 - Crate: [`fn-dsa`](https://crates.io/crates/fn-dsa) 0.4.0 by Thomas Pornin,
   Unlicense, no published audit. It builds with Rust 1.88.

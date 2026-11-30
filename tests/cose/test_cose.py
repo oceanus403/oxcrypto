@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
-from oxcrypto import InvalidTag
+from oxcrypto import InvalidTag, SecretBytes
 from oxcrypto.cose.encrypt import COSE_ENC
 from oxcrypto.cose.key import COSE_KEY
 from oxcrypto.cose.mac import COSE_MAC
@@ -11,6 +11,7 @@ from oxcrypto.exchange.x25519 import X25519
 from oxcrypto.jose.jwk import JWK
 from oxcrypto.signature.ecdsa import ECDSA
 from oxcrypto.signature.ed25519 import ED25519
+from oxcrypto.signature.ml_dsa import ML_DSA
 from oxcrypto.signature.rsa import RSA
 
 DATA = Path(__file__).parents[1] / "data"
@@ -188,3 +189,29 @@ def test_reject_prehash_key_export():
     for value in (key, key.public_key()):
         with pytest.raises(ValueError, match="pure Ed25519"):
             COSE_KEY.ED25519.dump(value)
+
+
+@pytest.mark.parametrize("name", ["ML_DSA_44", "ML_DSA_65", "ML_DSA_87"])
+def test_ml_dsa(name):
+    algorithm, key = getattr(COSE_SIGN, name), getattr(ML_DSA, name).generate()
+    public = key.public_key()
+    message = algorithm.sign1(b"payload", key)
+    assert algorithm.decode1(message, public) == b"payload"
+    assert not algorithm.verify1(message, public, associated_data=b"other")
+    assert COSE_KEY.ML_DSA.load_private(COSE_KEY.ML_DSA.dump(key)) == key
+    assert COSE_KEY.ML_DSA.load_public(COSE_KEY.ML_DSA.dump(public)) == public
+    # {1: 7, 3: alg, -1: pub, -2: priv}, alg -48/-49/-50 as a one-byte negative.
+    prefix = bytes([0xA4, 1, 7, 3, 0x38, -algorithm.value - 1, 0x20, 0x59])
+    assert COSE_KEY.ML_DSA.dump(key).startswith(prefix)
+    other = ML_DSA.ML_DSA_44 if name != "ML_DSA_44" else ML_DSA.ML_DSA_65
+    with pytest.raises(ValueError):
+        algorithm.sign1(b"payload", other.generate())
+
+
+def test_symmetric_secrets():
+    secret = SecretBytes.from_bytes(bytes(32))
+    encoded = COSE_KEY.SYMMETRIC.dump(secret)
+    assert encoded == COSE_KEY.SYMMETRIC.dump(bytes(32))
+    assert COSE_KEY.SYMMETRIC.dump(COSE_KEY.SYMMETRIC.load_secret(encoded)) == encoded
+    with pytest.raises(ValueError):
+        COSE_KEY.ECDSA.load_secret(encoded)

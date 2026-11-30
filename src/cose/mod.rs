@@ -19,6 +19,8 @@ use crate::jose::jwe::{gcm_open, gcm_seal};
 use crate::jose::jwk::Jwk;
 use crate::jose::sig::{Hash, Sig, hmac_key};
 use crate::jose::{b64, unb64_secret};
+use crate::secret::SecretBytes;
+use crate::signature::ml_dsa;
 
 fn malformed(error: impl std::fmt::Debug) -> PyErr {
     PyValueError::new_err(format!("malformed COSE structure: {error:?}"))
@@ -86,8 +88,8 @@ fn as_bool(py: Python<'_>, result: PyResult<Vec<u8>>) -> PyResult<bool> {
 macro_rules! selector {
     ($name:ident, $py:literal, $module:literal, $doc:literal, $($variant:ident = $label:literal, $alg:ident;)+) => {
         #[doc = $doc]
-        #[pyclass(name = $py, module = $module, frozen, eq)]
-        #[derive(Clone, Copy, PartialEq)]
+        #[pyclass(name = $py, module = $module, frozen, eq, hash)]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash)]
         pub(crate) enum $name {
             $(#[pyo3(name = $label)] $variant),+
         }
@@ -116,6 +118,9 @@ selector!(CoseSignAlg, "COSE_SIGN", "oxcrypto.cose.sign", "COSE signature algori
     Ps256 = "PS256", PS256;
     Ps384 = "PS384", PS384;
     Ps512 = "PS512", PS512;
+    MlDsa44 = "ML_DSA_44", ML_DSA_44;
+    MlDsa65 = "ML_DSA_65", ML_DSA_65;
+    MlDsa87 = "ML_DSA_87", ML_DSA_87;
 );
 
 impl CoseSignAlg {
@@ -128,6 +133,9 @@ impl CoseSignAlg {
             Self::Ps256 => Sig::Pss(Hash::Sha256),
             Self::Ps384 => Sig::Pss(Hash::Sha384),
             Self::Ps512 => Sig::Pss(Hash::Sha512),
+            Self::MlDsa44 => Sig::MlDsa(ml_dsa::Variant::MlDsa44),
+            Self::MlDsa65 => Sig::MlDsa(ml_dsa::Variant::MlDsa65),
+            Self::MlDsa87 => Sig::MlDsa(ml_dsa::Variant::MlDsa87),
         }
     }
 
@@ -535,8 +543,8 @@ impl CoseEncAlg {
 }
 
 /// COSE_Key (RFC 9052 §7, RFC 9053 §7) for the key types oxcrypto implements.
-#[pyclass(name = "COSE_KEY", module = "oxcrypto.cose.key", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(name = "COSE_KEY", module = "oxcrypto.cose.key", frozen, eq, hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum CoseKeyType {
     #[pyo3(name = "SYMMETRIC")]
     Symmetric,
@@ -552,7 +560,15 @@ pub(crate) enum CoseKeyType {
     X25519,
     #[pyo3(name = "X448")]
     X448,
+    #[pyo3(name = "ML_DSA")]
+    MlDsa,
 }
+
+const AKP_ALGORITHMS: [(iana::Algorithm, &str); 3] = [
+    (iana::Algorithm::ML_DSA_44, "ML-DSA-44"),
+    (iana::Algorithm::ML_DSA_65, "ML-DSA-65"),
+    (iana::Algorithm::ML_DSA_87, "ML-DSA-87"),
+];
 
 const CURVES: [(i64, &str); 7] = [
     (1, "P-256"),
@@ -625,6 +641,7 @@ impl CoseKeyType {
             Self::Ed448 => Jwk::Ed448,
             Self::X25519 => Jwk::X25519,
             Self::X448 => Jwk::X448,
+            Self::MlDsa => Jwk::MlDsa,
         }
     }
 
@@ -632,12 +649,13 @@ impl CoseKeyType {
         match self {
             Self::Symmetric => iana::KeyType::Symmetric,
             Self::Ecdsa | Self::Ecdh => iana::KeyType::EC2,
+            Self::MlDsa => iana::KeyType::AKP,
             _ => iana::KeyType::OKP,
         }
     }
 
     /// Translate COSE_Key labels to the equivalent JWK so one loader validates both.
-    fn load(self, py: Python<'_>, data: &[u8], private: bool) -> PyResult<Py<PyAny>> {
+    fn to_jwk(self, data: &[u8]) -> PyResult<Zeroizing<String>> {
         let key = SecretCoseKey(CoseKey::from_slice(data).map_err(malformed)?);
         let key = &key.0;
         if key.kty != KeyType::Assigned(self.kty()) {
@@ -651,9 +669,17 @@ impl CoseKeyType {
         let kty = match self.kty() {
             iana::KeyType::Symmetric => "oct",
             iana::KeyType::EC2 => "EC",
+            iana::KeyType::AKP => "AKP",
             _ => "OKP",
         };
         write!(json, r#""kty":"{kty}""#).expect("writing to a String");
+        if self == Self::MlDsa {
+            let (_, alg) = AKP_ALGORITHMS
+                .iter()
+                .find(|(alg, _)| key.alg == Some(RegisteredLabelWithPrivate::Assigned(*alg)))
+                .ok_or_else(|| PyValueError::new_err("unsupported COSE_Key alg"))?;
+            write!(json, r#","alg":"{alg}""#).expect("writing to a String");
+        }
         for (label, value) in &key.params {
             let (Label::Int(label), value) = (label, value) else {
                 continue;
@@ -661,6 +687,9 @@ impl CoseKeyType {
             let name = match (self.kty(), *label) {
                 (iana::KeyType::Symmetric, -1) => "k",
                 (iana::KeyType::Symmetric, _) => continue,
+                (iana::KeyType::AKP, -1) => "pub",
+                (iana::KeyType::AKP, -2) => "priv",
+                (iana::KeyType::AKP, _) => continue,
                 (_, -1) => {
                     let crv = value.as_integer().and_then(|crv| i64::try_from(crv).ok());
                     let crv = CURVES.iter().find(|(id, _)| Some(*id) == crv);
@@ -687,7 +716,12 @@ impl CoseKeyType {
             .expect("writing to a String");
         }
         json.push('}');
-        self.jwk().load_with_coordinates(py, &json, private, true)
+        Ok(json)
+    }
+
+    fn load(self, py: Python<'_>, data: &[u8], private: bool) -> PyResult<Py<PyAny>> {
+        self.jwk()
+            .load_with_coordinates(py, &self.to_jwk(data)?, private, true)
     }
 }
 
@@ -707,13 +741,19 @@ impl CoseKeyType {
         self.load(py, data, true)
     }
 
+    /// Load a `SYMMETRIC` key into a Rust-owned buffer.
+    #[pyo3(signature = (data, /))]
+    fn load_secret(&self, data: &[u8]) -> PyResult<SecretBytes> {
+        self.jwk().secret(&self.to_jwk(data)?)
+    }
+
     /// Load a public key from a CBOR COSE_Key; private members are ignored.
     #[pyo3(signature = (data, /))]
     fn load_public(&self, py: Python<'_>, data: &[u8]) -> PyResult<Py<PyAny>> {
         self.load(py, data, false)
     }
 
-    /// Serialize a key (or symmetric `bytes`) as a CBOR COSE_Key.
+    /// Serialize a key (or symmetric `bytes` or `SecretBytes`) as a CBOR COSE_Key.
     #[pyo3(signature = (key, /))]
     fn dump<'py>(&self, py: Python<'py>, key: &Bound<'_, PyAny>) -> PyResult<Bound<'py, PyBytes>> {
         let fields = self.jwk().fields(key)?;
@@ -734,13 +774,29 @@ impl CoseKeyType {
                 .ok_or_else(|| PyValueError::new_err("unsupported curve"))?;
             map.push((-1, Item::Int(*id)));
         }
-        for (label, value) in [(-1, &k), (-2, &x), (-3, &y), (-4, &d)] {
+        if let Some(alg) = &fields.alg {
+            let (alg, _) = AKP_ALGORITHMS
+                .iter()
+                .find(|(_, name)| name == alg)
+                .ok_or_else(|| PyValueError::new_err("unsupported alg"))?;
+            map.push((3, Item::Int(*alg as i64)));
+        }
+        let public = decode(&fields.public)?.map(Zeroizing::new);
+        let private = secret(&fields.private)?;
+        for (label, value) in [
+            (-1, &k),
+            (-1, &public),
+            (-2, &private),
+            (-2, &x),
+            (-3, &y),
+            (-4, &d),
+        ] {
             if let Some(value) = value {
                 map.push((label, Item::Bytes(value)));
             }
         }
         // Reserve up front so the encoder never reallocates and leaves unwiped copies behind.
-        let mut output = Zeroizing::new(Vec::with_capacity(512));
+        let mut output = Zeroizing::new(Vec::with_capacity(8192));
         coset::cbor::ser::into_writer(&KeyMap(map), &mut *output).map_err(malformed)?;
         Ok(PyBytes::new(py, &output))
     }

@@ -46,7 +46,7 @@ def test_cxof_digest(vector):
     )
     hasher = algorithm.new(customization=customization)
     hasher.update(data)
-    assert hasher.finalize().read(len(expected)) == expected
+    assert hasher.reader().read(len(expected)) == expected
 
 
 def test_cxof_is_domain_separated_from_xof():

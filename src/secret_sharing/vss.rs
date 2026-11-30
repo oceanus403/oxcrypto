@@ -209,9 +209,10 @@ fn combine_curve(curve: Curve, shares: &[Bytes]) -> PyResult<Zeroizing<Bytes>> {
     name = "FELDMAN",
     module = "oxcrypto.secret_sharing.feldman",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Feldman {
     #[pyo3(name = "P256")]
     P256,
@@ -269,9 +270,10 @@ impl Feldman {
     name = "PEDERSEN",
     module = "oxcrypto.secret_sharing.pedersen",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) enum Pedersen {
     #[pyo3(name = "P256")]
     P256,

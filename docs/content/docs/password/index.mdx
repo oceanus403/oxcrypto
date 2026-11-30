@@ -9,8 +9,8 @@ Use `PasswordVerifier` to type code that checks existing records and
 `PasswordHasher` when it also creates records with default options. Both are
 available from `oxcrypto.password`.
 Use `hash` to create a salted password record and `verify` to check a
-password against it. Use `derive` for raw key bytes. The algorithm page
-shows the methods and record format available for each selector.
+password against it. Use `derive` for raw key bytes or
+`derive_secret` for a `SecretBytes` value. The algorithm page shows the methods and record format available for each selector.
 
 ## Algorithms
 

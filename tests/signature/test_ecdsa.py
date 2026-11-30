@@ -139,7 +139,7 @@ class ECDSATests(unittest.TestCase):
                     public = key.public_key()
                     self.assertIsInstance(key, ECDSAPrivateKey)
                     self.assertIsInstance(public, ECDSAPublicKey)
-                    self.assertIs(key.curve, curve)
+                    self.assertIs(key.algorithm, curve)
                     for encoding in ("der", "raw"):
                         signature = key.sign(b"msg", hash=hash, encoding=encoding)
                         self.assertEqual(
@@ -274,7 +274,7 @@ class ECDSATests(unittest.TestCase):
         secret = key.to_bytes()
         for value in (key, key.public_key()):
             self.assertNotIn(secret.hex(), repr(value))
-        self.assertEqual(repr(key), "ECDSAPrivateKey(curve=ECDSA.P256)")
+        self.assertEqual(repr(key), "ECDSAPrivateKey(algorithm=ECDSA.P256)")
         with self.assertRaises(TypeError):
             copy.copy(key)
         with self.assertRaises(TypeError):

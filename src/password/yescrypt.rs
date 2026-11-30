@@ -5,10 +5,17 @@ use pyo3::types::PyBytes;
 use yescrypt::{Mode, Params, Yescrypt};
 
 use super::support;
+use crate::secret::SecretBytes;
 
 /// yescrypt password hashing and key derivation.
-#[pyclass(name = "YESCRYPT", module = "oxcrypto.password.yescrypt", frozen, eq)]
-#[derive(PartialEq)]
+#[pyclass(
+    name = "YESCRYPT",
+    module = "oxcrypto.password.yescrypt",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "YESCRYPT")]
     Yescrypt,
@@ -17,7 +24,7 @@ pub(super) enum Variant {
 #[pymethods]
 impl Variant {
     /// Hash a password with a random salt and return an encoded string.
-    #[pyo3(signature = (password, *, n=4096, r=32, p=1, mode="rw"))]
+    #[pyo3(signature = (password, /, *, n=4096, r=32, p=1, mode="rw"))]
     fn hash(
         &self,
         password: &Bound<'_, PyBytes>,
@@ -31,6 +38,7 @@ impl Variant {
     }
 
     /// Verify a password using the salt and cost parameters in the encoded string.
+    #[pyo3(signature = (password, encoded, /))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         support::verify(password, |bytes| {
             Yescrypt::default().verify_password(bytes, encoded)
@@ -38,7 +46,7 @@ impl Variant {
     }
 
     /// Derive raw bytes using an explicit salt and cost parameters.
-    #[pyo3(signature = (password, *, salt, n, r, p, length, mode="rw"))]
+    #[pyo3(signature = (password, /, *, salt, n, r, p, length, mode="rw"))]
     #[allow(clippy::too_many_arguments)]
     fn derive<'py>(
         &self,
@@ -52,6 +60,25 @@ impl Variant {
     ) -> PyResult<Bound<'py, PyBytes>> {
         let params = params(mode, n, r, p)?;
         support::derive(password, salt, length, |password, salt, output| {
+            yescrypt::yescrypt(password, salt, &params, output)
+        })
+    }
+
+    /// Derive a `SecretBytes` value using an explicit salt and cost parameters.
+    #[pyo3(signature = (password, /, *, salt, n, r, p, length, mode="rw"))]
+    #[allow(clippy::too_many_arguments)]
+    fn derive_secret(
+        &self,
+        password: &Bound<'_, PyBytes>,
+        salt: &Bound<'_, PyBytes>,
+        #[pyo3(from_py_with = crate::int::n)] n: u64,
+        #[pyo3(from_py_with = crate::int::r)] r: u32,
+        #[pyo3(from_py_with = crate::int::p)] p: u32,
+        #[pyo3(from_py_with = crate::int::length)] length: usize,
+        mode: &str,
+    ) -> PyResult<SecretBytes> {
+        let params = params(mode, n, r, p)?;
+        support::derive_secret(password, salt, length, |password, salt, output| {
             yescrypt::yescrypt(password, salt, &params, output)
         })
     }

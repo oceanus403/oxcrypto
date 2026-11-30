@@ -9,9 +9,10 @@ use zeroize::Zeroizing;
     name = "DECAF448",
     module = "oxcrypto.hazmat.group.decaf448",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Decaf448 {
     #[pyo3(name = "DECAF448")]
     Decaf448,

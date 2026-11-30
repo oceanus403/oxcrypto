@@ -1,6 +1,6 @@
 ---
 title: oxcrypto
-description: Rust-native cryptographic infrastructure for Python.
+description: Rust-based cryptographic infrastructure for Python.
 ---
 
 ## Install
@@ -49,6 +49,32 @@ Use `SecretBytes` to pass key material directly between operations. For example,
 `encapsulate_secret()` produces key material for `derive_secret()`, and a cipher
 or MAC can import the result with `from_secret()`. See the full example under
 [Key encapsulation](./kem/index.mdx#derive-an-encryption-key-from-a-shared-secret).
+
+`SecretBytes.from_bytes(data)` copies a key from any bytes-like object, so a key
+read into a `bytearray` can be wiped afterwards:
+
+```python
+import os
+from oxcrypto import SecretBytes
+from oxcrypto.aead.aes_gcm import AES_GCM
+
+buffer = bytearray(os.urandom(32))
+secret = SecretBytes.from_bytes(buffer)
+buffer[:] = bytes(len(buffer))
+key = AES_GCM.AES256.from_secret(secret)
+```
+
+## Inputs and serialization
+
+Messages, plaintext, ciphertext and associated data of hashes, XOFs, MACs,
+AEADs, ciphers, signatures, RSA encryption, HPKE and NaCl can be any contiguous bytes-like
+object, such as `bytearray`, `memoryview` or a memory-mapped file. `bytes` is
+read in place; other buffers are copied first. Keys, nonces, tags, signatures
+and encoded objects are `bytes`.
+
+Algorithm selectors and public keys support `copy` and
+`pickle`, so they can be sent to worker processes. Private keys, symmetric keys,
+`SecretBytes` and states cannot be pickled.
 
 ## API reference
 

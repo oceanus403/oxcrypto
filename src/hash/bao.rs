@@ -8,6 +8,7 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
+use crate::data::Data;
 use crate::errors::InvalidTag;
 
 /// Bao verified streaming for BLAKE3.
@@ -16,9 +17,10 @@ use crate::errors::InvalidTag;
     module = "oxcrypto.hash.bao",
     frozen,
     eq,
+    hash,
     rename_all = "SCREAMING_SNAKE_CASE"
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Bao {
     Bao,
 }
@@ -81,10 +83,10 @@ impl BaoEncoder {
 impl BaoEncoder {
     /// Add `data` to the content.
     #[pyo3(signature = (data, /))]
-    fn update(&self, py: Python<'_>, data: &[u8]) -> PyResult<()> {
+    fn update(&self, py: Python<'_>, data: Data<'_>) -> PyResult<()> {
         // The lock is taken without the GIL so a waiting thread cannot hold the GIL against it.
         py.detach(|| match self.state().as_mut() {
-            Some(encoder) => encoder.write_all(data).map_err(|error| error.to_string()),
+            Some(encoder) => encoder.write_all(&data).map_err(|error| error.to_string()),
             None => Err(FINALIZED.to_owned()),
         })
         .map_err(PyValueError::new_err)
@@ -132,14 +134,14 @@ impl Bao {
 
     /// Return the combined encoding of `data` and its 32-byte root hash.
     #[pyo3(signature = (data, /))]
-    fn encode<'py>(&self, py: Python<'py>, data: &[u8]) -> Encoding<'py> {
-        encoding(py, py.detach(|| bao::encode::encode(data)))
+    fn encode<'py>(&self, py: Python<'py>, data: Data<'_>) -> Encoding<'py> {
+        encoding(py, py.detach(|| bao::encode::encode(&*data)))
     }
 
     /// Return the outboard tree of `data` and its 32-byte root hash.
     #[pyo3(signature = (data, /))]
-    fn outboard<'py>(&self, py: Python<'py>, data: &[u8]) -> Encoding<'py> {
-        encoding(py, py.detach(|| bao::encode::outboard(data)))
+    fn outboard<'py>(&self, py: Python<'py>, data: Data<'_>) -> Encoding<'py> {
+        encoding(py, py.detach(|| bao::encode::outboard(&*data)))
     }
 
     /// Return the content of a combined encoding after checking it against `hash`.
@@ -160,11 +162,11 @@ impl Bao {
     fn decode_outboard<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        data: Data<'_>,
         outboard: &[u8],
         hash: &[u8],
     ) -> PyResult<Bound<'py, PyBytes>> {
-        let output = read(py, Decoder::new_outboard(data, outboard, &root(hash)?))
+        let output = read(py, Decoder::new_outboard(&*data, outboard, &root(hash)?))
             .map_err(invalid_encoding)?;
         if output.as_bytes().len() != data.len() {
             return Err(InvalidTag::new_err(
@@ -192,13 +194,13 @@ impl Bao {
     fn extract_slice_outboard<'py>(
         &self,
         py: Python<'py>,
-        data: &[u8],
+        data: Data<'_>,
         outboard: &[u8],
         #[pyo3(from_py_with = crate::int::start)] start: u64,
         #[pyo3(from_py_with = crate::int::length)] length: u64,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let extractor =
-            SliceExtractor::new_outboard(Cursor::new(data), Cursor::new(outboard), start, length);
+            SliceExtractor::new_outboard(Cursor::new(&*data), Cursor::new(outboard), start, length);
         read(py, extractor).map_err(|error| PyValueError::new_err(error.to_string()))
     }
 

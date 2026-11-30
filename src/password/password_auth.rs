@@ -10,9 +10,10 @@ use super::support;
     name = "PASSWORD_AUTH",
     module = "oxcrypto.password.password_auth",
     frozen,
-    eq
+    eq,
+    hash
 )]
-#[derive(PartialEq)]
+#[derive(PartialEq, Eq, Hash)]
 pub(super) enum Variant {
     #[pyo3(name = "PASSWORD_AUTH")]
     PasswordAuth,
@@ -21,12 +22,14 @@ pub(super) enum Variant {
 #[pymethods]
 impl Variant {
     /// Hash a password with the recommended algorithm and parameters.
+    #[pyo3(signature = (password, /))]
     fn hash(&self, password: &Bound<'_, PyBytes>) -> String {
         let bytes = password.as_bytes();
         password.py().detach(|| generate_hash(bytes))
     }
 
     /// Verify a password against an Argon2, PBKDF2 or scrypt PHC string.
+    #[pyo3(signature = (password, encoded, /))]
     fn verify(&self, password: &Bound<'_, PyBytes>, encoded: &str) -> PyResult<bool> {
         let bytes = password.as_bytes();
         match password.py().detach(|| verify_password(bytes, encoded)) {
@@ -36,6 +39,7 @@ impl Variant {
     }
 
     /// Return whether a PHC string should be replaced by a fresh `hash`.
+    #[pyo3(signature = (encoded, /))]
     fn needs_rehash(&self, encoded: &str) -> PyResult<bool> {
         let obsolete = is_hash_obsolete(encoded).map_err(support::value_error)?;
         // `password-auth` ignores the Argon2 version; records without `v=` are 0x10.

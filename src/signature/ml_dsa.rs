@@ -2,22 +2,28 @@ use std::marker::PhantomData;
 
 use getrandom::SysRng;
 use ml_dsa::pkcs8::spki::AssociatedAlgorithmIdentifier;
-use ml_dsa::pkcs8::{
-    DecodePrivateKey, DecodePublicKey, EncodePrivateKey, EncodePublicKey, der::AnyRef,
-};
+use ml_dsa::pkcs8::{DecodePublicKey, EncodePrivateKey, EncodePublicKey, der::AnyRef};
 use ml_dsa::{
     EncodedVerifyingKey, Keypair, MlDsa44, MlDsa65, MlDsa87, MlDsaParams, Seed, Signature,
     SigningKey, VerifyingKey,
 };
 use pkcs8::{Document, SecretDocument};
 use pyo3::prelude::*;
+use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
 
+use super::pkcs8 as pkcs8_seed;
 use super::template::{Ops, Public, Secret, random_seed, signature_keys, value_error};
 
 /// ML-DSA module-lattice signatures (FIPS 204), pure variant with context strings.
-#[pyclass(name = "ML_DSA", module = "oxcrypto.signature.ml_dsa", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "ML_DSA",
+    module = "oxcrypto.signature.ml_dsa",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Variant {
     #[pyo3(name = "ML_DSA_44")]
     MlDsa44,
@@ -45,6 +51,50 @@ signature_keys!(
     "MLDSAPublicKey",
     "oxcrypto.signature.ml_dsa"
 );
+
+impl Variant {
+    pub(crate) fn alg(self) -> &'static str {
+        match self {
+            Self::MlDsa44 => "ML-DSA-44",
+            Self::MlDsa65 => "ML-DSA-65",
+            Self::MlDsa87 => "ML-DSA-87",
+        }
+    }
+
+    pub(crate) fn private(self, seed: &[u8]) -> PyResult<PrivateKey> {
+        Ok(PrivateKey {
+            variant: self,
+            key: self.ops().load_private(seed)?,
+        })
+    }
+
+    pub(crate) fn public(self, data: &[u8]) -> PyResult<PublicKey> {
+        Ok(PublicKey {
+            variant: self,
+            key: self.ops().load_public(data)?,
+        })
+    }
+}
+
+impl PrivateKey {
+    pub(crate) fn variant(&self) -> Variant {
+        self.variant
+    }
+
+    pub(crate) fn state(&self) -> &dyn Secret {
+        &*self.key
+    }
+}
+
+impl PublicKey {
+    pub(crate) fn variant(&self) -> Variant {
+        self.variant
+    }
+
+    pub(crate) fn state(&self) -> &dyn Public {
+        &*self.key
+    }
+}
 
 trait Params:
     MlDsaParams + AssociatedAlgorithmIdentifier<Params = AnyRef<'static>> + Send + Sync + 'static
@@ -115,9 +165,23 @@ impl<P: Params> Ops for PhantomData<P> {
     }
 
     fn load_pkcs8(&self, der: &[u8]) -> PyResult<Box<dyn Secret>> {
-        Ok(Box::new(
-            SigningKey::<P>::from_pkcs8_der(der).map_err(value_error)?,
-        ))
+        let (seed, expanded) = pkcs8_seed::seed_from_der(P::ALGORITHM_IDENTIFIER.oid, der)?;
+        let seed = Zeroizing::new(
+            Seed::try_from(seed.as_slice())
+                .map_err(|_| value_error("ML-DSA private key seed must be 32 bytes"))?,
+        );
+        let key = SigningKey::<P>::from_seed(&seed);
+        if let Some(expanded) = expanded {
+            #[allow(
+                deprecated,
+                reason = "the stored expanded key is only compared, never loaded"
+            )]
+            let derived = Zeroizing::new(key.expanded_key().to_expanded().to_vec());
+            if !bool::from(derived.ct_eq(&expanded)) {
+                return Err(value_error("expanded private key does not match its seed"));
+            }
+        }
+        Ok(Box::new(key))
     }
 
     fn load_spki(&self, der: &[u8]) -> PyResult<Box<dyn Public>> {

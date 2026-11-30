@@ -7,11 +7,17 @@ use pkcs8::{Document, SecretDocument};
 use pyo3::prelude::*;
 use zeroize::Zeroizing;
 
-use super::template::{Ops, Public, Secret, signature_keys, value_error};
+use super::template::{Ops, Public, Secret, raw_signature_keys, value_error};
 
 /// FN-DSA (draft FIPS 206) signatures over the pure (raw message) interface.
-#[pyclass(name = "FN_DSA", module = "oxcrypto.signature.fn_dsa", frozen, eq)]
-#[derive(Clone, Copy, PartialEq)]
+#[pyclass(
+    name = "FN_DSA",
+    module = "oxcrypto.signature.fn_dsa",
+    frozen,
+    eq,
+    hash
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Variant {
     #[pyo3(name = "FN_DSA_512")]
     FnDsa512,
@@ -28,13 +34,16 @@ impl Variant {
     }
 }
 
-signature_keys!(
+raw_signature_keys!(
     Variant,
     PrivateKey,
     "FNDSAPrivateKey",
     PublicKey,
     "FNDSAPublicKey",
-    "oxcrypto.signature.fn_dsa"
+    "oxcrypto.signature.fn_dsa",
+    {},
+    {},
+    {}
 );
 
 const NO_DER: &str = "FN-DSA has no standardized PKCS#8 or SPKI encoding yet";

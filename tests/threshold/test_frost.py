@@ -222,9 +222,9 @@ class FrostTests(unittest.TestCase):
                 with self.assertRaises(TypeError):
                     copy.copy(secret)
         self.assertEqual(
-            repr(keys[2]), "FrostKeyPackage(algorithm=FROST.ED448, identifier=2)"
+            repr(keys[2]), "FROSTKeyPackage(algorithm=FROST.ED448, identifier=2)"
         )
-        self.assertEqual(repr(public), "FrostPublicKeyPackage(algorithm=FROST.ED448)")
+        self.assertEqual(repr(public), "FROSTPublicKeyPackage(algorithm=FROST.ED448)")
 
 
 if __name__ == "__main__":

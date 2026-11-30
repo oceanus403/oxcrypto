@@ -7,7 +7,7 @@ A threshold signature scheme splits one signing key into shares. Any
 `min_signers` of the `max_signers` participants can produce a signature that
 verifies under the single group verifying key; fewer cannot.
 
-Protocols with several rounds are exposed as typed state objects. Each round
+Protocols with several rounds are exposed as state objects. Each round
 method consumes its state and returns the next one, so a state cannot be used
 twice. Using a consumed state raises `ValueError`. State objects cannot be
 copied or pickled.
