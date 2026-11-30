@@ -77,22 +77,22 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.13.6"
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         id: py12
         with:
           python-version: "3.12"
           architecture: ${{ matrix.platform.arch }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         id: py13
         with:
           python-version: "3.13"
           architecture: ${{ matrix.platform.arch }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         id: py14
         with:
           python-version: "3.14"
           architecture: ${{ matrix.platform.arch }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         id: py15
         with:
           python-version: "3.15"
