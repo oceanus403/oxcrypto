@@ -49,8 +49,8 @@ the suite's KEM.
 ## API
 
 - `KEM.generate()`, `KEM.derive_key_pair(ikm)`, `KEM.load_private_bytes(data)`
-  and `KEM.load_public_bytes(data)` create `HpkePrivateKey` and
-  `HpkePublicKey` objects. Both have `kem` and `to_bytes()`, and the private
+  and `KEM.load_public_bytes(data)` create `HPKEPrivateKey` and
+  `HPKEPublicKey` objects. Both have `algorithm` and `to_bytes()`, and the private
   key has `public_key()`. Bytes use the RFC 9180 `SerializePrivateKey` and
   `SerializePublicKey` encodings; X25519 private keys come back clamped.
 - `CipherSuite(kem, kdf, aead)` has single-shot `encrypt`, `decrypt`, `send_export`
@@ -72,14 +72,14 @@ the suite's KEM.
 A context holds the key schedule secrets and a sequence number. A failed `decrypt` raises
 `oxcrypto.InvalidTag` and leaves the context unchanged, so the next message can
 still be opened. `export` does not change the sequence number.
-`hpke` 0.15.1 counts with a 64-bit sequence number, so the context raises
+`hpke` 0.15.2 counts with a 64-bit sequence number, so the context raises
 `ValueError` after 2^64 − 1 messages. Contexts cannot be copied or pickled, and
 concurrent calls on one context are serialized.
 
 With `AEAD.EXPORT_ONLY`, `encrypt` and `decrypt` raise `ValueError` and only export
 works. Export lengths above the KDF limit (255 times the hash size for HKDF)
 raise `ValueError`. Export lengths above 65535 bytes, and `info`, `psk` or `psk_id` longer than
-65535 bytes with a SHAKE or TurboSHAKE KDF, raise `ValueError` (`hpke` 0.15.1
+65535 bytes with a SHAKE or TurboSHAKE KDF, raise `ValueError` (`hpke` 0.15.2
 would panic on the latter). Invalid encapsulations raise `InvalidTag`.
 Invalid key encodings and mismatched KEMs raise `ValueError`.
 
@@ -107,7 +107,7 @@ not interoperate with later versions of their drafts.
 
 ## Maturity
 
-`hpke` 0.15.1 is a stable release with Rust 1.87 as its declared MSRV; it
+`hpke` 0.15.2 is a stable release with Rust 1.87 as its declared MSRV; it
 builds with the oxcrypto MSRV of Rust 1.88. It has no published audit. Its
 README links a [Cloudflare internal review](https://blog.cloudflare.com/using-hpke-to-encrypt-request-payloads/)
 of version 0.8. Constant-time behavior comes from the underlying RustCrypto
@@ -116,7 +116,7 @@ crates (`x25519-dalek`, `p256`, `p384`, `p521`, `ml-kem`, `aes-gcm`,
 
 ## Zeroization
 
-`hpke` 0.15.1 zeroizes private keys, shared secrets, the AEAD key, base nonce,
+`hpke` 0.15.2 zeroizes private keys, shared secrets, the AEAD key, base nonce,
 exporter secret and sequence number of a context on drop. oxcrypto enables the
 `zeroize` feature of `aes-gcm` so that the AES-GCM key schedule is also wiped;
 the ChaCha20-Poly1305 implementation wipes its key on drop. oxcrypto has not

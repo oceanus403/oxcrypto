@@ -435,9 +435,10 @@ Used by:
 
 Used by:
 - [bao 0.13.1](https://github.com/oconnor663/bao)
-- [blake3 1.8.7](https://github.com/BLAKE3-team/BLAKE3)
+- [blake3 1.8.8](https://github.com/BLAKE3-team/BLAKE3)
 - [blst 0.3.17](https://github.com/supranational/blst)
 - [constant_time_eq 0.4.2](https://github.com/cesarb/constant_time_eq)
+- [constant_time_eq 0.6.2](https://codeberg.org/cesarb/constant_time_eq)
 
 ```text
 Apache License
@@ -592,11 +593,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## BSD 3-Clause &quot;New&quot; or &quot;Revised&quot; License
 
 Used by:
-- [curve25519-dalek 5.0.0](https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek)
+- [curve25519-dalek 5.1.0](https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek)
 
 ```text
 Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
 Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
+Copyright (c) 2025-2026 The Beneficial AI Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -6591,7 +6593,7 @@ SOFTWARE.
 ## MIT License
 
 Used by:
-- [hpke 0.15.1](https://github.com/rozbb/rust-hpke)
+- [hpke 0.15.2](https://github.com/rozbb/rust-hpke)
 
 ```text
 The MIT License (MIT)
