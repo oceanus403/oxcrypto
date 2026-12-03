@@ -205,5 +205,5 @@ xtea = { version = "0.1", features = ["zeroize"] }
 yescrypt = "0.1"
 zeroize = { version = "1", features = ["serde"] }
 [dev-dependencies]
-libcrux-ml-dsa = "=0.0.10"
+libcrux-ml-dsa = "=0.0.12"
 libcrux-ml-kem = "=0.0.12"
