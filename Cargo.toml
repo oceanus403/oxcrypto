@@ -21,7 +21,7 @@ aes-gcm-siv = { version = "0.12", features = ["zeroize"] }
 aes-siv = { version = "0.8", features = ["zeroize"] }
 aes-kw = { version = "0.3", features = ["zeroize"] }
 age = { version = "0.11.5", features = ["armor"] }
-age-core = "0.11"
+age-core = "0.12"
 ansi-x963-kdf = "0.1"
 argon2 = { version = "0.6", features = ["zeroize"] }
 aria = { version = "0.2", features = ["zeroize"] }
