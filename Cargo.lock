@@ -352,9 +352,9 @@ checksum = "bfed5cd32720841afa8cd58c89a317e9efb0c8083e1b349dae4098f022620353"
 
 [[package]]
 name = "bash-hash"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "934cdf3921906a2374a6c07408f244b661fdd6cb6eb48c89923261411a58c471"
+checksum = "0a9be931441b20cf155cad9c42d891acaf726c579388c17559471b036a0708bb"
 dependencies = [
  "bash-f",
  "digest 0.11.3",
