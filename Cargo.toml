@@ -179,7 +179,7 @@ sm4 = { version = "0.6", features = ["zeroize"] }
 sntrup-kem = { version = "=0.1.0-rc.0", features = ["kem"] }
 speck-cipher = { version = "0.1", features = ["zeroize"] }
 spki = "0.8"
-ssh-key = { version = "=0.7.0-rc.12", default-features = false, features = ["crypto", "dsa", "encryption", "std"] }
+ssh-key = { version = "=0.7.0", default-features = false, features = ["crypto", "dsa", "encryption", "std"] }
 streebog = { version = "0.11", features = ["zeroize"] }
 subtle = "2.6"
 threefish = { version = "0.6", features = ["zeroize"] }
